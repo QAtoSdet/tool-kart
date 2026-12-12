@@ -151,6 +151,15 @@ describe("splitPdfFile", () => {
     expect(widths(await open(r.outputs[2].blob))).toEqual([340]); // really page 5
   });
 
+  it("can keep the requested pages together in one PDF, in page order", async () => {
+    const r = await splitPdfFile(await pdf(5, "report.pdf"), "5, 1-2", true);
+    expect(r.outputs).toHaveLength(1);
+    expect(r.outputs[0].fileName).toBe("report-extracted.pdf");
+    expect(r.outputs[0].pageCount).toBe(3);
+    // Source pages 1, 2 and 5 are 300, 310 and 340 wide, and "5, 1-2" comes out in page order.
+    expect(widths(await open(r.outputs[0].blob))).toEqual([300, 310, 340]);
+  });
+
   it("validates pages against the real page count", async () => {
     const three = await pdf(3, "x.pdf");
     const e = await message(() => splitPdfFile(three, "4"));

@@ -307,9 +307,12 @@ existing tools. Each should ship with a companion guide (cluster), like the EMI 
     (run ID; test fails if the guard is removed), `aria-pressed` on mode buttons, numbered merge order.
   - 27 real-PDF library tests (PDFs built with pdf-lib, incl. form, signed and encrypted fixtures)
     + 9 component tests. Browser-verified via Playwright MCP with Edge-printed PDFs.
-  - **Still open:** merge reordering and adding files from several folders; a "pages 1-3 as one PDF"
-    split option (the split page explains today's one-file-per-page behaviour and points to merge);
-    drag and drop; a companion guide; real image recompression for scans. ✅ Done 2026-12-12:
+  - **Still open:** merge reordering and adding files from several folders; drag and drop; a
+    companion guide; real image recompression for scans. ✅ Done 2026-12-13 (built, ⬜ not yet
+    deployed): a "Keep the selected pages together in one PDF" checkbox on split
+    (`splitPdfFile(file, range, together)`; pages come out in page order, output named
+    `<name>-extracted.pdf`; default behaviour unchanged), and the split page's FAQ, steps and
+    explainer now describe it. ✅ Done 2026-12-12:
     separate `/tools/merge-pdf` and `/tools/split-pdf` pages (one per big search query) — the widget
     gained a `fixedMode` prop so each page runs one action with no mode switcher; `pdf-tools`
     keywords slimmed to its own identity (optimizer) so the three pages don't cannibalize each
@@ -382,7 +385,7 @@ Biggest untapped moat — most tool sites ignore Indian languages.
 
 ## State snapshot
 
-- Tests: **406 passing** (45 files). Production build clean (59 static pages). All tools browser-verified with the
+- Tests: **409 passing** (45 files; the 3 new ones cover split-together, last full run was 406 before them). Production build clean (59 static pages). All tools browser-verified with the
   Playwright MCP; the signature cleaner, the SIP modes and the fixed-mode merge/split pages are
   unit/component-tested and included in the clean build, but not yet browser-driven.
 - Tools: **18** (SIP page has four modes; PDF tasks have three pages: pdf-tools, merge-pdf,

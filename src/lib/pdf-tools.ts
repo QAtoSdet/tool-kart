@@ -143,8 +143,11 @@ export async function mergePdfFiles(files: File[]): Promise<PdfResult> {
   return { outputs: [await toOutput(merged, "merged.pdf")], warnings };
 }
 
-/** Extract the requested pages, one single-page PDF per page. */
-export async function splitPdfFile(file: File, range: string): Promise<PdfResult> {
+/**
+ * Extract the requested pages. By default each page becomes its own single-page PDF; with
+ * `together` the requested pages are kept, in page order, in one new PDF.
+ */
+export async function splitPdfFile(file: File, range: string, together = false): Promise<PdfResult> {
   const source = await loadPdf(file);
   const pages = parsePageRanges(range, source.getPageCount());
   const warnings: string[] = [];
@@ -152,6 +155,16 @@ export async function splitPdfFile(file: File, range: string): Promise<PdfResult
     warnings.push(`"${file.name}" has fillable form fields. They won't stay fillable in the extracted pages.`);
   }
   if (isSigned(source)) warnings.push(signatureWarning(file.name));
+
+  if (together) {
+    const doc = await PDFDocument.create();
+    const copied = await doc.copyPages(
+      source,
+      pages.map((n) => n - 1),
+    );
+    copied.forEach((page) => doc.addPage(page));
+    return { outputs: [await toOutput(doc, toPdfFileName(file.name, "extracted"))], warnings };
+  }
 
   const outputs: PdfOutput[] = [];
   for (const pageNumber of pages) {

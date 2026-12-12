@@ -10,7 +10,7 @@ the UX pass are done. What remains is deploying the finished merge/split PDF pag
 below), the launch steps that need your accounts, and the ongoing content work that actually
 earns the money.
 
-Health check: **406 automated tests passing (45 files)**, production build clean (59 static pages), dev
+Health check: **409 automated tests expected (45 files; last full run 406 before the 3 split tests)**, production build clean (59 static pages), dev
 server serves every route. Stack pinned to **Next.js 15.5.x + React 19.0** (the newer Next 16
 line caused a runtime crash and must not be used until stable).
 
@@ -142,9 +142,9 @@ Your checklist:
 - [x] Phase 2b tools: income tax, CGPA, interest, compress-to-KB, image format converter, PDF tools.
 - [x] PDF follow-ups, part 1 (built, pending deploy): separate `/tools/merge-pdf` and
       `/tools/split-pdf` pages with their own metadata, FAQs and JSON-LD; the combined page now
-      cross-links them. Still open: merge reordering / files from several folders, a
-      "pages 1-3 as one PDF" split option, drag and drop, a companion guide, real scan
-      recompression.
+      cross-links them. Also built (2026-12-13, pending deploy): a "keep the selected pages
+      together in one PDF" option on split. Still open: merge reordering / files from several
+      folders, drag and drop, a companion guide, real scan recompression.
 - [ ] Keep publishing ~one guide per week.
 - [ ] Use Search Console data to improve pages ranking on page 2–3.
 - Reuses the existing shells, so no rearchitecting.

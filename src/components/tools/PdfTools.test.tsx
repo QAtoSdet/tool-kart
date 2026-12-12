@@ -94,7 +94,7 @@ describe("PdfTools", () => {
     await user.clear(range);
     await user.type(range, "2");
     await user.click(actionButton("Split PDF"));
-    await waitFor(() => expect(splitPdfFile).toHaveBeenCalledWith(expect.any(File), "2"));
+    await waitFor(() => expect(splitPdfFile).toHaveBeenCalledWith(expect.any(File), "2", false));
     expect(await screen.findByRole("status")).toHaveTextContent("Extracted 1 page, one PDF each.");
   });
 
@@ -122,6 +122,27 @@ describe("PdfTools", () => {
     await new Promise((r) => setTimeout(r, 20));
     expect(screen.queryByText("scan-optimized.pdf")).not.toBeInTheDocument();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  });
+});
+
+describe("PdfTools — keep split pages together", () => {
+  it("passes the option to split and words the result accordingly", async () => {
+    vi.mocked(splitPdfFile).mockResolvedValue({ outputs: [output("x-extracted.pdf", 10, 3)], warnings: [] });
+    const user = userEvent.setup();
+    render(<PdfTools fixedMode="split" />);
+    await user.upload(input(), pdfFile("x.pdf"));
+    await user.click(actionButton("Split PDF"));
+    await waitFor(() => expect(splitPdfFile).toHaveBeenLastCalledWith(expect.any(File), "1-3, 5", false));
+
+    await user.click(screen.getByLabelText(/Keep the selected pages together/));
+    await user.click(actionButton("Split PDF"));
+    await waitFor(() => expect(splitPdfFile).toHaveBeenLastCalledWith(expect.any(File), "1-3, 5", true));
+    expect(await screen.findByRole("status")).toHaveTextContent("Extracted 3 pages into one PDF.");
+  });
+
+  it("is not offered for merge", () => {
+    render(<PdfTools fixedMode="merge" />);
+    expect(screen.queryByLabelText(/Keep the selected pages together/)).not.toBeInTheDocument();
   });
 });
 

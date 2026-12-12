@@ -37,6 +37,7 @@ export function PdfTools({ fixedMode }: { fixedMode?: PdfMode }) {
   const [mode, setMode] = useState<PdfMode>(fixedMode ?? "merge");
   const [files, setFiles] = useState<File[]>([]);
   const [splitRange, setSplitRange] = useState("1-3, 5");
+  const [together, setTogether] = useState(false);
   const [result, setResult] = useState<ShownResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -71,7 +72,7 @@ export function PdfTools({ fixedMode }: { fixedMode?: PdfMode }) {
       const pdf = await import("@/lib/pdf-tools");
       let r: PdfResult;
       if (mode === "merge") r = await pdf.mergePdfFiles(files);
-      else if (mode === "split") r = await pdf.splitPdfFile(files[0], splitRange);
+      else if (mode === "split") r = await pdf.splitPdfFile(files[0], splitRange, together);
       else r = await pdf.optimizePdfFile(files[0]);
       if (runId !== runIdRef.current) return;
       setResult({ ...r, mode, inputBytes: files.reduce((s, f) => s + f.size, 0) });
@@ -86,7 +87,7 @@ export function PdfTools({ fixedMode }: { fixedMode?: PdfMode }) {
     } finally {
       if (runId === runIdRef.current) setBusy(false);
     }
-  }, [files, mode, splitRange]);
+  }, [files, mode, splitRange, together]);
 
   const download = useCallback((blob: Blob, fileName: string) => {
     const url = URL.createObjectURL(blob);
@@ -177,6 +178,21 @@ export function PdfTools({ fixedMode }: { fixedMode?: PdfMode }) {
         </Field>
       ) : null}
 
+      {mode === "split" ? (
+        <label className="flex cursor-pointer items-start gap-3 text-sm text-slate-700 dark:text-slate-200">
+          <input
+            type="checkbox"
+            checked={together}
+            onChange={(e) => {
+              reset();
+              setTogether(e.target.checked);
+            }}
+            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+          />
+          <span>Keep the selected pages together in one PDF (instead of one file per page)</span>
+        </label>
+      ) : null}
+
       {error ? (
         <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {error}
@@ -193,7 +209,11 @@ export function PdfTools({ fixedMode }: { fixedMode?: PdfMode }) {
             {result.mode === "merge" ? (
               <>Merged {files.length} files into one {result.outputs[0].pageCount}-page PDF.</>
             ) : result.mode === "split" ? (
-              <>Extracted {result.outputs.length} page{result.outputs.length === 1 ? "" : "s"}, one PDF each.</>
+              result.outputs.length === 1 && result.outputs[0].pageCount > 1 ? (
+                <>Extracted {result.outputs[0].pageCount} pages into one PDF.</>
+              ) : (
+                <>Extracted {result.outputs.length} page{result.outputs.length === 1 ? "" : "s"}, one PDF each.</>
+              )
             ) : outputBytes < result.inputBytes * 0.99 ? (
               <>
                 Optimized: <strong className="text-green-700 dark:text-green-400">{reductionPercent(result.inputBytes, outputBytes)}% smaller</strong>{" "}

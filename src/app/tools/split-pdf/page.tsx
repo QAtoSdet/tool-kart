@@ -26,7 +26,7 @@ const faqs: FaqItem[] = [
   {
     question: "Can I get several pages together in one new PDF?",
     answer:
-      "Not yet — each extracted page becomes its own file today. To keep a run of pages together, extract them individually and then combine the ones you want with the merge PDF tool.",
+      "Yes. Tick \"Keep the selected pages together in one PDF\" before pressing Split PDF. The pages you typed, such as 1-3, 5, come out in page order inside a single new file instead of one file per page.",
   },
   {
     question: "How do I split a PDF into individual pages?",
@@ -53,7 +53,8 @@ const faqs: FaqItem[] = [
 const howToSteps: string[] = [
   "Choose the PDF you want pages from.",
   "Type the pages to extract, such as 1-3, 5, 8-10 — or all.",
-  "Press Split PDF and download each extracted page.",
+  "Optionally tick the box to keep the chosen pages together in one PDF.",
+  "Press Split PDF and download the result.",
 ];
 
 export default function SplitPdfPage() {
@@ -72,9 +73,9 @@ export default function SplitPdfPage() {
             </h2>
             <p>
               Upload forms often ask for one specific page — a mark sheet, an address proof, a
-              signed declaration. Type the page numbers you want and each becomes its own PDF,
-              saved straight from your browser. Nothing is uploaded, so the rest of the document
-              stays private.
+              signed declaration. Type the page numbers you want and each becomes its own PDF, or
+              tick the box to keep them together in one new PDF. The result is saved straight from
+              your browser. Nothing is uploaded, so the rest of the document stays private.
             </p>
             <p>
               Pages that contain fillable form fields can&apos;t keep them through an extraction,
