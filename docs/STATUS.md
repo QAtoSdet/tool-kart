@@ -3,15 +3,16 @@
 > **What to do next?** See [`docs/PLAN.md`](./PLAN.md) — the living execution checklist
 > (Phase 0–4 with checkboxes, patterns, and current verified state).
 
-_Last updated: 14 November 2026._
+_Last updated: 12 December 2026._
 
 Quick summary: **the app is fully built, tested, and production-ready.** All 9 build tasks and
-the UX pass are done. What remains is the public launch (manual, needs your accounts) and the
-ongoing content work that actually earns the money.
+the UX pass are done. What remains is deploying the backlog of finished pages (see the ⬜ rows
+below), the public-launch steps that need your accounts, and the ongoing content work that
+actually earns the money.
 
-Health check: **370 automated tests passing**, production build clean, dev server serves every
-route. Stack pinned to **Next.js 15.5.x + React 19.0** (the newer Next 16 line caused a runtime
-crash and must not be used until stable).
+Health check: **404 automated tests passing (45 files)**, production build clean (57 static pages), dev
+server serves every route. Stack pinned to **Next.js 15.5.x + React 19.0** (the newer Next 16
+line caused a runtime crash and must not be used until stable).
 
 ---
 
@@ -62,6 +63,7 @@ crash and must not be used until stable).
 | Compress image to KB (20/50/100 KB… for forms) | Existing image-to-KB guide, rewritten | ⬜ |
 | Image format converter (JPG, PNG, WebP) | JPG vs PNG vs WebP | ⬜ |
 | PDF tools (merge, split, optimize) + new Document Tools hub | none yet | ⬜ |
+| SIP calculator, four modes: regular, step-up (growing), lumpsum, target amount | Existing SIP-vs-lumpsum guide | ⬜ |
 
 Also: footer "Explore" column linking Guides + all hubs (✅ deployed).
 
@@ -72,6 +74,12 @@ Also: footer "Explore" column linking Guides + all hubs (✅ deployed).
 | 2 | SSC CHSL 2026, RRB NTPC 2026, JEE Main 2027, CTET | ⬜ |
 
 Every figure comes from the exam body's own document (listed on each page).
+
+Also ⬜ (built 2026-12-12): a **signature cleaner** inside every exam page's resize box — an
+optional "Clean up background before resizing" step that whitens a grey/shadowed background and
+darkens the ink of a phone photo, then feeds the cleaned file into the compress-to-KB step.
+Logic `src/lib/signature-clean.ts` (pure pixel pass, unit-tested); UI in
+`src/components/exams/ExamResizer.tsx`; `ImageToKb` gained an `initialFile` prop.
 
 ### Hindi pages (`/hi/...`, registry in `src/lib/hindi.ts`, hreflang en/hi)
 | Page | Deployed? |
@@ -85,8 +93,12 @@ Every figure comes from the exam body's own document (listed on each page).
 Also ⬜: GST rates corrected to the 22 Sep 2025 slabs (0/5/18/40, 3% gold) on the English GST
 tool and GST guide. Sitemap → 50 URLs.
 
-**Not yet deployed:** everything marked ⬜ above. After deploying, resubmit the sitemap (→ 36 URLs)
-and request indexing for the new tool pages. `docs/PLAN.md` has the exact list.
+**Not yet deployed:** everything marked ⬜ above — the CGPA, interest, compress-to-KB,
+format-converter and PDF tools with their guides and hub, exam batch 2, the five Hindi pages, the
+GST 2025 rate fix, the signature cleaner inside `/exams/*`, and the SIP calculator's new
+step-up/lumpsum/target modes. After deploying, resubmit the sitemap (→ 50 URLs), request
+indexing for the new tool pages, and push them through Bing URL Submission too.
+`docs/PLAN.md` has the exact list.
 
 ---
 
@@ -102,7 +114,7 @@ Your checklist:
 - [x] Deploy on Vercel; `NEXT_PUBLIC_SITE_URL` set to the www host.
 - [x] Connect the custom domain (`tool-kart.com` 308-redirects to `www.tool-kart.com`).
 - [x] Submit `sitemap.xml` in Google Search Console (27 URLs live). Resubmit after each deploy.
-- [ ] Deploy the latest changes (see "Not yet deployed" above), then resubmit the sitemap (→ 36 URLs).
+- [ ] Deploy the latest changes (see "Not yet deployed" above), then resubmit the sitemap (→ 50 URLs) and request indexing for the new pages listed in `docs/PLAN.md`.
 - [ ] (Optional) Create a GA4 property; set `NEXT_PUBLIC_GA_ID`.
 - [ ] After a few weeks of traffic: apply to AdSense, then set `NEXT_PUBLIC_ADS_ENABLED=true` +
   `NEXT_PUBLIC_ADSENSE_CLIENT` to turn on ads.

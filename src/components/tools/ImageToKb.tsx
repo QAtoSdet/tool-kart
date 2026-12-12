@@ -95,6 +95,7 @@ export function ImageToKb({
   minKb = 0,
   presets = PRESETS,
   labels: t = ENGLISH_IMAGE_TO_KB_LABELS,
+  initialFile,
 }: {
   defaultKb?: number;
   /** Lower size limit some portals enforce (e.g. 10–20 KB). 0 = none. */
@@ -102,8 +103,13 @@ export function ImageToKb({
   /** Size buttons to show; pass [] to show only the custom box. */
   presets?: number[];
   labels?: ImageToKbLabels;
+  /**
+   * Pre-load a file into the widget without the user having to pick it again.
+   * Used by the signature cleaner: the cleaned file is passed in directly.
+   */
+  initialFile?: File | null;
 }) {
-  const [file, setFile] = useState<File | null>(null);
+  const [file, setFile] = useState<File | null>(initialFile ?? null);
   const [targetKb, setTargetKb] = useState(String(defaultKb));
   const [maxWidth, setMaxWidth] = useState("");
   const [result, setResult] = useState<(TargetSizeResult & { url: string; forKb: number }) | null>(null);

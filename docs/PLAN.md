@@ -52,7 +52,10 @@ Impressions only began around 23 Oct, so the site has been visible to Google for
 **Revised priority order (overrides the order below):**
 **Decision (2026-11-14):** distribution (Quora/Reddit/Telegram) isn't possible for the owner, so
 growth depends on publishing many specific pages that each answer one narrow search. Order:
-exam batch 2 → Hindi versions of existing tools → signature cleaner inside the exam pages.
+exam batch 2 → Hindi versions of existing tools → signature cleaner inside the exam pages → SIP
+mode expansion. All four are now built (2026-12-12) but **not yet deployed** — deploying them and
+resubmitting the sitemap is the highest-leverage next action, followed by the Search Console
+re-check below.
 Researched and **rejected** as new tools (page 1 already full of dedicated sites or big brands):
 labour-code salary/gratuity, 8th Pay Commission, state electricity bills, stamp duty, name-and-date
 on photo, state-wise land units (also unsafe: sources disagree, e.g. Bihar bigha quoted as 27,000 /
@@ -120,17 +123,35 @@ on photo, state-wise land units (also unsafe: sources disagree, e.g. Bihar bigha
    "प्रतिशत कैसे निकाले कैलकुलेटर" is all small sites (calculatorlib, ck12, infohotspot), no brands.
    Same calculators, Hindi text; path-based URLs (`/hi/tools/<slug>`) with `hreflang`
    (this is Phase 4, pulled forward). Have a native Hindi speaker read the text before publishing.
-3. ⬜ **Signature cleaner, built into the exam pages** (not a separate tool): whiten the
-   background and darken the ink of a phone photo of a signature, then fit the KB range. Solves
-   a real gap — phone photos often can't reach IBPS's 10 KB minimum and most tools fail silently.
+3. ✅ **Signature cleaner, built into the exam pages** (built 2026-12-12, ⬜ not yet deployed):
+   whitens the background and darkens the ink of a phone photo of a signature, then the existing
+   compress-to-KB step fits the KB range. Implementation: `src/lib/signature-clean.ts` (pure pixel
+   pass — luminance threshold → white background, foreground darkened by a boost factor;
+   `cleanSignature()` browser wrapper on Canvas, JPEG out) with unit tests, plus a "Clean up
+   background before resizing" checkbox in `src/components/exams/ExamResizer.tsx` shown for
+   signature upload items. `ImageToKb` gained an `initialFile` prop so the cleaned file flows
+   straight into the size step. Solves a real gap — phone photos often can't reach IBPS's 10 KB
+   minimum and most tools fail silently.
 4. ⏸ **Distribution** (Quora / Reddit / exam Telegram & WhatsApp groups) — not possible for the
    owner right now. Expect slower growth without it; revisit if that changes.
-5. ⬜ **SIP page: add what searchers asked for** — step-up ("growing") SIP, lumpsum, and a target
-   amount ("reverse") mode. Long-tail only; don't expect page 1 for "sip calculator".
+5. ✅ **SIP page: added what searchers asked for** (built 2026-12-12, ⬜ not yet deployed):
+   mode tabs on `/tools/sip-calculator` — **Regular SIP** (unchanged), **Step-up SIP**
+   (`calculateStepUpSip`: monthly amount grows stepUpPercent% each year; shows total invested,
+   returns, final value and the final year's monthly amount, plus a growth chart), **Lumpsum**
+   (`calculateLumpsum`: annual compounding, growth chart) and **Target amount / reverse SIP**
+   (`calculateReverseSip`: monthly SIP needed to reach a goal; result rounded up so the plan meets
+   the target). New pure functions + schedules in `src/lib/sip.ts`, pinned by new tests
+   (step-up with 0% equals regular SIP; reverse round-trips through `calculateSip`; lumpsum rule
+   of 72). Page metadata, explainer and FAQs rewritten for "step up sip calculator", "growing
+   sip calculator", "lumpsum calculator" and the ₹1-crore target query; tool registry keywords +
+   lastmod updated. Long-tail only; don't expect page 1 for "sip calculator".
 6. Phase 3 polish (shareable links, accordions, icons…) **paused**: it improves the experience of
    visitors who arrive, but doesn't bring new ones. Resume once traffic exists.
 7. ⬜ Re-check Search Console around 2026-11-21 and 2026-12-14 (compare impressions, position,
-   and which queries appear).
+   and which queries appear). **Due now** (2026-12-12): the 2026-11-21 check was skipped, so run
+   one covering both windows — Performance (last 28 days + comparison with the previous period)
+   and Pages (how many of the 10 indexing requests moved to Indexed). Also check Bing Webmaster's
+   sitemap read (~36 URLs expected).
 
 ## Immediate / highest-leverage (do these first)
 
@@ -358,20 +379,25 @@ Biggest untapped moat — most tool sites ignore Indian languages.
 
 ## State snapshot
 
-- Tests: **345 passing** (43 files). Production build clean. All tools browser-verified with the
-  Playwright MCP.
-- Tools: **16**. Guides: **8**. Category hubs: **6**. Sitemap URLs: **36** (6 static + 16 tools +
-  8 guides + 6 hubs; confirmed in the built sitemap) once deployed — the live sitemap has 27.
+- Tests: **404 passing** (45 files). Production build clean (57 static pages). All tools
+  browser-verified with the Playwright MCP; the signature cleaner and new SIP modes are
+  unit/component-tested and included in the clean build, but not yet browser-driven.
+- Tools: **16** (SIP page now has four modes). Guides: **8**. Category hubs: **6**.
+  Exam pages: **8** (+ `/exams` hub). Hindi pages: **5**. Sitemap URLs: **50**.
 - `SITE.url` fallback is now `https://www.tool-kart.com` (matches the live canonical). Keep
   `NEXT_PUBLIC_SITE_URL` set to the www host in Vercel anyway.
 - Site live at `https://www.tool-kart.com`. Homepage indexed; deeper pages pending indexing.
-  Deployed through the income-tax calculator (live sitemap = 27 URLs, resubmitted). **Not yet
-  deployed:** CGPA calculator + guide, interest calculator + guide, compress-image-to-KB tool (+
-  updated image guide and compressor page), image format converter + `jpg-vs-png-vs-webp`
-  guide, PDF tools and the `/document-tools` hub. After deploying, resubmit the sitemap (→ 36) and request indexing for
-  `/tools/cgpa-to-percentage`, `/tools/interest-calculator`, `/tools/compress-image-to-kb`,
-  `/tools/image-format-converter`, and `/tools/pdf-tools` (plus re-request
-  `/guides/compress-image-to-50kb-100kb`, which changed).
+  Deployed through the income-tax calculator (live sitemap = 27 URLs). **Not yet deployed:**
+  CGPA calculator + guide, interest calculator + guide, compress-image-to-KB tool (+ updated image
+  guide and compressor page), image format converter + `jpg-vs-png-vs-webp` guide, PDF tools and
+  the `/document-tools` hub, exam batch 2 (SSC CHSL, RRB NTPC, JEE Main, CTET), the GST 2025
+  rate fix, the five Hindi tool pages, the signature cleaner inside `/exams/*`, and the SIP
+  calculator's step-up/lumpsum/target modes. After deploying, resubmit the sitemap (→ 50 URLs) and
+  request indexing for the new tool pages (`/tools/cgpa-to-percentage`,
+  `/tools/interest-calculator`, `/tools/compress-image-to-kb`, `/tools/image-format-converter`,
+  `/tools/pdf-tools`, the changed `/tools/sip-calculator`, `/document-tools`, `/exams` + the four
+  new exam pages, and the five `/hi/tools/*` pages), and push the same URLs through Bing's URL
+  Submission.
 
 ## Browser verification (Playwright MCP)
 

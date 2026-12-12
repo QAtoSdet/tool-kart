@@ -194,17 +194,21 @@ export const TOOLS: Tool[] = [
     slug: "sip-calculator",
     name: "SIP Calculator",
     description:
-      "Estimate the maturity value and returns of a monthly SIP mutual-fund investment.",
+      "SIP calculator with step-up (growing) SIP, lumpsum and target-amount modes. Estimate mutual-fund returns in your browser.",
     category: "Finance",
     icon: "📈",
     keywords: [
       "sip calculator",
       "sip calculator india",
       "mutual fund sip calculator",
+      "step up sip calculator",
+      "growing sip calculator",
+      "lumpsum calculator",
+      "sip calculator for target amount",
       "sip return calculator",
     ],
     available: true,
-    lastModified: "2026-10-10",
+    lastModified: "2026-12-12",
   },
   {
     slug: "income-tax-calculator",
