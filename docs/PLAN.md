@@ -20,7 +20,7 @@ bottom of this file.
   (correct).
 - **Sitemap** uses `www` for every URL — no canonical mismatch. The 50-URL sitemap (10 tools at
   the time + guides + hubs + exams + Hindi pages) was deployed and resubmitted on 2026-12-12;
-  the next deploy adds `/tools/merge-pdf` and `/tools/split-pdf` (→ 52 URLs).
+  the next deploy adds `/tools/merge-pdf`, `/tools/split-pdf` and the PDF guide (→ 53 URLs).
 - **Homepage IS indexed** and ranks #1 for the brand "tool kart".
 - Search Console figures below are from 2026-11-14; the overdue performance/indexing re-check
   (item 7) is the next manual step.
@@ -92,7 +92,15 @@ on photo, state-wise land units (also unsafe: sources disagree, e.g. Bihar bigha
      - RRB's site blocks direct downloads (WAF): open the homepage in a browser first, then fetch
        `/-/image/<file>/examsDocuments` from that page.
    - ⬜ **Batch 3** (verify each from its official notice first): state PSCs (UPPSC, BPSC, MPSC),
-     SSC MTS 2026 and SSC GD (notices not out on 2026-11-14), CUET UG 2027 (bulletin not out).
+     SSC MTS 2026 and SSC GD, CUET UG 2027 (bulletin not out).
+     - **Checked 2026-12-13, still blocked:** a web search for the SSC MTS and SSC GD 2026/27
+       notices returned only coaching and resizer sites, no official notice. They also contradict
+       each other (signature 4 × 2 vs 6 × 2 cm; a 20–50 KB photo upload that conflicts with the
+       live-photo rule in the SSC CGL/CHSL notices already read). Not built. Retry when the
+       notice PDF is on ssc.gov.in; read para on photo/signature upload directly. An official
+       SSC instruction PDF dated 15 Aug 2024 exists
+       (`ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/instructions_photo_signature_15_08_2024.pdf`)
+       but is older than the 2026 notices; don't use it for 2026 figures.
      Skip passport: the photo is taken at the Passport Seva Kendra, not uploaded. Any exam whose
      official document can't be read is left out rather than filled from coaching sites.
    - ⬜ **Each new exam cycle:** re-check the notice, update figures, sources and `lastChecked`
@@ -194,7 +202,7 @@ manual (need your accounts).
 - ✅ `lib/guides.ts` registry (mirrors the tool registry); `ContentPage` shell; `Article`+`FAQPage` JSON-LD.
 - ✅ Sitemap/routes integration; `/guides` index grouped by category with `ItemList` JSON-LD.
 - ✅ Bidirectional tool↔guide links: `RelatedGuides` on every tool page + tool callout in every guide.
-- ✅ 8 guides: how-to-calculate-emi, gst-rates-in-india-explained, sip-vs-lump-sum, compress-image-to-50kb-100kb, old-vs-new-tax-regime, how-to-convert-cgpa-to-percentage, simple-vs-compound-interest, jpg-vs-png-vs-webp.
+- ✅ 9 guides: how-to-calculate-emi, gst-rates-in-india-explained, sip-vs-lump-sum, compress-image-to-50kb-100kb, old-vs-new-tax-regime, how-to-convert-cgpa-to-percentage, simple-vs-compound-interest, jpg-vs-png-vs-webp, merge-and-split-pdf-for-online-forms (new 2026-12-13, not yet deployed).
 - ✅ "Guides" link in desktop + mobile nav.
 - 🔄 Keep adding ~1 guide per week (see Phase 2/ongoing list).
 
@@ -307,9 +315,11 @@ existing tools. Each should ship with a companion guide (cluster), like the EMI 
     (run ID; test fails if the guard is removed), `aria-pressed` on mode buttons, numbered merge order.
   - 27 real-PDF library tests (PDFs built with pdf-lib, incl. form, signed and encrypted fixtures)
     + 9 component tests. Browser-verified via Playwright MCP with Edge-printed PDFs.
-  - **Still open:** merge reordering and adding files from several folders; drag and drop; a
-    companion guide; real image recompression for scans. ✅ Done 2026-12-13 (built, ⬜ not yet
-    deployed): a "Keep the selected pages together in one PDF" checkbox on split
+  - **Still open:** merge reordering and adding files from several folders; drag and drop; real
+    image recompression for scans. ✅ Done 2026-12-13 (built, ⬜ not yet deployed): the companion
+    guide `/guides/merge-and-split-pdf-for-online-forms` (new "Documents" guide category,
+    clustered with `merge-pdf`, linked from the split page; qualitative, no figures to drift),
+    and a "Keep the selected pages together in one PDF" checkbox on split
     (`splitPdfFile(file, range, together)`; pages come out in page order, output named
     `<name>-extracted.pdf`; default behaviour unchanged), and the split page's FAQ, steps and
     explainer now describe it. ✅ Done 2026-12-12:
@@ -385,22 +395,24 @@ Biggest untapped moat — most tool sites ignore Indian languages.
 
 ## State snapshot
 
-- Tests: **409 passing** (45 files; the 3 new ones cover split-together, last full run was 406 before them). Production build clean (59 static pages). All tools browser-verified with the
+- Tests: **409 passing** (45 files), full run 2026-12-13. Production build clean (59 static pages). All tools browser-verified with the
   Playwright MCP; the signature cleaner, the SIP modes and the fixed-mode merge/split pages are
   unit/component-tested and included in the clean build, but not yet browser-driven.
 - Tools: **18** (SIP page has four modes; PDF tasks have three pages: pdf-tools, merge-pdf,
-  split-pdf). Guides: **8**. Category hubs: **6**. Exam pages: **8** (+ `/exams` hub).
-  Hindi pages: **5**. Sitemap URLs: **52** once the PDF pages deploy.
+  split-pdf). Guides: **9**. Category hubs: **6**. Exam pages: **8** (+ `/exams` hub).
+  Hindi pages: **5**. Sitemap URLs: **53** once the PDF pages and guide deploy (confirmed in the
+  built sitemap).
 - `SITE.url` fallback is now `https://www.tool-kart.com` (matches the live canonical). Keep
   `NEXT_PUBLIC_SITE_URL` set to the www host in Vercel anyway.
 - Site live at `https://www.tool-kart.com`. Deployed through 2026-12-12: every Phase 2b tool and
   guide, the `/document-tools` hub, exam batches 1–2, the five Hindi pages, the GST 2025 rate fix,
   the signature cleaner inside `/exams/*`, and the SIP calculator's step-up/lumpsum/target modes;
   the live sitemap was resubmitted (50 URLs). **Not yet deployed:** the `/tools/merge-pdf` and
-  `/tools/split-pdf` pages plus the updated `/tools/pdf-tools` page and keywords. After deploying,
-  resubmit the sitemap (→ 52 URLs), request indexing for `/tools/merge-pdf` and `/tools/split-pdf`
-  and re-request `/tools/pdf-tools` (its content and keywords changed), and push the same three
-  URLs through Bing URL Submission.
+  `/tools/split-pdf` pages, the "keep pages together" option on split, the guide
+  `/guides/merge-and-split-pdf-for-online-forms`, and the updated `/tools/pdf-tools` page and
+  keywords. After deploying, resubmit the sitemap (→ 53 URLs), request indexing for
+  `/tools/merge-pdf`, `/tools/split-pdf` and the new guide, re-request `/tools/pdf-tools` (its
+  content and keywords changed), and push the same four URLs through Bing URL Submission.
 
 ## Browser verification (Playwright MCP)
 

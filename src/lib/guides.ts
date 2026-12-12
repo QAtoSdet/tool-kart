@@ -11,7 +11,7 @@
  * into the tool, while the tool page links back to its related guides.
  */
 
-export type GuideCategory = "Finance" | "Image" | "Calculators";
+export type GuideCategory = "Finance" | "Image" | "Calculators" | "Documents";
 
 export interface Guide {
   /** URL slug; the guide lives at /guides/<slug>. */
@@ -145,6 +145,22 @@ export const GUIDES: Guide[] = [
     ],
     datePublished: "2026-11-14",
     lastModified: "2026-11-14",
+  },
+  {
+    slug: "merge-and-split-pdf-for-online-forms",
+    title: "How to Merge PDFs and Extract Pages for Online Forms (Without Uploading)",
+    description:
+      "Combine several documents into one PDF, pull out the single page a form asks for, and avoid the common problems: scans that stay large, password-protected files and lost form fields.",
+    category: "Documents",
+    relatedToolSlug: "merge-pdf",
+    keywords: [
+      "how to merge pdf files",
+      "combine documents into one pdf for form",
+      "extract one page from pdf",
+      "merge pdf without uploading",
+    ],
+    datePublished: "2026-12-13",
+    lastModified: "2026-12-13",
   },
   {
     slug: "compress-image-to-50kb-100kb",

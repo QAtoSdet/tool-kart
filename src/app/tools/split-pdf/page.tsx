@@ -91,6 +91,13 @@ export default function SplitPdfPage() {
               <Link href="/tools/pdf-tools" className="text-blue-600 underline dark:text-blue-400">
                 PDF Tools
               </Link>
+              . Preparing documents for an application form? Read{" "}
+              <Link
+                href="/guides/merge-and-split-pdf-for-online-forms"
+                className="text-blue-600 underline dark:text-blue-400"
+              >
+                how to merge PDFs and extract pages for online forms
+              </Link>
               .
             </p>
           </>

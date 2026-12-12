@@ -10,7 +10,7 @@ the UX pass are done. What remains is deploying the finished merge/split PDF pag
 below), the launch steps that need your accounts, and the ongoing content work that actually
 earns the money.
 
-Health check: **409 automated tests expected (45 files; last full run 406 before the 3 split tests)**, production build clean (59 static pages), dev
+Health check: **409 automated tests passing (45 files)**, production build clean (60 static pages), dev
 server serves every route. Stack pinned to **Next.js 15.5.x + React 19.0** (the newer Next 16
 line caused a runtime crash and must not be used until stable).
 
@@ -64,8 +64,8 @@ line caused a runtime crash and must not be used until stable).
 | Image format converter (JPG, PNG, WebP) | JPG vs PNG vs WebP | ✅ |
 | PDF tools (merge, split, optimize) + new Document Tools hub | none yet | ✅ |
 | SIP calculator, four modes: regular, step-up (growing), lumpsum, target amount | Existing SIP-vs-lumpsum guide | ✅ |
-| Merge PDF (dedicated page) | none yet (links to split + pdf-tools) | ⬜ |
-| Split PDF (dedicated page) | none yet (links to merge + pdf-tools) | ⬜ |
+| Merge PDF (dedicated page) | Merge and split PDFs for online forms (new) | ⬜ |
+| Split PDF (dedicated page) | Merge and split PDFs for online forms (new) | ⬜ |
 
 Also: footer "Explore" column linking Guides + all hubs (✅ deployed).
 
@@ -97,10 +97,11 @@ on the English GST tool and GST guide. Live sitemap after this deploy: 50 URLs.
 
 **Not yet deployed:** the `/tools/merge-pdf` and `/tools/split-pdf` pages, plus the updated
 `/tools/pdf-tools` page and its slimmed keywords (the widget behind all three gained a
-`fixedMode` prop so each dedicated page runs one action with no mode switcher). After deploying,
-resubmit the sitemap (→ 52 URLs), request indexing for both new pages and re-request
-`/tools/pdf-tools` (its content and keywords changed), and push the same three URLs through Bing
-URL Submission. `docs/PLAN.md` has the exact list.
+`fixedMode` prop so each dedicated page runs one action with no mode switcher), the "keep pages
+together" option on split, and the new guide `/guides/merge-and-split-pdf-for-online-forms`.
+After deploying, resubmit the sitemap (→ 53 URLs), request indexing for both new pages and the
+guide, re-request `/tools/pdf-tools` (its content and keywords changed), and push the same four
+URLs through Bing URL Submission. `docs/PLAN.md` has the exact list.
 
 ---
 
@@ -117,9 +118,10 @@ Your checklist:
 - [x] Connect the custom domain (`tool-kart.com` 308-redirects to `www.tool-kart.com`).
 - [x] Submit `sitemap.xml` in Google Search Console (27 URLs live). Resubmit after each deploy.
 - [x] Deploy the full backlog of finished pages (2026-12-12) and resubmit the sitemap (→ 50 URLs).
-- [ ] Deploy the merge/split PDF pages (built, pending), then resubmit the sitemap (→ 52 URLs) and
-      request indexing for `/tools/merge-pdf`, `/tools/split-pdf` and the changed
-      `/tools/pdf-tools`; push them through Bing URL Submission too.
+- [ ] Deploy the merge/split PDF pages and their guide (built, pending), then resubmit the sitemap
+      (→ 53 URLs) and request indexing for `/tools/merge-pdf`, `/tools/split-pdf`,
+      `/guides/merge-and-split-pdf-for-online-forms` and the changed `/tools/pdf-tools`; push
+      them through Bing URL Submission too.
 - [ ] Run the overdue Search Console + Bing performance/indexing check covering the skipped
       2026-11-21 window (impressions, position, indexed-page counts — see PLAN.md item 7).
 - [ ] Request indexing in Search Console for the pages deployed on 2026-12-12 that haven't been
@@ -138,13 +140,15 @@ Your checklist:
 
 ### Task 11 — Ongoing growth engine (this is what earns the money)
 - [x] Content hub system built: `lib/guides.ts` + `ContentPage` shell + sitemap integration (Phase 1). Adding a guide = one registry entry + one route, like adding a tool.
-- [x] 8 guides shipped (see Phase 1 and 2b above).
+- [x] 9 guides built (8 deployed; the PDF guide is pending deploy).
 - [x] Phase 2b tools: income tax, CGPA, interest, compress-to-KB, image format converter, PDF tools.
 - [x] PDF follow-ups, part 1 (built, pending deploy): separate `/tools/merge-pdf` and
       `/tools/split-pdf` pages with their own metadata, FAQs and JSON-LD; the combined page now
       cross-links them. Also built (2026-12-13, pending deploy): a "keep the selected pages
-      together in one PDF" option on split. Still open: merge reordering / files from several
-      folders, drag and drop, a companion guide, real scan recompression.
+      together in one PDF" option on split, and a companion guide
+      (`/guides/merge-and-split-pdf-for-online-forms`, 9th guide, new "Documents" category).
+      Still open: merge reordering / files from several folders, drag and drop, real scan
+      recompression.
 - [ ] Keep publishing ~one guide per week.
 - [ ] Use Search Console data to improve pages ranking on page 2–3.
 - Reuses the existing shells, so no rearchitecting.
