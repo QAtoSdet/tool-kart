@@ -124,3 +124,23 @@ describe("PdfTools", () => {
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 });
+
+describe("PdfTools — fixed mode (dedicated merge/split pages)", () => {
+  it("renders merge directly with no mode switcher", async () => {
+    const user = userEvent.setup();
+    render(<PdfTools fixedMode="merge" />);
+    expect(screen.queryByRole("group", { name: "PDF action" })).not.toBeInTheDocument();
+    expect(screen.getByText(/Choose two or more PDFs/)).toBeInTheDocument();
+    await user.upload(input(), [pdfFile("a.pdf"), pdfFile("b.pdf")]);
+    expect(actionButton("Merge PDFs")).toBeEnabled();
+  });
+
+  it("renders split directly with the pages field and no mode switcher", async () => {
+    const user = userEvent.setup();
+    render(<PdfTools fixedMode="split" />);
+    expect(screen.queryByRole("group", { name: "PDF action" })).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Pages to extract")).toBeInTheDocument();
+    await user.upload(input(), pdfFile("x.pdf"));
+    expect(actionButton("Split PDF")).toBeEnabled();
+  });
+});

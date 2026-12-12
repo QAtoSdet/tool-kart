@@ -13,18 +13,18 @@ bottom of this file.
 
 ---
 
-## Verified state (as of 2026-11-09; Search Console figures updated 2026-11-14)
+## Verified state (as of 2026-12-12)
 
 - **Live site:** `https://www.tool-kart.com`. The `www` host is canonical — keep
   `NEXT_PUBLIC_SITE_URL=https://www.tool-kart.com` in Vercel. Non-www → www is a 308 redirect
   (correct).
-- **Sitemap** uses `www` for every URL — no canonical mismatch. Includes 10 tools + 4 guides +
-  the `/guides` index.
+- **Sitemap** uses `www` for every URL — no canonical mismatch. The 50-URL sitemap (10 tools at
+  the time + guides + hubs + exams + Hindi pages) was deployed and resubmitted on 2026-12-12;
+  the next deploy adds `/tools/merge-pdf` and `/tools/split-pdf` (→ 52 URLs).
 - **Homepage IS indexed** and ranks #1 for the brand "tool kart".
-- **Search Console (2026-11-14):** 13 pages indexed, 5 not indexed, 6 web-search clicks so far.
-  The live sitemap has 36 URLs, so most pages are still waiting to be indexed. That's normal for a
-  new domain. Indexing for the 10 newest pages was requested the same day (see below).
-- 129 tests passing; build clean.
+- Search Console figures below are from 2026-11-14; the overdue performance/indexing re-check
+  (item 7) is the next manual step.
+- Tests and build green (numbers in the state snapshot).
 
 > A keyword being present on a page does **not** earn a ranking — it only makes the page eligible.
 > Rankings come from relevance + site authority + competition + time. See `SEO-PLAYBOOK.md`.
@@ -53,9 +53,8 @@ Impressions only began around 23 Oct, so the site has been visible to Google for
 **Decision (2026-11-14):** distribution (Quora/Reddit/Telegram) isn't possible for the owner, so
 growth depends on publishing many specific pages that each answer one narrow search. Order:
 exam batch 2 → Hindi versions of existing tools → signature cleaner inside the exam pages → SIP
-mode expansion. All four are now built (2026-12-12) but **not yet deployed** — deploying them and
-resubmitting the sitemap is the highest-leverage next action, followed by the Search Console
-re-check below.
+mode expansion → dedicated merge/split PDF pages. All five are built; the first four are
+**deployed (2026-12-12)**, the PDF pages are built and await the next deploy (see below).
 Researched and **rejected** as new tools (page 1 already full of dedicated sites or big brands):
 labour-code salary/gratuity, 8th Pay Commission, state electricity bills, stamp duty, name-and-date
 on photo, state-wise land units (also unsafe: sources disagree, e.g. Bihar bigha quoted as 27,000 /
@@ -77,7 +76,7 @@ on photo, state-wise land units (also unsafe: sources disagree, e.g. Bihar bigha
      the image is still too small. Real browser: normal signature → 18.8 KB (10–20 ✓); a 140×60
      signature only reaches 2.7 KB even at 100%, so the page tells users to keep scans larger.
    - Linked from footer, compress-to-KB tool and the image guide. Sitemap → 41 URLs.
-   - ✅ **Batch 2 — built 2026-11-14, ⬜ not yet deployed:**
+   - ✅ **Batch 2 — built 2026-11-14, deployed 2026-12-12:**
      `/exams/ssc-chsl-photo-signature-size`, `/exams/rrb-ntpc-photo-signature-size`,
      `/exams/jee-main-photo-signature-size`, `/exams/ctet-photo-signature-size`. Sitemap → 45 URLs.
      - Sources: SSC CHSL 2026 notice (7 Sep 2026, ssc.gov.in); RRB CEN 06/2026 + 07/2026 NTPC
@@ -98,7 +97,7 @@ on photo, state-wise land units (also unsafe: sources disagree, e.g. Bihar bigha
      official document can't be read is left out rather than filled from coaching sites.
    - ⬜ **Each new exam cycle:** re-check the notice, update figures, sources and `lastChecked`
      (NEET 2027 bulletin expected ~Feb 2027).
-2. ✅ **Hindi versions of existing tools** — all five built 2026-11-14 (⬜ not yet deployed):
+2. ✅ **Hindi versions of existing tools** — all five built 2026-11-14, deployed 2026-12-12:
    `/hi/tools/percentage-calculator`, `/hi/tools/age-calculator`, `/hi/tools/compress-image-to-kb`,
    `/hi/tools/emi-calculator`, `/hi/tools/gst-calculator`. Sitemap → 50 URLs.
    - EMI page: ₹10 लाख / 8.5% / 10 vs 20 years example; figures pinned to `calculateEmi` in tests.
@@ -123,7 +122,7 @@ on photo, state-wise land units (also unsafe: sources disagree, e.g. Bihar bigha
    "प्रतिशत कैसे निकाले कैलकुलेटर" is all small sites (calculatorlib, ck12, infohotspot), no brands.
    Same calculators, Hindi text; path-based URLs (`/hi/tools/<slug>`) with `hreflang`
    (this is Phase 4, pulled forward). Have a native Hindi speaker read the text before publishing.
-3. ✅ **Signature cleaner, built into the exam pages** (built 2026-12-12, ⬜ not yet deployed):
+3. ✅ **Signature cleaner, built into the exam pages** (built 2026-12-12, deployed 2026-12-12):
    whitens the background and darkens the ink of a phone photo of a signature, then the existing
    compress-to-KB step fits the KB range. Implementation: `src/lib/signature-clean.ts` (pure pixel
    pass — luminance threshold → white background, foreground darkened by a boost factor;
@@ -134,7 +133,7 @@ on photo, state-wise land units (also unsafe: sources disagree, e.g. Bihar bigha
    minimum and most tools fail silently.
 4. ⏸ **Distribution** (Quora / Reddit / exam Telegram & WhatsApp groups) — not possible for the
    owner right now. Expect slower growth without it; revisit if that changes.
-5. ✅ **SIP page: added what searchers asked for** (built 2026-12-12, ⬜ not yet deployed):
+5. ✅ **SIP page: added what searchers asked for** (built 2026-12-12, deployed 2026-12-12):
    mode tabs on `/tools/sip-calculator` — **Regular SIP** (unchanged), **Step-up SIP**
    (`calculateStepUpSip`: monthly amount grows stepUpPercent% each year; shows total invested,
    returns, final value and the final year's monthly amount, plus a growth chart), **Lumpsum**
@@ -308,9 +307,13 @@ existing tools. Each should ship with a companion guide (cluster), like the EMI 
     (run ID; test fails if the guard is removed), `aria-pressed` on mode buttons, numbered merge order.
   - 27 real-PDF library tests (PDFs built with pdf-lib, incl. form, signed and encrypted fixtures)
     + 9 component tests. Browser-verified via Playwright MCP with Edge-printed PDFs.
-  - **Still open:** separate `/tools/merge-pdf`, `/tools/split-pdf` pages (one per big search
-    query); merge reordering and adding files from several folders; a "pages 1-3 as one PDF"
-    split option; drag and drop; a companion guide; real image recompression for scans.
+  - **Still open:** merge reordering and adding files from several folders; a "pages 1-3 as one PDF"
+    split option (the split page explains today's one-file-per-page behaviour and points to merge);
+    drag and drop; a companion guide; real image recompression for scans. ✅ Done 2026-12-12:
+    separate `/tools/merge-pdf` and `/tools/split-pdf` pages (one per big search query) — the widget
+    gained a `fixedMode` prop so each page runs one action with no mode switcher; `pdf-tools`
+    keywords slimmed to its own identity (optimizer) so the three pages don't cannibalize each
+    other, and its explainer now cross-links both dedicated pages.
 - **Why:** more tools = more keyword clusters; finance tools raise ad RPM (revenue per visit).
 
 ## Phase 3 — Engagement & polish 🔄 IN PROGRESS (1 of 6 done)
@@ -379,25 +382,22 @@ Biggest untapped moat — most tool sites ignore Indian languages.
 
 ## State snapshot
 
-- Tests: **404 passing** (45 files). Production build clean (57 static pages). All tools
-  browser-verified with the Playwright MCP; the signature cleaner and new SIP modes are
+- Tests: **406 passing** (45 files). Production build clean (59 static pages). All tools browser-verified with the
+  Playwright MCP; the signature cleaner, the SIP modes and the fixed-mode merge/split pages are
   unit/component-tested and included in the clean build, but not yet browser-driven.
-- Tools: **16** (SIP page now has four modes). Guides: **8**. Category hubs: **6**.
-  Exam pages: **8** (+ `/exams` hub). Hindi pages: **5**. Sitemap URLs: **50**.
+- Tools: **18** (SIP page has four modes; PDF tasks have three pages: pdf-tools, merge-pdf,
+  split-pdf). Guides: **8**. Category hubs: **6**. Exam pages: **8** (+ `/exams` hub).
+  Hindi pages: **5**. Sitemap URLs: **52** once the PDF pages deploy.
 - `SITE.url` fallback is now `https://www.tool-kart.com` (matches the live canonical). Keep
   `NEXT_PUBLIC_SITE_URL` set to the www host in Vercel anyway.
-- Site live at `https://www.tool-kart.com`. Homepage indexed; deeper pages pending indexing.
-  Deployed through the income-tax calculator (live sitemap = 27 URLs). **Not yet deployed:**
-  CGPA calculator + guide, interest calculator + guide, compress-image-to-KB tool (+ updated image
-  guide and compressor page), image format converter + `jpg-vs-png-vs-webp` guide, PDF tools and
-  the `/document-tools` hub, exam batch 2 (SSC CHSL, RRB NTPC, JEE Main, CTET), the GST 2025
-  rate fix, the five Hindi tool pages, the signature cleaner inside `/exams/*`, and the SIP
-  calculator's step-up/lumpsum/target modes. After deploying, resubmit the sitemap (→ 50 URLs) and
-  request indexing for the new tool pages (`/tools/cgpa-to-percentage`,
-  `/tools/interest-calculator`, `/tools/compress-image-to-kb`, `/tools/image-format-converter`,
-  `/tools/pdf-tools`, the changed `/tools/sip-calculator`, `/document-tools`, `/exams` + the four
-  new exam pages, and the five `/hi/tools/*` pages), and push the same URLs through Bing's URL
-  Submission.
+- Site live at `https://www.tool-kart.com`. Deployed through 2026-12-12: every Phase 2b tool and
+  guide, the `/document-tools` hub, exam batches 1–2, the five Hindi pages, the GST 2025 rate fix,
+  the signature cleaner inside `/exams/*`, and the SIP calculator's step-up/lumpsum/target modes;
+  the live sitemap was resubmitted (50 URLs). **Not yet deployed:** the `/tools/merge-pdf` and
+  `/tools/split-pdf` pages plus the updated `/tools/pdf-tools` page and keywords. After deploying,
+  resubmit the sitemap (→ 52 URLs), request indexing for `/tools/merge-pdf` and `/tools/split-pdf`
+  and re-request `/tools/pdf-tools` (its content and keywords changed), and push the same three
+  URLs through Bing URL Submission.
 
 ## Browser verification (Playwright MCP)
 

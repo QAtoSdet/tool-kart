@@ -33,8 +33,8 @@ interface ShownResult extends PdfResult {
   inputBytes: number;
 }
 
-export function PdfTools() {
-  const [mode, setMode] = useState<PdfMode>("merge");
+export function PdfTools({ fixedMode }: { fixedMode?: PdfMode }) {
+  const [mode, setMode] = useState<PdfMode>(fixedMode ?? "merge");
   const [files, setFiles] = useState<File[]>([]);
   const [splitRange, setSplitRange] = useState("1-3, 5");
   const [result, setResult] = useState<ShownResult | null>(null);
@@ -105,30 +105,32 @@ export function PdfTools() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-3 sm:grid-cols-3" role="group" aria-label="PDF action">
-        {MODES.map((m) => (
-          <button
-            key={m.value}
-            type="button"
-            aria-pressed={mode === m.value}
-            onClick={() => {
-              reset();
-              setBusy(false);
-              setMode(m.value);
-              setFiles([]);
-              if (inputRef.current) inputRef.current.value = "";
-            }}
-            className={
-              "rounded-lg border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 " +
-              (mode === m.value
-                ? "border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-400 dark:bg-blue-950/50 dark:text-blue-200"
-                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700")
-            }
-          >
-            {m.label}
-          </button>
-        ))}
-      </div>
+      {fixedMode ? null : (
+        <div className="grid gap-3 sm:grid-cols-3" role="group" aria-label="PDF action">
+          {MODES.map((m) => (
+            <button
+              key={m.value}
+              type="button"
+              aria-pressed={mode === m.value}
+              onClick={() => {
+                reset();
+                setBusy(false);
+                setMode(m.value);
+                setFiles([]);
+                if (inputRef.current) inputRef.current.value = "";
+              }}
+              className={
+                "rounded-lg border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 " +
+                (mode === m.value
+                  ? "border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-400 dark:bg-blue-950/50 dark:text-blue-200"
+                  : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700")
+              }
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="rounded-xl border border-dashed border-slate-300 p-6 text-center dark:border-slate-600">
         <p className="text-sm text-slate-600 dark:text-slate-300">{current.hint}</p>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ToolPage, type FaqItem } from "@/components/tools/ToolPage";
 import { PdfTools } from "@/components/tools/PdfTools";
 import { ToolJsonLd } from "@/components/seo/JsonLd";
@@ -78,10 +79,21 @@ export default function PdfToolsPage() {
               Need to shrink a scanned PDF for an upload limit? Optimizing won&apos;t help much,
               because scans are mostly images. Scanning at a lower resolution, or saving the pages as
               JPG and using{" "}
-              <a href="/tools/compress-image-to-kb" className="text-blue-600 underline">
+              <Link href="/tools/compress-image-to-kb" className="text-blue-600 underline dark:text-blue-400">
                 compress image to KB
-              </a>
+              </Link>
               , usually works better.
+            </p>
+            <p>
+              Doing one specific job? The dedicated{" "}
+              <Link href="/tools/merge-pdf" className="text-blue-600 underline dark:text-blue-400">
+                merge PDF
+              </Link>{" "}
+              and{" "}
+              <Link href="/tools/split-pdf" className="text-blue-600 underline dark:text-blue-400">
+                split PDF
+              </Link>{" "}
+              pages run the same private tools without the mode switcher.
             </p>
           </>
         }

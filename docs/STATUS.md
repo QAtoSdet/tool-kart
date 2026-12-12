@@ -6,11 +6,11 @@
 _Last updated: 12 December 2026._
 
 Quick summary: **the app is fully built, tested, and production-ready.** All 9 build tasks and
-the UX pass are done. What remains is deploying the backlog of finished pages (see the ⬜ rows
-below), the public-launch steps that need your accounts, and the ongoing content work that
-actually earns the money.
+the UX pass are done. What remains is deploying the finished merge/split PDF pages (the ⬜ rows
+below), the launch steps that need your accounts, and the ongoing content work that actually
+earns the money.
 
-Health check: **404 automated tests passing (45 files)**, production build clean (57 static pages), dev
+Health check: **406 automated tests passing (45 files)**, production build clean (59 static pages), dev
 server serves every route. Stack pinned to **Next.js 15.5.x + React 19.0** (the newer Next 16
 line caused a runtime crash and must not be used until stable).
 
@@ -58,12 +58,14 @@ line caused a runtime crash and must not be used until stable).
 | Tool | Guide | Deployed? |
 | --- | --- | --- |
 | Income tax calculator (new vs old regime, FY 2026-27) | Old vs new tax regime | ✅ |
-| CGPA to percentage (CBSE, VTU, GTU, Anna University, custom) | How to convert CGPA to percentage | ⬜ |
-| Simple & compound interest | Simple vs compound interest | ⬜ |
-| Compress image to KB (20/50/100 KB… for forms) | Existing image-to-KB guide, rewritten | ⬜ |
-| Image format converter (JPG, PNG, WebP) | JPG vs PNG vs WebP | ⬜ |
-| PDF tools (merge, split, optimize) + new Document Tools hub | none yet | ⬜ |
-| SIP calculator, four modes: regular, step-up (growing), lumpsum, target amount | Existing SIP-vs-lumpsum guide | ⬜ |
+| CGPA to percentage (CBSE, VTU, GTU, Anna University, custom) | How to convert CGPA to percentage | ✅ |
+| Simple & compound interest | Simple vs compound interest | ✅ |
+| Compress image to KB (20/50/100 KB… for forms) | Existing image-to-KB guide, rewritten | ✅ |
+| Image format converter (JPG, PNG, WebP) | JPG vs PNG vs WebP | ✅ |
+| PDF tools (merge, split, optimize) + new Document Tools hub | none yet | ✅ |
+| SIP calculator, four modes: regular, step-up (growing), lumpsum, target amount | Existing SIP-vs-lumpsum guide | ✅ |
+| Merge PDF (dedicated page) | none yet (links to split + pdf-tools) | ⬜ |
+| Split PDF (dedicated page) | none yet (links to merge + pdf-tools) | ⬜ |
 
 Also: footer "Explore" column linking Guides + all hubs (✅ deployed).
 
@@ -71,34 +73,34 @@ Also: footer "Explore" column linking Guides + all hubs (✅ deployed).
 | Batch | Exams | Deployed? |
 | --- | --- | --- |
 | 1 | SSC CGL 2026, UPSC, IBPS & SBI, NEET UG 2026 | ✅ |
-| 2 | SSC CHSL 2026, RRB NTPC 2026, JEE Main 2027, CTET | ⬜ |
+| 2 | SSC CHSL 2026, RRB NTPC 2026, JEE Main 2027, CTET | ✅ |
 
 Every figure comes from the exam body's own document (listed on each page).
 
-Also ⬜ (built 2026-12-12): a **signature cleaner** inside every exam page's resize box — an
-optional "Clean up background before resizing" step that whitens a grey/shadowed background and
-darkens the ink of a phone photo, then feeds the cleaned file into the compress-to-KB step.
-Logic `src/lib/signature-clean.ts` (pure pixel pass, unit-tested); UI in
+Also ✅ (built and deployed 2026-12-12): a **signature cleaner** inside every exam page's resize
+box — an optional "Clean up background before resizing" step that whitens a grey/shadowed
+background and darkens the ink of a phone photo, then feeds the cleaned file into the
+compress-to-KB step. Logic `src/lib/signature-clean.ts` (pure pixel pass, unit-tested); UI in
 `src/components/exams/ExamResizer.tsx`; `ImageToKb` gained an `initialFile` prop.
 
 ### Hindi pages (`/hi/...`, registry in `src/lib/hindi.ts`, hreflang en/hi)
 | Page | Deployed? |
 | --- | --- |
-| `/hi/tools/percentage-calculator` (प्रतिशत कैलकुलेटर) | ⬜ |
-| `/hi/tools/age-calculator` (उम्र कैलकुलेटर) | ⬜ |
-| `/hi/tools/compress-image-to-kb` (फ़ोटो का साइज़ KB में कम करें) | ⬜ |
-| `/hi/tools/emi-calculator` (EMI कैलकुलेटर) | ⬜ |
-| `/hi/tools/gst-calculator` (GST कैलकुलेटर) | ⬜ |
+| `/hi/tools/percentage-calculator` (प्रतिशत कैलकुलेटर) | ✅ |
+| `/hi/tools/age-calculator` (उम्र कैलकुलेटर) | ✅ |
+| `/hi/tools/compress-image-to-kb` (फ़ोटो का साइज़ KB में कम करें) | ✅ |
+| `/hi/tools/emi-calculator` (EMI कैलकुलेटर) | ✅ |
+| `/hi/tools/gst-calculator` (GST कैलकुलेटर) | ✅ |
 
-Also ⬜: GST rates corrected to the 22 Sep 2025 slabs (0/5/18/40, 3% gold) on the English GST
-tool and GST guide. Sitemap → 50 URLs.
+Also ✅ (deployed 2026-12-12): GST rates corrected to the 22 Sep 2025 slabs (0/5/18/40, 3% gold)
+on the English GST tool and GST guide. Live sitemap after this deploy: 50 URLs.
 
-**Not yet deployed:** everything marked ⬜ above — the CGPA, interest, compress-to-KB,
-format-converter and PDF tools with their guides and hub, exam batch 2, the five Hindi pages, the
-GST 2025 rate fix, the signature cleaner inside `/exams/*`, and the SIP calculator's new
-step-up/lumpsum/target modes. After deploying, resubmit the sitemap (→ 50 URLs), request
-indexing for the new tool pages, and push them through Bing URL Submission too.
-`docs/PLAN.md` has the exact list.
+**Not yet deployed:** the `/tools/merge-pdf` and `/tools/split-pdf` pages, plus the updated
+`/tools/pdf-tools` page and its slimmed keywords (the widget behind all three gained a
+`fixedMode` prop so each dedicated page runs one action with no mode switcher). After deploying,
+resubmit the sitemap (→ 52 URLs), request indexing for both new pages and re-request
+`/tools/pdf-tools` (its content and keywords changed), and push the same three URLs through Bing
+URL Submission. `docs/PLAN.md` has the exact list.
 
 ---
 
@@ -114,7 +116,18 @@ Your checklist:
 - [x] Deploy on Vercel; `NEXT_PUBLIC_SITE_URL` set to the www host.
 - [x] Connect the custom domain (`tool-kart.com` 308-redirects to `www.tool-kart.com`).
 - [x] Submit `sitemap.xml` in Google Search Console (27 URLs live). Resubmit after each deploy.
-- [ ] Deploy the latest changes (see "Not yet deployed" above), then resubmit the sitemap (→ 50 URLs) and request indexing for the new pages listed in `docs/PLAN.md`.
+- [x] Deploy the full backlog of finished pages (2026-12-12) and resubmit the sitemap (→ 50 URLs).
+- [ ] Deploy the merge/split PDF pages (built, pending), then resubmit the sitemap (→ 52 URLs) and
+      request indexing for `/tools/merge-pdf`, `/tools/split-pdf` and the changed
+      `/tools/pdf-tools`; push them through Bing URL Submission too.
+- [ ] Run the overdue Search Console + Bing performance/indexing check covering the skipped
+      2026-11-21 window (impressions, position, indexed-page counts — see PLAN.md item 7).
+- [ ] Request indexing in Search Console for the pages deployed on 2026-12-12 that haven't been
+      requested yet (`/tools/cgpa-to-percentage`, `/tools/interest-calculator`,
+      `/tools/compress-image-to-kb`, `/tools/image-format-converter`, `/tools/pdf-tools`,
+      `/tools/sip-calculator`, `/document-tools`, `/exams` + the four batch-2 exam pages, and the
+      five `/hi/tools/*` pages) — inspect first and only request URLs still showing "URL is not on
+      Google".
 - [ ] (Optional) Create a GA4 property; set `NEXT_PUBLIC_GA_ID`.
 - [ ] After a few weeks of traffic: apply to AdSense, then set `NEXT_PUBLIC_ADS_ENABLED=true` +
   `NEXT_PUBLIC_ADSENSE_CLIENT` to turn on ads.
@@ -127,7 +140,11 @@ Your checklist:
 - [x] Content hub system built: `lib/guides.ts` + `ContentPage` shell + sitemap integration (Phase 1). Adding a guide = one registry entry + one route, like adding a tool.
 - [x] 8 guides shipped (see Phase 1 and 2b above).
 - [x] Phase 2b tools: income tax, CGPA, interest, compress-to-KB, image format converter, PDF tools.
-- [ ] PDF follow-ups: separate merge/split pages, merge reordering, a guide (see `docs/PLAN.md`).
+- [x] PDF follow-ups, part 1 (built, pending deploy): separate `/tools/merge-pdf` and
+      `/tools/split-pdf` pages with their own metadata, FAQs and JSON-LD; the combined page now
+      cross-links them. Still open: merge reordering / files from several folders, a
+      "pages 1-3 as one PDF" split option, drag and drop, a companion guide, real scan
+      recompression.
 - [ ] Keep publishing ~one guide per week.
 - [ ] Use Search Console data to improve pages ranking on page 2–3.
 - Reuses the existing shells, so no rearchitecting.
