@@ -32,6 +32,140 @@ bottom of this file.
 
 ---
 
+## Click-maximisation plan (2026-12-13) — this section sets the order of work
+
+Evidence and raw analysis: [`SEARCH-CONSOLE-2026-12-13.md`](./SEARCH-CONSOLE-2026-12-13.md).
+
+**Goal:** the most visits possible from search, and the highest share of impressions that become
+clicks. Be clear about what that means: *no* plan converts every impression to a click. Clicks =
+impressions × CTR, and CTR is set mostly by **position**, then by the **snippet**.
+
+**What our own data says (23 Oct – 10 Dec):**
+
+| Position band | Impressions | Clicks | CTR |
+| --- | --- | --- | --- |
+| 1 – 16 (homepage, About, image compressor, a few hubs) | 83 (4.5%) | 11 | **13%** |
+| Beyond 20 (everything else) | ≈ 1,760 (95%) | 1 | **0.06%** |
+
+So 11 of 12 clicks came from 4.5% of impressions. Rewriting titles does almost nothing at position
+60; it only pays off once a page reaches roughly the top 15. The plan therefore has three levers, in
+this order: **(1) rank** on queries we can win, **(2) snippet/CTR** on pages that get there,
+**(3) more winnable surface** (new pages for narrow, evidenced queries). Authority (links) and
+measurement run underneath all three.
+
+### KPIs (steering targets, not forecasts; baseline from the 13 Dec export)
+
+| KPI | Baseline | 2 Jan 2027 | 31 Jan 2027 | 28 Feb 2027 |
+| --- | --- | --- | --- | --- |
+| Share of impressions at position ≤ 10 (page level) | 4.0% (73 of 1,843) | ≥ 5% (new pages not yet counted) | 10% | 20% |
+| Pages with avg position ≤ 20 (≥ 5 impressions) | 4 (home, About, image compressor, calculators hub) | 6 | 10 | 15 |
+| Non-brand clicks per week | ≈ 0 | ≥ 1 | ≥ 5 | ≥ 15 |
+| Average position (whole site) | 60.8 (57 in last week) | ≤ 52 | ≤ 45 | ≤ 38 |
+| Indexed share of sitemap URLs | unknown — **measure first** | measured | ≥ 90% | ≥ 95% |
+
+### Workstream 0 — measurement and indexing (prerequisite; do first)
+- ⬜ **Owner:** URL Inspection on the 12 older zero-impression URLs (list in the SEARCH-CONSOLE doc §4.7);
+  record each status. "Crawled – currently not indexed" means the page needs more unique value or
+  links; "URL is not on Google" means request indexing. Send me the statuses.
+- ⬜ **Owner:** Performance → Pages → `/tools/image-compressor` → Queries: which query ranks #1.2?
+- ⬜ **Owner:** set up **GA4** and put the id in `NEXT_PUBLIC_GA_ID` (was optional; now required —
+  Search Console can't show direct, WhatsApp or returning visits, and "maximum views" means all of them).
+- ⬜ **Owner:** Search Console → Pages (indexing report) screenshot or export, and Enhancements
+  (Breadcrumbs, Sitelinks) for errors.
+- ⬜ **Weekly routine (10 min, every Monday):** export Performance (Web, last 28 days, compare to the
+  previous period). Update the KPI table above. Note any page entering the top 20.
+- ⬜ **Me:** run PageSpeed Insights on the 6 main URLs (home, SIP, CGPA tool, one exam page, image
+  compressor, PDF) once you share the deployed URLs' results or allow me to check; fix any Core Web Vitals
+  failure (mobile first: 11 of 12 clicks were mobile).
+
+### Workstream 1 — rank: win the specific queries (highest impact)
+Rule: every page targets a query cluster with *evidence* (Search Console data or an official
+notice), has unique content (a working calculator or an official-source table), and is never a thin
+template page. Google's spam policies target scaled low-value pages; we add pages only where we add value.
+
+| # | Action | Evidence | Effort | Status |
+| --- | --- | --- | --- | --- |
+| 1.1 | **CGPA tool page:** lookup table 4.0–10.0 (0.1 steps, CBSE ×9.5, formula-computed, test-pinned) + board anchors; guide links to the tool in its first paragraph so the tool stops losing to its own guide | 186 queries; guide 519 imp vs tool 44; "9.8 cgpa" pos 19 | S | ⬜ |
+| 1.2 | **Per-board CGPA pages** for boards already verified (CBSE, VTU, GTU, Anna University): each with the official formula, its source, worked examples and the same calculator preset to that board | "vtu cgpa to percentage" pos 20, "cgpa to percentage gtu" pos 28–65, "cbse" pos 34 | M | ⬜ |
+| 1.3 | **Homepage "Popular right now" block** linking the pages we want to rank (CGPA, SIP, exam hub, image compressor, PDF, GST); the homepage is the best-crawled, best-ranked page, so this is the strongest internal link we have | 12 pages with zero impressions | XS | ⬜ |
+| 1.4 | **SIP gaps:** existing-corpus input, inflation-adjusted value, yearly/weekly frequency, return-rate (CAGR) finder. Tax mode only after the capital-gains rules are verified from official sources | 196 SIP queries; corpus 13, variable 11, cagr 8, yearly 13 | M | ⬜ |
+| 1.5 | **GST rate-by-item guide** from the official CBIC/PIB lists only, with sources and a checked date; formatted as a table so it can win the featured snippet | "18 percent gst items list" pos 10, "5 percent gst items" pos 16, "gst tax slabs" pos 27 | M | ⬜ (gated on reading the official lists) |
+| 1.6 | **Exam pages:** match search wording in H2s/FAQs ("upsc signature size", "ssc passport photo size", "ntpc photo", "station master signature"); then **batch 3** only for exams with a readable official notice (KEAM, NICL AO, RRB Group D, TNPSC Group 4; SSC MTS/GD still blocked) | exam pages already at pos 20–34 after 3–4 weeks | S + M each | ⬜ |
+| 1.7 | **Hinglish copy** on the Hindi percentage, GST and EMI pages ("X ka Y% kitna hoga", "percent kaise nikale"); a Hindi SIP page if Hindi pages show impressions on the 2 Jan export | 6+ Hinglish queries, one at pos 12 | S | ⬜ |
+| 1.8 | **Brand fix:** WebSite JSON-LD `alternateName` ("Toolkart", "ToolKart"), "Toolkart" once in the homepage title | "toolkart" pos 4.4, 25 imp | XS | ⬜ |
+
+### Workstream 2 — snippet/CTR (matters once a page is in the top ~15)
+Audit of the built site (13 Dec): **44 of 53 titles exceed 60 characters** including the
+" | Tool Kart" suffix, and 21 descriptions exceed 160. The part Google cuts off is the end, which on our
+exam pages is the KB figure searchers want.
+- ⬜ **Title rule:** page title ≤ 47 characters (the layout adds " | Tool Kart" for a total of ≤ 58), or use
+  `title: { absolute }` for long ones. Put the keyword and the number/outcome in the first 50.
+  Draft rewrites (check lengths with the audit before shipping):
+  - SIP: "SIP Calculator: Step-up, Lumpsum & Target Amount"
+  - CGPA tool: "CGPA to Percentage Calculator (CBSE, VTU, GTU)"
+  - UPSC: "UPSC Photo and Signature Size (20–200 KB)"
+  - JEE Main: "JEE Main 2027 Photo & Signature Size (10–200 KB)"
+- ⬜ **Description rule:** ≤ 155 characters, lead with the answer or number, end with a plain benefit
+  ("Free, no upload"). Today's homepage description is 228 characters.
+- ⬜ **Guard test:** a vitest check that fails the build if a title exceeds 58 characters including the
+  suffix or a description exceeds 160, so this can't regress. (The audit script used on 13 Dec found the
+  44 and 21 above; turn it into this test.)
+- ⬜ **Featured-snippet formatting** for the narrow queries we are near: a one-sentence definition,
+  then a table or short list directly under the matching H2 (GST items, CGPA table, "UPSC signature
+  size").
+- ⬜ **Brand SERP:** favicon/brand mark (Google shows it in mobile results), `alternateName`, consistent
+  site name in titles.
+- ℹ️ **Don't count on rich results.** Since Google's 2023 changes, FAQ rich results are limited to
+  well-known government/health sites and HowTo rich results were removed. Keep the structured data for
+  meaning, and verify in Enhancements; BreadcrumbList is the one that still shows.
+- ⬜ **Measure:** compare page-level CTR for 14 days before/after a snippet change, only for pages with
+  average position ≤ 20 (below that the sample is noise).
+
+### Workstream 3 — more surface for winnable queries (volume)
+- ⬜ **Validate before building** (no demand data yet in our export, so these are hypotheses): **Image to
+  PDF** and **Compress PDF to a target size (100 / 200 / 500 KB)**. They sit next to what the exam pages
+  already teach (JEE needs a 50–300 KB PDF for the Class 10 certificate) and are common form-filling
+  tasks. Check a keyword tool or Search Console for "jpg to pdf", "compress pdf to 200kb" before
+  committing; our PDF optimizer can't shrink scans today, so real compression needs page rendering and
+  re-encoding in the browser (larger build, measure bundle size).
+- ⬜ **Exam notices calendar:** re-check and update each exam page when its new notice appears (NEET 2027
+  bulletin ≈ Feb 2027; SSC, RRB, UPSC cycles); include the year in titles only where the notice is year-specific.
+  Updated `lastChecked` + sitemap lastmod are the freshness signal.
+- ⬜ **Weekly cadence:** one new narrow page *or* one major refresh per week, chosen from the latest export.
+- ✋ **Don't build:** head-term landers ("sip calculator", "emi calculator"), brand-name calculators
+  ("groww sip calculator"), and mass-generated per-value pages ("8.64 cgpa to percentage") — use the table
+  and the board pages instead.
+
+### Workstream 4 — authority and return visits (the multiplier)
+Position ~60 for a 7-week-old domain with no backlinks is normal; links are what move pages from page 3
+to page 1. The earlier decision was that community distribution isn't possible; these options respect it:
+- ⬜ **Linkable assets:** the official-source exam tables and the CGPA/GST tables are the pages other sites
+  would cite. Add a short "Source and last checked" line (exam pages already have it) and an easy "copy
+  citation" line.
+- ⬜ **One-time submissions** (no ongoing effort): Bing Webmaster (done), and free tool directories or
+  "free resources for students/job seekers" lists. Expect mostly nofollow links; the value is discovery.
+- ⬜ **Outreach drafts (optional, owner decides):** I can write short templates and a target list
+  (college and exam-help pages, student blogs, YouTube channels' description links). Even 3–5 relevant
+  links would outweigh most on-page tweaks.
+- ⬜ **Share and return:** WhatsApp "share this result" and "copy link with my values" on SIP, EMI, CGPA, GST
+  (WhatsApp is how this audience shares). Needs GA4 to measure. This is the Phase 3 "shareable URLs" item,
+  promoted because it drives direct visits without ranking.
+- ✋ Never buy links; no link exchanges.
+
+### Sequencing
+| When | Do |
+| --- | --- |
+| **Week of 14 Dec** | Owner: deploy PDF pages/guide, resubmit sitemap, request indexing, URL Inspection on the 12 pages, GA4. Me: 1.8 brand fix, title/description pass + guard test, 1.3 homepage block, 1.1 CGPA table. |
+| **Week of 21 Dec** | 1.2 per-board CGPA pages, 1.7 Hinglish copy, 1.6 exam wording, start 1.4 SIP gaps. Weekly export. |
+| **28 Dec – 3 Jan** | **2 Jan re-export:** compare per page against the KPI table; decide what to double down on. Start 1.5 GST items if the official lists are readable. |
+| **January** | Validate and (if demand shows) build Image to PDF / Compress PDF; exam batch 3 as notices appear; share/WhatsApp buttons; first outreach if the owner agrees. |
+| **February** | NEET 2027 refresh; apply the 31 Jan learnings; AdSense only once traffic is steady (it doesn't help ranking). |
+
+Hard rule for all of the above: no page ships with a figure we couldn't source, and no claim in a title
+or description that the page doesn't deliver (that lowers CTR and trust).
+
+---
+
 ## Traffic diagnosis (2026-11-14) — read this before choosing the next item
 
 Search Console, last 28 days: **245 impressions, 6 clicks, average position 68.7** (page 7).
@@ -154,11 +288,14 @@ on photo, state-wise land units (also unsafe: sources disagree, e.g. Bihar bigha
    lastmod updated. Long-tail only; don't expect page 1 for "sip calculator".
 6. Phase 3 polish (shareable links, accordions, icons…) **paused**: it improves the experience of
    visitors who arrive, but doesn't bring new ones. Resume once traffic exists.
-7. ⬜ Re-check Search Console around 2026-11-21 and 2026-12-14 (compare impressions, position,
-   and which queries appear). **Due now** (2026-12-12): the 2026-11-21 check was skipped, so run
-   one covering both windows — Performance (last 28 days + comparison with the previous period)
-   and Pages (how many of the 10 indexing requests moved to Indexed). Also check Bing Webmaster's
-   sitemap read (~36 URLs expected).
+7. ✅ Search Console re-check done 2026-12-13 (data 23 Oct – 10 Dec): **1,843 impressions, 12
+   clicks, avg position 60.8**; full analysis and the prioritised follow-up plan are in
+   [`SEARCH-CONSOLE-2026-12-13.md`](./SEARCH-CONSOLE-2026-12-13.md). Key conclusions: head terms
+   are unwinnable; the winnable queries are specific (CGPA values, GST item lists, SIP feature
+   gaps, exam pages at pos 20–34, Hinglish phrasing); the CGPA guide (519 imp) out-ranks the CGPA
+   tool (44 imp) for the same queries; 12 older pages have zero impressions and need URL
+   Inspection. ⬜ Next re-export: **2 Jan 2027** (same filters), then compare per page.
+   Also still ⬜: check Bing Webmaster's sitemap read (~50 URLs expected).
 
 ## Immediate / highest-leverage (do these first)
 

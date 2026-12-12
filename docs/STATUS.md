@@ -1,7 +1,9 @@
 # Project status — at a glance
 
 > **What to do next?** See [`docs/PLAN.md`](./PLAN.md) — the living execution checklist
-> (Phase 0–4 with checkboxes, patterns, and current verified state).
+> (Phase 0–4 with checkboxes, patterns, and current verified state). The newest priorities are in
+> its **"Click-maximisation plan (2026-12-13)"** section, based on the Search Console export
+> analysed in [`SEARCH-CONSOLE-2026-12-13.md`](./SEARCH-CONSOLE-2026-12-13.md).
 
 _Last updated: 12 December 2026._
 
