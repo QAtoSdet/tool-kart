@@ -91,12 +91,12 @@ export default function SipCalculatorPage() {
       <ToolPage
         slug={tool.slug}
         title="SIP Calculator"
-        description="Regular, step-up, lumpsum and target-amount mutual-fund estimates in one calculator."
+        description="Regular, step-up, lumpsum and target-amount estimates, plus a tab to find the return you actually earned."
         howToSteps={howToSteps}
         explainer={
           <>
             <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
-              Four ways to plan a mutual-fund investment
+              Five ways to plan a mutual-fund investment
             </h2>
             <p>
               A Systematic Investment Plan (SIP) lets you invest a fixed amount every month in a

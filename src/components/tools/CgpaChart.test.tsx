@@ -9,6 +9,15 @@ describe("CgpaChart limited to one board", () => {
     expect(screen.getByText("Read across.")).toBeInTheDocument();
     const headers = screen.getAllByRole("columnheader").map((h) => h.textContent);
     expect(headers).toEqual(["CGPA", "VTU 2022CGPA × 10", "VTU 2015–2021(CGPA − 0.75) × 10"]);
+    // The screen-reader caption names only the boards shown, not every board on the site.
+    expect(
+      screen.getByRole("table", { name: "CGPA converted to percentage using the VTU 2022, VTU 2015–2021 formulas" }),
+    ).toBeInTheDocument();
+  });
+
+  it("uses the singular for a single-formula chart", () => {
+    render(<CgpaChart formulaIds={["gtu"]} />);
+    expect(screen.getByRole("table", { name: "CGPA converted to percentage using the GTU formula" })).toBeInTheDocument();
   });
 });
 

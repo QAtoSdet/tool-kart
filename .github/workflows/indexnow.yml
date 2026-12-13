@@ -4,6 +4,14 @@ name: IndexNow after deploy
 # pages that are new or whose sitemap lastmod changed since the last run. Nothing to configure: the
 # IndexNow key is public (public/<key>.txt) and the script only uses Node built-ins.
 #
+# Triggers. Vercel reports a finished deploy to GitHub in two ways, and this project's first two
+# deploys started NO run from `deployment_status` (the Actions tab showed only manual runs), so the
+# current mechanism is listened to as well:
+#   - repository_dispatch  vercel.deployment.success / vercel.deployment.promoted  (Vercel's current way)
+#   - deployment_status    (older way; Vercel can disable it in Project -> Settings -> Git)
+# More than one can fire for the same deploy. That is harmless: runs are queued one at a time
+# (`concurrency`) and `--sync` only sends what is new or changed, so a repeat run sends nothing.
+#
 # Google does not support IndexNow. For Google, keep requesting indexing in Search Console.
 #
 # What counts as "new or changed" is read from the live sitemap, whose <lastmod> comes from each
@@ -13,6 +21,10 @@ name: IndexNow after deploy
 # Manual run: GitHub -> Actions -> "IndexNow after deploy" -> Run workflow (tick "all" to resend everything).
 
 on:
+  repository_dispatch:
+    types:
+      - vercel.deployment.success
+      - vercel.deployment.promoted
   deployment_status:
   workflow_dispatch:
     inputs:
@@ -30,14 +42,26 @@ concurrency:
 
 jobs:
   submit:
-    # Vercel posts a deployment_status for every deploy. Only act on a finished production one.
+    # Vercel reports every deploy, preview ones too. Only act on a finished production one.
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.deployment_status.state == 'success' &&
+      (github.event_name == 'repository_dispatch' &&
+      github.event.client_payload.environment == 'production') ||
+      (github.event_name == 'deployment_status' &&
+      github.event.deployment_status.state == 'success' &&
       contains(fromJSON('["Production", "production"]'), github.event.deployment_status.environment))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Shows in the run log which trigger started this run, to make a missing run easy to diagnose.
+      - name: Say what started this run
+        env:
+          EVENT: ${{ github.event_name }}
+          DISPATCH_TYPE: ${{ github.event.action }}
+          ENVIRONMENT: ${{ github.event.client_payload.environment || github.event.deployment_status.environment }}
+          DEPLOY_URL: ${{ github.event.client_payload.url || github.event.deployment_status.target_url }}
+        run: echo "event=$EVENT type=$DISPATCH_TYPE environment=$ENVIRONMENT url=$DEPLOY_URL"
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
@@ -55,7 +79,7 @@ jobs:
 
       # Vercel reports success when the deployment is ready; give the domain a moment to serve it.
       - name: Wait for the new deployment to be served
-        if: github.event_name == 'deployment_status'
+        if: github.event_name != 'workflow_dispatch'
         run: sleep 60
 
       - name: Submit new or changed URLs

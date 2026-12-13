@@ -28,7 +28,9 @@ export function CgpaChart({
       </h2>
       <p>
         {intro ??
-          `Find your CGPA in the first column and read across to your board or university. The columns are different because each institution publishes its own formula. For CBSE, 8.5 CGPA is ${formatPercentage(at85[0])}%; for a university that uses CGPA × 10, it is ${formatPercentage(at85[1])}%.`}
+          (at85.length < 2
+            ? `Find your CGPA in the first column and read across for the percentage. For 8.5 CGPA, this formula gives ${formatPercentage(at85[0])}%.`
+            : `Find your CGPA in the first column and read across to your board or university. The columns are different because each institution publishes its own formula. For CBSE, 8.5 CGPA is ${formatPercentage(at85[0])}%; for a university that uses CGPA × 10, it is ${formatPercentage(at85[1])}%.`)}
       </p>
       <div
         role="region"
@@ -38,7 +40,13 @@ export function CgpaChart({
       >
         <table className="w-full text-sm">
           <caption className="sr-only">
-            CGPA converted to percentage using the CBSE, VTU, GTU and Anna University formulas
+            CGPA converted to percentage using the{" "}
+            {Array.from(
+              new Set(
+                columns.flatMap((c) => c.names.filter((_, i) => !formulaIds || formulaIds.includes(c.ids[i]))),
+              ),
+            ).join(", ")}{" "}
+            {formulaIds && formulaIds.length === 1 ? "formula" : "formulas"}
           </caption>
           <thead className="sticky top-0 bg-slate-50 text-left dark:bg-slate-800">
             <tr>

@@ -192,3 +192,9 @@ Your checklist:
   375px phone-width viewport). Real phones, Safari and Firefox haven't been tested.
 - **Earnings reality:** ₹0 until AdSense approval + traffic; ₹5,000–10,000/month is a 6–12 month
   effort driven by Task 11, not the build. See the top of `docs/ROADMAP.md`.
+
+## Update 2026-12-13 (late)
+- Built GST rate-by-item guide (/guides/gst-rates-list-by-item, 57 pages); linked from the GST slabs guide. Not deployed yet.
+- Fixed CgpaChart crash when a single board is shown without a custom intro; CgpaChart caption names only displayed boards.
+- indexnow.yml now also listens for Vercel repository_dispatch events; unverified until the next deploy (check GitHub Actions for event=repository_dispatch).
+- Request indexing for the new guide after deploy.

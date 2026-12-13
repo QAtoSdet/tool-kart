@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ContentPage, type TocItem } from "@/components/guides/ContentPage";
 import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
 import { buildMetadata } from "@/components/seo/metadata";
@@ -99,7 +100,9 @@ export default function GstGuidePage() {
           The old <strong>12%</strong> and <strong>28%</strong> slabs were abolished. Special rates
           still exist for a few items, such as 3% on gold and 0.25% on rough diamonds. The rate for a
           particular product depends on its HSN classification, so check the official notification
-          when it matters, for example on an invoice.
+          when it matters, for example on an invoice. For the rate on everyday items such as roti,
+          stationery, medicines and cement, see the{" "}
+          <Link href="/guides/gst-rates-list-by-item">GST rate list by item</Link>.
         </p>
 
         <h2 id="cgst-sgst-igst">CGST, SGST and IGST</h2>
