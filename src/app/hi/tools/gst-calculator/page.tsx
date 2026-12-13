@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { HindiToolPage } from "@/components/hi/HindiToolPage";
+import { HinglishQuickAnswers } from "@/components/hi/HinglishQuickAnswers";
+import { gstHinglish } from "@/lib/hinglish";
 import { GstCalculator, type GstLabels } from "@/components/tools/GstCalculator";
 import type { FaqItem } from "@/components/tools/ToolPage";
 import { ToolJsonLd } from "@/components/seo/JsonLd";
@@ -113,6 +115,13 @@ export default function HindiGstCalculatorPage() {
               उदाहरण: ₹1,180 में 18% GST शामिल है, तो मूल रकम = 1,180 ÷ 1.18 = ₹1,000, और GST = ₹180। ध्यान दें: कुल
               रकम का सीधा 18% घटाने से (₹1,180 − ₹212.40 = ₹967.60) ग़लत जवाब आता है।
             </p>
+
+            <HinglishQuickAnswers
+              id="hinglish-gst"
+              heading="GST kaise nikale: Hinglish mein jawab"
+              intro="Roman script mein likhe aasaan jawab. Har jawab upar ke calculator se mel khaata hai."
+              items={gstHinglish()}
+            />
           </>
         }
       >

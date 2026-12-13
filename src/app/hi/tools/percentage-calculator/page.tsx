@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HindiToolPage } from "@/components/hi/HindiToolPage";
+import { HinglishQuickAnswers } from "@/components/hi/HinglishQuickAnswers";
+import { percentageHinglish } from "@/lib/hinglish";
 import { PercentageCalculator, type PercentageLabels } from "@/components/tools/PercentageCalculator";
 import type { FaqItem } from "@/components/tools/ToolPage";
 import { ToolJsonLd } from "@/components/seo/JsonLd";
@@ -126,6 +128,13 @@ export default function HindiPercentageCalculatorPage() {
               </Link>{" "}
               (अंग्रेज़ी में) देखें।
             </p>
+
+            <HinglishQuickAnswers
+              id="hinglish-percentage"
+              heading="Percent kaise nikale: Hinglish mein jawab"
+              intro="Roman script mein likhe aasaan jawab. Har jawab upar ke calculator se mel khaata hai."
+              items={percentageHinglish()}
+            />
           </>
         }
       >

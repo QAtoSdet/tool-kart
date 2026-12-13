@@ -98,6 +98,125 @@ describe("SipCalculator — target amount mode", () => {
   });
 });
 
+const setField = (label: string | RegExp, value: string) =>
+  fireEvent.change(screen.getByLabelText(label), { target: { value } });
+
+describe("SipCalculator — existing corpus, inflation and frequency", () => {
+  it("adds an existing corpus: ₹1 lakh alongside the default SIP gives ₹14,91,734", () => {
+    render(<SipCalculator />);
+    setField(/Existing corpus/, "100000");
+    expect(screen.getByText("₹14,91,734")).toBeInTheDocument();
+    expect(screen.getByText("₹7,00,000")).toBeInTheDocument(); // 6,00,000 of SIP + 1,00,000 corpus
+    expect(screen.getByText("(including your existing corpus)")).toBeInTheDocument();
+  });
+
+  it("shows today's money only when inflation is entered: ₹6,48,685 at 6% over 10 years", () => {
+    render(<SipCalculator />);
+    expect(screen.queryByText("Value in today's money")).not.toBeInTheDocument();
+    setField(/Inflation/, "6");
+    expect(screen.getByText("Value in today's money")).toBeInTheDocument();
+    expect(screen.getByText("₹6,48,685")).toBeInTheDocument();
+    // The headline value is unchanged.
+    expect(screen.getByText("₹11,61,695")).toBeInTheDocument();
+  });
+
+  it("switches to a yearly SIP and relabels the amount: ₹10,000 a year at 10% for 3 years = ₹36,410", () => {
+    render(<SipCalculator />);
+    fireEvent.change(screen.getByLabelText("How often do you invest?"), { target: { value: "yearly" } });
+    expect(screen.queryByLabelText("Monthly investment (₹)")).not.toBeInTheDocument();
+    setField("Yearly investment (₹)", "10000");
+    setField("Expected return (% p.a.)", "10");
+    setField("Duration (years)", "3");
+    expect(screen.getByText("₹36,410")).toBeInTheDocument();
+    expect(screen.getByText("₹30,000")).toBeInTheDocument();
+  });
+
+  it("rejects a negative corpus or inflation", () => {
+    render(<SipCalculator />);
+    setField(/Existing corpus/, "-5");
+    expect(screen.getByRole("alert")).toHaveTextContent("Existing corpus can't be negative.");
+    expect(screen.queryByRole("img", { name: /SIP growth/ })).not.toBeInTheDocument();
+    setField(/Existing corpus/, "");
+    setField(/Inflation/, "-1");
+    expect(screen.getByRole("alert")).toHaveTextContent("Inflation can't be negative.");
+  });
+
+  it("step-up and lumpsum take inflation too", async () => {
+    const user = userEvent.setup();
+    render(<SipCalculator />);
+    await user.click(screen.getByRole("tab", { name: "Lumpsum" }));
+    setField(/Inflation/, "10");
+    // 1,00,000 × 1.12^10 = 3,10,585; in today's money at 10% inflation: ÷ 1.1^10 = 1,19,737 (approx).
+    expect(screen.getByText("Value in today's money")).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "Step-up SIP" }));
+    expect(screen.getByLabelText(/Existing corpus/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Inflation/)).toBeInTheDocument();
+  });
+});
+
+describe("SipCalculator — target amount with an existing corpus", () => {
+  it("₹5 lakh already saved lowers the SIP needed for ₹50 lakh in 15 years to ₹3,968", async () => {
+    const user = userEvent.setup();
+    render(<SipCalculator />);
+    await user.click(screen.getByRole("tab", { name: "Target amount" }));
+    setField(/Existing corpus/, "500000");
+    expect(screen.getByText("₹3,968")).toBeInTheDocument();
+    expect(screen.getByText("₹29,97,901")).toBeInTheDocument(); // what the corpus grows to
+  });
+
+  it("says no SIP is needed when the corpus alone reaches the target", async () => {
+    const user = userEvent.setup();
+    render(<SipCalculator />);
+    await user.click(screen.getByRole("tab", { name: "Target amount" }));
+    setField(/Existing corpus/, "1000000");
+    expect(screen.getByRole("status")).toHaveTextContent(/no SIP is needed/);
+    expect(screen.queryByText("Monthly SIP needed")).not.toBeInTheDocument();
+  });
+});
+
+describe("SipCalculator — find my return", () => {
+  const open = async () => {
+    const user = userEvent.setup();
+    render(<SipCalculator />);
+    await user.click(screen.getByRole("tab", { name: "Find my return" }));
+    return user;
+  };
+
+  it("works out 12% for the value that ₹5,000 a month produces over 10 years", async () => {
+    await open();
+    setField("Worth now (₹)", "1161695");
+    expect(screen.getByText("12.00% a year")).toBeInTheDocument();
+    expect(screen.getByText("₹6,00,000")).toBeInTheDocument(); // 5,000 × 120 invested
+  });
+
+  it("gives the CAGR of a one-time investment: doubling in 6 years is 12.25% a year", async () => {
+    await open();
+    fireEvent.change(screen.getByLabelText("What did you invest?"), { target: { value: "lump" } });
+    expect(screen.getByLabelText("Amount invested (₹)")).toHaveValue(100000);
+    expect(screen.getByText("12.25% a year")).toBeInTheDocument();
+  });
+
+  it("calls it a loss when the value is below what was invested", async () => {
+    await open();
+    setField("Monthly investment (₹)", "1000");
+    setField("Time invested (years)", "1");
+    setField("Worth now (₹)", "11000");
+    expect(screen.getByText("Loss")).toBeInTheDocument();
+    expect(screen.getByText("₹1,000")).toBeInTheDocument(); // 12,000 invested − 11,000 now
+  });
+
+  it("explains when no return can be found", async () => {
+    await open();
+    // ₹1,000 a month for 1 year can't reach 10^15 even at the 1,000% a year search limit.
+    setField("Monthly investment (₹)", "1000");
+    setField("Time invested (years)", "1");
+    setField("Worth now (₹)", "1000000000000000");
+    expect(screen.getByRole("alert")).toHaveTextContent(/couldn't work out a return/);
+    setField("Worth now (₹)", "0");
+    expect(screen.getByRole("alert")).toHaveTextContent(/greater than 0/);
+  });
+});
+
 describe("sipChartSummary", () => {
   const point = (years: number, invested: number, value: number) => ({ years, invested, value });
 

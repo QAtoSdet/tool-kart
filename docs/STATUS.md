@@ -12,7 +12,7 @@ and the UX pass are done, and everything built is live as of 13 December. What r
 indexing requests (Day 2 and Day 3), the launch steps that need your accounts, and the ongoing
 content work that actually earns the money.
 
-Health check: **456 automated tests passing (48 files)**, production build clean (60 static pages), dev
+Health check: **533 automated tests passing (51 files)**, production build clean (56 pages in the sitemap), dev
 server serves every route. Stack pinned to **Next.js 15.5.x + React 19.0** (the newer Next 16
 line caused a runtime crash and must not be used until stable).
 
@@ -106,6 +106,13 @@ chart (4.0 to 10.0) with per-board sections on `/tools/cgpa-to-percentage`. Also
 behind all three has a `fixedMode` prop), the "keep pages together" option on split, and the guide
 `/guides/merge-and-split-pdf-for-online-forms`. The sitemap has 53 URLs. **Nothing built is waiting to be
 deployed.**
+
+**Built 2026-12-13, not yet deployed (second batch):** Hinglish (Roman-script Hindi) answer blocks on the
+Hindi percentage, GST and EMI pages; per-board CGPA pages `/tools/cgpa-to-percentage/cbse`, `/vtu` and `/gtu`
+(Anna University has none until there is search evidence); the SIP calculator's existing-corpus, inflation,
+weekly/quarterly/yearly and "Find my return" additions; and new exam FAQs for SSC CGL, UPSC and RRB NTPC.
+Sitemap becomes 56 URLs. The Bing auto-submit (GitHub Action) will send the new and changed pages after the
+deploy. Then request indexing in Search Console for the three board pages and `/tools/sip-calculator`.
 
 **Indexing requests (13 Dec):** Day 1 done for 9 URLs (the 5 exam pages ctet, ibps-sbi, jee-main,
 neet-ug, ssc-chsl; `/tools/pdf-tools`; the guides how-to-calculate-emi, old-vs-new-tax-regime,

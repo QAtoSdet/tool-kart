@@ -9,9 +9,11 @@ const CUSTOM = "custom";
 
 const trim = (n: number) => String(Math.round(n * 100) / 100);
 
-export function CgpaCalculator() {
+export function CgpaCalculator({ initialFormulaId }: { initialFormulaId?: string } = {}) {
   const [cgpa, setCgpa] = useState("8.2");
-  const [formulaId, setFormulaId] = useState(CGPA_FORMULAS[0].id);
+  const [formulaId, setFormulaId] = useState(
+    initialFormulaId && getFormula(initialFormulaId) ? initialFormulaId : CGPA_FORMULAS[0].id,
+  );
   const [customOffset, setCustomOffset] = useState("0");
   const [customMultiplier, setCustomMultiplier] = useState("10");
 

@@ -17,11 +17,11 @@ export interface HindiPage {
 }
 
 export const HINDI_PAGES: HindiPage[] = [
-  { enPath: "/tools/percentage-calculator", name: "प्रतिशत कैलकुलेटर", lastModified: "2026-11-14" },
+  { enPath: "/tools/percentage-calculator", name: "प्रतिशत कैलकुलेटर", lastModified: "2026-12-13" },
   { enPath: "/tools/age-calculator", name: "उम्र कैलकुलेटर", lastModified: "2026-11-14" },
   { enPath: "/tools/compress-image-to-kb", name: "फ़ोटो का साइज़ KB में कम करें", lastModified: "2026-11-14" },
-  { enPath: "/tools/emi-calculator", name: "EMI कैलकुलेटर", lastModified: "2026-11-14" },
-  { enPath: "/tools/gst-calculator", name: "GST कैलकुलेटर", lastModified: "2026-11-14" },
+  { enPath: "/tools/emi-calculator", name: "EMI कैलकुलेटर", lastModified: "2026-12-13" },
+  { enPath: "/tools/gst-calculator", name: "GST कैलकुलेटर", lastModified: "2026-12-13" },
 ];
 
 export const hindiPath = (enPath: string) => `/hi${enPath}`;

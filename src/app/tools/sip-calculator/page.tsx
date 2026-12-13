@@ -11,7 +11,7 @@ const path = `/tools/${tool.slug}`;
 export const metadata: Metadata = buildMetadata({
   title: "SIP Calculator: Step-up, Lumpsum & Target",
   description:
-    "Free SIP calculator with regular, step-up (growing), lumpsum and target-amount modes. Estimate returns in your browser; nothing is stored.",
+    "Free SIP calculator: regular, step-up, lumpsum, target amount and return finder, with existing corpus and inflation. Runs in your browser.",
   path,
   keywords: tool.keywords,
 });
@@ -38,6 +38,31 @@ const faqs: FaqItem[] = [
       "Yes. The Lumpsum tab compounds a one-time investment annually at your expected return — the same maths as the future value of a fixed deposit or a single mutual-fund investment held for the whole period.",
   },
   {
+    question: "How do I include money I have already invested?",
+    answer:
+      "Use the optional Existing corpus box in the Regular SIP, Step-up SIP or Target amount tab. The corpus grows at the same expected return alongside your installments. For example, ₹1 lakh already invested plus ₹5,000 a month for 10 years at 12% grows to about ₹14.9 lakh, of which about ₹3.3 lakh comes from the original ₹1 lakh.",
+  },
+  {
+    question: "What does value in today's money mean?",
+    answer:
+      "Type an expected inflation rate and the calculator also shows what the final amount would be worth in today's rupees. At 6% a year, about ₹11.6 lakh after 10 years is worth about ₹6.5 lakh in today's money, because prices rise over the same period.",
+  },
+  {
+    question: "Can I calculate a weekly, quarterly or yearly SIP?",
+    answer:
+      "Yes. In the Regular SIP tab, choose how often you invest. The expected annual return is split evenly across installments and compounded every period, with each installment paid at the start of the period. For example, ₹10,000 a year at 10% for 3 years grows to ₹36,410.",
+  },
+  {
+    question: "How do I find the return my SIP has actually earned?",
+    answer:
+      "Open the Find my return tab and enter your monthly amount, the years invested and what it is worth now. ₹5,000 a month for 10 years that is now worth ₹11,61,695 has earned 12% a year. For a one-time investment it gives the CAGR: money that doubles in 6 years grew at about 12.25% a year. It assumes equal monthly installments, so for irregular investments treat the result as an approximation.",
+  },
+  {
+    question: "Does the calculator include tax or fund charges?",
+    answer:
+      "No. Results are before tax and fund charges such as the expense ratio. Tax on mutual-fund gains depends on the type of fund and how long you hold it, and the rules change, so check the current rules with the Income Tax Department or a registered tax adviser.",
+  },
+  {
     question: "Is the expected return guaranteed?",
     answer:
       "No. Mutual-fund returns are market-linked and vary year to year. The calculator assumes a constant annual return for estimation only; actual results will differ.",
@@ -54,9 +79,9 @@ const faqs: FaqItem[] = [
 ];
 
 const howToSteps: string[] = [
-  "Pick a mode: regular SIP, step-up SIP, lumpsum, or target amount.",
-  "Enter your investment (or target), an expected annual return and the number of years.",
-  "See the invested amount, estimated returns and total value — with a growth chart for SIP and lumpsum modes.",
+  "Pick a mode: regular SIP, step-up SIP, lumpsum, target amount, or find my return.",
+  "Enter your investment (or target), an expected annual return and the number of years. Optionally add an existing corpus, inflation, or a weekly, quarterly or yearly schedule.",
+  "See the invested amount, estimated returns and total value, with a growth chart for SIP and lumpsum modes.",
 ];
 
 export default function SipCalculatorPage() {
@@ -105,9 +130,26 @@ export default function SipCalculatorPage() {
               tenure. Stretching the tenure lowers the required SIP sharply, because compounding
               does more of the work.
             </p>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Find my return</h3>
             <p>
-              Remember these are estimates for planning, not a guarantee — real returns depend on
-              the market.
+              Already invested? Enter what you put in, how long ago, and what it is worth now. The
+              calculator works backwards to the yearly return you actually earned: the SIP return
+              rate for a monthly SIP, or the CAGR for a one-time investment. It uses the same model as
+              the other tabs, so typing the answer into the Regular SIP tab gives your value back.
+            </p>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+              Existing corpus, inflation and installment frequency
+            </h3>
+            <p>
+              Most people don&rsquo;t start from zero. The optional existing-corpus box lets savings
+              you already have grow alongside the SIP. The optional inflation box adds a second
+              figure, the final value in today&rsquo;s money, which is the number that tells you what
+              the corpus can actually buy. In the Regular SIP tab you can also invest weekly,
+              quarterly or yearly instead of monthly.
+            </p>
+            <p>
+              Results are before tax and fund charges, and are estimates for planning, not a
+              guarantee. Real returns depend on the market.
             </p>
           </>
         }

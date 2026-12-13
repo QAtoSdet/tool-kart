@@ -141,8 +141,13 @@ export interface CgpaChartRow {
  * whole steps so 0.1 + 0.1 + … never drifts (e.g. to 8.299999). Values come from
  * `cgpaToPercentage`, so the chart can never disagree with the calculator.
  */
-export function buildCgpaChart(from = 4, to = MAX_CGPA, step = 0.1): CgpaChartRow[] {
-  const columns = getChartColumns();
+export function buildCgpaChart(
+  from = 4,
+  to = MAX_CGPA,
+  step = 0.1,
+  /** Columns to compute, e.g. only one board's formulas. Defaults to every formula. */
+  columns: CgpaChartColumn[] = getChartColumns(),
+): CgpaChartRow[] {
   const decimals = 2;
   const scale = 10 ** decimals;
   const start = Math.round(from * scale);

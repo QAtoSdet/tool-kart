@@ -6,6 +6,7 @@ import { getAvailableHubs } from "@/lib/categories";
 import { getAvailableExams } from "@/lib/exams";
 import { STATIC_ROUTES } from "@/lib/routes";
 import { getHindiRoutes } from "@/lib/hindi";
+import { CGPA_BOARDS, cgpaBoardPath } from "@/lib/cgpa-boards";
 
 describe("sitemap", () => {
   it("includes a URL for every static route, tool, guide and category hub", () => {
@@ -42,13 +43,19 @@ describe("sitemap", () => {
       expect(urls.some((u) => pathOf(u) === route)).toBe(true);
     }
 
-    // Count matches: static + tools + guides + category hubs + exam pages + Hindi pages.
+    // Every per-board CGPA page is present.
+    for (const board of CGPA_BOARDS) {
+      expect(urls.some((u) => pathOf(u) === cgpaBoardPath(board.slug))).toBe(true);
+    }
+
+    // Count matches: static + tools + guides + category hubs + exam pages + CGPA board pages + Hindi pages.
     expect(entries.length).toBe(
       STATIC_ROUTES.length +
         getAvailableTools().length +
         getAvailableGuides().length +
         getAvailableHubs().length +
         getAvailableExams().length +
+        CGPA_BOARDS.length +
         getHindiRoutes().length,
     );
     expect(new Set(urls).size).toBe(urls.length); // no duplicates
@@ -67,9 +74,20 @@ describe("sitemap", () => {
   });
 });
 
+  it("gives each per-board CGPA page its own registry lastModified", () => {
+    const entries = sitemap();
+    for (const board of CGPA_BOARDS) {
+      const entry = entries.find((e) => e.url.endsWith(cgpaBoardPath(board.slug)));
+      expect(entry?.lastModified).toBe(board.lastModified);
+    }
+  });
+
   it("uses per-tool lastModified dates from the registry, not a single build timestamp", () => {
     const entries = sitemap();
-    const toolEntries = entries.filter((e) => e.url.includes("/tools/") && !e.url.includes("/hi/"));
+    // Only the tool pages themselves; per-board pages (/tools/cgpa-to-percentage/cbse) have their own registry.
+    const toolEntries = entries.filter(
+      (e) => e.url.includes("/tools/") && !e.url.includes("/hi/") && !e.url.split("/tools/")[1].includes("/"),
+    );
 
     // Tool entries should have string lastModified values matching the registry.
     for (const entry of toolEntries) {

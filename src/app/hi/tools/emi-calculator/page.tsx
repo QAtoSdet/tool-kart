@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { HindiToolPage } from "@/components/hi/HindiToolPage";
+import { HinglishQuickAnswers } from "@/components/hi/HinglishQuickAnswers";
+import { emiHinglish } from "@/lib/hinglish";
 import { EmiCalculator, type EmiLabels } from "@/components/tools/EmiCalculator";
 import type { FaqItem } from "@/components/tools/ToolPage";
 import { ToolJsonLd } from "@/components/seo/JsonLd";
@@ -127,6 +129,13 @@ export default function HindiEmiCalculatorPage() {
               हो जाती है, लेकिन कुल ब्याज ≈ ₹10,82,776 हो जाता है, यानी दोगुने से भी ज़्यादा। ऐसी EMI चुनें जो आपके
               महीने के बजट में आराम से आ जाए, और उससे ज़्यादा लंबी अवधि न लें।
             </p>
+
+            <HinglishQuickAnswers
+              id="hinglish-emi"
+              heading="EMI kaise nikale: Hinglish mein jawab"
+              intro="Roman script mein likhe aasaan jawab. Har jawab upar ke calculator se mel khaata hai."
+              items={emiHinglish()}
+            />
           </>
         }
       >

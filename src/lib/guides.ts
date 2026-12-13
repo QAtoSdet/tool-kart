@@ -118,7 +118,7 @@ export const GUIDES: Guide[] = [
       "cgpa to percentage for job application",
     ],
     datePublished: "2026-11-10",
-    lastModified: "2026-11-10",
+    lastModified: "2026-12-13",
   },
   {
     slug: "simple-vs-compound-interest",

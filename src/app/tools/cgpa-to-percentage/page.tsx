@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ToolPage, type FaqItem } from "@/components/tools/ToolPage";
 import { CgpaCalculator } from "@/components/tools/CgpaCalculator";
 import { CgpaChart } from "@/components/tools/CgpaChart";
 import { ToolJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/components/seo/metadata";
 import { CGPA_FORMULAS, cgpaToPercentage } from "@/lib/cgpa";
+import { boardForFormula, cgpaBoardPath } from "@/lib/cgpa-boards";
 import { getToolBySlug } from "@/lib/tools";
 
 /** Worked example shown under each formula; computed so it can't drift from the calculator. */
@@ -83,12 +85,24 @@ export default function CgpaToPercentagePage() {
               Formulas used
             </h3>
             <ul className="list-disc space-y-2 pl-6">
-              {CGPA_FORMULAS.map((f) => (
-                <li key={f.id} id={f.id} className="scroll-mt-20">
-                  <strong>{f.short}:</strong> {f.formula}. For example, {EXAMPLE_CGPA} CGPA is{" "}
-                  {exampleFor(f.offset, f.multiplier)}%. Source: {f.source}.
-                </li>
-              ))}
+              {CGPA_FORMULAS.map((f) => {
+                const board = boardForFormula(f.id);
+                return (
+                  <li key={f.id} id={f.id} className="scroll-mt-20">
+                    <strong>{f.short}:</strong> {f.formula}. For example, {EXAMPLE_CGPA} CGPA is{" "}
+                    {exampleFor(f.offset, f.multiplier)}%. Source: {f.source}.
+                    {board ? (
+                      <>
+                        {" "}
+                        <Link href={cgpaBoardPath(board.slug)} className="text-blue-600 underline dark:text-blue-400">
+                          {board.name} CGPA to percentage page
+                        </Link>
+                        .
+                      </>
+                    ) : null}
+                  </li>
+                );
+              })}
             </ul>
             <CgpaChart />
             <p>

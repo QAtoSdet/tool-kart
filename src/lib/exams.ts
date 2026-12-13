@@ -103,6 +103,11 @@ export const EXAMS: Exam[] = [
           "No. The photo is captured live during the application through your webcam or the mobile app. Only the signature is uploaded as a file.",
       },
       {
+        question: "What is the SSC CGL photo size (passport photo size)?",
+        answer:
+          "There is no photo file size to meet. For CGL 2026 you don't upload a passport photo: the photograph is captured live through your webcam or the mobile app. The only image you upload is your signature, a JPG of 10–20 KB.",
+      },
+      {
         question: "What is the SSC CGL 2026 signature size?",
         answer:
           "A JPG or JPEG between 10 KB and 20 KB. The notice describes it as about 6.0 cm wide and 2.0 cm high (one annexure says 4.0 × 2.0 cm).",
@@ -245,6 +250,11 @@ export const EXAMS: Exam[] = [
           "A JPG or JPEG between 30 KB and 49 KB, at least 140 × 60 pixels, scanned at 100 DPI or more. Sign in running handwriting with black ink on white paper.",
       },
       {
+        question: "What is the RRB NTPC 2026 photo size?",
+        answer:
+          "There is no photo file size to meet: the 2026 notices have no photo upload. The photo is captured live through your webcam or phone's front camera against a plain white background, with your head filling at least 50% of the photo. The signature (30–49 KB JPG) is the only file you upload.",
+      },
+      {
         question: "Do I need to upload a photo for RRB NTPC 2026?",
         answer:
           "No. The application captures a live photo through your webcam or phone's front camera, against a plain white background. Only the signature is uploaded.",
@@ -255,9 +265,9 @@ export const EXAMS: Exam[] = [
           "Use a bigger original: rescan the signature at a higher DPI or take a sharp, close phone photo, and don't crop it to a tiny size. The tool here raises quality to reach 30 KB where it can, and warns you if the image is too small to get there.",
       },
       {
-        question: "Is the signature rule the same for RRB Station Master and Isolated Categories?",
+        question: "What is the RRB Station Master signature size, and is it the same for Isolated Categories?",
         answer:
-          "Yes. CEN 08/2026 (Station Master) and CEN 09/2026 (Isolated Categories) also ask for a 30–49 KB JPG signature of at least 140 × 60 pixels. The Station Master notice uses a wider 50 mm × 20 mm box.",
+          "A JPG of 30–49 KB, at least 140 × 60 pixels. It is the same for Isolated Categories: CEN 08/2026 (Station Master) and CEN 09/2026 (Isolated Categories) both ask for it. The Station Master notice uses a wider 50 mm × 20 mm box.",
       },
     ],
     sources: [
@@ -345,6 +355,11 @@ export const EXAMS: Exam[] = [
         question: "What is the UPSC photo size?",
         answer:
           "A JPG between 20 KB and 200 KB named “photo”, with your face covering at least 75% of the image against a plain white background.",
+      },
+      {
+        question: "What is the UPSC signature size in KB?",
+        answer:
+          "A JPG between 20 KB and 100 KB named “signature”. It is a triple signature: your signature written three times, one below the other, scanned as a single image.",
       },
       {
         question: "What is a triple signature for UPSC?",

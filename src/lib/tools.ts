@@ -228,7 +228,7 @@ export const TOOLS: Tool[] = [
     slug: "sip-calculator",
     name: "SIP Calculator",
     description:
-      "SIP calculator with step-up (growing) SIP, lumpsum and target-amount modes. Estimate mutual-fund returns in your browser.",
+      "SIP calculator with step-up (growing) SIP, lumpsum, target-amount and return-finder modes, plus existing corpus and inflation. Runs in your browser.",
     category: "Finance",
     icon: "📈",
     keywords: [
@@ -240,9 +240,15 @@ export const TOOLS: Tool[] = [
       "lumpsum calculator",
       "sip calculator for target amount",
       "sip return calculator",
+      "sip calculator with existing corpus",
+      "sip return rate calculator",
+      "sip cagr calculator",
+      "yearly sip calculator",
+      "weekly sip calculator",
+      "sip calculator with inflation",
     ],
     available: true,
-    lastModified: "2026-12-12",
+    lastModified: "2026-12-13",
   },
   {
     slug: "income-tax-calculator",
@@ -308,7 +314,7 @@ export const TOOLS: Tool[] = [
       "convert cgpa to percentage",
     ],
     available: true,
-    lastModified: "2026-11-10",
+    lastModified: "2026-12-13",
   },
   {
     slug: "word-counter",

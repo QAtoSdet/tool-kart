@@ -171,6 +171,27 @@ describe("Hindi GST calculator", () => {
   });
 });
 
+describe("Hinglish quick answers on the Hindi pages", () => {
+  it.each([
+    ["percentage", HindiPercentagePage, "Percent kaise nikale: Hinglish mein jawab", "51000 ka 75 percent kitna hoga?"],
+    ["GST", HindiGstPage, "GST kaise nikale: Hinglish mein jawab", "5100 ka 18 GST kitna hoga?"],
+    ["EMI", HindiEmiPage, "EMI kaise nikale: Hinglish mein jawab", "10 lakh ke loan ki EMI kitni hogi?"],
+  ])("%s page has a hi-Latn block with the searched phrasing", (_name, Page, heading, question) => {
+    const { container } = render(<Page />);
+    const block = screen.getByRole("heading", { name: heading }).closest("section")!;
+    expect(block).toHaveAttribute("lang", "hi-Latn");
+    expect(within(block).getByText(question)).toBeInTheDocument();
+    // It sits inside the Hindi article, so the page as a whole is still lang="hi".
+    expect(container.querySelector("article")).toHaveAttribute("lang", "hi");
+    expect(container.querySelector("article")!.contains(block)).toBe(true);
+  });
+
+  it("the age and compress pages are unchanged (no Hinglish block)", () => {
+    render(<HindiAgePage />);
+    expect(screen.queryByText(/Hinglish mein jawab/)).not.toBeInTheDocument();
+  });
+});
+
 describe("every Hindi page", () => {
   it.each(HINDI_PAGES.map((p) => p.enPath))("has hreflang on both %s and its Hindi version", async (enPath) => {
     const hi = (await import(`./tools/${enPath.split("/").pop()}/page`)).metadata;

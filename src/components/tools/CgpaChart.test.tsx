@@ -2,6 +2,16 @@ import { describe, it, expect } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { CgpaChart } from "./CgpaChart";
 
+describe("CgpaChart limited to one board", () => {
+  it("shows only that board's columns and names, with its own heading and intro", () => {
+    render(<CgpaChart formulaIds={["vtu-2022", "vtu-2015-2021"]} heading="VTU chart" intro="Read across." />);
+    expect(screen.getByRole("heading", { name: "VTU chart" })).toBeInTheDocument();
+    expect(screen.getByText("Read across.")).toBeInTheDocument();
+    const headers = screen.getAllByRole("columnheader").map((h) => h.textContent);
+    expect(headers).toEqual(["CGPA", "VTU 2022CGPA × 10", "VTU 2015–2021(CGPA − 0.75) × 10"]);
+  });
+});
+
 describe("CgpaChart", () => {
   it("renders an accessible table with a row per 0.1 CGPA from 4.0 to 10.0", () => {
     render(<CgpaChart />);

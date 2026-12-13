@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ContentPage, type TocItem } from "@/components/guides/ContentPage";
 import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
 import { buildMetadata } from "@/components/seo/metadata";
@@ -64,7 +65,7 @@ export default function CgpaGuidePage() {
           Your marksheet shows a CGPA, but a job form, bank exam or admission portal asks for a
           percentage. Converting it looks simple, yet the answer changes depending on who awarded
           your grades. Here is how to get the right number. If you just need the answer, use the{" "}
-          <a href="/tools/cgpa-to-percentage">CGPA to percentage calculator</a>, which also has a
+          <Link href="/tools/cgpa-to-percentage">CGPA to percentage calculator</Link>, which also has a
           chart for every CGPA from 4.0 to 10.0.
         </p>
 
@@ -80,7 +81,7 @@ export default function CgpaGuidePage() {
         <p>
           For CBSE, multiply your CGPA by 9.5. CBSE gave this as an <em>indicative</em> conversion
           in Circular No. 24 of 2010, when it introduced grading. An 8.4 CGPA becomes 8.4 × 9.5 =
-          79.8%.
+          79.8%. See the <Link href="/tools/cgpa-to-percentage/cbse">CBSE calculator</Link>.
         </p>
         <p>
           The 9.5 comes from CBSE&apos;s own results. Students in the top grade band (91–100 marks,
@@ -92,7 +93,7 @@ export default function CgpaGuidePage() {
         <ul>
           <li>
             <strong>VTU, 2022 scheme</strong> (subject codes starting with B, such as BCS301): CGPA
-            × 10.
+            × 10. See the <Link href="/tools/cgpa-to-percentage/vtu">VTU calculator</Link>.
           </li>
           <li>
             <strong>VTU, 2015–2021 schemes</strong> (codes like 18CS32 or 21CS32): (CGPA − 0.75) ×
@@ -100,7 +101,7 @@ export default function CgpaGuidePage() {
           </li>
           <li>
             <strong>GTU</strong>: (CGPA − 0.5) × 10, from GTU&apos;s Academic Council Notification
-            1/2012. A 7.62 CPI is 71.2%.
+            1/2012. A 7.62 CPI is 71.2%. See the <Link href="/tools/cgpa-to-percentage/gtu">GTU calculator</Link>.
           </li>
           <li>
             <strong>Anna University</strong>: CGPA × 10.
@@ -122,7 +123,7 @@ export default function CgpaGuidePage() {
         </ul>
         <p>
           That is a 7.5-point spread from one CGPA, which can decide whether you clear a 75% cut-off.
-          Try it in the <a href="/tools/cgpa-to-percentage">CGPA to percentage calculator</a>.
+          Try it in the <Link href="/tools/cgpa-to-percentage">CGPA to percentage calculator</Link>.
         </p>
 
         <h2 id="forms">Filling in a job or admission form</h2>

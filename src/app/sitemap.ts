@@ -6,6 +6,7 @@ import { getGuideBySlug } from "@/lib/guides";
 import { getHubBySlug } from "@/lib/categories";
 import { getExamBySlug } from "@/lib/exams";
 import { findHindiPage, languageAlternates } from "@/lib/hindi";
+import { CGPA_BOARD_BASE, getCgpaBoard } from "@/lib/cgpa-boards";
 
 /**
  * Sitemap generated from the central route list, which is derived from the tool,
@@ -32,6 +33,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: findHindiPage(path)?.lastModified ?? STATIC_LASTMOD,
         changeFrequency: "monthly" as const,
         priority: 0.8,
+      };
+    }
+    if (path.startsWith(`${CGPA_BOARD_BASE}/`)) {
+      // A per-board page under the CGPA tool, e.g. /tools/cgpa-to-percentage/cbse.
+      return {
+        url: `${base}${path}`,
+        lastModified: getCgpaBoard(path.slice(CGPA_BOARD_BASE.length + 1))?.lastModified ?? STATIC_LASTMOD,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
       };
     }
     if (path.startsWith("/tools/")) {
