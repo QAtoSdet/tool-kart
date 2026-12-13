@@ -1,0 +1,33 @@
+{
+  "property": "https://www.tool-kart.com/",
+  "urls": [
+    "/guides",
+    "/guides/how-to-calculate-emi",
+    "/guides/old-vs-new-tax-regime",
+    "/guides/sip-vs-lump-sum",
+    "/exams/ctet-photo-signature-size",
+    "/exams/ibps-sbi-photo-signature-size",
+    "/exams/jee-main-photo-signature-size",
+    "/exams/neet-ug-photo-signature-size",
+    "/exams/ssc-chsl-photo-signature-size",
+    "/generators",
+    "/tools/password-generator",
+    "/tools/pdf-tools",
+    "/tools/merge-pdf",
+    "/tools/split-pdf",
+    "/guides/merge-and-split-pdf-for-online-forms",
+    "/guides/gst-rates-list-by-item",
+    "/tools/cgpa-to-percentage/cbse",
+    "/tools/cgpa-to-percentage/vtu",
+    "/tools/cgpa-to-percentage/gtu",
+    "/exams/keam-photo-signature-size",
+    "/exams/rrb-group-d-photo-signature-size",
+    "/exams/tnpsc-group-4-photo-signature-size",
+    "/exams/nicl-ao-photo-signature-size",
+    "/hi/tools/age-calculator",
+    "/hi/tools/compress-image-to-kb",
+    "/hi/tools/emi-calculator",
+    "/hi/tools/gst-calculator",
+    "/hi/tools/percentage-calculator"
+  ]
+}

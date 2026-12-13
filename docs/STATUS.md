@@ -211,3 +211,6 @@ Your checklist:
 ## Update 2026-12-13 (AdSense readiness)
 - /ads.txt is now served from NEXT_PUBLIC_ADSENSE_CLIENT (404 until set; format google.com, pub-XXXX, DIRECT, f08c47fec0942fa0). New ad position 'content-bottom' (env NEXT_PUBLIC_AD_SLOT_CONTENT_BOTTOM) on every exam page and guide, after the FAQs. Ads stay off (render nothing) until NEXT_PUBLIC_ADS_ENABLED=true and the client ID is set.
 - To apply for AdSense: set NEXT_PUBLIC_ADSENSE_CLIENT and NEXT_PUBLIC_ADS_ENABLED=true in Vercel, redeploy, then submit the site. In AdSense > Privacy & messaging, enable the EEA/UK consent message.
+
+## Update 2026-12-13 (Search Console automation)
+- npm run gsc-index (scripts/gsc-index.mjs, URLs in scripts/gsc-index.json): drives Search Console URL Inspection in Chrome via playwright-core, reports whether each URL is on Google, and clicks Request indexing for those that are not (max 10 per run, remembers requests in .gsc-index-state.json for 30 days). Sign-in is manual once (profile in .gsc-profile/); no password is stored. Flags: --status, --force, --limit N, --dry-run. Selectors were checked against the live UI for inspection and the success dialog; the quota message was not seen, so it is matched on the word 'quota'.

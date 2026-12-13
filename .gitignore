@@ -45,3 +45,8 @@ next-env.d.ts
 
 # IndexNow: what the last --sync already submitted (also kept in the GitHub Actions cache)
 .indexnow-state.json
+
+# Search Console automation: Chrome profile (holds your Google session), state and report
+.gsc-profile/
+.gsc-index-state.json
+.gsc-index-report.json

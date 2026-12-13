@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "gsc-index": "node scripts/gsc-index.mjs"
   },
   "dependencies": {
     "next": "15.5.28",
@@ -32,9 +33,11 @@
     "eslint": "^9",
     "eslint-config-next": "15.5.28",
     "jsdom": "^29.1.1",
+    "playwright-core": "^1.66.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^2.1.9"
   }
 }
+
