@@ -104,4 +104,19 @@ describe("official figures (checked 2026-11-14)", () => {
     expect(range("ctet-photo-signature-size", "photo")).toEqual([10, 100, true]);
     expect(range("ctet-photo-signature-size", "signature")).toEqual([3, 30, true]);
   });
+
+  it("KEAM 2026: photo and signature are both 1–100 KB (CEE Kerala upload guidelines)", () => {
+    expect(range("keam-photo-signature-size", "photo")).toEqual([1, 100, true]);
+    expect(range("keam-photo-signature-size", "signature")).toEqual([1, 100, true]);
+  });
+
+  it("RRB Group D CEN 08/2024: photo 50–100 KB, signature 30–50 KB", () => {
+    expect(range("rrb-group-d-photo-signature-size", "photo")).toEqual([50, 100, true]);
+    expect(range("rrb-group-d-photo-signature-size", "signature")).toEqual([30, 50, true]);
+  });
+
+  it("TNPSC Group 4 (Notification 11/2026): photo 20–50 KB, signature 10–20 KB", () => {
+    expect(range("tnpsc-group-4-photo-signature-size", "photo")).toEqual([20, 50, true]);
+    expect(range("tnpsc-group-4-photo-signature-size", "signature")).toEqual([10, 20, true]);
+  });
 });

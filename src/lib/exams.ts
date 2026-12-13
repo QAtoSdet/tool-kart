@@ -715,6 +715,240 @@ export const EXAMS: Exam[] = [
     lastChecked: "2026-11-14",
     keywords: ["ctet photo size", "ctet signature size", "ctet photo 10 to 100 kb", "ctet signature 3 to 30 kb"],
   },
+  {
+    slug: "keam-photo-signature-size",
+    name: "KEAM 2026",
+    title: "KEAM 2026 Photo and Signature Size (150 × 200 px, 1–100 KB)",
+    metaTitle: "KEAM 2026 Photo & Signature Size (1–100 KB)",
+    description:
+      "Official KEAM 2026 rules from CEE Kerala: photo 150 × 200 pixels and signature 150 × 100 pixels, both JPG of 1–100 KB. Reduce the file size free and private.",
+    conductingBody: "Commissioner for Entrance Examinations (CEE), Kerala",
+    summary:
+      "The KEAM 2026 application asked for two JPG images, a photograph and a signature, each between 1 KB and 100 KB and each at an exact pixel size. Certificates are uploaded separately as PDFs.",
+    uploads: [
+      {
+        id: "photo",
+        label: "Photograph",
+        minKb: 1,
+        maxKb: 100,
+        format: "JPG/JPEG",
+        dimensions: "150 pixels wide × 200 pixels high",
+        uploadable: true,
+        rules: [
+          "In colour, against a light background (white is preferred).",
+          "Passport-size format showing the front view of the full face and shoulders, with the face straight and in the centre.",
+          "The guidelines say it must be taken in a professional studio and that a photo taken with a mobile phone or tablet is not accepted.",
+          "A photo with a mask, cap or dark glasses is rejected.",
+        ],
+      },
+      {
+        id: "signature",
+        label: "Signature",
+        minKb: 1,
+        maxKb: 100,
+        format: "JPG/JPEG",
+        dimensions: "150 pixels wide × 100 pixels high",
+        uploadable: true,
+        rules: [
+          "Sign on a plain white sheet with black or blue ink, clearly.",
+          "Scan it and crop around the signature. Do not upload the full sheet.",
+        ],
+      },
+    ],
+    notes: [
+      "The tool on this page changes the file size in KB. The pixel sizes (150 × 200 and 150 × 100) must be set separately in an image editor before or after.",
+      "Certificates (nationality, Class X, nativity, date of birth, and any claim proofs) are uploaded as PDF files, each under 500 KB.",
+      "Once you finish the upload step, the images can't be changed, so check them on screen first.",
+      "These rules are from the KEAM 2026 upload guidelines. The 2026 application cycle has ended (profile checks closed on 21 March 2026). CEE Kerala publishes new guidelines for each year, so check the next prospectus before applying.",
+    ],
+    faqs: [
+      {
+        question: "What is the KEAM photo size?",
+        answer:
+          "A JPG of 150 pixels wide by 200 pixels high, with a file size between 1 KB and 100 KB, per the KEAM 2026 upload guidelines.",
+      },
+      {
+        question: "What is the KEAM signature size?",
+        answer:
+          "A JPG of 150 pixels wide by 100 pixels high, between 1 KB and 100 KB. Sign in black or blue ink on plain white paper and crop around the signature.",
+      },
+      {
+        question: "Is a mobile phone photo accepted for KEAM?",
+        answer:
+          "The 2026 guidelines say the photograph must be taken in a professional studio and that a photo taken with a mobile phone or tablet is not accepted.",
+      },
+      {
+        question: "What size should KEAM certificates be?",
+        answer: "Certificates are uploaded as PDFs, in colour, and each file must be under 500 KB.",
+      },
+    ],
+    sources: [
+      {
+        title: "CEE Kerala: KEAM 2026 guidelines for uploading photograph, signature and certificates (cee.kerala.gov.in)",
+        url: "https://cee.kerala.gov.in/keamonline2026/pdf/howtoupload.pdf",
+      },
+    ],
+    lastChecked: "2026-12-13",
+    keywords: ["keam photo size", "keam signature size", "keam 2026 photo size", "keam photo 150x200"],
+  },
+  {
+    slug: "rrb-group-d-photo-signature-size",
+    name: "RRB Group D",
+    title: "RRB Group D Photo and Signature Size (Photo 50–100 KB, Signature 30–50 KB)",
+    metaTitle: "RRB Group D Photo & Signature Size (50–100 KB)",
+    description:
+      "Official RRB Group D (CEN 08/2024) rules: photo JPEG 50–100 KB, 320 × 240 px; signature 30–50 KB, 140 × 60 px. Resize both free, privately, in your browser.",
+    conductingBody: "Railway Recruitment Boards (RRBs)",
+    summary:
+      "The Group D (Level 1) application under CEN 08/2024 asked for a colour photograph of 50–100 KB and a signature of 30–50 KB, both as JPEG. Group D limits differ from RRB NTPC, so don't reuse files made for NTPC.",
+    uploads: [
+      {
+        id: "photo",
+        label: "Photograph",
+        minKb: 50,
+        maxKb: 100,
+        format: "JPEG, minimum 100 DPI",
+        dimensions: "35 mm × 45 mm or 320 × 240 pixels",
+        uploadable: true,
+        rules: [
+          "Colour passport photo against a white or light background, in a non-white dress (dark preferred).",
+          "Taken in a professional studio, no more than two months before the last date to apply. Mobile photos and selfies may lead to rejection.",
+          "Front view without cap, hat, sunglasses or dark glasses. If you wear glasses, there must be no glare and your eyes must be clearly visible.",
+          "The face should fill at least 50% of the photo. The photo must be free of signature, name, date or other marks.",
+          "PwBD candidates upload a passport photo under the same rules, not the full-body photo from the disability certificate.",
+        ],
+      },
+      {
+        id: "signature",
+        label: "Signature",
+        minKb: 30,
+        maxKb: 50,
+        format: "JPEG, minimum 100 DPI",
+        dimensions: "50 mm × 20 mm or 140 × 60 pixels (preferred)",
+        uploadable: true,
+        rules: [
+          "Sign on white paper with a black ink pen only.",
+          "Running handwriting, not block or capital letters.",
+          "The whole signature must be visible in the centre of its box in the online form.",
+        ],
+      },
+    ],
+    notes: [
+      "The notice also asks for an SC/ST certificate as a PDF of up to 500 KB, only from candidates requesting a free train travel pass.",
+      "Keep at least 12 copies of the photograph you uploaded. They are needed for document verification and the medical test.",
+      "The signature at the exam and document verification must match the one in the application. A mismatch can cancel candidature.",
+      "These rules come from CEN 08/2024, whose application window closed on 22 February 2025. A new CEN will have its own notice, so check its limits before applying.",
+      "The tool on this page changes file size in KB. Set the pixel sizes separately in an image editor.",
+    ],
+    faqs: [
+      {
+        question: "What is the RRB Group D photo size?",
+        answer:
+          "A colour JPEG between 50 KB and 100 KB, 35 mm × 45 mm or 320 × 240 pixels, at a minimum of 100 DPI, according to CEN 08/2024.",
+      },
+      {
+        question: "What is the RRB Group D signature size?",
+        answer:
+          "A JPEG between 30 KB and 50 KB, 50 mm × 20 mm or 140 × 60 pixels (preferred), signed in black ink in running handwriting.",
+      },
+      {
+        question: "Can I use my RRB NTPC photo and signature for Group D?",
+        answer:
+          "Check the file sizes first. The Group D notice asks for a 50–100 KB photo and a 30–50 KB signature, so files made to another exam's limits may be rejected.",
+      },
+      {
+        question: "Is a selfie accepted for RRB Group D?",
+        answer:
+          "The notice says the photo must be taken in a professional studio and that mobile photos and self-composed portraits may result in rejection.",
+      },
+    ],
+    sources: [
+      {
+        title: "Indian Railways: Detailed CEN No. 08/2024, para on mandatory scanned documents (RRB official site)",
+        url: "https://cdnbbsr.s3waas.gov.in/s33837a451cd0abc5ce4069304c5442c87/uploads/2025/02/20250228877559478.pdf",
+      },
+    ],
+    lastChecked: "2026-12-13",
+    keywords: ["rrb group d photo size", "rrb group d signature size", "rrb group d photo 50 to 100 kb", "group d signature 30 to 50 kb"],
+  },
+  {
+    slug: "tnpsc-group-4-photo-signature-size",
+    name: "TNPSC Group 4",
+    title: "TNPSC Group 4 Photo and Signature Size (Photo 20–50 KB, Signature 10–20 KB)",
+    metaTitle: "TNPSC Group 4 Photo & Signature Size (20–50 KB)",
+    description:
+      "Official TNPSC Group 4 rules (Notification 11/2026): photo 130 × 170 px, 20–50 KB with name and date strip; signature 10–20 KB. Resize free and private.",
+    conductingBody: "Tamil Nadu Public Service Commission (TNPSC)",
+    summary:
+      "TNPSC Group IV (Combined Civil Services Examination IV) needs a studio photo with your name and date printed under it (20–50 KB) and a signature in a 6 × 2 cm box (10–20 KB), both saved as JPG at 200 DPI.",
+    uploads: [
+      {
+        id: "photo",
+        label: "Photograph",
+        minKb: 20,
+        maxKb: 50,
+        format: "JPG, saved as Photograph.jpg, 200 DPI",
+        dimensions: "3.5 cm × 4.5 cm (130 × 170 pixels), including a 1.5 cm (55 pixel) strip for name and date",
+        uploadable: true,
+        rules: [
+          "Colour, passport size, white background, taken in a photo studio on or after the date of the notification.",
+          "Frontal view showing both ears and part of the neck.",
+          "Your name and the date of photography must be printed at the bottom. Of the 4.5 cm height, the face takes 3.0 cm (115 pixels) and the name and date strip 1.5 cm (55 pixels).",
+          "Cellphone photos, selfies, photocopies, and photos taken at functions, tourist places or against plants or buildings must not be uploaded.",
+        ],
+      },
+      {
+        id: "signature",
+        label: "Signature",
+        minKb: 10,
+        maxKb: 20,
+        format: "JPG, saved as Signature.jpg, 200 DPI",
+        dimensions: "6.0 cm × 2.0 cm box (230 × 75 pixels)",
+        uploadable: true,
+        rules: [
+          "Draw a 6.0 × 2.0 cm box on white paper and sign inside it with a blue or black ink pen.",
+          "Scan at 200 DPI and crop to show only the box with the signature.",
+        ],
+      },
+    ],
+    notes: [
+      "The notice says the photo must have been taken within the last 3 months for the one-time registration, and on or after the notification date for each application.",
+      "Unclear images, or ones in the wrong size, dimensions or format, can lead to rejection of the application after due process.",
+      "If you want to change the photo or signature in an application, use the edit option to upload them again and save before you submit.",
+      "These rules are from Notification No. 11/2026 dated 6 October 2026. The application window closed on 5 November 2026 and the exam is on 10 January 2027. TNPSC publishes a separate notice for each recruitment, so confirm the limits in the next one.",
+      "The tool on this page changes file size in KB. Set the pixel sizes separately in an image editor.",
+    ],
+    faqs: [
+      {
+        question: "What is the TNPSC Group 4 photo size?",
+        answer:
+          "A JPG between 20 KB and 50 KB, 3.5 cm × 4.5 cm (130 × 170 pixels) at 200 DPI, with your name and the date of photography printed in a 1.5 cm strip at the bottom.",
+      },
+      {
+        question: "What is the TNPSC Group 4 signature size?",
+        answer:
+          "A JPG between 10 KB and 20 KB, cropped from a 6.0 × 2.0 cm box (230 × 75 pixels) and scanned at 200 DPI.",
+      },
+      {
+        question: "Does the TNPSC photo need a name and date?",
+        answer:
+          "Yes. The notice says the candidate's name and the date of photography must be printed at the bottom of the photograph.",
+      },
+      {
+        question: "Can I upload a selfie to TNPSC?",
+        answer:
+          "No. The notice says photographs taken using cellular phones, selfies and photocopies should not be uploaded.",
+      },
+    ],
+    sources: [
+      {
+        title: "TNPSC: Notification No. 11/2026, Combined Civil Services Examination IV, sections 2.2 and 3.3 to 3.5",
+        url: "https://d1cmkr5tdoeyjk.cloudfront.net/tnpsc/PIY0000001/notification/CCSE+_Group_IV_English_2026.pdf",
+      },
+    ],
+    lastChecked: "2026-12-13",
+    keywords: ["tnpsc group 4 photo size", "tnpsc signature size", "tnpsc photo 20 to 50 kb", "tnpsc group 4 signature 10 to 20 kb"],
+  },
 ];
 
 export function getAvailableExams(): Exam[] {

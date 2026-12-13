@@ -198,3 +198,7 @@ Your checklist:
 - Fixed CgpaChart crash when a single board is shown without a custom intro; CgpaChart caption names only displayed boards.
 - indexnow.yml now also listens for Vercel repository_dispatch events; unverified until the next deploy (check GitHub Actions for event=repository_dispatch).
 - Request indexing for the new guide after deploy.
+
+## Update 2026-12-13 (exam batch 3, part 1)
+- Built 3 exam pages from official PDFs (text extracted locally with pypdf): /exams/keam-photo-signature-size (CEE Kerala howtoupload.pdf), /exams/rrb-group-d-photo-signature-size (CEN 08/2024), /exams/tnpsc-group-4-photo-signature-size (Notification 11/2026). lastChecked 2026-12-13. Not deployed yet. Still blocked: SSC MTS/GD, NICL AO.
+- Method that works: search for the exam body's own PDF, download with Invoke-WebRequest, extract with pypdf (pip install --target $env:TEMP\pylib).
