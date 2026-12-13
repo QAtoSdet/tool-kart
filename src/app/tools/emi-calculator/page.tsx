@@ -10,7 +10,7 @@ const tool = getToolBySlug("emi-calculator")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "EMI Calculator — Home, Car & Personal Loan EMI (India)",
+  title: "EMI Calculator for Home, Car & Personal Loans",
   description:
     "Calculate your loan EMI, total interest and amortization for home, car and personal loans in India. Free, instant and private — nothing is stored.",
   path,

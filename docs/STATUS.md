@@ -12,7 +12,7 @@ the UX pass are done. What remains is deploying the finished merge/split PDF pag
 below), the launch steps that need your accounts, and the ongoing content work that actually
 earns the money.
 
-Health check: **409 automated tests passing (45 files)**, production build clean (60 static pages), dev
+Health check: **431 automated tests passing (47 files)**, production build clean (60 static pages), dev
 server serves every route. Stack pinned to **Next.js 15.5.x + React 19.0** (the newer Next 16
 line caused a runtime crash and must not be used until stable).
 
@@ -97,7 +97,13 @@ compress-to-KB step. Logic `src/lib/signature-clean.ts` (pure pixel pass, unit-t
 Also ✅ (deployed 2026-12-12): GST rates corrected to the 22 Sep 2025 slabs (0/5/18/40, 3% gold)
 on the English GST tool and GST guide. Live sitemap after this deploy: 50 URLs.
 
-**Not yet deployed:** the `/tools/merge-pdf` and `/tools/split-pdf` pages, plus the updated
+**Not yet deployed (13 Dec batch, from the Search Console review):** shorter titles and descriptions on
+every page (guarded by `src/app/seo-metadata.test.ts`), the "Toolkart" brand spelling and
+`alternateName` structured data, a homepage "Popular right now" block plus exam, guide and Hindi link
+sections, "हिंदी में देखें" links from English pages to their Hindi versions, and a CGPA conversion
+chart (4.0 to 10.0) with per-board sections on `/tools/cgpa-to-percentage`.
+
+**Also not yet deployed:** the `/tools/merge-pdf` and `/tools/split-pdf` pages, plus the updated
 `/tools/pdf-tools` page and its slimmed keywords (the widget behind all three gained a
 `fixedMode` prop so each dedicated page runs one action with no mode switcher), the "keep pages
 together" option on split, and the new guide `/guides/merge-and-split-pdf-for-online-forms`.

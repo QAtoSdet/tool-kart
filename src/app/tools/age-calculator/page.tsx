@@ -10,7 +10,7 @@ const tool = getToolBySlug("age-calculator")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Age Calculator — Find Your Exact Age by Date of Birth",
+  title: "Age Calculator: Exact Age From Date of Birth",
   description:
     "Calculate your exact age in years, months and days from your date of birth, plus days until your next birthday. Free, instant and private.",
   path,

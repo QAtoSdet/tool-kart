@@ -9,7 +9,7 @@ const guide = getGuideBySlug("how-to-convert-cgpa-to-percentage")!;
 const path = `/guides/${guide.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: guide.title,
+  title: guide.metaTitle ?? guide.title,
   description: guide.description,
   path,
   keywords: guide.keywords,
@@ -63,7 +63,9 @@ export default function CgpaGuidePage() {
         <p>
           Your marksheet shows a CGPA, but a job form, bank exam or admission portal asks for a
           percentage. Converting it looks simple, yet the answer changes depending on who awarded
-          your grades. Here is how to get the right number.
+          your grades. Here is how to get the right number. If you just need the answer, use the{" "}
+          <a href="/tools/cgpa-to-percentage">CGPA to percentage calculator</a>, which also has a
+          chart for every CGPA from 4.0 to 10.0.
         </p>
 
         <h2 id="no-single-formula">Why there&apos;s no single formula</h2>

@@ -12,12 +12,14 @@ export function SiteJsonLd() {
       {
         "@type": "WebSite",
         name: SITE.name,
+        alternateName: SITE.alternateNames,
         url: base,
         description: SITE.description,
       },
       {
         "@type": "Organization",
         name: SITE.name,
+        alternateName: SITE.alternateNames,
         url: base,
       },
     ],

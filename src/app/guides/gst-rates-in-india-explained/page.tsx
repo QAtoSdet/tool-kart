@@ -9,7 +9,7 @@ const guide = getGuideBySlug("gst-rates-in-india-explained")!;
 const path = `/guides/${guide.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: guide.title,
+  title: guide.metaTitle ?? guide.title,
   description: guide.description,
   path,
   keywords: guide.keywords,

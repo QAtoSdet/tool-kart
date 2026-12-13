@@ -1,12 +1,24 @@
 import { describe, it, expect } from "vitest";
 import { render } from "@testing-library/react";
 import { ToolJsonLd } from "./JsonLd";
+import { SiteJsonLd } from "./SiteJsonLd";
+import { SITE } from "@/lib/site";
 
 function parseLdJson(container: HTMLElement) {
   const script = container.querySelector('script[type="application/ld+json"]');
   expect(script).toBeTruthy();
   return JSON.parse(script!.textContent || "{}");
 }
+
+describe("SiteJsonLd", () => {
+  it("declares the one-word spellings people search for as alternate names", () => {
+    const { container } = render(<SiteJsonLd />);
+    const data = parseLdJson(container);
+    const site = data["@graph"].find((n: { "@type": string }) => n["@type"] === "WebSite");
+    expect(site.name).toBe(SITE.name);
+    expect(site.alternateName).toEqual(expect.arrayContaining(["Toolkart", "ToolKart"]));
+  });
+});
 
 describe("ToolJsonLd", () => {
   it("emits valid WebApplication + FAQPage structured data", () => {

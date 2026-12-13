@@ -64,10 +64,18 @@ measurement run underneath all three.
 | Indexed share of sitemap URLs | unknown — **measure first** | measured | ≥ 90% | ≥ 95% |
 
 ### Workstream 0 — measurement and indexing (prerequisite; do first)
-- ⬜ **Owner:** URL Inspection on the 12 older zero-impression URLs (list in the SEARCH-CONSOLE doc §4.7);
-  record each status. "Crawled – currently not indexed" means the page needs more unique value or
-  links; "URL is not on Google" means request indexing. Send me the statuses.
-- ⬜ **Owner:** Performance → Pages → `/tools/image-compressor` → Queries: which query ranks #1.2?
+- ✅ **Live Search Console check done 2026-12-13** (details in the SEARCH-CONSOLE doc §4b): 32 pages
+  indexed, 25 not. 7 of the 25 are OG images/favicon (ignore). **18 real pages are "Discovered –
+  currently not indexed" = never crawled**: 5 exam pages (ctet, ibps-sbi, jee-main, neet-ug,
+  ssc-chsl), 4 guides/indexes (`/guides`, how-to-calculate-emi, old-vs-new-tax-regime, sip-vs-lump-sum),
+  all 5 Hindi pages, `/tools/pdf-tools`, `/tools/password-generator`, `/generators`, `/contact`.
+  Sitemap read OK (50 pages). No penalties or security issues. Core Web Vitals: not enough data.
+  The image-compressor's position-1.2 query is anonymised and can't be identified.
+- ⬜ **Owner:** request indexing for the 18 never-crawled pages in two batches of ~9 (Day 1: the 5 exam
+  pages, pdf-tools and 3 guides; Day 2: the 5 Hindi pages, `/guides`, password-generator, `/generators`),
+  plus the new PDF pages/guide after deploy. Skip `/contact`.
+- ⬜ **Me:** give the never-crawled pages stronger internal signals (new 1.3 below), including links from
+  the English tool pages to their Hindi versions (today there are none, only hreflang).
 - ⬜ **Owner:** set up **GA4** and put the id in `NEXT_PUBLIC_GA_ID` (was optional; now required —
   Search Console can't show direct, WhatsApp or returning visits, and "maximum views" means all of them).
 - ⬜ **Owner:** Search Console → Pages (indexing report) screenshot or export, and Enhancements
@@ -85,31 +93,31 @@ template page. Google's spam policies target scaled low-value pages; we add page
 
 | # | Action | Evidence | Effort | Status |
 | --- | --- | --- | --- | --- |
-| 1.1 | **CGPA tool page:** lookup table 4.0–10.0 (0.1 steps, CBSE ×9.5, formula-computed, test-pinned) + board anchors; guide links to the tool in its first paragraph so the tool stops losing to its own guide | 186 queries; guide 519 imp vs tool 44; "9.8 cgpa" pos 19 | S | ⬜ |
+| 1.1 | **CGPA tool page:** conversion chart 4.0–10.0 in 0.1 steps (61 rows × 4 formula columns, computed by `cgpaToPercentage` and pinned by tests), per-board sections with anchors (`#cbse`, `#vtu-2022`, `#vtu-2015-2021`, `#gtu`, `#anna`) and a computed 8.5 CGPA example each; the guide now links to the tool in its first paragraph so the tool stops losing to its own guide | 186 queries; guide 519 imp vs tool 44; "9.8 cgpa" pos 19 | S | ✅ built 2026-12-13, ⬜ not yet deployed |
 | 1.2 | **Per-board CGPA pages** for boards already verified (CBSE, VTU, GTU, Anna University): each with the official formula, its source, worked examples and the same calculator preset to that board | "vtu cgpa to percentage" pos 20, "cgpa to percentage gtu" pos 28–65, "cbse" pos 34 | M | ⬜ |
-| 1.3 | **Homepage "Popular right now" block** linking the pages we want to rank (CGPA, SIP, exam hub, image compressor, PDF, GST); the homepage is the best-crawled, best-ranked page, so this is the strongest internal link we have | 12 pages with zero impressions | XS | ⬜ |
+| 1.3 | **Homepage "Popular right now" block + Hindi cross-links:** link from the homepage to the pages we want crawled and ranked (CGPA, SIP, exam hub, image compressor, PDF, GST, the 5 never-crawled exam pages and the guides), and add a "हिंदी में" link from each English page that has a Hindi version. The homepage is our best-crawled, best-ranked page, so this is the strongest internal signal we control | 18 pages never crawled; Hindi pages have zero internal links | XS–S | ✅ built 2026-12-13, ⬜ not yet deployed. Homepage now has "Popular right now" (8 links), "Exam photo and signature sizes" (every exam, from the registry), "Guides" (every guide) and "हिंदी में उपलब्ध" (every Hindi page); each English tool page that has a Hindi version links to it ("हिंदी में देखें"). Tests derive the expected links from the registries, so new pages are covered automatically. |
 | 1.4 | **SIP gaps:** existing-corpus input, inflation-adjusted value, yearly/weekly frequency, return-rate (CAGR) finder. Tax mode only after the capital-gains rules are verified from official sources | 196 SIP queries; corpus 13, variable 11, cagr 8, yearly 13 | M | ⬜ |
 | 1.5 | **GST rate-by-item guide** from the official CBIC/PIB lists only, with sources and a checked date; formatted as a table so it can win the featured snippet | "18 percent gst items list" pos 10, "5 percent gst items" pos 16, "gst tax slabs" pos 27 | M | ⬜ (gated on reading the official lists) |
 | 1.6 | **Exam pages:** match search wording in H2s/FAQs ("upsc signature size", "ssc passport photo size", "ntpc photo", "station master signature"); then **batch 3** only for exams with a readable official notice (KEAM, NICL AO, RRB Group D, TNPSC Group 4; SSC MTS/GD still blocked) | exam pages already at pos 20–34 after 3–4 weeks | S + M each | ⬜ |
 | 1.7 | **Hinglish copy** on the Hindi percentage, GST and EMI pages ("X ka Y% kitna hoga", "percent kaise nikale"); a Hindi SIP page if Hindi pages show impressions on the 2 Jan export | 6+ Hinglish queries, one at pos 12 | S | ⬜ |
-| 1.8 | **Brand fix:** WebSite JSON-LD `alternateName` ("Toolkart", "ToolKart"), "Toolkart" once in the homepage title | "toolkart" pos 4.4, 25 imp | XS | ⬜ |
+| 1.8 | **Brand fix:** WebSite JSON-LD `alternateName` ("Toolkart", "ToolKart"), "Toolkart" once in the homepage title | "toolkart" pos 4.4, 25 imp | XS | ✅ built 2026-12-13, ⬜ not yet deployed. Homepage title is now "Toolkart — Free Online Calculators & Exam Photo Resizer" (55 chars); `SITE.alternateNames` feeds both the WebSite and Organization JSON-LD. The visible brand name stays "Tool Kart". Check "toolkart" position in the 2 Jan export. |
 
 ### Workstream 2 — snippet/CTR (matters once a page is in the top ~15)
 Audit of the built site (13 Dec): **44 of 53 titles exceed 60 characters** including the
 " | Tool Kart" suffix, and 21 descriptions exceed 160. The part Google cuts off is the end, which on our
 exam pages is the KB figure searchers want.
-- ⬜ **Title rule:** page title ≤ 47 characters (the layout adds " | Tool Kart" for a total of ≤ 58), or use
-  `title: { absolute }` for long ones. Put the keyword and the number/outcome in the first 50.
-  Draft rewrites (check lengths with the audit before shipping):
-  - SIP: "SIP Calculator: Step-up, Lumpsum & Target Amount"
-  - CGPA tool: "CGPA to Percentage Calculator (CBSE, VTU, GTU)"
-  - UPSC: "UPSC Photo and Signature Size (20–200 KB)"
-  - JEE Main: "JEE Main 2027 Photo & Signature Size (10–200 KB)"
-- ⬜ **Description rule:** ≤ 155 characters, lead with the answer or number, end with a plain benefit
-  ("Free, no upload"). Today's homepage description is 228 characters.
-- ⬜ **Guard test:** a vitest check that fails the build if a title exceeds 58 characters including the
-  suffix or a description exceeds 160, so this can't regress. (The audit script used on 13 Dec found the
-  44 and 21 above; turn it into this test.)
+- ✅ **Title and description pass built 2026-12-13 (⬜ not yet deployed).** All 53+ pages now have a
+  title ≤ 60 characters including " | Tool Kart" (bare title ≤ 48) and a description of 70–160. The
+  worst offenders were the exam pages (up to 89 characters, losing the KB figure at the end), the
+  guides, the Hindi pages and the hubs. Exam pages and guides keep their descriptive H1 and gain an
+  optional `metaTitle` (in `lib/exams.ts` and `lib/guides.ts`) for the `<title>` tag; hub and tool
+  titles were shortened directly. Example: "UPSC Photo & Signature Size (20–200 KB)",
+  "SIP Calculator: Step-up, Lumpsum & Target".
+- ✅ **Guard test:** `src/app/seo-metadata.test.ts` imports every page (including each exam page via
+  `generateStaticParams`), builds the final title the way the layout does, and fails with one line per
+  offender if a title is over 60, a description is outside 70–160, or two pages share a title or
+  description. Add a page with a long title and `npm test` tells you which.
+- ⬜ **Measure** after deploy: CTR only becomes meaningful once pages sit in the top ~15 (see KPIs).
 - ⬜ **Featured-snippet formatting** for the narrow queries we are near: a one-sentence definition,
   then a table or short list directly under the matching H2 (GST items, CGPA table, "UPSC signature
   size").
@@ -532,7 +540,9 @@ Biggest untapped moat — most tool sites ignore Indian languages.
 
 ## State snapshot
 
-- Tests: **409 passing** (45 files), full run 2026-12-13. Production build clean (59 static pages). All tools browser-verified with the
+- Tests: **431 passing** (47 files), full run 2026-12-13. `tsc`, `eslint src` and `next build` (60
+  static pages, 53 sitemap URLs) are clean. Built-HTML audit after the snippet pass: **0 titles over 60
+  characters and 0 descriptions outside 70–160** across all 53 pages (it was 44 and 21). Production build clean (59 static pages). All tools browser-verified with the
   Playwright MCP; the signature cleaner, the SIP modes and the fixed-mode merge/split pages are
   unit/component-tested and included in the clean build, but not yet browser-driven.
 - Tools: **18** (SIP page has four modes; PDF tasks have three pages: pdf-tools, merge-pdf,

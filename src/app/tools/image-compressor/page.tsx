@@ -9,9 +9,9 @@ const tool = getToolBySlug("image-compressor")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Image Compressor — Compress & Resize Images Online",
+  title: "Image Compressor: Compress & Resize Online",
   description:
-    "Compress and resize JPG, PNG and WebP images for free. Everything runs in your browser, so your photos are never uploaded. Shrink images to a target size in seconds.",
+    "Compress and resize JPG, PNG and WebP images free. Everything runs in your browser, so your photos are never uploaded. Shrink images in seconds.",
   path,
   keywords: tool.keywords,
 });

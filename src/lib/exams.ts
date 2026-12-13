@@ -37,6 +37,8 @@ export interface Exam {
   name: string;
   /** Full page title (H1). */
   title: string;
+  /** Shorter title for the <title> tag and search results (≤ 48 characters; see seo-metadata.test.ts). */
+  metaTitle?: string;
   /** Meta description. */
   description: string;
   conductingBody: string;
@@ -57,8 +59,9 @@ export const EXAMS: Exam[] = [
     slug: "ssc-cgl-photo-signature-size",
     name: "SSC CGL 2026",
     title: "SSC CGL 2026 Photo and Signature Size (10–20 KB Signature)",
+    metaTitle: "SSC CGL 2026 Photo & Signature Size (10–20 KB)",
     description:
-      "Official SSC CGL 2026 upload rules: the photo is captured live, and the signature must be a 10–20 KB JPG. Resize your signature to the right size here, free and private.",
+      "Official SSC CGL 2026 rules: the photo is captured live and the signature must be a 10–20 KB JPG. Resize your signature free, privately, in your browser.",
     conductingBody: "Staff Selection Commission (SSC)",
     summary:
       "For CGL 2026 you no longer upload a passport photo. The portal captures a live photo through your webcam or the mobile app. The only image you upload is your signature, which must be a JPG between 10 KB and 20 KB.",
@@ -123,8 +126,9 @@ export const EXAMS: Exam[] = [
     slug: "ssc-chsl-photo-signature-size",
     name: "SSC CHSL 2026",
     title: "SSC CHSL 2026 Photo and Signature Size (10–20 KB Signature)",
+    metaTitle: "SSC CHSL 2026 Photo & Signature Size (10–20 KB)",
     description:
-      "Official SSC CHSL 2026 upload rules: the photo is captured live, and the signature must be a 10–20 KB JPG. Resize your signature to the right size here, free and private.",
+      "Official SSC CHSL 2026 rules: the photo is captured live and the signature must be a 10–20 KB JPG. Resize your signature free, privately, in your browser.",
     conductingBody: "Staff Selection Commission (SSC)",
     summary:
       "For CHSL 2026 you don't upload a photo. The portal captures a live photo through your webcam or the SSC mobile app. The only image you upload is your signature, a JPG between 10 KB and 20 KB.",
@@ -190,8 +194,9 @@ export const EXAMS: Exam[] = [
     slug: "rrb-ntpc-photo-signature-size",
     name: "RRB NTPC 2026",
     title: "RRB NTPC 2026 Photo and Signature Size (30–49 KB Signature)",
+    metaTitle: "RRB NTPC 2026 Photo & Signature Size (30–49 KB)",
     description:
-      "Official RRB NTPC 2026 rules (CEN 06/2026 and 07/2026): the photo is captured live and the signature must be a 30–49 KB JPG, at least 140 × 60 pixels. Resize it here, free and private.",
+      "Official RRB NTPC 2026 rules: live photo, and a 30–49 KB JPG signature of at least 140 × 60 pixels. Resize it free and private in your browser.",
     conductingBody: "Railway Recruitment Boards (RRBs), Ministry of Railways",
     summary:
       "For the 2026 RRB NTPC applications (Graduate CEN 06/2026 and Under Graduate CEN 07/2026) you don't upload a photo: the portal captures a live one. The signature is the only image you upload, and it must be a JPG between 30 KB and 49 KB.",
@@ -286,6 +291,7 @@ export const EXAMS: Exam[] = [
     slug: "upsc-photo-signature-size",
     name: "UPSC",
     title: "UPSC Photo and Signature Size (Photo 20–200 KB, Triple Signature 20–100 KB)",
+    metaTitle: "UPSC Photo & Signature Size (20–200 KB)",
     description:
       "Official UPSC upload rules: photo JPG 20–200 KB with the face covering 75%, plus a triple signature JPG of 20–100 KB. Resize both here, free and private.",
     conductingBody: "Union Public Service Commission (UPSC)",
@@ -364,8 +370,9 @@ export const EXAMS: Exam[] = [
     slug: "ibps-sbi-photo-signature-size",
     name: "IBPS & SBI bank exams",
     title: "IBPS & SBI Photo, Signature, Thumb Impression and Declaration Size",
+    metaTitle: "IBPS & SBI Photo, Signature & Thumb Size",
     description:
-      "Official IBPS and SBI upload rules: photo 20–50 KB, signature 10–20 KB, left thumb impression 20–50 KB, handwritten declaration 50–100 KB. Resize each here, free and private.",
+      "Official IBPS and SBI upload rules: photo 20–50 KB, signature 10–20 KB, left thumb 20–50 KB, declaration 50–100 KB. Resize each, free and private.",
     conductingBody: "Institute of Banking Personnel Selection (IBPS); SBI's 2026 recruitment form uses the same IBPS-hosted portal",
     summary:
       "IBPS bank applications and SBI's Junior Associates 2026 form (on the same IBPS-hosted portal) ask for four scanned images: photo, signature, left thumb impression and a handwritten declaration. You also capture a live photo. The portal won't let you continue until every file meets its size.",
@@ -467,8 +474,9 @@ export const EXAMS: Exam[] = [
     slug: "jee-main-photo-signature-size",
     name: "JEE Main 2027",
     title: "JEE Main 2027 Photo and Signature Size (Photo 10–200 KB, Signature 10–100 KB)",
+    metaTitle: "JEE Main 2027 Photo & Signature Size (10–200 KB)",
     description:
-      "Official JEE Main 2027 rules from the NTA bulletin: photo JPG 10–200 KB with 80% face, signature JPG 10–100 KB, plus a live photo. Resize both here, free and private.",
+      "Official JEE Main 2027 rules (NTA bulletin): photo JPG 10–200 KB, signature JPG 10–100 KB, plus a live photo. Resize both free and private.",
     conductingBody: "National Testing Agency (NTA)",
     summary:
       "The JEE Main 2027 application asks for a live photo captured in the form, plus two uploaded images: a recent passport-size photo and your signature, both as JPG files. Your Class 10 certificate is uploaded as a PDF.",
@@ -555,8 +563,9 @@ export const EXAMS: Exam[] = [
     slug: "neet-ug-photo-signature-size",
     name: "NEET UG 2026",
     title: "NEET UG 2026 Photo, Signature and Thumb Impression Size",
+    metaTitle: "NEET UG 2026 Photo, Signature & Thumb Size",
     description:
-      "Official NEET UG 2026 rules from the NTA bulletin: photo 10–200 KB, signature 10–100 KB, finger and thumb impressions in JPG. Resize them here, free and private.",
+      "Official NEET UG 2026 rules from the NTA bulletin: photo 10–200 KB, signature 10–100 KB, thumb and finger impressions. Resize them free and private.",
     conductingBody: "National Testing Agency (NTA)",
     summary:
       "The NEET UG 2026 application needed a live photo, a recent passport-size photo, a signature, and left and right hand finger and thumb impressions, all as JPG files.",
@@ -631,8 +640,9 @@ export const EXAMS: Exam[] = [
     slug: "ctet-photo-signature-size",
     name: "CTET",
     title: "CTET Photo and Signature Size (Photo 10–100 KB, Signature 3–30 KB)",
+    metaTitle: "CTET Photo & Signature Size (10–100 KB)",
     description:
-      "Official CTET rules from the CBSE information bulletin: photo JPG 10–100 KB at 3.5 × 4.5 cm, signature JPG 3–30 KB at 3.5 × 1.5 cm. Resize both here, free and private.",
+      "Official CTET rules from the CBSE bulletin: photo JPG 10–100 KB (3.5 × 4.5 cm), signature JPG 3–30 KB (3.5 × 1.5 cm). Resize both free and private.",
     conductingBody: "Central Board of Secondary Education (CBSE)",
     summary:
       "CTET asks for two scanned images, both mandatory and both JPG: your latest photo (10–100 KB) and your signature (3–30 KB). There's no live photo capture.",

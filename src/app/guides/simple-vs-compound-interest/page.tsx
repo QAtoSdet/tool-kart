@@ -9,7 +9,7 @@ const guide = getGuideBySlug("simple-vs-compound-interest")!;
 const path = `/guides/${guide.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: guide.title,
+  title: guide.metaTitle ?? guide.title,
   description: guide.description,
   path,
   keywords: guide.keywords,

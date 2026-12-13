@@ -10,9 +10,9 @@ const tool = getToolBySlug("pdf-tools")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "PDF Tools — Merge PDFs, Extract Pages & Optimize (Free, No Upload)",
+  title: "PDF Tools: Merge, Split & Optimize, No Upload",
   description:
-    "Merge PDF files, extract pages from a PDF, or optimize a text PDF to a smaller size. Free, and everything runs in your browser, so your documents are never uploaded.",
+    "Merge PDF files, extract pages, or optimize a text PDF to a smaller size. Free, and it runs in your browser so documents are never uploaded.",
   path,
   keywords: tool.keywords,
 });

@@ -13,7 +13,7 @@ const metaDescription =
   "मुफ़्त प्रतिशत कैलकुलेटर: किसी संख्या का प्रतिशत, अंकों का प्रतिशत और प्रतिशत बढ़ोतरी या कमी तुरंत निकालें। सूत्र और आसान उदाहरणों के साथ।";
 
 export const metadata: Metadata = buildMetadata({
-  title: "प्रतिशत कैलकुलेटर — प्रतिशत कैसे निकाले (सूत्र और उदाहरण)",
+  title: "प्रतिशत कैलकुलेटर — प्रतिशत कैसे निकाले",
   description: metaDescription,
   path,
   keywords: [

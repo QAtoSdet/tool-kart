@@ -9,9 +9,9 @@ const tool = getToolBySlug("interest-calculator")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Simple & Compound Interest Calculator — Yearly, Quarterly, Monthly",
+  title: "Simple & Compound Interest Calculator",
   description:
-    "Free simple and compound interest calculator. Compare both side by side, choose yearly, half-yearly, quarterly or monthly compounding, and see the year-by-year growth.",
+    "Free simple and compound interest calculator: compare both side by side with yearly to monthly compounding and see growth year by year.",
   path,
   keywords: tool.keywords,
 });

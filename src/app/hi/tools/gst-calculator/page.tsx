@@ -12,7 +12,7 @@ const metaDescription =
   "मुफ़्त GST कैलकुलेटर: किसी भी रकम में 5%, 18% या 40% GST जोड़ें या घटाएँ और CGST/SGST का हिसाब देखें। 22 सितंबर 2025 से लागू नई GST दरों के साथ।";
 
 export const metadata: Metadata = buildMetadata({
-  title: "GST कैलकुलेटर — GST कैसे निकाले (नई दरें 5%, 18%, 40%)",
+  title: "GST कैलकुलेटर — GST कैसे निकाले (नई दरें)",
   description: metaDescription,
   path,
   keywords: ["gst कैलकुलेटर", "gst कैसे निकाले", "gst जोड़ें", "gst घटाएँ", "gst calculator in hindi"],

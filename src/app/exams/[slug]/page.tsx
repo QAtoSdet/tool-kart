@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const exam = getExamBySlug((await params).slug);
   if (!exam) return {};
   return buildMetadata({
-    title: exam.title,
+    title: exam.metaTitle ?? exam.title,
     description: exam.description,
     path: `/exams/${exam.slug}`,
     keywords: exam.keywords,

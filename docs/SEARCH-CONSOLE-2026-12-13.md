@@ -105,16 +105,51 @@ age calculator 33 (pos 29), interest calculator 32, RRB NTPC page 27 (pos 27).
    `/exams/neet-ug-photo-signature-size`, `/guides`, `/generators`. The rest are new (Hindi pages,
    merge/split PDF and its guide, exam batch 2 except RRB NTPC) and can't be judged yet.
 
+## 4b. Live Search Console check (13 Dec 2026, read-only browser session)
+
+Property used: URL-prefix `https://www.tool-kart.com/` (the domain property `sc-domain:tool-kart.com`
+is not available to the signed-in account). Nothing was changed in Search Console.
+
+| Area | Finding |
+| --- | --- |
+| Page indexing (last update 7 Dec) | **32 indexed, 25 not indexed** |
+| Not indexed: "Crawled – currently not indexed" (7) | All are **non-pages**: 6 `opengraph-image` URLs and `favicon.ico`. Harmless; ignore. |
+| Not indexed: "Discovered – currently not indexed" (18) | **Real pages Google found in the sitemap but has never crawled** ("Last crawled: N/A"). List below. |
+| Sitemap | `/sitemap.xml` read 12 Dec, **Success, 50 pages discovered** |
+| Messages (6) | Routine only: "Congrats on 5 clicks in 28 days" (22 Nov) and three page-indexing validation notices. **No manual action, security issue or penalty.** |
+| Core Web Vitals | "Not enough usage data in the last 90 days" on mobile and desktop, so no verdict yet (not a problem) |
+| Performance, 14 Nov – 11 Dec | 6 clicks, 1,558 impressions, CTR 0.4%, avg position **58.2** (matches the export) |
+| `/tools/image-compressor` (pos 1.2, 2 clicks) | The query table says "No data": Google hides these queries as anonymous, so the winning query **cannot be identified** |
+
+The 18 pages never crawled:
+- Exam pages (5): `ctet`, `ibps-sbi`, `jee-main`, `neet-ug`, `ssc-chsl` (the three exam pages that rank,
+  `rrb-ntpc`, `upsc`, `ssc-cgl`, *are* indexed)
+- Guides (4): `/guides`, `how-to-calculate-emi`, `old-vs-new-tax-regime`, `sip-vs-lump-sum`
+- Hindi pages (5): `/hi/tools/` `age-calculator`, `compress-image-to-kb`, `emi-calculator`,
+  `gst-calculator`, `percentage-calculator`
+- Tools and others (4): `/tools/pdf-tools`, `/tools/password-generator`, `/generators`, `/contact`
+
+**What this means.** "Discovered – currently not indexed" is not a content-quality verdict: Google
+knows the URL but has not spent crawl effort on it yet, which is typical for a young domain with few
+links. Two facts point to crawl priority rather than a fault in the pages: `/guides` and `/contact` are
+linked from the header and footer of every page and are still uncrawled, and the same exam template
+that was crawled (RRB, UPSC, SSC CGL) was left alone for five siblings. So: (1) it explains most of the
+"zero impressions" list in §4.7, (2) internal links alone won't fix it, (3) the remedies are
+request-indexing in batches, a clear signal that these pages matter (links from the homepage), and
+authority (links from other sites). The 5 Hindi pages have **no internal links at all** from the English
+pages (only hreflang), which is a gap we can close.
+
 ## 5. Plan
 
 ### A. You, this week (needs your Search Console login)
 1. Deploy the PDF pages + guide; resubmit the sitemap; request indexing (list in STATUS.md).
-2. **URL Inspection on the 12 older zero-impression URLs above.** Write down each status:
-   "Crawled – currently not indexed" or "Discovered – not indexed" means Google saw it and chose not
-   to index it (needs more unique content/links); "URL is not on Google" means request indexing.
-   Send me the statuses and I'll fix the pages accordingly.
-3. Performance → Pages → click `/tools/image-compressor` → Queries tab. Tell me the query that ranks
-   #1.2. That is the one query type we already win.
+2. ~~URL Inspection on the 12 older zero-impression URLs~~ **Done via the live session (§4b).** Instead,
+   request indexing for the never-crawled pages, **about 8–10 per day** (Google's quota), most valuable
+   first. Day 1: the 5 exam pages (`ctet`, `ibps-sbi`, `jee-main`, `neet-ug`, `ssc-chsl`),
+   `/tools/pdf-tools`, `/guides/how-to-calculate-emi`, `/guides/old-vs-new-tax-regime`,
+   `/guides/sip-vs-lump-sum`. Day 2: the 5 Hindi pages, `/guides`, `/tools/password-generator`,
+   `/generators`. Skip `/contact`. Then the new URLs after the deploy (PDF pages + guide).
+3. ~~Find the image-compressor query~~ **Not possible**: Google anonymises it (§4b).
 4. Don't re-request indexing on pages that are already indexed.
 
 > The prioritised, dated version of this plan (with KPIs, the CTR work and the weekly sequence) now

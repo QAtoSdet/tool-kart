@@ -10,7 +10,7 @@ const tool = getToolBySlug("compress-image-to-kb")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Compress Image to 20 KB, 50 KB, 100 KB — Photo Size Reducer for Forms",
+  title: "Compress Image to 20, 50 or 100 KB Online",
   description:
     "Reduce a photo or signature to under 20, 50, 100 or 200 KB (or any size) for SSC, UPSC, bank and job forms. Automatic, free, and nothing is uploaded.",
   path,

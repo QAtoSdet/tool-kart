@@ -12,7 +12,7 @@ const metaDescription =
   "मुफ़्त EMI कैलकुलेटर: होम लोन, कार लोन और पर्सनल लोन की मासिक EMI, कुल ब्याज और हर साल का हिसाब तुरंत निकालें। EMI का सूत्र और उदाहरण हिंदी में।";
 
 export const metadata: Metadata = buildMetadata({
-  title: "EMI कैलकुलेटर — होम, कार और पर्सनल लोन की EMI कैसे निकाले",
+  title: "EMI कैलकुलेटर — लोन की EMI कैसे निकाले",
   description: metaDescription,
   path,
   keywords: ["emi कैलकुलेटर", "emi कैसे निकाले", "होम लोन emi", "लोन emi कैलकुलेटर", "emi calculator in hindi"],

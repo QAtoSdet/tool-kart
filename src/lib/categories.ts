@@ -29,10 +29,10 @@ export const CATEGORY_HUBS: CategoryHub[] = [
   {
     category: "Finance",
     slug: "finance-calculators",
-    title: "Finance Calculators — Income Tax, EMI, GST & SIP (India)",
+    title: "Finance Calculators: Income Tax, EMI, GST, SIP",
     shortTitle: "Finance Calculators",
     description:
-      "Free Indian finance calculators: income tax (new vs old regime), loan EMI, GST with CGST/SGST split, SIP returns, and simple & compound interest. Instant, private, no sign-up.",
+      "Free Indian finance calculators: income tax (new vs old regime), loan EMI, GST with CGST/SGST split, SIP returns and compound interest. No sign-up.",
     intro:
       "Plan loans, taxes and investments with calculators built for Indian users. Each runs in your browser — your numbers never leave your device.",
     lastModified: "2026-11-10",
@@ -40,7 +40,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
   {
     category: "Image",
     slug: "image-tools",
-    title: "Image Tools — Convert, Compress & Resize Images Online",
+    title: "Image Tools: Convert, Compress & Resize",
     shortTitle: "Image Tools",
     description:
       "Free online image tools: convert, compress and resize JPG, PNG and WebP images right in your browser. No uploads, fully private.",
@@ -51,10 +51,10 @@ export const CATEGORY_HUBS: CategoryHub[] = [
   {
     category: "Calculators",
     slug: "calculators",
-    title: "Online Calculators — Age, Percentage, CGPA & Word Count",
+    title: "Online Calculators: Age, Percentage, CGPA",
     shortTitle: "Calculators",
     description:
-      "Free everyday calculators: exact age from date of birth, percentages, CGPA to percentage for CBSE and universities, and a word counter with reading time. No sign-up.",
+      "Free everyday calculators: exact age from date of birth, percentages, CGPA to percentage for CBSE and universities, and a word counter. No sign-up.",
     intro:
       "Quick, private calculators for everyday tasks — from working out your exact age to converting your CGPA for a job form.",
     lastModified: "2026-11-10",
@@ -62,7 +62,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
   {
     category: "Converters",
     slug: "converters",
-    title: "Unit Converters — Length, Weight, Area & Temperature",
+    title: "Unit Converters: Length, Weight & Area",
     shortTitle: "Converters",
     description:
       "Free online unit converters for length, weight, area and temperature, including sq ft to sq m and Celsius to Fahrenheit. Instant and private.",

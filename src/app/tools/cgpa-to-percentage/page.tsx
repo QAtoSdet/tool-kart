@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
 import { ToolPage, type FaqItem } from "@/components/tools/ToolPage";
 import { CgpaCalculator } from "@/components/tools/CgpaCalculator";
+import { CgpaChart } from "@/components/tools/CgpaChart";
 import { ToolJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/components/seo/metadata";
+import { CGPA_FORMULAS, cgpaToPercentage } from "@/lib/cgpa";
 import { getToolBySlug } from "@/lib/tools";
+
+/** Worked example shown under each formula; computed so it can't drift from the calculator. */
+const EXAMPLE_CGPA = 8.5;
+const exampleFor = (offset: number, multiplier: number) => {
+  const r = cgpaToPercentage(EXAMPLE_CGPA, offset, multiplier);
+  return r.ok ? String(r.percentage) : "";
+};
 
 const tool = getToolBySlug("cgpa-to-percentage")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "CGPA to Percentage Calculator — CBSE, VTU, GTU & Anna University",
+  title: "CGPA to Percentage Calculator (CBSE, VTU, GTU)",
   description:
     "Convert CGPA to percentage using the official formula for CBSE (× 9.5), VTU, GTU or Anna University, or enter your own university's formula. Free and instant.",
   path,
@@ -73,13 +82,15 @@ export default function CgpaToPercentagePage() {
             <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
               Formulas used
             </h3>
-            <ul className="list-disc space-y-1 pl-6">
-              <li>CBSE: CGPA × 9.5</li>
-              <li>VTU 2022 scheme: CGPA × 10</li>
-              <li>VTU 2015–2021 schemes: (CGPA − 0.75) × 10</li>
-              <li>GTU: (CGPA − 0.5) × 10</li>
-              <li>Anna University: CGPA × 10</li>
+            <ul className="list-disc space-y-2 pl-6">
+              {CGPA_FORMULAS.map((f) => (
+                <li key={f.id} id={f.id} className="scroll-mt-20">
+                  <strong>{f.short}:</strong> {f.formula}. For example, {EXAMPLE_CGPA} CGPA is{" "}
+                  {exampleFor(f.offset, f.multiplier)}%. Source: {f.source}.
+                </li>
+              ))}
             </ul>
+            <CgpaChart />
             <p>
               For the reasoning behind these formulas and worked examples, read{" "}
               <a href="/guides/how-to-convert-cgpa-to-percentage" className="text-blue-600 underline">

@@ -9,9 +9,9 @@ const tool = getToolBySlug("income-tax-calculator")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Income Tax Calculator FY 2026-27 — New vs Old Regime (India)",
+  title: "Income Tax Calculator FY 2026-27: New vs Old",
   description:
-    "Free income tax calculator for FY 2026-27. Compare tax under the new and old regimes with standard deduction, 87A rebate, surcharge and cess. Private, runs in your browser.",
+    "Free income tax calculator for FY 2026-27: compare the new and old regimes with standard deduction, 87A rebate, surcharge and cess. Runs in your browser.",
   path,
   keywords: tool.keywords,
 });

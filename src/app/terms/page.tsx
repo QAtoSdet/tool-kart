@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "Terms of Use",
-  description: `The terms for using ${SITE.name}'s free online tools.`,
+  description: `The terms for using ${SITE.name}'s free online tools: free use, no warranty on results and limits on liability.`,
   path: "/terms",
 });
 

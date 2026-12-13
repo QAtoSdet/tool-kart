@@ -41,6 +41,25 @@ describe("ToolPage shell", () => {
     expect(container.querySelector('[data-ad-slot="tool-bottom"]')).toBeTruthy();
   });
 
+  it("links to the Hindi version only when one exists", () => {
+    const { unmount } = render(
+      <ToolPage slug="percentage-calculator" title="Percentage" description="d" explainer={<p>x</p>}>
+        <div />
+      </ToolPage>,
+    );
+    const link = screen.getByRole("link", { name: /हिंदी में देखें/ });
+    expect(link).toHaveAttribute("href", "/hi/tools/percentage-calculator");
+    expect(link).toHaveAttribute("hreflang", "hi");
+    unmount();
+
+    render(
+      <ToolPage slug="sip-calculator" title="SIP" description="d" explainer={<p>x</p>}>
+        <div />
+      </ToolPage>,
+    );
+    expect(screen.queryByRole("link", { name: /हिंदी में देखें/ })).not.toBeInTheDocument();
+  });
+
   it("shows a 'more tools' strip excluding the current tool", () => {
     renderShell();
     expect(

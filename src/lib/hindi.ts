@@ -10,16 +10,18 @@
 export interface HindiPage {
   /** Path of the English original, e.g. "/tools/percentage-calculator". */
   enPath: string;
+  /** Short Hindi name, used as link text on the homepage and the English page. */
+  name: string;
   /** ISO date the Hindi page was last changed (sitemap <lastmod>). */
   lastModified: string;
 }
 
 export const HINDI_PAGES: HindiPage[] = [
-  { enPath: "/tools/percentage-calculator", lastModified: "2026-11-14" },
-  { enPath: "/tools/age-calculator", lastModified: "2026-11-14" },
-  { enPath: "/tools/compress-image-to-kb", lastModified: "2026-11-14" },
-  { enPath: "/tools/emi-calculator", lastModified: "2026-11-14" },
-  { enPath: "/tools/gst-calculator", lastModified: "2026-11-14" },
+  { enPath: "/tools/percentage-calculator", name: "प्रतिशत कैलकुलेटर", lastModified: "2026-11-14" },
+  { enPath: "/tools/age-calculator", name: "उम्र कैलकुलेटर", lastModified: "2026-11-14" },
+  { enPath: "/tools/compress-image-to-kb", name: "फ़ोटो का साइज़ KB में कम करें", lastModified: "2026-11-14" },
+  { enPath: "/tools/emi-calculator", name: "EMI कैलकुलेटर", lastModified: "2026-11-14" },
+  { enPath: "/tools/gst-calculator", name: "GST कैलकुलेटर", lastModified: "2026-11-14" },
 ];
 
 export const hindiPath = (enPath: string) => `/hi${enPath}`;

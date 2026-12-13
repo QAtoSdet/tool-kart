@@ -10,9 +10,9 @@ const tool = getToolBySlug("gst-calculator")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "GST Calculator — Add or Remove GST (New 5%, 18%, 40% Rates)",
+  title: "GST Calculator: Add or Remove GST (5%, 18%, 40%)",
   description:
-    "Free GST calculator for India with the rates in force since 22 September 2025: add or remove 5%, 18% or 40% GST and see the CGST/SGST split. Runs in your browser.",
+    "Free GST calculator for India with rates since 22 September 2025: add or remove 5%, 18% or 40% GST and see the CGST/SGST split. Runs in your browser.",
   path,
   keywords: tool.keywords,
 });

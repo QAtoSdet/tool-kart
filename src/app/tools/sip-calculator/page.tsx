@@ -9,9 +9,9 @@ const tool = getToolBySlug("sip-calculator")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "SIP Calculator — Regular, Step-up, Lumpsum and Target Amount (India)",
+  title: "SIP Calculator: Step-up, Lumpsum & Target",
   description:
-    "Free SIP calculator with four modes: regular SIP, step-up (growing) SIP, lumpsum growth, and the monthly SIP needed to reach a target amount. Runs in your browser — nothing is stored.",
+    "Free SIP calculator with regular, step-up (growing), lumpsum and target-amount modes. Estimate returns in your browser; nothing is stored.",
   path,
   keywords: tool.keywords,
 });

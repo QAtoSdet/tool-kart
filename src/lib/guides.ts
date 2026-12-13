@@ -16,8 +16,10 @@ export type GuideCategory = "Finance" | "Image" | "Calculators" | "Documents";
 export interface Guide {
   /** URL slug; the guide lives at /guides/<slug>. */
   slug: string;
-  /** Full guide title, rendered as the H1 and used in metadata. */
+  /** Full guide title, rendered as the H1 and used in Article structured data. */
   title: string;
+  /** Shorter title for the <title> tag and search results (≤ 48 characters; see seo-metadata.test.ts). */
+  metaTitle?: string;
   /** Short description shown on cards and in metadata. */
   description: string;
   /** Grouping for the guides index page. */
@@ -36,6 +38,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "how-to-calculate-emi",
     title: "How to Calculate EMI for a Home Loan in India (With Examples)",
+    metaTitle: "How to Calculate EMI for a Home Loan",
     description:
       "Understand how loan EMI is calculated, what affects your monthly payment, and how to compare tenures — with a worked home-loan example.",
     category: "Finance",
@@ -52,6 +55,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "gst-rates-in-india-explained",
     title: "GST Rates in India Explained (New 5%, 18% and 40% Slabs)",
+    metaTitle: "GST Rates in India Explained: 5%, 18%, 40%",
     description:
       "India's GST slabs since 22 September 2025, what replaced the old 12% and 28% rates, what CGST and SGST mean, and how to add or remove GST from any amount.",
     category: "Finance",
@@ -85,6 +89,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "old-vs-new-tax-regime",
     title: "Old vs New Tax Regime for FY 2026-27: Which Should You Choose?",
+    metaTitle: "Old vs New Tax Regime 2026-27: Which to Pick?",
     description:
       "How the new and old income-tax regimes differ, when deductions make the old regime worth it, and worked examples at ₹10, ₹15 and ₹20 lakh.",
     category: "Finance",
@@ -101,6 +106,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "how-to-convert-cgpa-to-percentage",
     title: "How to Convert CGPA to Percentage (CBSE, VTU, GTU, Anna University)",
+    metaTitle: "How to Convert CGPA to Percentage (CBSE, VTU)",
     description:
       "Why there's no single formula, the official conversion for CBSE and major universities, worked examples, and what to write on a job or admission form.",
     category: "Calculators",
@@ -117,6 +123,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "simple-vs-compound-interest",
     title: "Simple vs Compound Interest: The Difference, With FD Examples",
+    metaTitle: "Simple vs Compound Interest, With FD Examples",
     description:
       "How simple and compound interest are calculated, why compounding frequency matters for fixed deposits, and how the gap grows over 5 and 20 years.",
     category: "Finance",
@@ -133,6 +140,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "jpg-vs-png-vs-webp",
     title: "JPG vs PNG vs WebP: Which Image Format Should You Use?",
+    metaTitle: "JPG vs PNG vs WebP: Which Format to Use?",
     description:
       "What each format is good at, when converting makes a file bigger instead of smaller, and which format to pick for forms, websites and WhatsApp.",
     category: "Image",
@@ -149,8 +157,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "merge-and-split-pdf-for-online-forms",
     title: "How to Merge PDFs and Extract Pages for Online Forms (Without Uploading)",
+    metaTitle: "How to Merge PDFs and Extract Pages for Forms",
     description:
-      "Combine several documents into one PDF, pull out the single page a form asks for, and avoid the common problems: scans that stay large, password-protected files and lost form fields.",
+      "Combine documents into one PDF, extract the single page a form asks for, and avoid common problems like large scans, locked files and lost form fields.",
     category: "Documents",
     relatedToolSlug: "merge-pdf",
     keywords: [
@@ -165,6 +174,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "compress-image-to-50kb-100kb",
     title: "Compress an Image to 50 KB or 100 KB for Online Forms (SSC, Passport)",
+    metaTitle: "Compress Image to 50 KB or 100 KB for Forms",
     description:
       "Step-by-step ways to reduce an image's file size to the exact KB limits Indian exam and government forms require — right in your browser.",
     category: "Image",

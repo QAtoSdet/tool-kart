@@ -9,7 +9,7 @@ const tool = getToolBySlug("unit-converter")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Unit Converter — Length, Weight, Temperature & Area",
+  title: "Unit Converter: Length, Weight, Temperature",
   description:
     "Convert length, weight, temperature and area units instantly, including sq ft to sq metre and kg to pounds. Free, fast and private.",
   path,

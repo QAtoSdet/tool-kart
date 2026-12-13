@@ -10,10 +10,10 @@ const englishPath = "/tools/compress-image-to-kb";
 const path = `/hi${englishPath}`;
 const title = "फ़ोटो का साइज़ KB में कम करें";
 const metaDescription =
-  "फ़ोटो या हस्ताक्षर का साइज़ 20 KB, 50 KB, 100 KB या अपनी ज़रूरत के KB में कम करें, SSC, रेलवे, बैंक और सरकारी फ़ॉर्म के लिए। मुफ़्त, और फ़ोटो कहीं अपलोड नहीं होती।";
+  "फ़ोटो या हस्ताक्षर का साइज़ 20 KB, 50 KB, 100 KB या अपनी ज़रूरत के KB में कम करें, SSC, रेलवे, बैंक के फ़ॉर्म के लिए। मुफ़्त, फ़ोटो अपलोड नहीं होती।";
 
 export const metadata: Metadata = buildMetadata({
-  title: "फ़ोटो का साइज़ KB में कम करें — 20 KB, 50 KB, 100 KB (फ़ॉर्म के लिए)",
+  title: "फ़ोटो का साइज़ KB में कम करें — फ़ॉर्म के लिए",
   description: metaDescription,
   path,
   keywords: [

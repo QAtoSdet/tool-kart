@@ -10,7 +10,7 @@ const tool = getToolBySlug("split-pdf")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Split PDF — Extract Pages From a PDF (Free, No Upload)",
+  title: "Split PDF: Extract Pages From a PDF, Free",
   description:
     "Extract pages from a PDF: each page you pick becomes its own PDF file. Free, private, and everything runs in your browser.",
   path,

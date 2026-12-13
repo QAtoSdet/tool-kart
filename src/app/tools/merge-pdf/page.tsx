@@ -10,7 +10,7 @@ const tool = getToolBySlug("merge-pdf")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Merge PDF — Combine PDF Files Into One (Free, No Upload)",
+  title: "Merge PDF: Combine PDF Files Into One, Free",
   description:
     "Merge two or more PDF files into a single document, right in your browser. Free, no watermark, and your files are never uploaded.",
   path,

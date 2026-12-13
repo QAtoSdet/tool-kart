@@ -5,8 +5,10 @@ import { MoreTools } from "@/components/tools/MoreTools";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { ShareButtons } from "@/components/tools/ShareButtons";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import Link from "next/link";
 import { getToolBySlug } from "@/lib/tools";
 import { getHubByCategory } from "@/lib/categories";
+import { findHindiPage, hindiPath } from "@/lib/hindi";
 
 export interface FaqItem {
   question: string;
@@ -68,6 +70,9 @@ export function ToolPage({
     ? { name: hub.shortTitle, href: `/${hub.slug}` }
     : { name: "Tools", href: "/#tools" };
 
+  // Pages with a Hindi version link to it (until now only hreflang pointed there).
+  const hindi = findHindiPage(toolPath);
+
   return (
     <Container className="py-8">
       <article className="mx-auto max-w-3xl">
@@ -77,6 +82,18 @@ export function ToolPage({
             {title}
           </h1>
           <p className="mt-2 text-slate-600 dark:text-slate-300">{description}</p>
+          {hindi ? (
+            <p className="mt-2 text-sm">
+              <Link
+                href={hindiPath(hindi.enPath)}
+                hrefLang="hi"
+                lang="hi"
+                className="text-blue-600 underline dark:text-blue-400"
+              >
+                हिंदी में देखें: {hindi.name}
+              </Link>
+            </p>
+          ) : null}
         </header>
 
         <div className="mb-6">

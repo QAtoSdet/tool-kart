@@ -10,7 +10,7 @@ const tool = getToolBySlug("percentage-calculator")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Percentage Calculator — Percent of a Number & Change",
+  title: "Percentage Calculator: Percent of a Number",
   description:
     "Free percentage calculator: find X% of a number, what percent one number is of another, and percentage increase or decrease. Instant and private.",
   path,
