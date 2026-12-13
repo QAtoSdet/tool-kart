@@ -71,11 +71,26 @@ measurement run underneath all three.
   all 5 Hindi pages, `/tools/pdf-tools`, `/tools/password-generator`, `/generators`, `/contact`.
   Sitemap read OK (50 pages). No penalties or security issues. Core Web Vitals: not enough data.
   The image-compressor's position-1.2 query is anonymised and can't be identified.
-- ⬜ **Owner:** request indexing for the 18 never-crawled pages in two batches of ~9 (Day 1: the 5 exam
-  pages, pdf-tools and 3 guides; Day 2: the 5 Hindi pages, `/guides`, password-generator, `/generators`),
-  plus the new PDF pages/guide after deploy. Skip `/contact`.
-- ⬜ **Me:** give the never-crawled pages stronger internal signals (new 1.3 below), including links from
-  the English tool pages to their Hindi versions (today there are none, only hreflang).
+- ✅ **Owner, 13 Dec 2026: deployed everything built so far** (the 13 Dec code batch, the merge/split PDF
+  pages and guide, the "keep pages together" option) **and requested indexing for the Day 1 batch, 9
+  URLs:** `/exams/ctet-photo-signature-size`, `/exams/ibps-sbi-photo-signature-size`,
+  `/exams/jee-main-photo-signature-size`, `/exams/neet-ug-photo-signature-size`,
+  `/exams/ssc-chsl-photo-signature-size`, `/tools/pdf-tools`, `/guides/how-to-calculate-emi`,
+  `/guides/old-vs-new-tax-regime`, `/guides/sip-vs-lump-sum`. Live check the same day: the homepage
+  serves the new "Toolkart" title, `/tools/merge-pdf` and the CGPA chart on `/tools/cgpa-to-percentage`
+  are live. (The new homepage link sections couldn't be confirmed by fetch, which returned only the
+  last section of the page; open the homepage once to check.)
+- ⬜ **Owner, next (from 14 Dec, when the daily request quota resets):** Day 2: the 5 Hindi pages
+  (`/hi/tools/percentage-calculator`, `age-calculator`, `compress-image-to-kb`, `emi-calculator`,
+  `gst-calculator`), `/guides`, `/tools/password-generator`, `/generators`. Day 3: the new
+  `/tools/merge-pdf`, `/tools/split-pdf`, `/guides/merge-and-split-pdf-for-online-forms`. Skip
+  `/contact`. Resubmit the sitemap (53 URLs) if you haven't since the deploy, and submit the same URLs
+  in Bing URL Submission.
+- ⬜ **Owner, around 20 Dec:** Search Console → Page indexing: how many of the Day 1 URLs moved from
+  "Discovered – currently not indexed" to Indexed? If most are still "Discovered", the cause is crawl
+  priority (few links to the site), which makes Workstream 4 (links) more important.
+- ✅ **Me:** gave the never-crawled pages stronger internal signals (1.3 below): homepage link sections
+  and English → Hindi links.
 - ⬜ **Owner:** set up **GA4** and put the id in `NEXT_PUBLIC_GA_ID` (was optional; now required —
   Search Console can't show direct, WhatsApp or returning visits, and "maximum views" means all of them).
 - ⬜ **Owner:** Search Console → Pages (indexing report) screenshot or export, and Enhancements
@@ -93,20 +108,20 @@ template page. Google's spam policies target scaled low-value pages; we add page
 
 | # | Action | Evidence | Effort | Status |
 | --- | --- | --- | --- | --- |
-| 1.1 | **CGPA tool page:** conversion chart 4.0–10.0 in 0.1 steps (61 rows × 4 formula columns, computed by `cgpaToPercentage` and pinned by tests), per-board sections with anchors (`#cbse`, `#vtu-2022`, `#vtu-2015-2021`, `#gtu`, `#anna`) and a computed 8.5 CGPA example each; the guide now links to the tool in its first paragraph so the tool stops losing to its own guide | 186 queries; guide 519 imp vs tool 44; "9.8 cgpa" pos 19 | S | ✅ built 2026-12-13, ⬜ not yet deployed |
+| 1.1 | **CGPA tool page:** conversion chart 4.0–10.0 in 0.1 steps (61 rows × 4 formula columns, computed by `cgpaToPercentage` and pinned by tests), per-board sections with anchors (`#cbse`, `#vtu-2022`, `#vtu-2015-2021`, `#gtu`, `#anna`) and a computed 8.5 CGPA example each; the guide now links to the tool in its first paragraph so the tool stops losing to its own guide | 186 queries; guide 519 imp vs tool 44; "9.8 cgpa" pos 19 | S | ✅ built and deployed 2026-12-13 |
 | 1.2 | **Per-board CGPA pages** for boards already verified (CBSE, VTU, GTU, Anna University): each with the official formula, its source, worked examples and the same calculator preset to that board | "vtu cgpa to percentage" pos 20, "cgpa to percentage gtu" pos 28–65, "cbse" pos 34 | M | ⬜ |
-| 1.3 | **Homepage "Popular right now" block + Hindi cross-links:** link from the homepage to the pages we want crawled and ranked (CGPA, SIP, exam hub, image compressor, PDF, GST, the 5 never-crawled exam pages and the guides), and add a "हिंदी में" link from each English page that has a Hindi version. The homepage is our best-crawled, best-ranked page, so this is the strongest internal signal we control | 18 pages never crawled; Hindi pages have zero internal links | XS–S | ✅ built 2026-12-13, ⬜ not yet deployed. Homepage now has "Popular right now" (8 links), "Exam photo and signature sizes" (every exam, from the registry), "Guides" (every guide) and "हिंदी में उपलब्ध" (every Hindi page); each English tool page that has a Hindi version links to it ("हिंदी में देखें"). Tests derive the expected links from the registries, so new pages are covered automatically. |
+| 1.3 | **Homepage "Popular right now" block + Hindi cross-links:** link from the homepage to the pages we want crawled and ranked (CGPA, SIP, exam hub, image compressor, PDF, GST, the 5 never-crawled exam pages and the guides), and add a "हिंदी में" link from each English page that has a Hindi version. The homepage is our best-crawled, best-ranked page, so this is the strongest internal signal we control | 18 pages never crawled; Hindi pages have zero internal links | XS–S | ✅ built and deployed 2026-12-13. Homepage now has "Popular right now" (8 links), "Exam photo and signature sizes" (every exam, from the registry), "Guides" (every guide) and "हिंदी में उपलब्ध" (every Hindi page); each English tool page that has a Hindi version links to it ("हिंदी में देखें"). Tests derive the expected links from the registries, so new pages are covered automatically. |
 | 1.4 | **SIP gaps:** existing-corpus input, inflation-adjusted value, yearly/weekly frequency, return-rate (CAGR) finder. Tax mode only after the capital-gains rules are verified from official sources | 196 SIP queries; corpus 13, variable 11, cagr 8, yearly 13 | M | ⬜ |
 | 1.5 | **GST rate-by-item guide** from the official CBIC/PIB lists only, with sources and a checked date; formatted as a table so it can win the featured snippet | "18 percent gst items list" pos 10, "5 percent gst items" pos 16, "gst tax slabs" pos 27 | M | ⬜ (gated on reading the official lists) |
 | 1.6 | **Exam pages:** match search wording in H2s/FAQs ("upsc signature size", "ssc passport photo size", "ntpc photo", "station master signature"); then **batch 3** only for exams with a readable official notice (KEAM, NICL AO, RRB Group D, TNPSC Group 4; SSC MTS/GD still blocked) | exam pages already at pos 20–34 after 3–4 weeks | S + M each | ⬜ |
 | 1.7 | **Hinglish copy** on the Hindi percentage, GST and EMI pages ("X ka Y% kitna hoga", "percent kaise nikale"); a Hindi SIP page if Hindi pages show impressions on the 2 Jan export | 6+ Hinglish queries, one at pos 12 | S | ⬜ |
-| 1.8 | **Brand fix:** WebSite JSON-LD `alternateName` ("Toolkart", "ToolKart"), "Toolkart" once in the homepage title | "toolkart" pos 4.4, 25 imp | XS | ✅ built 2026-12-13, ⬜ not yet deployed. Homepage title is now "Toolkart — Free Online Calculators & Exam Photo Resizer" (55 chars); `SITE.alternateNames` feeds both the WebSite and Organization JSON-LD. The visible brand name stays "Tool Kart". Check "toolkart" position in the 2 Jan export. |
+| 1.8 | **Brand fix:** WebSite JSON-LD `alternateName` ("Toolkart", "ToolKart"), "Toolkart" once in the homepage title | "toolkart" pos 4.4, 25 imp | XS | ✅ built and deployed 2026-12-13. Homepage title is now "Toolkart — Free Online Calculators & Exam Photo Resizer" (55 chars); `SITE.alternateNames` feeds both the WebSite and Organization JSON-LD. The visible brand name stays "Tool Kart". Check "toolkart" position in the 2 Jan export. |
 
 ### Workstream 2 — snippet/CTR (matters once a page is in the top ~15)
 Audit of the built site (13 Dec): **44 of 53 titles exceed 60 characters** including the
 " | Tool Kart" suffix, and 21 descriptions exceed 160. The part Google cuts off is the end, which on our
 exam pages is the KB figure searchers want.
-- ✅ **Title and description pass built 2026-12-13 (⬜ not yet deployed).** All 53+ pages now have a
+- ✅ **Title and description pass built 2026-12-13 (deployed 2026-12-13).** All 53+ pages now have a
   title ≤ 60 characters including " | Tool Kart" (bare title ≤ 48) and a description of 70–160. The
   worst offenders were the exam pages (up to 89 characters, losing the KB figure at the end), the
   guides, the Hindi pages and the hubs. Exam pages and guides keep their descriptive H1 and gain an
@@ -150,6 +165,22 @@ to page 1. The earlier decision was that community distribution isn't possible; 
 - ⬜ **Linkable assets:** the official-source exam tables and the CGPA/GST tables are the pages other sites
   would cite. Add a short "Source and last checked" line (exam pages already have it) and an easy "copy
   citation" line.
+- ✅ **IndexNow for Bing and other engines, built 2026-12-13 (⬜ key file not yet deployed):**
+  `npm run indexnow -- --since <date> | --all | <urls>` (add `--dry-run` to preview). Key file
+  `public/c5f691af5e1a45de83bcb67600e401bd.txt`; logic in `scripts/indexnow-lib.mjs` (17 tests in
+  `scripts/indexnow.test.mjs`, which also fail if the key file is removed); usage in
+  `docs/DEPLOYMENT.md` §4b. Safety: it needs exactly one mode, only accepts https URLs on our host,
+  and refuses to send until the key file is live (verified: before deploy it stops with "HTTP 404 …
+  Deploy first"). **Google does not support IndexNow**, and Google's "Request indexing" has no API
+  (the Indexing API is limited to job-posting and livestream pages), so Google stays manual.
+  **Limitation:** `--since` relies on sitemap `lastmod`, which comes from each registry's
+  `lastModified`; many pages changed on 13 Dec without a bump, so use `--all` for the first run, and
+  bump `lastModified` when you edit a page from now on.
+  - ⬜ **Owner:** deploy, check `https://www.tool-kart.com/c5f691af5e1a45de83bcb67600e401bd.txt` shows
+    the key, then run `npm run indexnow -- --all` once (53 URLs; it replaces the manual Bing URL
+    Submission list), then `--since <date>` after later deploys.
+  - ⬜ **Optional, only if wanted:** a read-only Google index-status checker using the URL Inspection
+    API (2,000 calls/day) — needs a Google Cloud service account added to the Search Console property.
 - ⬜ **One-time submissions** (no ongoing effort): Bing Webmaster (done), and free tool directories or
   "free resources for students/job seekers" lists. Expect mostly nofollow links; the value is discovery.
 - ⬜ **Outreach drafts (optional, owner decides):** I can write short templates and a target list
@@ -347,7 +378,7 @@ manual (need your accounts).
 - ✅ `lib/guides.ts` registry (mirrors the tool registry); `ContentPage` shell; `Article`+`FAQPage` JSON-LD.
 - ✅ Sitemap/routes integration; `/guides` index grouped by category with `ItemList` JSON-LD.
 - ✅ Bidirectional tool↔guide links: `RelatedGuides` on every tool page + tool callout in every guide.
-- ✅ 9 guides: how-to-calculate-emi, gst-rates-in-india-explained, sip-vs-lump-sum, compress-image-to-50kb-100kb, old-vs-new-tax-regime, how-to-convert-cgpa-to-percentage, simple-vs-compound-interest, jpg-vs-png-vs-webp, merge-and-split-pdf-for-online-forms (new 2026-12-13, not yet deployed).
+- ✅ 9 guides: how-to-calculate-emi, gst-rates-in-india-explained, sip-vs-lump-sum, compress-image-to-50kb-100kb, old-vs-new-tax-regime, how-to-convert-cgpa-to-percentage, simple-vs-compound-interest, jpg-vs-png-vs-webp, merge-and-split-pdf-for-online-forms (new 2026-12-13, deployed).
 - ✅ "Guides" link in desktop + mobile nav.
 - 🔄 Keep adding ~1 guide per week (see Phase 2/ongoing list).
 
@@ -461,7 +492,7 @@ existing tools. Each should ship with a companion guide (cluster), like the EMI 
   - 27 real-PDF library tests (PDFs built with pdf-lib, incl. form, signed and encrypted fixtures)
     + 9 component tests. Browser-verified via Playwright MCP with Edge-printed PDFs.
   - **Still open:** merge reordering and adding files from several folders; drag and drop; real
-    image recompression for scans. ✅ Done 2026-12-13 (built, ⬜ not yet deployed): the companion
+    image recompression for scans. ✅ Done 2026-12-13 (built and deployed): the companion
     guide `/guides/merge-and-split-pdf-for-online-forms` (new "Documents" guide category,
     clustered with `merge-pdf`, linked from the split page; qualitative, no figures to drift),
     and a "Keep the selected pages together in one PDF" checkbox on split
@@ -540,26 +571,23 @@ Biggest untapped moat — most tool sites ignore Indian languages.
 
 ## State snapshot
 
-- Tests: **431 passing** (47 files), full run 2026-12-13. `tsc`, `eslint src` and `next build` (60
+- Tests: **448 passing** (48 files), full run 2026-12-13 (431 before the IndexNow script added 17). `tsc`, `eslint src` and `next build` (60
   static pages, 53 sitemap URLs) are clean. Built-HTML audit after the snippet pass: **0 titles over 60
   characters and 0 descriptions outside 70–160** across all 53 pages (it was 44 and 21). Production build clean (59 static pages). All tools browser-verified with the
   Playwright MCP; the signature cleaner, the SIP modes and the fixed-mode merge/split pages are
   unit/component-tested and included in the clean build, but not yet browser-driven.
 - Tools: **18** (SIP page has four modes; PDF tasks have three pages: pdf-tools, merge-pdf,
   split-pdf). Guides: **9**. Category hubs: **6**. Exam pages: **8** (+ `/exams` hub).
-  Hindi pages: **5**. Sitemap URLs: **53** once the PDF pages and guide deploy (confirmed in the
-  built sitemap).
+  Hindi pages: **5**. Sitemap URLs: **53** (confirmed in the built sitemap; deployed 13 Dec).
 - `SITE.url` fallback is now `https://www.tool-kart.com` (matches the live canonical). Keep
   `NEXT_PUBLIC_SITE_URL` set to the www host in Vercel anyway.
-- Site live at `https://www.tool-kart.com`. Deployed through 2026-12-12: every Phase 2b tool and
-  guide, the `/document-tools` hub, exam batches 1–2, the five Hindi pages, the GST 2025 rate fix,
-  the signature cleaner inside `/exams/*`, and the SIP calculator's step-up/lumpsum/target modes;
-  the live sitemap was resubmitted (50 URLs). **Not yet deployed:** the `/tools/merge-pdf` and
-  `/tools/split-pdf` pages, the "keep pages together" option on split, the guide
-  `/guides/merge-and-split-pdf-for-online-forms`, and the updated `/tools/pdf-tools` page and
-  keywords. After deploying, resubmit the sitemap (→ 53 URLs), request indexing for
-  `/tools/merge-pdf`, `/tools/split-pdf` and the new guide, re-request `/tools/pdf-tools` (its
-  content and keywords changed), and push the same four URLs through Bing URL Submission.
+- Site live at `https://www.tool-kart.com`. **Everything built is deployed as of 2026-12-13:** every
+  Phase 2b tool and guide, the `/document-tools` hub, exam batches 1–2, the five Hindi pages, the GST
+  2025 rate fix, the signature cleaner, the SIP four-mode calculator, `/tools/merge-pdf` and
+  `/tools/split-pdf` (with the "keep pages together" option), the PDF guide, the shorter
+  titles/descriptions, the "Toolkart" brand spelling, the homepage link sections, the English → Hindi
+  links and the CGPA chart. The sitemap has 53 URLs. Indexing was requested on 13 Dec for 9 pages
+  (see Workstream 0); Day 2 and Day 3 requests are next. Nothing is waiting to be deployed.
 
 ## Browser verification (Playwright MCP)
 

@@ -7,12 +7,12 @@
 
 _Last updated: 12 December 2026._
 
-Quick summary: **the app is fully built, tested, and production-ready.** All 9 build tasks and
-the UX pass are done. What remains is deploying the finished merge/split PDF pages (the ⬜ rows
-below), the launch steps that need your accounts, and the ongoing content work that actually
-earns the money.
+Quick summary: **the app is fully built, tested, deployed and production-ready.** All 9 build tasks
+and the UX pass are done, and everything built is live as of 13 December. What remains is the
+indexing requests (Day 2 and Day 3), the launch steps that need your accounts, and the ongoing
+content work that actually earns the money.
 
-Health check: **431 automated tests passing (47 files)**, production build clean (60 static pages), dev
+Health check: **448 automated tests passing (48 files)**, production build clean (60 static pages), dev
 server serves every route. Stack pinned to **Next.js 15.5.x + React 19.0** (the newer Next 16
 line caused a runtime crash and must not be used until stable).
 
@@ -66,8 +66,8 @@ line caused a runtime crash and must not be used until stable).
 | Image format converter (JPG, PNG, WebP) | JPG vs PNG vs WebP | ✅ |
 | PDF tools (merge, split, optimize) + new Document Tools hub | none yet | ✅ |
 | SIP calculator, four modes: regular, step-up (growing), lumpsum, target amount | Existing SIP-vs-lumpsum guide | ✅ |
-| Merge PDF (dedicated page) | Merge and split PDFs for online forms (new) | ⬜ |
-| Split PDF (dedicated page) | Merge and split PDFs for online forms (new) | ⬜ |
+| Merge PDF (dedicated page) | Merge and split PDFs for online forms (new) | ✅ |
+| Split PDF (dedicated page) | Merge and split PDFs for online forms (new) | ✅ |
 
 Also: footer "Explore" column linking Guides + all hubs (✅ deployed).
 
@@ -97,19 +97,21 @@ compress-to-KB step. Logic `src/lib/signature-clean.ts` (pure pixel pass, unit-t
 Also ✅ (deployed 2026-12-12): GST rates corrected to the 22 Sep 2025 slabs (0/5/18/40, 3% gold)
 on the English GST tool and GST guide. Live sitemap after this deploy: 50 URLs.
 
-**Not yet deployed (13 Dec batch, from the Search Console review):** shorter titles and descriptions on
+**Deployed 2026-12-13 (the batch from the Search Console review):** shorter titles and descriptions on
 every page (guarded by `src/app/seo-metadata.test.ts`), the "Toolkart" brand spelling and
 `alternateName` structured data, a homepage "Popular right now" block plus exam, guide and Hindi link
 sections, "हिंदी में देखें" links from English pages to their Hindi versions, and a CGPA conversion
-chart (4.0 to 10.0) with per-board sections on `/tools/cgpa-to-percentage`.
+chart (4.0 to 10.0) with per-board sections on `/tools/cgpa-to-percentage`. Also deployed: the
+`/tools/merge-pdf` and `/tools/split-pdf` pages, the updated `/tools/pdf-tools` page (the widget
+behind all three has a `fixedMode` prop), the "keep pages together" option on split, and the guide
+`/guides/merge-and-split-pdf-for-online-forms`. The sitemap has 53 URLs. **Nothing built is waiting to be
+deployed.**
 
-**Also not yet deployed:** the `/tools/merge-pdf` and `/tools/split-pdf` pages, plus the updated
-`/tools/pdf-tools` page and its slimmed keywords (the widget behind all three gained a
-`fixedMode` prop so each dedicated page runs one action with no mode switcher), the "keep pages
-together" option on split, and the new guide `/guides/merge-and-split-pdf-for-online-forms`.
-After deploying, resubmit the sitemap (→ 53 URLs), request indexing for both new pages and the
-guide, re-request `/tools/pdf-tools` (its content and keywords changed), and push the same four
-URLs through Bing URL Submission. `docs/PLAN.md` has the exact list.
+**Indexing requests (13 Dec):** Day 1 done for 9 URLs (the 5 exam pages ctet, ibps-sbi, jee-main,
+neet-ug, ssc-chsl; `/tools/pdf-tools`; the guides how-to-calculate-emi, old-vs-new-tax-regime,
+sip-vs-lump-sum). **Next:** Day 2 (5 Hindi pages, `/guides`, `/tools/password-generator`,
+`/generators`), then Day 3 (`/tools/merge-pdf`, `/tools/split-pdf`, the PDF guide). Check the indexing
+report around 20 Dec. `docs/PLAN.md` Workstream 0 has the exact list.
 
 ---
 
@@ -126,18 +128,25 @@ Your checklist:
 - [x] Connect the custom domain (`tool-kart.com` 308-redirects to `www.tool-kart.com`).
 - [x] Submit `sitemap.xml` in Google Search Console (27 URLs live). Resubmit after each deploy.
 - [x] Deploy the full backlog of finished pages (2026-12-12) and resubmit the sitemap (→ 50 URLs).
-- [ ] Deploy the merge/split PDF pages and their guide (built, pending), then resubmit the sitemap
-      (→ 53 URLs) and request indexing for `/tools/merge-pdf`, `/tools/split-pdf`,
-      `/guides/merge-and-split-pdf-for-online-forms` and the changed `/tools/pdf-tools`; push
-      them through Bing URL Submission too.
-- [ ] Run the overdue Search Console + Bing performance/indexing check covering the skipped
-      2026-11-21 window (impressions, position, indexed-page counts — see PLAN.md item 7).
-- [ ] Request indexing in Search Console for the pages deployed on 2026-12-12 that haven't been
-      requested yet (`/tools/cgpa-to-percentage`, `/tools/interest-calculator`,
-      `/tools/compress-image-to-kb`, `/tools/image-format-converter`, `/tools/pdf-tools`,
-      `/tools/sip-calculator`, `/document-tools`, `/exams` + the four batch-2 exam pages, and the
-      five `/hi/tools/*` pages) — inspect first and only request URLs still showing "URL is not on
-      Google".
+- [x] Deploy the merge/split PDF pages, their guide and the 13 Dec code batch (2026-12-13).
+- [ ] Resubmit the sitemap (53 URLs) if not done since that deploy.
+- [ ] Bing/IndexNow (built 2026-12-13, needs a deploy): deploy the key file
+      `public/c5f691af5e1a45de83bcb67600e401bd.txt`, then run `npm run indexnow -- --all` once. This
+      replaces submitting URLs in Bing Webmaster by hand; after later deploys use
+      `npm run indexnow -- --since <date>` (bump a page's `lastModified` when you change it). See
+      `docs/DEPLOYMENT.md` §4b. Google can't be automated this way: keep requesting indexing in
+      Search Console (about 10 a day).
+- [x] Search Console + performance check done 2026-12-13 (see `SEARCH-CONSOLE-2026-12-13.md`).
+- [x] Request indexing, Day 1 (2026-12-13): `/exams/ctet-photo-signature-size`,
+      `/exams/ibps-sbi-photo-signature-size`, `/exams/jee-main-photo-signature-size`,
+      `/exams/neet-ug-photo-signature-size`, `/exams/ssc-chsl-photo-signature-size`,
+      `/tools/pdf-tools`, `/guides/how-to-calculate-emi`, `/guides/old-vs-new-tax-regime`,
+      `/guides/sip-vs-lump-sum`.
+- [ ] Request indexing, Day 2 (from 14 Dec): the five `/hi/tools/*` pages, `/guides`,
+      `/tools/password-generator`, `/generators`.
+- [ ] Request indexing, Day 3: `/tools/merge-pdf`, `/tools/split-pdf`,
+      `/guides/merge-and-split-pdf-for-online-forms`.
+- [ ] Around 20 Dec: check the Page indexing report for the Day 1 URLs.
 - [ ] (Optional) Create a GA4 property; set `NEXT_PUBLIC_GA_ID`.
 - [ ] After a few weeks of traffic: apply to AdSense, then set `NEXT_PUBLIC_ADS_ENABLED=true` +
   `NEXT_PUBLIC_ADSENSE_CLIENT` to turn on ads.
@@ -148,11 +157,11 @@ Your checklist:
 
 ### Task 11 — Ongoing growth engine (this is what earns the money)
 - [x] Content hub system built: `lib/guides.ts` + `ContentPage` shell + sitemap integration (Phase 1). Adding a guide = one registry entry + one route, like adding a tool.
-- [x] 9 guides built (8 deployed; the PDF guide is pending deploy).
+- [x] 9 guides shipped and deployed.
 - [x] Phase 2b tools: income tax, CGPA, interest, compress-to-KB, image format converter, PDF tools.
-- [x] PDF follow-ups, part 1 (built, pending deploy): separate `/tools/merge-pdf` and
+- [x] PDF follow-ups, part 1 (deployed 2026-12-13): separate `/tools/merge-pdf` and
       `/tools/split-pdf` pages with their own metadata, FAQs and JSON-LD; the combined page now
-      cross-links them. Also built (2026-12-13, pending deploy): a "keep the selected pages
+      cross-links them. Also deployed (2026-12-13): a "keep the selected pages
       together in one PDF" option on split, and a companion guide
       (`/guides/merge-and-split-pdf-for-online-forms`, 9th guide, new "Documents" category).
       Still open: merge reordering / files from several folders, drag and drop, real scan

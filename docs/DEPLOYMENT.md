@@ -50,6 +50,34 @@ Note: `.env*` is gitignored, so no secrets are committed. Good.
 4. Use "URL Inspection" on a few pages and click "Request indexing".
    Indexing takes days to weeks — this is normal.
 
+## 4b. After every deploy — tell Bing and other engines (IndexNow)
+
+IndexNow notifies Bing, Yandex, Naver and Seznam about new or changed URLs within minutes. **Google
+does not take part**, so for Google keep resubmitting the sitemap and requesting indexing in Search
+Console. Google offers no API for "Request indexing" (its Indexing API is limited to job-posting and
+livestream pages), so that step stays manual.
+
+One-time setup is already in the repo: the key file `public/<key>.txt` (the key is public by design;
+don't delete or rename it, a test checks it exists). It goes live with the next deploy. Check:
+`https://www.tool-kart.com/<key>.txt` should show the key.
+
+Then, **after the deploy has finished**, run:
+```bash
+npm run indexnow -- --since 2026-12-13   # URLs whose sitemap lastmod is on or after this date
+npm run indexnow -- --all                # every sitemap URL (first run, or after a site-wide change)
+npm run indexnow -- https://www.tool-kart.com/a https://www.tool-kart.com/b   # specific URLs
+npm run indexnow -- --all --dry-run      # print what would be sent; send nothing
+```
+- The script refuses to run without exactly one mode, refuses URLs from another host, and checks
+  that the key file is live before sending (if you run it before deploying you get "Deploy first").
+- HTTP 200 or 202 means accepted. 403 means the key file isn't deployed or doesn't match.
+- Only submit URLs that are new or changed; resubmitting unchanged URLs repeatedly can get you
+  rate-limited (HTTP 429).
+- `--since` reads each URL's `lastmod` from the sitemap, which comes from the `lastModified` field in
+  `src/lib/tools.ts`, `guides.ts`, `exams.ts`, `hindi.ts` and `categories.ts`. **When you change a
+  page, bump its `lastModified`**, otherwise `--since` will miss it (use explicit URLs or `--all`).
+- Bing Webmaster Tools → IndexNow shows what was received.
+
 ## 5. Google Analytics (optional but recommended)
 1. Create a GA4 property at analytics.google.com, copy the `G-XXXXXXXXXX` measurement ID.
 2. Set `NEXT_PUBLIC_GA_ID` in Vercel and redeploy. Analytics loads in production only.
