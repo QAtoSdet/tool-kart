@@ -10,6 +10,7 @@ import {
   findKey,
   keyLocation,
   MAX_URLS_PER_REQUEST,
+  nextState,
   parseSitemap,
   selectUrls,
 } from "./indexnow-lib.mjs";
@@ -75,6 +76,55 @@ describe("selectUrls", () => {
   });
 });
 
+describe("--sync (what CI runs after each deploy)", () => {
+  const entries = parseSitemap(SITEMAP);
+  const all = entries.map((e) => e.loc);
+
+  it("sends everything on the first run, when nothing has been submitted yet", () => {
+    expect(selectUrls({ entries, sync: true, state: {} })).toEqual(all);
+  });
+
+  it("sends nothing when every URL was already submitted with the same lastmod", () => {
+    const state = nextState({ entries, submitted: all });
+    expect(selectUrls({ entries, sync: true, state })).toEqual([]);
+  });
+
+  it("sends a brand-new page, however late it is deployed after being built", () => {
+    const state = nextState({ entries, submitted: all });
+    const withNewPage = [...entries, { loc: `${SITE}/tools/new-tool`, lastmod: "2026-12-10" }];
+    expect(selectUrls({ entries: withNewPage, sync: true, state })).toEqual([`${SITE}/tools/new-tool`]);
+  });
+
+  it("sends a page whose lastmod was bumped, and only that page", () => {
+    const state = nextState({ entries, submitted: all });
+    const edited = entries.map((e) => (e.loc.endsWith("/merge-pdf") ? { ...e, lastmod: "2026-12-20" } : e));
+    expect(selectUrls({ entries: edited, sync: true, state })).toEqual([`${SITE}/tools/merge-pdf`]);
+  });
+
+  it("treats a page without lastmod as submitted once, then unchanged", () => {
+    const state = nextState({ entries, submitted: [`${SITE}/about`] });
+    expect(state[`${SITE}/about`]).toBe("none");
+    expect(selectUrls({ entries, sync: true, state })).not.toContain(`${SITE}/about`);
+  });
+
+  it("cannot be combined with another mode", () => {
+    expect(() => selectUrls({ entries, sync: true, all: true })).toThrow(/exactly one/);
+  });
+});
+
+describe("nextState", () => {
+  it("adds only the submitted URLs and keeps everything remembered before", () => {
+    const entries = parseSitemap(SITEMAP);
+    const state = nextState({ state: { "https://old.example/x": "2026-01-01" }, entries, submitted: [SITE] });
+    expect(state).toEqual({ "https://old.example/x": "2026-01-01", [SITE]: "2026-12-13" });
+  });
+
+  it("does not modify the state it was given", () => {
+    const before = { [SITE]: "2026-01-01" };
+    nextState({ state: before, entries: parseSitemap(SITEMAP), submitted: [SITE] });
+    expect(before).toEqual({ [SITE]: "2026-01-01" });
+  });
+});
 describe("findForeignUrls", () => {
   it("flags other hosts, http, and garbage; accepts the site's own https URLs", () => {
     const bad = ["https://example.com/x", "http://www.tool-kart.com/x", "not a url", "https://tool-kart.com/x"];

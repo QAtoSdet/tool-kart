@@ -50,34 +50,47 @@ Note: `.env*` is gitignored, so no secrets are committed. Good.
 4. Use "URL Inspection" on a few pages and click "Request indexing".
    Indexing takes days to weeks — this is normal.
 
-## 4b. After every deploy — tell Bing and other engines (IndexNow)
+## 4b. Bing and other engines (IndexNow) — automatic after every deploy
 
 IndexNow notifies Bing, Yandex, Naver and Seznam about new or changed URLs within minutes. **Google
 does not take part**, so for Google keep resubmitting the sitemap and requesting indexing in Search
 Console. Google offers no API for "Request indexing" (its Indexing API is limited to job-posting and
 livestream pages), so that step stays manual.
 
-One-time setup is already in the repo: the key file `public/<key>.txt` (the key is public by design;
-don't delete or rename it, a test checks it exists). It goes live with the next deploy. Check:
-`https://www.tool-kart.com/<key>.txt` should show the key.
+**It is automatic.** `.github/workflows/indexnow.yml` runs whenever Vercel reports a successful
+*Production* deploy. It waits a minute, reads the live sitemap and submits every URL that is **new or
+whose `<lastmod>` changed since the last run** (remembered in the GitHub Actions cache). The first run
+sends all URLs. Nothing to configure: the IndexNow key is public and lives in the repo at
+`public/<key>.txt` (don't delete or rename it; a test checks it exists).
 
-Then, **after the deploy has finished**, run:
+What you do when building pages:
+- A new page gets a registry entry (`src/lib/tools.ts`, `guides.ts`, `exams.ts`, `hindi.ts`,
+  `categories.ts`) with a `lastModified` date. That is enough for it to be sent after the deploy.
+- **When you edit an existing page, bump its `lastModified`** (exams: `lastChecked`). Otherwise the
+  change isn't noticed.
+
+Checking it worked (first time, and whenever you're unsure):
+1. `https://www.tool-kart.com/<key>.txt` shows the key.
+2. GitHub → **Actions** → "IndexNow after deploy": a green run 1–2 minutes after the deploy whose log
+   says "N URL(s) to submit … HTTP 200 (or 202): Accepted". A red run means a rejected submission (for
+   example HTTP 403: key file missing); it is retried on the next deploy.
+3. Bing Webmaster Tools → IndexNow lists what was received.
+
+Manual runs:
+- GitHub → Actions → "IndexNow after deploy" → **Run workflow** (tick "all" to resend everything).
+- Locally, after a deploy:
 ```bash
+npm run indexnow -- --sync               # new or changed since the last --sync (state in .indexnow-state.json)
 npm run indexnow -- --since 2026-12-13   # URLs whose sitemap lastmod is on or after this date
-npm run indexnow -- --all                # every sitemap URL (first run, or after a site-wide change)
+npm run indexnow -- --all                # every sitemap URL (use sparingly)
 npm run indexnow -- https://www.tool-kart.com/a https://www.tool-kart.com/b   # specific URLs
 npm run indexnow -- --all --dry-run      # print what would be sent; send nothing
 ```
-- The script refuses to run without exactly one mode, refuses URLs from another host, and checks
-  that the key file is live before sending (if you run it before deploying you get "Deploy first").
-- HTTP 200 or 202 means accepted. 403 means the key file isn't deployed or doesn't match.
-- Only submit URLs that are new or changed; resubmitting unchanged URLs repeatedly can get you
-  rate-limited (HTTP 429).
-- `--since` reads each URL's `lastmod` from the sitemap, which comes from the `lastModified` field in
-  `src/lib/tools.ts`, `guides.ts`, `exams.ts`, `hindi.ts` and `categories.ts`. **When you change a
-  page, bump its `lastModified`**, otherwise `--since` will miss it (use explicit URLs or `--all`).
-- Bing Webmaster Tools → IndexNow shows what was received.
-
+- The script needs exactly one mode, only accepts https URLs on the site's own host, and checks the key
+  file is live before sending ("Deploy first" otherwise). HTTP 200 or 202 = accepted; 403 = key file
+  not deployed or not matching; 429 = too many requests.
+- Don't resubmit unchanged URLs repeatedly (that can get you rate-limited). Don't run `--all` by hand
+  right before the first automatic run, or the same URLs go out twice.
 ## 5. Google Analytics (optional but recommended)
 1. Create a GA4 property at analytics.google.com, copy the `G-XXXXXXXXXX` measurement ID.
 2. Set `NEXT_PUBLIC_GA_ID` in Vercel and redeploy. Analytics loads in production only.

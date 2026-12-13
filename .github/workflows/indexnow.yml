@@ -1,0 +1,69 @@
+name: IndexNow after deploy
+
+# After every successful PRODUCTION deploy on Vercel, tell Bing, Yandex, Naver and Seznam about the
+# pages that are new or whose sitemap lastmod changed since the last run. Nothing to configure: the
+# IndexNow key is public (public/<key>.txt) and the script only uses Node built-ins.
+#
+# Google does not support IndexNow. For Google, keep requesting indexing in Search Console.
+#
+# What counts as "new or changed" is read from the live sitemap, whose <lastmod> comes from each
+# page's `lastModified` in src/lib/*.ts. A new page always has one. When you EDIT a page, bump its
+# `lastModified`, or this workflow will not notice the change.
+#
+# Manual run: GitHub -> Actions -> "IndexNow after deploy" -> Run workflow (tick "all" to resend everything).
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every sitemap URL, not only new or changed ones (use sparingly)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    # Vercel posts a deployment_status for every deploy. Only act on a finished production one.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+      contains(fromJSON('["Production", "production"]'), github.event.deployment_status.environment))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Remembers which URLs (and which lastmod) were already submitted. A new cache is saved after
+      # each successful run; if the cache is ever evicted, the next run just resends every URL once.
+      - name: Restore the list of already-submitted URLs
+        uses: actions/cache@v4
+        with:
+          path: .indexnow-state.json
+          key: indexnow-state-${{ github.run_id }}
+          restore-keys: indexnow-state-
+
+      # Vercel reports success when the deployment is ready; give the domain a moment to serve it.
+      - name: Wait for the new deployment to be served
+        if: github.event_name == 'deployment_status'
+        run: sleep 60
+
+      - name: Submit new or changed URLs
+        env:
+          SUBMIT_ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.all }}
+        run: |
+          if [ "$SUBMIT_ALL" = "true" ]; then
+            node scripts/indexnow.mjs --all
+          else
+            node scripts/indexnow.mjs --sync
+          fi

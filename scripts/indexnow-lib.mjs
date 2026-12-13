@@ -37,17 +37,22 @@ export function parseSitemap(xml) {
   return entries;
 }
 
+/** What we remember about a URL once it has been submitted: its lastmod, or "none" if it has none. */
+const stamp = (entry) => entry.lastmod ?? "none";
+
 /**
  * Choose which URLs to submit. Exactly one mode must be given, so a typo can't submit the whole
  * site by accident:
  *   - `urls`:  an explicit list
  *   - `since`: sitemap entries whose lastmod is on or after this YYYY-MM-DD date
  *   - `all`:   every sitemap entry
+ *   - `sync`:  entries that are new, or whose lastmod differs from what `state` says was already
+ *              submitted (`state` maps URL → lastmod). With an empty state that is every URL.
  */
-export function selectUrls({ entries = [], urls = [], since, all = false }) {
-  const modes = [urls.length > 0, Boolean(since), all].filter(Boolean).length;
+export function selectUrls({ entries = [], urls = [], since, all = false, sync = false, state = {} }) {
+  const modes = [urls.length > 0, Boolean(since), all, sync].filter(Boolean).length;
   if (modes !== 1) {
-    throw new Error("Choose exactly one of: explicit URLs, --since YYYY-MM-DD, or --all.");
+    throw new Error("Choose exactly one of: explicit URLs, --since YYYY-MM-DD, --all, or --sync.");
   }
   if (urls.length > 0) return [...new Set(urls)];
   if (since) {
@@ -55,9 +60,17 @@ export function selectUrls({ entries = [], urls = [], since, all = false }) {
     // lastmod may be a full ISO timestamp; its first 10 characters are the date.
     return [...new Set(entries.filter((e) => e.lastmod && e.lastmod.slice(0, 10) >= since).map((e) => e.loc))];
   }
+  if (sync) return [...new Set(entries.filter((e) => state[e.loc] !== stamp(e)).map((e) => e.loc))];
   return [...new Set(entries.map((e) => e.loc))];
 }
 
+/** The state to remember after `submitted` URLs were accepted: the old state plus their lastmods. */
+export function nextState({ state = {}, entries = [], submitted = [] }) {
+  const next = { ...state };
+  const wanted = new Set(submitted);
+  for (const entry of entries) if (wanted.has(entry.loc)) next[entry.loc] = stamp(entry);
+  return next;
+}
 /** Every URL must be on the site's own host, or IndexNow rejects the whole request (HTTP 422). */
 export function findForeignUrls(urls, site) {
   const host = new URL(site).host;

@@ -165,22 +165,43 @@ to page 1. The earlier decision was that community distribution isn't possible; 
 - ⬜ **Linkable assets:** the official-source exam tables and the CGPA/GST tables are the pages other sites
   would cite. Add a short "Source and last checked" line (exam pages already have it) and an easy "copy
   citation" line.
-- ✅ **IndexNow for Bing and other engines, built 2026-12-13 (⬜ key file not yet deployed):**
-  `npm run indexnow -- --since <date> | --all | <urls>` (add `--dry-run` to preview). Key file
-  `public/c5f691af5e1a45de83bcb67600e401bd.txt`; logic in `scripts/indexnow-lib.mjs` (17 tests in
-  `scripts/indexnow.test.mjs`, which also fail if the key file is removed); usage in
-  `docs/DEPLOYMENT.md` §4b. Safety: it needs exactly one mode, only accepts https URLs on our host,
-  and refuses to send until the key file is live (verified: before deploy it stops with "HTTP 404 …
-  Deploy first"). **Google does not support IndexNow**, and Google's "Request indexing" has no API
-  (the Indexing API is limited to job-posting and livestream pages), so Google stays manual.
-  **Limitation:** `--since` relies on sitemap `lastmod`, which comes from each registry's
-  `lastModified`; many pages changed on 13 Dec without a bump, so use `--all` for the first run, and
-  bump `lastModified` when you edit a page from now on.
-  - ⬜ **Owner:** deploy, check `https://www.tool-kart.com/c5f691af5e1a45de83bcb67600e401bd.txt` shows
-    the key, then run `npm run indexnow -- --all` once (53 URLs; it replaces the manual Bing URL
-    Submission list), then `--since <date>` after later deploys.
+- ✅ **Bing and other IndexNow engines: new pages are submitted automatically after every production
+  deploy (built 2026-12-13; ⬜ first live run still to be seen).**
+  - **How it works:** `.github/workflows/indexnow.yml` runs when Vercel reports a successful
+    *Production* deployment (GitHub `deployment_status`), waits 60 s, then runs
+    `node scripts/indexnow.mjs --sync`. `--sync` reads the live sitemap and sends only URLs that are
+    **new or whose `<lastmod>` changed since the last run**; what was already sent is remembered in
+    the GitHub Actions cache (`.indexnow-state.json`, git-ignored). The first run sends all 53 URLs;
+    if the cache is ever evicted it just resends once. A rejected submission exits non-zero (the run
+    shows red in the Actions tab) and is **not** remembered, so it is retried on the next deploy.
+  - **What you do for a new page: nothing extra.** A new page gets a registry entry (`tools.ts`,
+    `guides.ts`, `exams.ts`, `hindi.ts`, `categories.ts`), and every entry has a required
+    `lastModified` (exams use `lastChecked`), so it appears in the sitemap as new and is sent after the
+    deploy. **For an edit to an existing page, bump that entry's `lastModified`**; without a bump the
+    change is not noticed (use the manual run below for an exception).
+  - **Manual runs:** GitHub → Actions → "IndexNow after deploy" → Run workflow (tick "all" to resend
+    everything), or locally `npm run indexnow -- --sync | --since <date> | --all | <urls>` (add
+    `--dry-run` to preview).
+  - **Pieces:** key file `public/c5f691af5e1a45de83bcb67600e401bd.txt` (public by design; a test fails if
+    it is removed); `scripts/indexnow-lib.mjs` and `scripts/indexnow.mjs`; 25 tests in
+    `scripts/indexnow.test.mjs`; usage in `docs/DEPLOYMENT.md` §4b. Safety: exactly one mode required,
+    only https URLs on our host, and it refuses to send until the key file is live.
+  - **Verified 2026-12-13:** unit tests; an end-to-end run of `--sync` against a local stand-in endpoint
+    (first run sends all, second sends nothing, a new page sends only that page, an edited page only
+    that page, a 403 leaves the state untouched); a live dry run read 53 URLs; before deploy a real run
+    stopped with "key file HTTP 404, deploy first"; the workflow YAML parses. **Not verifiable from
+    here:** that Vercel's `deployment_status` for this project reports environment "Production" and that
+    GitHub triggers the workflow. Confirm after the next deploy (see below).
+  - ⬜ **Owner, after the next production deploy:** (1) open
+    `https://www.tool-kart.com/c5f691af5e1a45de83bcb67600e401bd.txt` (should show the key); (2) GitHub →
+    Actions → "IndexNow after deploy": a green run about 1–2 minutes after the deploy, log saying
+    "53 URL(s) to submit … HTTP 200/202: Accepted"; (3) Bing Webmaster → IndexNow shows the receipt. If no
+    run appears, use "Run workflow" once and tell me; the trigger condition would need adjusting. Do not
+    also run `--all` by hand first, or the 53 URLs go out twice.
+  - **Google does not support IndexNow**, and Google's "Request indexing" has no API (the Indexing API
+    is limited to job-posting and livestream pages), so Google stays manual, about 10 URLs a day.
   - ⬜ **Optional, only if wanted:** a read-only Google index-status checker using the URL Inspection
-    API (2,000 calls/day) — needs a Google Cloud service account added to the Search Console property.
+    API (2,000 calls/day); needs a Google Cloud service account added to the Search Console property.
 - ⬜ **One-time submissions** (no ongoing effort): Bing Webmaster (done), and free tool directories or
   "free resources for students/job seekers" lists. Expect mostly nofollow links; the value is discovery.
 - ⬜ **Outreach drafts (optional, owner decides):** I can write short templates and a target list
@@ -552,6 +573,14 @@ Biggest untapped moat — most tool sites ignore Indian languages.
 
 ## Patterns (so you never need to ask "how")
 
+- **Standing rule: every new or edited page is sent to Bing automatically.** Done means: (1) the page has
+  its registry entry with a real `lastModified` (new pages: set it to the day you build it; **edits: bump
+  it**); (2) `npm test` passes (it checks title ≤ 60, description 70–160, unique titles); (3) deploy. The
+  "IndexNow after deploy" GitHub Action then submits the new or changed URLs to Bing, Yandex, Naver and
+  Seznam by itself, so there is no manual Bing Webmaster URL Submission step any more. Google is the
+  exception: request indexing for new pages in Search Console by hand (about 10 a day) and resubmit the
+  sitemap. Details and the manual fallback: Workstream 4 ("Bing and other IndexNow engines") above.
+
 - **Add a tool:** add a descriptor to `src/lib/tools.ts`; write pure logic in `src/lib/<name>.ts`
   with a `<name>.test.ts`; create `src/app/tools/<slug>/page.tsx` mirroring `emi-calculator/page.tsx`
   (`buildMetadata` + `ToolJsonLd` + `ToolPage` + a `"use client"` widget). Sitemap/nav auto-update.
@@ -571,7 +600,7 @@ Biggest untapped moat — most tool sites ignore Indian languages.
 
 ## State snapshot
 
-- Tests: **448 passing** (48 files), full run 2026-12-13 (431 before the IndexNow script added 17). `tsc`, `eslint src` and `next build` (60
+- Tests: **456 passing** (48 files), full run 2026-12-13 (431 before the IndexNow script added 25). `tsc`, `eslint src` and `next build` (60
   static pages, 53 sitemap URLs) are clean. Built-HTML audit after the snippet pass: **0 titles over 60
   characters and 0 descriptions outside 70–160** across all 53 pages (it was 44 and 21). Production build clean (59 static pages). All tools browser-verified with the
   Playwright MCP; the signature cleaner, the SIP modes and the fixed-mode merge/split pages are

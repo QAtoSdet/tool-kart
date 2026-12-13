@@ -12,7 +12,7 @@ and the UX pass are done, and everything built is live as of 13 December. What r
 indexing requests (Day 2 and Day 3), the launch steps that need your accounts, and the ongoing
 content work that actually earns the money.
 
-Health check: **448 automated tests passing (48 files)**, production build clean (60 static pages), dev
+Health check: **456 automated tests passing (48 files)**, production build clean (60 static pages), dev
 server serves every route. Stack pinned to **Next.js 15.5.x + React 19.0** (the newer Next 16
 line caused a runtime crash and must not be used until stable).
 
@@ -130,12 +130,12 @@ Your checklist:
 - [x] Deploy the full backlog of finished pages (2026-12-12) and resubmit the sitemap (→ 50 URLs).
 - [x] Deploy the merge/split PDF pages, their guide and the 13 Dec code batch (2026-12-13).
 - [ ] Resubmit the sitemap (53 URLs) if not done since that deploy.
-- [ ] Bing/IndexNow (built 2026-12-13, needs a deploy): deploy the key file
-      `public/c5f691af5e1a45de83bcb67600e401bd.txt`, then run `npm run indexnow -- --all` once. This
-      replaces submitting URLs in Bing Webmaster by hand; after later deploys use
-      `npm run indexnow -- --since <date>` (bump a page's `lastModified` when you change it). See
-      `docs/DEPLOYMENT.md` §4b. Google can't be automated this way: keep requesting indexing in
-      Search Console (about 10 a day).
+- [ ] Bing/IndexNow is now **automatic** (built 2026-12-13, needs this push to go live): a GitHub Action
+      (`.github/workflows/indexnow.yml`) submits new or changed pages to Bing after every production
+      deploy, so the manual Bing URL Submission step is gone. After the next deploy check GitHub →
+      Actions for a green "IndexNow after deploy" run (it should send all 53 URLs the first time). When
+      you edit a page, bump its `lastModified`. See `docs/DEPLOYMENT.md` §4b. Google can't be
+      automated this way: keep requesting indexing in Search Console (about 10 a day).
 - [x] Search Console + performance check done 2026-12-13 (see `SEARCH-CONSOLE-2026-12-13.md`).
 - [x] Request indexing, Day 1 (2026-12-13): `/exams/ctet-photo-signature-size`,
       `/exams/ibps-sbi-photo-signature-size`, `/exams/jee-main-photo-signature-size`,
