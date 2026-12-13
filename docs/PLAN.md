@@ -80,11 +80,14 @@ measurement run underneath all three.
   serves the new "Toolkart" title, `/tools/merge-pdf` and the CGPA chart on `/tools/cgpa-to-percentage`
   are live. (The new homepage link sections couldn't be confirmed by fetch, which returned only the
   last section of the page; open the homepage once to check.)
-- ⬜ **Owner, next (from 14 Dec, when the daily request quota resets):** Day 2: the 5 Hindi pages
-  (`/hi/tools/percentage-calculator`, `age-calculator`, `compress-image-to-kb`, `emi-calculator`,
-  `gst-calculator`), `/guides`, `/tools/password-generator`, `/generators`. Day 3: the new
-  `/tools/merge-pdf`, `/tools/split-pdf`, `/guides/merge-and-split-pdf-for-online-forms`. Skip
-  `/contact`. Resubmit the sitemap (53 URLs) if you haven't since the deploy, and submit the same URLs
+- ⬜ **Owner, next (Google allows about 10 "Request indexing" a day; if you see "Quota exceeded", carry
+  on the next day).** Do them in this order, newest and highest-value first: (1) `/tools/merge-pdf`,
+  (2) `/tools/split-pdf`, (3) `/guides/merge-and-split-pdf-for-online-forms`, then the 5 Hindi pages
+  (4) `/hi/tools/percentage-calculator`, (5) `/hi/tools/age-calculator`,
+  (6) `/hi/tools/compress-image-to-kb`, (7) `/hi/tools/emi-calculator`, (8) `/hi/tools/gst-calculator`,
+  then (9) `/guides`, (10) `/generators`, (11) `/tools/password-generator`. Inspect each first and skip
+  any that already says "URL is on Google". Skip `/contact`. Google cannot be automated: its Indexing
+  API only covers job-posting and livestream pages, and the URL Inspection API cannot request indexing. Resubmit the sitemap (53 URLs) if you haven't since the deploy, and submit the same URLs
   in Bing URL Submission.
 - ⬜ **Owner, around 20 Dec:** Search Console → Page indexing: how many of the Day 1 URLs moved from
   "Discovered – currently not indexed" to Indexed? If most are still "Discovered", the cause is crawl
