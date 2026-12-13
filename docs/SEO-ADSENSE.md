@@ -66,3 +66,7 @@ Favor tools that balance **high search volume** with **high RPM** and **low buil
 Finance/money tools (EMI, GST, SIP, income tax) have higher RPM, so they move revenue per
 visit the most. Use Search Console's query report to find pages ranking on page 2–3 and
 improve them first — that is the fastest traffic win.
+
+### ads.txt and exam/guide ad slot (added 2026-12-13)
+
+/ads.txt is generated from NEXT_PUBLIC_ADSENSE_CLIENT, so setting the client ID is enough. Exam pages and guides have one 'content-bottom' slot after the FAQs (optional env NEXT_PUBLIC_AD_SLOT_CONTENT_BOTTOM).

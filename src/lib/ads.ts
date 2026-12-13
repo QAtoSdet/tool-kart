@@ -23,4 +23,16 @@ export function adsActive(): boolean {
 export const AD_UNIT_IDS: Record<string, string> = {
   "tool-top": process.env.NEXT_PUBLIC_AD_SLOT_TOOL_TOP ?? "",
   "tool-bottom": process.env.NEXT_PUBLIC_AD_SLOT_TOOL_BOTTOM ?? "",
+  /** Exam and guide pages: one unit after the main content. */
+  "content-bottom": process.env.NEXT_PUBLIC_AD_SLOT_CONTENT_BOTTOM ?? "",
 };
+
+/**
+ * Body of /ads.txt for the configured publisher, or null when no client ID is set.
+ * AdSense expects `google.com, pub-XXXX, DIRECT, f08c47fec0942fa0` (the last field is Google's
+ * fixed certification authority ID). Missing ads.txt makes AdSense show an "earnings at risk" warning.
+ */
+export function adsTxtBody(client: string = ADSENSE_CLIENT): string | null {
+  const m = /^ca-(pub-\d{10,20})$/.exec(client.trim());
+  return m ? `google.com, ${m[1]}, DIRECT, f08c47fec0942fa0\n` : null;
+}

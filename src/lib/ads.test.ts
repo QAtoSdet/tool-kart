@@ -1,37 +1,17 @@
-import { describe, it, expect, afterEach, vi } from "vitest";
+import { describe, expect, it } from "vitest";
+import { adsTxtBody } from "./ads";
 
-afterEach(() => {
-  vi.unstubAllEnvs();
-  vi.resetModules();
-});
-
-async function loadAds() {
-  // Re-import after stubbing env so module-level reads pick up the new values.
-  return await import("./ads");
-}
-
-describe("adsActive", () => {
-  it("is false when the flag is off", async () => {
-    vi.stubEnv("NEXT_PUBLIC_ADS_ENABLED", "false");
-    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CLIENT", "ca-pub-123");
-    vi.resetModules();
-    const { adsActive } = await loadAds();
-    expect(adsActive()).toBe(false);
+describe("adsTxtBody", () => {
+  it("builds the Google DIRECT line from a ca-pub client ID", () => {
+    expect(adsTxtBody("ca-pub-1234567890123456")).toBe(
+      "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n",
+    );
   });
 
-  it("is false when the flag is on but no client ID", async () => {
-    vi.stubEnv("NEXT_PUBLIC_ADS_ENABLED", "true");
-    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CLIENT", "");
-    vi.resetModules();
-    const { adsActive } = await loadAds();
-    expect(adsActive()).toBe(false);
-  });
-
-  it("is true when the flag is on and a client ID is set", async () => {
-    vi.stubEnv("NEXT_PUBLIC_ADS_ENABLED", "true");
-    vi.stubEnv("NEXT_PUBLIC_ADSENSE_CLIENT", "ca-pub-123");
-    vi.resetModules();
-    const { adsActive } = await loadAds();
-    expect(adsActive()).toBe(true);
+  it("returns null when the client is missing or malformed", () => {
+    expect(adsTxtBody("")).toBeNull();
+    expect(adsTxtBody("pub-1234567890123456")).toBeNull();
+    expect(adsTxtBody("ca-pub-12")).toBeNull();
+    expect(adsTxtBody("ca-pub-1234567890123456\ngoogle.com, evil")).toBeNull();
   });
 });

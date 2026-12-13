@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { AdSlot } from "@/components/ads/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import type { FaqItem } from "@/components/tools/ToolPage";
 import { getToolBySlug } from "@/lib/tools";
@@ -134,6 +135,7 @@ export function ContentPage({
           </section>
         ) : null}
 
+        <AdSlot slot="content-bottom" className="mb-10" />
         {/* Cross-linking within the content hub. */}
         <MoreGuides guides={moreGuides} />
       </article>

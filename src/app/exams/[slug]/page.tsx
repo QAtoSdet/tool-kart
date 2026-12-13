@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
+import { AdSlot } from "@/components/ads/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PrivacyBadge } from "@/components/PrivacyBadge";
 import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
@@ -152,6 +153,7 @@ export default async function ExamPage({ params }: Props) {
             </dl>
           </section>
 
+          <AdSlot slot="content-bottom" className="mb-10" />
           <section id="sources" aria-labelledby="sources-heading" className="mb-10 text-sm text-slate-600 dark:text-slate-400">
             <h2 id="sources-heading" className="mb-2 text-lg font-semibold text-slate-900 dark:text-white">Sources</h2>
             <ul className="list-disc space-y-1 pl-6">

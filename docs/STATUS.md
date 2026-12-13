@@ -207,3 +207,7 @@ Your checklist:
 - KEAM, RRB Group D, TNPSC Group 4 deployed and indexing requested by owner.
 - Built /exams/nicl-ao-photo-signature-size from the official NICL advertisement (found via Playwright on nationalinsurance.nic.co.in/recruitment, text via pypdf). Not deployed yet. Request indexing after deploy.
 - SSC MTS/Havaldar: no official 2026 notification found (trade sites say expected Dec 2026). Build when ssc.gov.in publishes it; check ssc.gov.in notices again in late Dec.
+
+## Update 2026-12-13 (AdSense readiness)
+- /ads.txt is now served from NEXT_PUBLIC_ADSENSE_CLIENT (404 until set; format google.com, pub-XXXX, DIRECT, f08c47fec0942fa0). New ad position 'content-bottom' (env NEXT_PUBLIC_AD_SLOT_CONTENT_BOTTOM) on every exam page and guide, after the FAQs. Ads stay off (render nothing) until NEXT_PUBLIC_ADS_ENABLED=true and the client ID is set.
+- To apply for AdSense: set NEXT_PUBLIC_ADSENSE_CLIENT and NEXT_PUBLIC_ADS_ENABLED=true in Vercel, redeploy, then submit the site. In AdSense > Privacy & messaging, enable the EEA/UK consent message.
