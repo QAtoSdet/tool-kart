@@ -872,6 +872,106 @@ export const EXAMS: Exam[] = [
     keywords: ["rrb group d photo size", "rrb group d signature size", "rrb group d photo 50 to 100 kb", "group d signature 30 to 50 kb"],
   },
   {
+    slug: "nicl-ao-photo-signature-size",
+    name: "NICL AO 2026",
+    title: "NICL AO 2026 Photo, Signature, Thumb and Declaration Size",
+    metaTitle: "NICL AO 2026 Photo & Signature Size (20–50 KB)",
+    description:
+      "Official NICL AO 2026-27 rules: photo 20–50 KB, signature 10–20 KB, left thumb 20–50 KB, handwritten declaration 50–100 KB. Resize free and private.",
+    conductingBody: "National Insurance Company Limited (NICL)",
+    summary:
+      "The NICL Administrative Officer (Scale I) application needed four JPG images: a photograph, a signature, a left thumb impression and a handwritten declaration. A live photo is also captured during the form.",
+    uploads: [
+      {
+        id: "photo",
+        label: "Photograph",
+        minKb: 20,
+        maxKb: 50,
+        format: "JPG/JPEG",
+        dimensions: "200 × 230 pixels (preferred), 4.5 cm × 3.5 cm",
+        uploadable: true,
+        rules: [
+          "A recent passport-style colour picture against a light background, white preferred.",
+          "Look straight at the camera. No caps, hats or dark glasses. Religious headwear is allowed if it does not cover the face.",
+          "If you wear glasses, there must be no reflections and your eyes must be clearly visible.",
+          "A live photo is also captured through a webcam or by scanning a QR code with your phone.",
+        ],
+      },
+      {
+        id: "signature",
+        label: "Signature",
+        minKb: 10,
+        maxKb: 20,
+        format: "JPG/JPEG",
+        dimensions: "140 × 60 pixels (preferred)",
+        uploadable: true,
+        rules: ["Sign on white paper with a black ink pen.", "Capital letters are not accepted."],
+      },
+      {
+        id: "thumb",
+        label: "Left thumb impression",
+        minKb: 20,
+        maxKb: 50,
+        format: "JPG/JPEG",
+        dimensions: "240 × 240 pixels at 200 DPI (3 cm × 3 cm)",
+        uploadable: true,
+        rules: [
+          "On white paper with black or blue ink. It must be properly scanned and not smudged.",
+          "If you have no left thumb, use the right thumb.",
+        ],
+      },
+      {
+        id: "declaration",
+        label: "Handwritten declaration",
+        minKb: 50,
+        maxKb: 100,
+        format: "JPG/JPEG",
+        dimensions: "800 × 400 pixels at 200 DPI (10 cm × 5 cm)",
+        uploadable: true,
+        rules: [
+          "Written by you, in English, in black ink on white paper, and not in capital letters.",
+          "Text: “I, ___ (Name of the candidate), hereby declare that all information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.”",
+          "A declaration written by someone else, or in another language, makes the application invalid.",
+        ],
+      },
+    ],
+    notes: [
+      "If your signature at the exam or on the call letter doesn't match the uploaded one, you can be disqualified.",
+      "Your application is not registered until the left thumb impression and handwritten declaration are uploaded as specified.",
+      "These rules are from the detailed advertisement for 321 Administrative Officers (2026-27). Registration ran from 8 to 28 October 2026 and the Phase I exam was on 17 November 2026. NICL publishes a new advertisement for each recruitment, so check the next one.",
+      "The tool on this page changes file size in KB. Set the pixel sizes separately in an image editor.",
+    ],
+    faqs: [
+      {
+        question: "What is the NICL AO photo size?",
+        answer:
+          "A JPG between 20 KB and 50 KB, 200 × 230 pixels (preferred), according to the 2026-27 advertisement.",
+      },
+      {
+        question: "What is the NICL AO signature size?",
+        answer: "A JPG between 10 KB and 20 KB, 140 × 60 pixels (preferred), signed in black ink and not in capital letters.",
+      },
+      {
+        question: "What size is the NICL left thumb impression and declaration?",
+        answer:
+          "The left thumb impression is a JPG of 20–50 KB (240 × 240 pixels at 200 DPI). The handwritten declaration is a JPG of 50–100 KB (800 × 400 pixels at 200 DPI).",
+      },
+      {
+        question: "Is a live photo needed for NICL AO?",
+        answer:
+          "Yes. Besides the uploaded photo, you capture a live photo with a webcam or by scanning a QR code with your mobile phone.",
+      },
+    ],
+    sources: [
+      {
+        title: "NICL: Detailed advertisement, Recruitment of 321 Administrative Officers (Scale I) 2026-27, section C (nationalinsurance.nic.co.in)",
+        url: "https://nationalinsurance.nic.co.in/sites/default/files/2026-10/NICL%20AO%20Recruitment%20Advertisment%202026-27_0.pdf",
+      },
+    ],
+    lastChecked: "2026-12-13",
+    keywords: ["nicl ao photo size", "nicl ao signature size", "nicl ao 2026 photo size", "nicl ao declaration size"],
+  },
+  {
     slug: "tnpsc-group-4-photo-signature-size",
     name: "TNPSC Group 4",
     title: "TNPSC Group 4 Photo and Signature Size (Photo 20–50 KB, Signature 10–20 KB)",

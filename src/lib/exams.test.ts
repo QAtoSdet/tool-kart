@@ -115,6 +115,14 @@ describe("official figures (checked 2026-11-14)", () => {
     expect(range("rrb-group-d-photo-signature-size", "signature")).toEqual([30, 50, true]);
   });
 
+  it("NICL AO 2026-27: photo 20–50, signature 10–20, thumb 20–50, declaration 50–100 KB", () => {
+    const s = "nicl-ao-photo-signature-size";
+    expect(range(s, "photo")).toEqual([20, 50, true]);
+    expect(range(s, "signature")).toEqual([10, 20, true]);
+    expect(range(s, "thumb")).toEqual([20, 50, true]);
+    expect(range(s, "declaration")).toEqual([50, 100, true]);
+  });
+
   it("TNPSC Group 4 (Notification 11/2026): photo 20–50 KB, signature 10–20 KB", () => {
     expect(range("tnpsc-group-4-photo-signature-size", "photo")).toEqual([20, 50, true]);
     expect(range("tnpsc-group-4-photo-signature-size", "signature")).toEqual([10, 20, true]);

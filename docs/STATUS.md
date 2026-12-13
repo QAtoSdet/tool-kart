@@ -202,3 +202,8 @@ Your checklist:
 ## Update 2026-12-13 (exam batch 3, part 1)
 - Built 3 exam pages from official PDFs (text extracted locally with pypdf): /exams/keam-photo-signature-size (CEE Kerala howtoupload.pdf), /exams/rrb-group-d-photo-signature-size (CEN 08/2024), /exams/tnpsc-group-4-photo-signature-size (Notification 11/2026). lastChecked 2026-12-13. Not deployed yet. Still blocked: SSC MTS/GD, NICL AO.
 - Method that works: search for the exam body's own PDF, download with Invoke-WebRequest, extract with pypdf (pip install --target $env:TEMP\pylib).
+
+## Update 2026-12-13 (exam batch 3, part 2)
+- KEAM, RRB Group D, TNPSC Group 4 deployed and indexing requested by owner.
+- Built /exams/nicl-ao-photo-signature-size from the official NICL advertisement (found via Playwright on nationalinsurance.nic.co.in/recruitment, text via pypdf). Not deployed yet. Request indexing after deploy.
+- SSC MTS/Havaldar: no official 2026 notification found (trade sites say expected Dec 2026). Build when ssc.gov.in publishes it; check ssc.gov.in notices again in late Dec.
