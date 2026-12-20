@@ -17,13 +17,13 @@ server serves every route. Stack pinned to **Next.js 15.5.x + React 19.0** (the 
 line caused a runtime crash and must not be used until stable).
 
 
-## Update 2026-12-20 (affiliate scaffold, merged in PR #6)
+## Update 2026-12-20 (affiliate scaffold, PR-pending)
 - Disclosure-ready affiliate scaffold for finance tools/guides and exam pages:
   typed config in `src/lib/affiliates.ts` ships **empty**, gated by
   `NEXT_PUBLIC_AFFILIATES_ENABLED`; templates render nothing until Vikas is
   approved for a programme and adds links via PR. Built-in EN/HI disclosure,
   finance not-advice disclaimer, `rel="sponsored nofollow noopener"`, privacy
-  policy affiliate section. See `docs/AFFILIATES.md`. Merged 2026-12-20 (Batch A);
+  policy affiliate section. See `docs/AFFILIATES.md`. Not merged/deployed yet;
   no programme joined and no tracking links exist.
 
 ---
@@ -226,9 +226,7 @@ Your checklist:
 ## Update 2026-12-13 (Search Console automation)
 - npm run gsc-index (scripts/gsc-index.mjs, URLs in scripts/gsc-index.json): drives Search Console URL Inspection in Chrome via playwright-core, reports whether each URL is on Google, and clicks Request indexing for those that are not (max 10 per run, remembers requests in .gsc-index-state.json for 30 days). Sign-in is manual once (profile in .gsc-profile/); no password is stored. Flags: --status, --force, --limit N, --dry-run. Selectors were checked against the live UI for inspection and the success dialog; the quota message was not seen, so it is matched on the word 'quota'.
 
-## Update 2026-12-20 (CGPA intent fix, merged in PR #3)
-- CGPA cannibalisation fix merged 2026-12-20 (Batch A): guide retitled to explain intent ("CGPA to Percentage Formula, Explained"), main tool owns calculate intent (quick-answer block for "convert 9.8 cgpa into percentage", board keywords removed from its registry entry), board pages (CBSE/VTU/GTU) gained quick-answer blocks and curated guide/percentage-calculator links. No formula changed; all figures computed by cgpaToPercentage and pinned by hand-computed tests. After deploy, watch guide vs tool impressions/position in Search Console (baseline 13 Dec: guide 519 imp ~pos 69, tool 44 imp ~pos 57) and request indexing for the tool, guide and three board pages.
-## Update 2026-12-20 (AdSense readiness fixes, merged in PR #5)
+## Update 2026-12-20 (AdSense readiness fixes — PR pending, not deployed)
 - Active `AdSlot`s now reserve height (250px mobile / 90px desktop) in server-rendered markup
   so switching ads on does not shift the tool/content below (CLS). Ads-off production still
   renders nothing.
