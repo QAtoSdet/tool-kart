@@ -19,6 +19,8 @@ import { calculateAge, checkEligibility } from "@/lib/date-math";
 import { calculateReverseSip, calculateSip, estimateEquityTax } from "@/lib/sip";
 import { compareRegimes, hraExemption } from "@/lib/income-tax";
 import { fdMaturity, rdMaturity } from "@/lib/interest";
+import { passphraseEntropyBits, passwordEntropyBits } from "@/lib/password";
+import { analyzeText } from "@/lib/text-stats";
 
 export interface HinglishItem {
   question: string;
@@ -247,6 +249,66 @@ export function interestHinglish(): HinglishItem[] {
       question: "Simple interest aur compound interest mein kya farak hai?",
       answer:
         "Simple interest sirf asal rakam par lagta hai, compound interest mein byaj par bhi byaj milta hai. Isliye FD aur RD mein samay ke saath compound zyada deta hai. Upar dono ka hisaab saath-saath dekh sakte hain.",
+    },
+  ];
+}
+
+export function qrHinglish(): HinglishItem[] {
+  return [
+    {
+      question: "UPI QR code kaise banaye?",
+      answer:
+        "Upar UPI payment chunein, apni UPI ID (jaise dukaan@okhdfcbank) aur naam daalein. Rakam khaali chhodenge to paisa dene wala khud rakam daalega; rakam daalenge to code mein wahi fix ho jaayegi. PNG download karke counter par lagayein aur pehle 1 rupaye se test karein.",
+    },
+    {
+      question: "QR code scan karne par naam galat aaye to?",
+      answer:
+        "Payment bilkul na karein. UPI app mein dikhne wala naam hi asal payee hai — apni UPI ID dobara check karke naya code banayein. Ye tool sirf code banata hai, payment aapke UPI app se hota hai.",
+    },
+    {
+      question: "Wi-Fi ka QR code kaise banaye?",
+      answer:
+        "Wi-Fi wala option chunein, network ka naam (SSID) aur password daalein. Jo bhi code scan karega wo Wi-Fi se jud jaayega, kyunki password code ke andar hi hota hai — isliye code sirf bharosemand logo ke saath share karein.",
+    },
+  ];
+}
+
+export function passwordHinglish(): HinglishItem[] {
+  const random16 = passwordEntropyBits({ length: 16, uppercase: true, lowercase: true, numbers: true, symbols: true });
+  const phrase8 = passphraseEntropyBits({ words: 8, separator: "-", capitalise: true, addNumber: false, addSymbol: false });
+  return [
+    {
+      question: "Strong password kitne character ka hona chahiye?",
+      answer: `Kam se kam 16 character, sab type ke akshar mila kar. Upar ka default 16-character password ${random16.toFixed(0)} bits entropy ka hota hai — ye guess karna practically namumkin hai. Har account ka password alag rakhein.`,
+    },
+    {
+      question: "Passphrase kya hota hai, password se behtar hai kya?",
+      answer: `Passphrase kuch random shabdon ko jod kar banta hai, yaad rakhna aasaan hota hai. Yahan har shabd 8 bits deta hai, isliye 8 shabdon ka passphrase ${phrase8.toFixed(0)} bits ka hota hai. Zaroori account ke liye 7-8 shabd chunein.`,
+    },
+    {
+      question: "Kya ye password kahin save hota hai?",
+      answer:
+        "Nahi. Password aapke phone/computer ke browser mein hi banta hai aur kahin bheja ya save nahi hota. Banane ke baad use password manager mein rakh lein.",
+    },
+  ];
+}
+
+export function wordCounterHinglish(): HinglishItem[] {
+  const sample = analyzeText("मेरा नाम विकास है। मैं भारत में रहता हूँ।");
+  return [
+    {
+      question: "Hindi text ke shabd kaise gine?",
+      answer: `Upar Hindi text paste karein — shabd, akshar aur vaakya (danda se) sahi gine jaate hain. Example ke taur par do chhote Hindi vaakyon (kul ${sample.words} shabd) mein counter ${sample.words} shabd aur ${sample.sentences} vaakya ginata hai. Sanyukt akshar ek dikhne wala akshar gina jaata hai.`,
+    },
+    {
+      question: "Keyword density kya hoti hai?",
+      answer:
+        "Koi shabd kul shabdon ke kitne percent baar aaya hai, wahi uski density hai. Blog ya SEO article mein mukhya keyword ki density dekhne ke kaam aati hai — upar table mein sabse zyada dohraaye gaye shabd dikhte hain.",
+    },
+    {
+      question: "SMS mein kitne character aate hain?",
+      answer:
+        "Ek SMS segment mein English ke 160 character aate hain, lekin Hindi (Unicode) text mein sirf 70. Upar character limits wale hisse mein SMS, X post aur meta description ki seema live dikhti hai.",
     },
   ];
 }

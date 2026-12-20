@@ -141,3 +141,20 @@ describe("cgpa/unit Hinglish (Batch 6)", () => {
     }
   });
 });
+
+import { passwordHinglish, qrHinglish, wordCounterHinglish } from "./hinglish";
+
+describe("generator/text Hinglish (Batch 7)", () => {
+  it("password answers carry computed entropy figures", () => {
+    const items = passwordHinglish();
+    expect(items[0].answer).toContain("103 bits");
+    expect(items[1].answer).toContain("64 bits");
+  });
+  it("word counter answer carries computed Hindi counts", () => {
+    expect(wordCounterHinglish()[0].answer).toContain("9 shabd");
+    expect(wordCounterHinglish()[0].answer).toContain("2 vaakya");
+  });
+  it("qr answers warn to verify payee name", () => {
+    expect(qrHinglish()[1].answer).toMatch(/Payment bilkul na karein/);
+  });
+});

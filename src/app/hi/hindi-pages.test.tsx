@@ -107,7 +107,7 @@ describe("hreflang between English and Hindi", () => {
   });
 
   it("gives pages without a Hindi version no alternates", () => {
-    expect(languageAlternates("/tools/word-counter")).toBeUndefined();
+    expect(languageAlternates("/tools/image-compressor")).toBeUndefined();
   });
 
   it("Batch 6 Hindi CGPA and unit pages are registered with alternates", () => {
@@ -269,5 +269,13 @@ describe("every Hindi page", () => {
     expect(hi.alternates.languages.hi).toMatch(new RegExp(`/hi${enPath}$`));
     expect(hi.alternates.languages.en).toMatch(new RegExp(`${enPath}$`));
     expect(String(hi.alternates.canonical)).toMatch(new RegExp(`/hi${enPath}$`));
+  });
+});
+
+describe("Batch 7 Hindi generator/text pages", () => {
+  it("registers QR, password and word-counter Hindi pages with alternates", () => {
+    expect(languageAlternates("/tools/qr-code-generator")?.hi).toBe("/hi/tools/qr-code-generator");
+    expect(languageAlternates("/tools/password-generator")?.hi).toBe("/hi/tools/password-generator");
+    expect(languageAlternates("/tools/word-counter")?.hi).toBe("/hi/tools/word-counter");
   });
 });

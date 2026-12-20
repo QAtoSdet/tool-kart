@@ -1,0 +1,85 @@
+import { describe, it, expect } from "vitest";
+import {
+  buildEmailPayload, buildPhonePayload, buildSmsPayload, buildUpiPayload,
+  buildUrlPayload, buildVcardPayload, buildWifiPayload, contrastRatio,
+  contrastWarning, isValidVpa,
+} from "./qr-builders";
+
+describe("UPI payload", () => {
+  it("builds a standard upi://pay URI with amount and currency", () => {
+    const r = buildUpiPayload({ vpa: "shop@okhdfcbank", name: "Sharma Store", amount: "250", note: "chai" });
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.payload).toContain("upi://pay?");
+      expect(r.payload).toContain("pa=shop%40okhdfcbank");
+      expect(r.payload).toContain("pn=Sharma+Store");
+      expect(r.payload).toContain("am=250.00");
+      expect(r.payload).toContain("cu=INR");
+      expect(r.payload).toContain("tn=chai");
+    }
+  });
+  it("omits amount/currency when blank (payer enters amount)", () => {
+    const r = buildUpiPayload({ vpa: "9876543210@paytm" });
+    expect(r.ok && r.payload).not.toContain("am=");
+    expect(r.ok && r.payload).not.toContain("cu=");
+  });
+  it("percent-encodes special characters in name and note", () => {
+    const r = buildUpiPayload({ vpa: "a.b-c_d@okaxis", name: "A & B", note: "bill #5" });
+    expect(r.ok && r.payload).toContain("pn=A+%26+B");
+    expect(r.ok && r.payload).toContain("tn=bill+%235");
+  });
+  it("rejects malformed VPAs and amounts with specific errors", () => {
+    expect(buildUpiPayload({ vpa: "notavpa" }).ok).toBe(false);
+    expect(buildUpiPayload({ vpa: "a b@okaxis" }).ok).toBe(false);
+    expect(buildUpiPayload({ vpa: "@okaxis" }).ok).toBe(false);
+    expect(buildUpiPayload({ vpa: "shop@okaxis", amount: "0" }).ok).toBe(false);
+    expect(buildUpiPayload({ vpa: "shop@okaxis", amount: "10.999" }).ok).toBe(false);
+    expect(buildUpiPayload({ vpa: "shop@okaxis", amount: "-5" }).ok).toBe(false);
+    expect(isValidVpa("name@okicici")).toBe(true);
+    expect(isValidVpa("name@")).toBe(false);
+  });
+});
+
+describe("Wi-Fi payload", () => {
+  it("builds WIFI: string and escapes special characters", () => {
+    const r = buildWifiPayload({ ssid: "Home;Net", password: "p@ss:word,1", security: "WPA" });
+    expect(r.ok && r.payload).toBe("WIFI:T:WPA;S:Home\\;Net;P:p@ss\\:word\\,1;;");
+  });
+  it("open network has no password part; secured needs one", () => {
+    const open = buildWifiPayload({ ssid: "Cafe", security: "nopass" });
+    expect(open.ok && open.payload).toBe("WIFI:T:nopass;S:Cafe;;");
+    expect(buildWifiPayload({ ssid: "Cafe", security: "WPA" }).ok).toBe(false);
+    expect(buildWifiPayload({ ssid: " ", security: "nopass" }).ok).toBe(false);
+  });
+});
+
+describe("other builders", () => {
+  it("URL adds https and validates", () => {
+    const r = buildUrlPayload("example.com/path");
+    expect(r.ok && r.payload).toBe("https://example.com/path");
+    expect(buildUrlPayload("nodot").ok).toBe(false);
+  });
+  it("vCard escapes and includes fields", () => {
+    const r = buildVcardPayload({ name: "Asha; Rao", phone: "+91 98765 43210", email: "a@b.in" });
+    expect(r.ok && r.payload).toContain("FN:Asha\\; Rao");
+    expect(r.ok && r.payload).toContain("TEL;TYPE=CELL:+919876543210");
+    expect(buildVcardPayload({ name: "X", email: "bad" }).ok).toBe(false);
+  });
+  it("email/sms/phone payloads", () => {
+    expect(buildEmailPayload({ to: "a@b.in", subject: "Hi there" })).toEqual({
+      ok: true, payload: "mailto:a@b.in?subject=Hi+there",
+    });
+    expect(buildPhonePayload("+91 98765 43210")).toEqual({ ok: true, payload: "tel:+919876543210" });
+    const sms = buildSmsPayload({ phone: "9876543210", message: "hello world" });
+    expect(sms.ok && sms.payload).toBe("sms:9876543210?body=hello%20world");
+    expect(buildPhonePayload("abc").ok).toBe(false);
+  });
+});
+
+describe("contrast", () => {
+  it("black on white is 21:1 and warns on low contrast", () => {
+    expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21, 0);
+    expect(contrastWarning("#000000", "#ffffff")).toBeNull();
+    expect(contrastWarning("#ffff00", "#ffffff")).toMatch(/Low contrast/);
+  });
+});

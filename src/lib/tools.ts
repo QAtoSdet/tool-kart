@@ -208,7 +208,7 @@ export const TOOLS: Tool[] = [
     slug: "qr-code-generator",
     name: "QR Code Generator",
     description:
-      "Create QR codes from any text or URL and download them as PNG or SVG. Free and instant.",
+      "Create UPI payment, Wi-Fi, contact-card, URL and text QR codes. Download PNG/SVG or copy the image. Free, private, no expiry.",
     category: "Generators",
     icon: "🔳",
     keywords: [
@@ -216,9 +216,11 @@ export const TOOLS: Tool[] = [
       "qr code generator free",
       "create qr code online",
       "url to qr code",
+      "upi qr code generator",
+      "wifi qr code generator",
     ],
     available: true,
-    lastModified: "2026-09-15",
+    lastModified: "2026-12-20",
   },
   {
     slug: "age-calculator",
@@ -407,7 +409,7 @@ export const TOOLS: Tool[] = [
     slug: "word-counter",
     name: "Word & Character Counter",
     description:
-      "Count words, characters, sentences and paragraphs with an estimated reading time.",
+      "Count words and characters (Hindi/Devanagari-aware), keyword density, readability estimate, reading/speaking time and platform limits.",
     category: "Calculators",
     icon: "🔤",
     keywords: [
@@ -415,15 +417,17 @@ export const TOOLS: Tool[] = [
       "character counter",
       "word count tool",
       "count words online",
+      "keyword density checker",
+      "hindi word counter",
     ],
     available: true,
-    lastModified: "2026-10-12",
+    lastModified: "2026-12-20",
   },
   {
     slug: "password-generator",
     name: "Password Generator",
     description:
-      "Create strong, random passwords in your browser with length and character options.",
+      "Create strong random passwords and passphrases in your browser, with exact entropy bits, exclude-look-alikes and bulk generate.",
     category: "Generators",
     icon: "🔑",
     keywords: [
@@ -431,9 +435,11 @@ export const TOOLS: Tool[] = [
       "strong password generator",
       "random password generator",
       "secure password",
+      "passphrase generator",
+      "password entropy",
     ],
     available: true,
-    lastModified: "2026-10-15",
+    lastModified: "2026-12-20",
   },
 ];
 
