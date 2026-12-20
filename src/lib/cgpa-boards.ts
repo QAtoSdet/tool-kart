@@ -90,7 +90,7 @@ export const CGPA_BOARDS: CgpaBoard[] = [
         answer: "No. The conversion runs in your browser and nothing is sent to a server.",
       },
     ],
-    lastModified: "2026-12-13",
+    lastModified: "2026-12-20",
   },
   {
     slug: "vtu",
@@ -131,7 +131,7 @@ export const CGPA_BOARDS: CgpaBoard[] = [
         answer: "No. The conversion runs in your browser and nothing is sent to a server.",
       },
     ],
-    lastModified: "2026-12-13",
+    lastModified: "2026-12-20",
   },
   {
     slug: "gtu",
@@ -170,7 +170,7 @@ export const CGPA_BOARDS: CgpaBoard[] = [
         answer: "No. The conversion runs in your browser and nothing is sent to a server.",
       },
     ],
-    lastModified: "2026-12-13",
+    lastModified: "2026-12-20",
   },
 ];
 

@@ -309,12 +309,12 @@ export const TOOLS: Tool[] = [
     keywords: [
       "cgpa to percentage",
       "cgpa to percentage calculator",
-      "cbse cgpa to percentage",
-      "vtu cgpa to percentage",
-      "convert cgpa to percentage",
+      "convert cgpa into percentage",
+      "cgpa calculator",
+      "cgpa to percentage chart",
     ],
     available: true,
-    lastModified: "2026-12-13",
+    lastModified: "2026-12-20",
   },
   {
     slug: "word-counter",
