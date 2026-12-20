@@ -297,7 +297,7 @@ export const TOOLS: Tool[] = [
     slug: "sip-calculator",
     name: "SIP Calculator",
     description:
-      "SIP calculator with step-up (growing) SIP, lumpsum, target-amount and return-finder modes, plus existing corpus and inflation. Runs in your browser.",
+      "SIP calculator with step-up, lumpsum, target and return-finder modes, year-by-year table, inflation view and equity tax estimate. Runs in your browser.",
     category: "Finance",
     icon: "📈",
     keywords: [
@@ -315,15 +315,17 @@ export const TOOLS: Tool[] = [
       "yearly sip calculator",
       "weekly sip calculator",
       "sip calculator with inflation",
+      "sip tax calculator",
+      "step up sip calculator with tax",
     ],
     available: true,
-    lastModified: "2026-12-13",
+    lastModified: "2026-12-20",
   },
   {
     slug: "income-tax-calculator",
     name: "Income Tax Calculator",
     description:
-      "Compare your income tax under the new and old regimes for FY 2026-27 and see which saves more.",
+      "Compare income tax under the new and old regimes for AY 2026-27, with 80C, 80D, HRA, NPS and home-loan deduction breakdown.",
     category: "Finance",
     icon: "🧮",
     keywords: [
@@ -331,15 +333,18 @@ export const TOOLS: Tool[] = [
       "income tax calculator fy 2026-27",
       "new vs old tax regime calculator",
       "tax calculator india",
+      "income tax calculator ay 2026-27",
+      "hra exemption calculator",
+      "80c 80d deduction calculator",
     ],
     available: true,
-    lastModified: "2026-11-09",
+    lastModified: "2026-12-20",
   },
   {
     slug: "interest-calculator",
-    name: "Simple & Compound Interest Calculator",
+    name: "FD, RD & Interest Calculator",
     description:
-      "Compare simple and compound interest side by side, with yearly, quarterly or monthly compounding.",
+      "FD and RD maturity with quarterly compounding, plus simple vs compound interest side by side.",
     category: "Finance",
     icon: "💰",
     keywords: [
@@ -348,9 +353,12 @@ export const TOOLS: Tool[] = [
       "simple and compound interest calculator",
       "fd interest calculator",
       "compound interest calculator india",
+      "rd calculator",
+      "recurring deposit calculator",
+      "fd maturity calculator",
     ],
     available: true,
-    lastModified: "2026-11-10",
+    lastModified: "2026-12-20",
   },
   {
     slug: "percentage-calculator",

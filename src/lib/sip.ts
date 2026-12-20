@@ -376,3 +376,56 @@ export function solveLumpsumRate({ principal, years, finalValue }: LumpsumRateIn
   if (!(principal > 0) || !(years > 0) || !(finalValue > 0)) return null;
   return (Math.pow(finalValue / principal, 1 / years) - 1) * 100;
 }
+// ---------------------------------------------------------------------------
+// Equity capital-gains tax estimate (for the "tax on gains" panel)
+// ---------------------------------------------------------------------------
+
+/**
+ * Official basis (checked 20 Dec 2026): PIB release on Finance (No.2) Act 2024 capital-gains
+ * rationalisation — STT-paid listed equity / equity-oriented mutual funds: short-term (held
+ * ≤ 1 year) 20% u/s 111A; long-term (held > 1 year) 12.5% u/s 112A on gains above
+ * ₹1,25,000 a year. Plus 4% health & education cess on the tax. Surcharge (capped at 15% on
+ * such gains) is NOT included; the UI says so.
+ * Source: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2036604&reg=3&lang=2
+ */
+export const EQUITY_LTCG_RATE = 0.125;
+export const EQUITY_LTCG_EXEMPTION = 1_25_000;
+export const EQUITY_STCG_RATE = 0.2;
+export const CAPITAL_GAINS_CESS_RATE = 0.04;
+
+export type HoldingPeriod = "long-term" | "short-term";
+
+export interface EquityTaxEstimate {
+  gains: number;
+  /** Gains actually taxed after the ₹1.25 lakh LTCG exemption (0 exemption for STCG). */
+  taxableGains: number;
+  ratePercent: number;
+  taxBeforeCess: number;
+  cess: number;
+  totalTax: number;
+  /** Value left after this estimated tax, given the pre-tax future value. */
+  afterTaxValue: number;
+}
+
+/**
+ * Estimate tax if the whole gain were taxed in one year under one holding-period assumption.
+ * A real SIP redeems many installments of different ages, so this is a labelled estimate, not
+ * a filing figure. Losses (gains ≤ 0) estimate to zero tax.
+ */
+export function estimateEquityTax(futureValue: number, gains: number, holding: HoldingPeriod): EquityTaxEstimate {
+  const g = Math.max(0, gains || 0);
+  const taxableGains = holding === "long-term" ? Math.max(0, g - EQUITY_LTCG_EXEMPTION) : g;
+  const rate = holding === "long-term" ? EQUITY_LTCG_RATE : EQUITY_STCG_RATE;
+  const taxBeforeCess = taxableGains * rate;
+  const cess = taxBeforeCess * CAPITAL_GAINS_CESS_RATE;
+  const totalTax = Math.round(taxBeforeCess + cess);
+  return {
+    gains: Math.round(g),
+    taxableGains: Math.round(taxableGains),
+    ratePercent: rate * 100,
+    taxBeforeCess: Math.round(taxBeforeCess),
+    cess: Math.round(cess),
+    totalTax,
+    afterTaxValue: Math.round(futureValue) - totalTax,
+  };
+}

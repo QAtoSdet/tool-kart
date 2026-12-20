@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { calculateRegime, compareRegimes, slabTax, type TaxInput } from "./income-tax";
+import { calculateRegime, compareRegimes, deductionBreakdown, effectiveRatePercent, hraExemption, slabBreakdown, slabTax, type TaxInput } from "./income-tax";
 
 // "Taxable income" helper: no standard deduction, no deductions, so gross == taxable.
 const taxable = (income: number, ageGroup: TaxInput["ageGroup"] = "below60"): TaxInput => ({
@@ -175,5 +175,59 @@ describe("income tax — comparison and edge cases", () => {
 
   it("slabTax is progressive", () => {
     expect(slabTax(5_00_000, [{ upTo: 2_50_000, rate: 0 }, { upTo: Infinity, rate: 0.1 }])).toBe(25_000);
+  });
+});
+
+describe("deduction breakdown caps (AY 2026-27)", () => {
+  it("caps 80C at ₹1.5L, NPS 80CCD(1B) at ₹50k, 24(b) at ₹2L", () => {
+    const b = deductionBreakdown({ section80C: 2_00_000, nps80CCD1B: 80_000, homeLoanInterest: 3_00_000 });
+    expect(b.total).toBe(1_50_000 + 50_000 + 2_00_000);
+  });
+  it("80D: ₹25k self + ₹50k senior parents; senior self raises self cap", () => {
+    expect(deductionBreakdown({ section80DSelf: 40_000, section80DParents: 60_000, parentsSeniorCitizen: true }).total).toBe(75_000);
+    expect(deductionBreakdown({ section80DSelf: 40_000, selfSeniorCitizen: true }).total).toBe(40_000);
+  });
+  it("HRA and other pass through; negatives count as 0", () => {
+    expect(deductionBreakdown({ hraExemption: 1_20_000, other: -5 }).total).toBe(1_20_000);
+  });
+});
+
+describe("HRA exemption — least of three limits", () => {
+  it("rent minus 10% of basic binds", () => {
+    // basic 6L, HRA 3L, rent 2.4L metro: limits 3L / 1.8L / 3L
+    expect(hraExemption({ basicPlusDa: 6_00_000, hraReceived: 3_00_000, rentPaid: 2_40_000, metro: true }).exemption).toBe(1_80_000);
+  });
+  it("40% of basic binds in non-metro; actual HRA binds when smallest", () => {
+    expect(hraExemption({ basicPlusDa: 6_00_000, hraReceived: 3_00_000, rentPaid: 6_00_000, metro: false }).exemption).toBe(2_40_000);
+    expect(hraExemption({ basicPlusDa: 6_00_000, hraReceived: 1_00_000, rentPaid: 6_00_000, metro: true }).exemption).toBe(1_00_000);
+  });
+  it("rent below 10% of basic gives zero", () => {
+    expect(hraExemption({ basicPlusDa: 6_00_000, hraReceived: 3_00_000, rentPaid: 50_000, metro: true }).exemption).toBe(0);
+  });
+});
+
+describe("slab breakdown and effective rate", () => {
+  it("new regime ₹15L taxable: rows sum to slab tax ₹1,05,000", () => {
+    const rows = slabBreakdown("new", "below60", 15_00_000);
+    expect(rows.reduce((a, r) => a + r.tax, 0)).toBe(1_05_000);
+    expect(rows[3]).toMatchObject({ ratePercent: 15, incomeInSlab: 3_00_000, tax: 45_000 });
+  });
+  it("slab boundaries: exactly ₹4L and ₹12L (new), ₹2.5L/₹5L/₹10L (old)", () => {
+    const taxAt = (regime: "new" | "old", income: number) =>
+      slabBreakdown(regime, "below60", income).reduce((a, r) => a + r.tax, 0);
+    expect(taxAt("new", 4_00_000)).toBe(0);
+    expect(taxAt("new", 12_00_000)).toBe(60_000);
+    expect(taxAt("old", 2_50_000)).toBe(0);
+    expect(taxAt("old", 5_00_000)).toBe(12_500);
+    expect(taxAt("old", 10_00_000)).toBe(1_12_500);
+  });
+  it("effective rate", () => {
+    expect(effectiveRatePercent(1_00_000, 10_00_000)).toBe(10);
+    expect(effectiveRatePercent(100, 0)).toBe(0);
+  });
+  it("result carries standard deduction and deductions applied", () => {
+    const input = { grossIncome: 15_00_000, salaried: true, ageGroup: "below60" as const, oldRegimeDeductions: 2_00_000 };
+    expect(calculateRegime(input, "new")).toMatchObject({ standardDeduction: 75_000, deductionsApplied: 0 });
+    expect(calculateRegime(input, "old")).toMatchObject({ standardDeduction: 50_000, deductionsApplied: 2_00_000 });
   });
 });

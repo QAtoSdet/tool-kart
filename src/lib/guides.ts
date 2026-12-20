@@ -108,7 +108,7 @@ export const GUIDES: Guide[] = [
       "lump sum investment india",
     ],
     datePublished: "2026-11-09",
-    lastModified: "2026-11-09",
+    lastModified: "2026-12-20",
   },
   {
     slug: "old-vs-new-tax-regime",
@@ -125,7 +125,7 @@ export const GUIDES: Guide[] = [
       "income tax slabs 2026-27",
     ],
     datePublished: "2026-11-09",
-    lastModified: "2026-11-09",
+    lastModified: "2026-12-20",
   },
   {
     slug: "how-to-convert-cgpa-to-percentage",
@@ -159,7 +159,7 @@ export const GUIDES: Guide[] = [
       "fd interest compounded quarterly",
     ],
     datePublished: "2026-11-10",
-    lastModified: "2026-11-10",
+    lastModified: "2026-12-20",
   },
   {
     slug: "jpg-vs-png-vs-webp",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ageHinglish, emiHinglish, gstHinglish, percentageHinglish } from "./hinglish";
+import { ageHinglish, emiHinglish, gstHinglish, incomeTaxHinglish, interestHinglish, percentageHinglish, sipHinglish } from "./hinglish";
 
 const answerFor = (items: { question: string; answer: string }[], startsWith: string) => {
   const item = items.find((i) => i.question.startsWith(startsWith));
@@ -87,5 +87,30 @@ describe("all Hinglish answers", () => {
     for (const items of [percentageHinglish(), gstHinglish(), emiHinglish(), ageHinglish()]) {
       expect(new Set(items.map((i) => i.question)).size).toBe(items.length);
     }
+  });
+});
+
+describe("sipHinglish", () => {
+  it("₹5,000 SIP at 12% for 10 years → ₹6,00,000 in, ₹11,61,695 out; LTCG estimate ₹56,770", () => {
+    const items = sipHinglish();
+    expect(answerFor(items, "5000 ki SIP")).toContain("₹11,61,695");
+    expect(answerFor(items, "SIP par tax")).toContain("₹56,770");
+  });
+});
+
+describe("incomeTaxHinglish", () => {
+  it("₹15L salary: new ₹97,500 vs old ₹2,10,600; HRA example ₹1,80,000", () => {
+    const items = incomeTaxHinglish();
+    expect(answerFor(items, "15 lakh salary")).toContain("₹97,500");
+    expect(answerFor(items, "15 lakh salary")).toContain("₹2,10,600");
+    expect(answerFor(items, "HRA exemption")).toContain("₹1,80,000");
+  });
+});
+
+describe("interestHinglish", () => {
+  it("FD ₹1L 7% 5y → ₹1,41,478; RD ₹5,000 7% 5y → ₹3,59,664", () => {
+    const items = interestHinglish();
+    expect(answerFor(items, "1 lakh ki FD")).toContain("₹1,41,478");
+    expect(answerFor(items, "5000 ki RD")).toContain("₹3,59,664");
   });
 });

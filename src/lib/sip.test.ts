@@ -11,6 +11,7 @@ import {
   realValue,
   solveLumpsumRate,
   solveSipRate,
+  estimateEquityTax,
 } from "./sip";
 
 describe("calculateSip", () => {
@@ -349,5 +350,23 @@ describe("solveLumpsumRate (CAGR)", () => {
     expect(solveLumpsumRate({ principal: 100000, years: 2, finalValue: 81000 })).toBeCloseTo(-10, 6);
     expect(solveLumpsumRate({ principal: 0, years: 2, finalValue: 81000 })).toBeNull();
     expect(solveLumpsumRate({ principal: 1000, years: 0, finalValue: 2000 })).toBeNull();
+  });
+});
+describe("estimateEquityTax (111A/112A, PIB Finance (No.2) Act 2024)", () => {
+  it("LTCG: 12.5% above ₹1.25L exemption, plus 4% cess", () => {
+    const t = estimateEquityTax(11_00_000, 5_00_000, "long-term");
+    expect(t.taxableGains).toBe(3_75_000);
+    expect(t.taxBeforeCess).toBe(46_875);
+    expect(t.totalTax).toBe(48_750);
+    expect(t.afterTaxValue).toBe(11_00_000 - 48_750);
+  });
+  it("LTCG at or below the exemption is untaxed", () => {
+    expect(estimateEquityTax(2_00_000, 1_25_000, "long-term").totalTax).toBe(0);
+  });
+  it("STCG: flat 20% plus cess, no exemption", () => {
+    expect(estimateEquityTax(2_00_000, 1_00_000, "short-term").totalTax).toBe(20_800);
+  });
+  it("losses estimate to zero tax", () => {
+    expect(estimateEquityTax(90_000, -10_000, "long-term").totalTax).toBe(0);
   });
 });

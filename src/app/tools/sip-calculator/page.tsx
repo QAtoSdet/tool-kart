@@ -11,7 +11,7 @@ const path = `/tools/${tool.slug}`;
 export const metadata: Metadata = buildMetadata({
   title: "SIP Calculator: Step-up, Lumpsum & Target",
   description:
-    "Free SIP calculator: regular, step-up, lumpsum, target amount and return finder, with existing corpus and inflation. Runs in your browser.",
+    "Free SIP calculator: step-up, lumpsum, target and return finder, with year table, inflation view and tax estimate. Runs in your browser.",
   path,
   keywords: tool.keywords,
 });
@@ -58,9 +58,14 @@ const faqs: FaqItem[] = [
       "Open the Find my return tab and enter your monthly amount, the years invested and what it is worth now. ₹5,000 a month for 10 years that is now worth ₹11,61,695 has earned 12% a year. For a one-time investment it gives the CAGR: money that doubles in 6 years grew at about 12.25% a year. It assumes equal monthly installments, so for irregular investments treat the result as an approximation.",
   },
   {
-    question: "Does the calculator include tax or fund charges?",
+    question: "How much tax will I pay on SIP gains?",
     answer:
-      "No. Results are before tax and fund charges such as the expense ratio. Tax on mutual-fund gains depends on the type of fund and how long you hold it, and the rules change, so check the current rules with the Income Tax Department or a registered tax adviser.",
+      "The tax panel under the result estimates it for equity mutual funds: long-term gains (held over 1 year) are taxed at 12.5% on gains above ₹1.25 lakh a year (Sec 112A), short-term gains at 20% (Sec 111A), plus 4% cess — rates from the Finance (No.2) Act 2024, via PIB. It treats all gains as taxed in one year, while a real SIP has installments of different ages, so treat it as an estimate, not tax advice.",
+  },
+  {
+    question: "Does the calculator include fund charges?",
+    answer:
+      "No. Results are before fund charges such as the expense ratio, and the tax figure is the separate estimate described above.",
   },
   {
     question: "Is the expected return guaranteed?",
@@ -81,7 +86,7 @@ const faqs: FaqItem[] = [
 const howToSteps: string[] = [
   "Pick a mode: regular SIP, step-up SIP, lumpsum, target amount, or find my return.",
   "Enter your investment (or target), an expected annual return and the number of years. Optionally add an existing corpus, inflation, or a weekly, quarterly or yearly schedule.",
-  "See the invested amount, estimated returns and total value, with a growth chart for SIP and lumpsum modes.",
+  "See the invested amount, estimated returns and total value, with a growth chart, year-by-year table and estimated tax on gains. Copy the result or a shareable link.",
 ];
 
 export default function SipCalculatorPage() {
@@ -147,9 +152,24 @@ export default function SipCalculatorPage() {
               the corpus can actually buy. In the Regular SIP tab you can also invest weekly,
               quarterly or yearly instead of monthly.
             </p>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+              Tax on gains, year by year
+            </h3>
             <p>
-              Results are before tax and fund charges, and are estimates for planning, not a
-              guarantee. Real returns depend on the market.
+              Every result comes with a year-by-year table (invested, gains, value) and an
+              estimated tax panel for equity mutual funds: 12.5% on long-term gains above
+              ₹1.25 lakh a year, or 20% on short-term gains, plus 4% cess. That is an estimate
+              for planning, not tax advice — a real SIP redeems installments of different ages.
+              Compare deposit-style growth in the{" "}
+              <a href="/tools/interest-calculator" className="text-blue-600 underline">FD/RD interest calculator</a>,
+              work out salary tax in the{" "}
+              <a href="/tools/income-tax-calculator" className="text-blue-600 underline">income tax calculator</a>,
+              or read{" "}
+              <a href="/guides/sip-vs-lump-sum" className="text-blue-600 underline">SIP vs lump sum</a>.
+            </p>
+            <p>
+              Results are before fund charges, and are estimates for planning, not financial
+              advice or a guarantee. Real returns depend on the market.
             </p>
           </>
         }
