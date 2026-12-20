@@ -274,6 +274,38 @@ Your checklist:
   pages that were "Discovered – currently not indexed" on 13 Dec; watch Hinglish
   queries in the 2 Jan re-export.
 
+## Update 2026-12-20 (Search Console indexing review — PR pending, not deployed)
+- Page indexing report (data last updated 14 Dec 2026): 45 indexed, 23 not indexed,
+  only 2 reasons, both attributed to Google systems. No sitemap, breadcrumb, Core Web
+  Vitals, HTTPS, security or manual-action errors; notifications are indexing-validation
+  notices only.
+- "Crawled – currently not indexed" (7, validation failed): all image assets — 6
+  opengraph-image endpoints (word-counter, emi-calculator, qr-code-generator,
+  image-compressor, sip-calculator, unit-converter) + favicon.ico. Verified live
+  20 Dec: all 6 OG endpoints return 200 image/png, favicon.ico returns 200. Expected
+  behaviour: images are not indexed as pages. No code fix, no noindex headers (would
+  risk social sharing / image search for no benefit), and do NOT re-run validation for
+  this reason — it will keep "failing" by design.
+- "Discovered – currently not indexed" (16 real pages): audit against main after the
+  six PR merges found every URL already in sitemap.xml (registry-generated, sensible
+  lastmod), with self-canonicals, no noindex, robots allow-all, and crawlable internal
+  links (homepage registry lists + footer tool list + category/exam hubs + CGPA
+  tool/guide board links). The crawl lag is Google-side prioritisation on a young
+  domain, not a site defect. Indexing was requested 20 Dec for 10 of the 16.
+- Fixes in this PR: visible "हिंदी में देखें" links from the English GST guide and SSC
+  CHSL exam page to their Hindi versions (generic in ContentPage + exam template,
+  same pattern as ToolPage; reciprocal "This page in English" links already existed);
+  /tools/pdf-tools (uncrawled since its 13 Dec request) added to the homepage
+  "Popular right now" block and given unique "Which PDF tool do you need?" guidance
+  plus a link to the merge/split guide; sitemap lastmod refreshed for pdf-tools and
+  the Hindi EMI page. Regression tests pin sitemap + homepage coverage of all 16
+  discovered URLs and the 2 new Hindi URLs.
+- Tomorrow's indexing queue (21 Dec, 8 URLs, within daily quota; inspect first,
+  request only if still not on Google): /exams/nicl-ao-photo-signature-size,
+  /exams/rrb-group-d-photo-signature-size, /exams/tnpsc-group-4-photo-signature-size,
+  /tools/cgpa-to-percentage/cbse, /tools/cgpa-to-percentage/gtu, /tools/pdf-tools,
+  /hi/guides/gst-rates-list-by-item, /hi/exams/ssc-chsl-photo-signature-size.
+
 ## Update 2026-12-13 (AdSense readiness)
 - /ads.txt is now served from NEXT_PUBLIC_ADSENSE_CLIENT (404 until set; format google.com, pub-XXXX, DIRECT, f08c47fec0942fa0). New ad position 'content-bottom' (env NEXT_PUBLIC_AD_SLOT_CONTENT_BOTTOM) on every exam page and guide, after the FAQs. Ads stay off (render nothing) until NEXT_PUBLIC_ADS_ENABLED=true and the client ID is set.
 - To apply for AdSense: set NEXT_PUBLIC_ADSENSE_CLIENT and NEXT_PUBLIC_ADS_ENABLED=true in Vercel, redeploy, then submit the site. In AdSense > Privacy & messaging, enable the EEA/UK consent message.

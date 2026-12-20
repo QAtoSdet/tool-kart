@@ -6,6 +6,7 @@ import type { FaqItem } from "@/components/tools/ToolPage";
 import { getToolBySlug } from "@/lib/tools";
 import { getAvailableGuides, getGuideBySlug, type Guide } from "@/lib/guides";
 import { AffiliatePlacement } from "@/components/affiliate/AffiliatePlacement";
+import { findHindiPage, hindiPath } from "@/lib/hindi";
 
 export interface TocItem {
   /** Section title shown in the contents list. */
@@ -47,6 +48,8 @@ export function ContentPage({
   toc,
 }: ContentPageProps) {
   const tool = getToolBySlug(relatedToolSlug);
+  // Guides with a Hindi version link to it visibly (hreflang alone is easy to miss).
+  const hindi = findHindiPage(`/guides/${slug}`);
   const moreGuides = getAvailableGuides().filter((g) => g.slug !== slug);
 
   return (
@@ -64,6 +67,18 @@ export function ContentPage({
             {title}
           </h1>
           <p className="mt-2 text-slate-600 dark:text-slate-300">{description}</p>
+          {hindi ? (
+            <p className="mt-2 text-sm">
+              <Link
+                href={hindiPath(hindi.enPath)}
+                hrefLang="hi"
+                lang="hi"
+                className="text-blue-600 underline dark:text-blue-400"
+              >
+                हिंदी में देखें: {hindi.name}
+              </Link>
+            </p>
+          ) : null}
         </header>
 
         {/* Related tool callout — the cluster link from guide → tool. */}

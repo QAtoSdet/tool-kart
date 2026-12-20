@@ -53,6 +53,7 @@ const POPULAR_LINKS = [
   { href: "/exams", label: "Exam Photo & Signature Sizes", blurb: "Official limits for SSC, RRB, UPSC, IBPS, JEE, NEET and CTET" },
   { href: "/tools/compress-image-to-kb", label: "Compress Image to KB", blurb: "Get a photo under 20, 50 or 100 KB" },
   { href: "/tools/merge-pdf", label: "Merge PDF", blurb: "Combine PDF files without uploading them" },
+  { href: "/tools/pdf-tools", label: "PDF Tools", blurb: "Merge, split and optimize PDFs in one place" },
   { href: "/tools/income-tax-calculator", label: "Income Tax Calculator", blurb: "New vs old regime for FY 2026-27" },
 ] as const;
 
@@ -122,7 +123,7 @@ export default function Home() {
           >
             Popular right now
           </h2>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {POPULAR_LINKS.map((p) => (
               <li key={p.href}>
                 <Link
