@@ -22,7 +22,7 @@ const path = `/tools/${tool.slug}`;
 export const metadata: Metadata = buildMetadata({
   title: "CGPA to Percentage Calculator (CBSE, VTU, GTU)",
   description:
-    "Convert CGPA to percentage using the official formula for CBSE (× 9.5), VTU, GTU or Anna University, or enter your own university's formula. Free and instant.",
+    "CGPA to percentage with official CBSE (× 9.5), VTU, GTU or Anna formulas, semester CGPA builder, reverse conversion and target SGPA planner.",
   path,
   keywords: tool.keywords,
 });
@@ -54,6 +54,21 @@ const faqs: FaqItem[] = [
       "Choose 'Other' and enter the formula from your marksheet or university regulations. Most formulas take the form (CGPA − a number) × a multiplier, which the custom option supports.",
   },
   {
+    question: "How do I calculate CGPA from semester SGPAs?",
+    answer:
+      "Weight each semester by its credits: CGPA = Σ(semester credits × SGPA) ÷ Σcredits. A plain average of SGPAs is wrong when semesters carry different credits. The builder above does this from subject credits and grade points, or add one row per semester.",
+  },
+  {
+    question: "How do I convert percentage back to CGPA?",
+    answer:
+      "Use your board's formula in reverse: CBSE CGPA = percentage ÷ 9.5, GTU CGPA = percentage ÷ 10 + 0.5. The reverse box above uses the board you selected and warns you if the percentage is higher than that formula can produce (above 95% for CBSE).",
+  },
+  {
+    question: "What SGPA do I need next semester to reach my target CGPA?",
+    answer:
+      "Needed SGPA = (target CGPA × total credits after next semester − current CGPA × credits done) ÷ next semester credits. The target planner above computes it and says plainly if the target is already secured or impossible even with a 10.",
+  },
+  {
     question: "Is my CGPA stored anywhere?",
     answer: "No. The conversion runs in your browser and nothing is sent to a server.",
   },
@@ -63,6 +78,8 @@ const howToSteps: string[] = [
   "Enter your CGPA on a 10-point scale.",
   "Choose your board or university (or 'Other' to enter a custom formula).",
   "Read the equivalent percentage, along with the formula and its source.",
+  "Or use the builder: add subject credits and grade points per semester for SGPA and cumulative CGPA.",
+  "Or enter a target CGPA to see the SGPA you need next semester.",
 ];
 
 export default function CgpaToPercentagePage() {
@@ -72,7 +89,7 @@ export default function CgpaToPercentagePage() {
       <ToolPage
         slug={tool.slug}
         title="CGPA to Percentage Calculator"
-        description="Convert your CGPA to a percentage using the official formula for your board or university."
+        description="Convert CGPA to percentage with your board's official formula, build semester CGPA credit-wise, and plan the SGPA you need for a target."
         howToSteps={howToSteps}
         explainer={
           <>
@@ -141,6 +158,24 @@ export default function CgpaToPercentagePage() {
               })}
             </ul>
             <CgpaChart />
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+              Building CGPA from subjects and semesters
+            </h2>
+            <p>
+              A semester&apos;s SGPA weights every subject by its credits — a 4-credit subject moves
+              your SGPA twice as much as a 2-credit one — and your cumulative CGPA weights every
+              semester by its total credits. Averaging SGPAs directly understates heavy semesters.
+              The builder on this page adds subjects and semesters row by row, and the target
+              planner answers the follow-up question: what SGPA next semester reaches the CGPA you
+              want, and is it still possible at all?
+            </p>
+            <p lang="hi">
+              यह कैलकुलेटर{" "}
+              <Link href="/hi/tools/cgpa-to-percentage" hrefLang="hi" className="text-blue-600 underline">
+                हिंदी में
+              </Link>{" "}
+              भी उपलब्ध है।
+            </p>
             <p>
               For the reasoning behind these formulas and worked examples, read{" "}
               <a href="/guides/how-to-convert-cgpa-to-percentage" className="text-blue-600 underline">

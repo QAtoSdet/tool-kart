@@ -1,5 +1,38 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Batch 6 CGPA / percentage / unit India depth — autonomous merge)
+- Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
+  untouched; no Search Console action taken. **New Hindi copy is drafted, NOT
+  native-reviewed — flagged for Vikas's review on return** (CGPA/unit widget
+  labels, two new Hindi tool pages, Hindi percentage additions, Hinglish
+  CGPA/unit/discount answers).
+- CGPA: credit-weighted semester builder (subjects → SGPA per semester →
+  cumulative CGPA), percentage→CGPA reverse with impossible-percentage guard,
+  target-CGPA planner (SGPA needed next semester, already-met/impossible
+  stated plainly), copy + shareable link; board formulas unchanged and exact
+  (CBSE/VTU×2/GTU/Anna, sources as before; no new board added). Board pages
+  preset the builder. New Hindi CGPA page.
+- Percentage: subject-wise marks mode (sums first, division band labelled as
+  common convention), marks-needed reverse, discount mode (MRP→selling price
+  and back, GST-inclusive note linking the GST calculator), increase/decrease
+  a value, percentage difference, explicit validation (no silent blanks);
+  Hinglish answers retained and extended (discount, marks-needed). Hindi parity.
+- Unit converter: volume/speed/data (decimal KB vs binary KiB labelled)/time,
+  quintal, precision control, all-units table, copy + shareable link, area
+  opens sq ft→sq m. Indian land units are state-labelled only: guntha
+  (Maharashtra/Karnataka, 1/40 acre = 1,089 sq ft), cent/decimal (1/100 acre),
+  West Bengal katha 720/chatak 45/bigha 14,400 sq ft, Rajasthan bigha
+  Shahjahani 27,225 / Gantari 17,424 sq ft, Haryana pre-settlement bigha
+  9,075 sq ft. Sources checked 20 Dec 2026 and shown on-page: Department of
+  Land Resources conversion table (MDDS annexure), West Bengal Directorate of
+  Registration & Stamp Revenue FAQ standard, Maharashtra Bhumi Abhilekh
+  glossary. No universal bigha is presented; UP/Bihar katha/bigha deliberately
+  not included (no official factor verified). New Hindi unit page.
+- Verification: full test suite, lint, tsc and production build clean
+  (counts in the PR). Indexing queue additions: /hi/tools/cgpa-to-percentage,
+  /hi/tools/unit-converter; re-request the three English tools and Hindi
+  percentage after deploy.
+
 ## Update 2026-12-20 (Batch 5 Finance II: SIP + income tax + interest depth — autonomous merge)
 - Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
   untouched; no Search Console action taken. **New Hindi copy is drafted, NOT

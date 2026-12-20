@@ -31,3 +31,27 @@ describe("CgpaCalculator", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(/between 0 and 10/);
   });
 });
+
+describe("CgpaCalculator depth modes", () => {
+  it("shows credit-weighted SGPA/CGPA builder and target planner", () => {
+    render(<CgpaCalculator />);
+    // Sem1 (4*9+4*8+3*10+2*7)/13=8.62, sem2 (4*8+3*9+3*8)/10=8.3, CGPA=(13*8.62+10*8.3)/23=8.48
+    expect(screen.getByText(/Cumulative CGPA/)).toBeInTheDocument();
+    expect(screen.getByText("8.48")).toBeInTheDocument();
+    // Default target: (8.5*80-8*60)/20 = 10
+    expect(screen.getByText(/SGPA needed next semester/)).toBeInTheDocument();
+  });
+  it("reverse percentage to CGPA uses selected board and rejects impossible", () => {
+    render(<CgpaCalculator />);
+    fireEvent.change(screen.getByLabelText("Your percentage"), { target: { value: "95" } });
+    expect(screen.getByText(/Equivalent CGPA/)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Your percentage"), { target: { value: "98" } });
+    expect(screen.getByText(/highest possible percentage is 95%/)).toBeInTheDocument();
+  });
+  it("adds a subject row", () => {
+    render(<CgpaCalculator />);
+    const before = screen.getAllByLabelText("Credits").length;
+    fireEvent.click(screen.getAllByText("Add subject")[0]);
+    expect(screen.getAllByLabelText("Credits").length).toBe(before + 1);
+  });
+});

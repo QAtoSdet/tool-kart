@@ -260,7 +260,7 @@ export const TOOLS: Tool[] = [
     slug: "unit-converter",
     name: "Unit Converter",
     description:
-      "Convert length, weight, temperature and area units instantly, including sq ft to sq m.",
+      "Convert length, weight, area (state-labelled bigha, katha, guntha, acre, hectare), temperature, volume, speed, data and time, with an all-units table.",
     category: "Converters",
     icon: "📐",
     keywords: [
@@ -269,9 +269,13 @@ export const TOOLS: Tool[] = [
       "sq ft to sq meter",
       "kg to pound converter",
       "celsius to fahrenheit",
+      "bigha to square feet",
+      "guntha to square feet",
+      "katha to square feet",
+      "acre to hectare",
     ],
     available: true,
-    lastModified: "2026-09-15",
+    lastModified: "2026-12-20",
   },
   {
     slug: "gst-calculator",
@@ -364,7 +368,7 @@ export const TOOLS: Tool[] = [
     slug: "percentage-calculator",
     name: "Percentage Calculator",
     description:
-      "Work out X% of a number, what percent one number is of another, and percentage change.",
+      "Marks percentage subject-wise, discount from MRP, X% of a number, percentage increase/decrease and percentage difference.",
     category: "Calculators",
     icon: "％",
     keywords: [
@@ -372,15 +376,18 @@ export const TOOLS: Tool[] = [
       "percent of a number",
       "percentage increase calculator",
       "what percent is x of y",
+      "marks percentage calculator",
+      "discount calculator",
+      "percentage difference calculator",
     ],
     available: true,
-    lastModified: "2026-10-12",
+    lastModified: "2026-12-20",
   },
   {
     slug: "cgpa-to-percentage",
     name: "CGPA to Percentage Calculator",
     description:
-      "Convert CGPA to percentage with the official CBSE, VTU, GTU or Anna University formula, or your own.",
+      "Convert CGPA to percentage with the official CBSE, VTU, GTU or Anna University formula, build semester CGPA credit-wise, and find the SGPA needed for a target.",
     category: "Calculators",
     icon: "🎓",
     keywords: [
@@ -389,6 +396,9 @@ export const TOOLS: Tool[] = [
       "convert cgpa into percentage",
       "cgpa calculator",
       "cgpa to percentage chart",
+      "semester cgpa calculator",
+      "percentage to cgpa",
+      "sgpa calculator",
     ],
     available: true,
     lastModified: "2026-12-20",

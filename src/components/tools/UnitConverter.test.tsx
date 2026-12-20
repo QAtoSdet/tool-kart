@@ -23,11 +23,36 @@ describe("UnitConverter", () => {
   it("swaps units", () => {
     render(<UnitConverter />);
     fireEvent.change(screen.getByLabelText("Category"), { target: { value: "area" } });
-    // from=sqm, to=sqft; value 1 -> ~10.7639
+    // Area opens on sq ft -> sq m; value 1 -> ~0.092903
     fireEvent.change(screen.getByLabelText("Value to convert"), { target: { value: "1" } });
     fireEvent.click(screen.getByLabelText("Swap units"));
-    // now from=sqft, to=sqm; value still 1 -> ~0.092903
+    // now from=sqm, to=sqft; value still 1 -> ~10.7639, swap back for the assertion below
+    fireEvent.click(screen.getByLabelText("Swap units"));
     const result = screen.getByLabelText("Converted result") as HTMLInputElement;
     expect(Number(result.value)).toBeCloseTo(0.092903, 5);
+  });
+});
+
+describe("UnitConverter depth", () => {
+  it("area opens sq ft -> sq m, shows land warning and all-units table", () => {
+    render(<UnitConverter />);
+    fireEvent.change(screen.getByLabelText("Category"), { target: { value: "area" } });
+    expect((screen.getByLabelText("From") as HTMLSelectElement).value).toBe("sqft");
+    expect(screen.getByText(/NOT one national size/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Bigha \(West Bengal\)/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Land-unit sources/)).toBeInTheDocument();
+  });
+  it("converts guntha to sq ft", () => {
+    render(<UnitConverter />);
+    fireEvent.change(screen.getByLabelText("Category"), { target: { value: "area" } });
+    fireEvent.change(screen.getByLabelText("From"), { target: { value: "guntha" } });
+    fireEvent.change(screen.getByLabelText("To"), { target: { value: "sqft" } });
+    fireEvent.change(screen.getByLabelText("Value to convert"), { target: { value: "5" } });
+    expect((screen.getByLabelText("Converted result") as HTMLInputElement).value).toBe("5445");
+  });
+  it("precision control fixes decimals", () => {
+    render(<UnitConverter />);
+    fireEvent.change(screen.getByLabelText("Decimal places"), { target: { value: "2" } });
+    expect((screen.getByLabelText("Converted result") as HTMLInputElement).value).toBe("0.10");
   });
 });

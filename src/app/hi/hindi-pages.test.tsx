@@ -41,9 +41,9 @@ describe("Hindi percentage calculator", () => {
     await user.type(total, "500");
     expect(screen.getByText("87%")).toBeInTheDocument();
     // The default "15% of 200" example still works.
-    expect(screen.getByLabelText("प्रतिशत")).toHaveValue(15);
+    expect(screen.getAllByLabelText("प्रतिशत")[0]).toHaveValue(15);
     expect(screen.getByText("30")).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: "नतीजा कॉपी करें" })).toHaveLength(3);
+    expect(screen.getAllByRole("button", { name: "नतीजा कॉपी करें" }).length).toBeGreaterThanOrEqual(3);
   });
 
   it("emits Hindi FAQ structured data", () => {
@@ -107,7 +107,12 @@ describe("hreflang between English and Hindi", () => {
   });
 
   it("gives pages without a Hindi version no alternates", () => {
-    expect(languageAlternates("/tools/unit-converter")).toBeUndefined();
+    expect(languageAlternates("/tools/word-counter")).toBeUndefined();
+  });
+
+  it("Batch 6 Hindi CGPA and unit pages are registered with alternates", () => {
+    expect(languageAlternates("/tools/cgpa-to-percentage")?.hi).toBe("/hi/tools/cgpa-to-percentage");
+    expect(languageAlternates("/tools/unit-converter")?.hi).toBe("/hi/tools/unit-converter");
   });
 
   it("puts both language versions in the sitemap with matching alternates", () => {

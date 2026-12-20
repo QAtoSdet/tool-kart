@@ -114,3 +114,30 @@ describe("interestHinglish", () => {
     expect(answerFor(items, "5000 ki RD")).toContain("₹3,59,664");
   });
 });
+
+import { cgpaHinglish, unitHinglish } from "./hinglish";
+
+describe("cgpa/unit Hinglish (Batch 6)", () => {
+  it("8.5 CGPA: CBSE 80.75%, VTU 2022 85%; target example needs 8.8", () => {
+    const items = cgpaHinglish();
+    expect(answerFor(items, "8.5 CGPA")).toContain("80.75%");
+    expect(answerFor(items, "8.5 CGPA")).toContain("85%");
+    expect(answerFor(items, "Target CGPA")).toContain("SGPA 8.8");
+  });
+  it("guntha/bigha figures are state-labelled and computed", () => {
+    const items = unitHinglish();
+    expect(answerFor(items, "1 guntha")).toContain("5,445");
+    expect(answerFor(items, "1 bigha")).toContain("14,400");
+    expect(answerFor(items, "1 bigha")).toContain("27,225");
+  });
+  it("discount and marks-needed answers", () => {
+    const items = percentageHinglish();
+    expect(answerFor(items, "Discount ke baad")).toContain("1,199.4");
+    expect(answerFor(items, "500 mein se 90")).toContain("450 marks");
+  });
+  it("Roman script only", () => {
+    for (const item of [...cgpaHinglish(), ...unitHinglish()]) {
+      expect(`${item.question} ${item.answer}`).not.toMatch(/[\u0900-\u097F]/);
+    }
+  });
+});
