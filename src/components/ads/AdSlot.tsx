@@ -7,7 +7,9 @@ import { adsActive, ADSENSE_CLIENT, AD_UNIT_IDS } from "@/lib/ads";
  * Switch-ready ad position.
  *
  * - Ads active (env flag on + client configured): renders the AdSense <ins> unit
- *   and pushes it to adsbygoogle so it fills.
+ *   inside a height-reserved wrapper and pushes it to adsbygoogle so it fills.
+ *   The reserved height is in the server-rendered markup, so the tool/content
+ *   below does not jump when the ad loads (CLS protection).
  * - Dev, ads off: shows a dashed placeholder so slot positions are visible.
  * - Production, ads off (e.g. pre-approval): renders nothing (no empty boxes).
  *
@@ -39,15 +41,20 @@ export function AdSlot({
   if (active) {
     const adSlotId = AD_UNIT_IDS[slot] || undefined;
     return (
-      <ins
-        className={"adsbygoogle block " + (className ?? "")}
-        style={{ display: "block" }}
-        data-ad-client={ADSENSE_CLIENT}
-        data-ad-slot={adSlotId}
-        data-ad-format="auto"
-        data-full-width-responsive="true"
-        aria-hidden="true"
-      />
+      <div
+        data-ad-reserve={slot}
+        className={"min-h-[250px] sm:min-h-[90px] " + (className ?? "")}
+      >
+        <ins
+          className="adsbygoogle block"
+          style={{ display: "block" }}
+          data-ad-client={ADSENSE_CLIENT}
+          data-ad-slot={adSlotId}
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+          aria-hidden="true"
+        />
+      </div>
     );
   }
 

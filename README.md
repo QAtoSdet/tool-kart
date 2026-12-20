@@ -72,8 +72,8 @@ Copy `.env.example` to `.env.local` and fill in values as they become available.
 | Variable | Purpose | When to set |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical base URL (used for SEO/sitemap) | Before deploy |
-| `NEXT_PUBLIC_ADS_ENABLED` | `true` turns on AdSense slots | After AdSense approval |
-| `NEXT_PUBLIC_ADSENSE_CLIENT` | AdSense publisher ID (`ca-pub-...`) | After AdSense approval |
+| `NEXT_PUBLIC_ADS_ENABLED` | `true` turns on AdSense slots | At AdSense application, before requesting review |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` | AdSense publisher ID (`ca-pub-...`) | At AdSense application, before requesting review |
 | `NEXT_PUBLIC_GA_ID` | Google Analytics measurement ID | When analytics is set up |
 
 ## Deploying
@@ -81,9 +81,11 @@ Copy `.env.example` to `.env.local` and fill in values as they become available.
 1. Push the repo to GitHub.
 2. Import the project into Vercel (free tier). Framework preset: Next.js.
 3. Set the environment variables above in the Vercel dashboard (keep `NEXT_PUBLIC_ADS_ENABLED`
-   as `false` until AdSense is approved).
+   as `false` until you apply to AdSense; then set it and the client ID, redeploy, verify
+   `/ads.txt`, enable the European consent message, and only then request review).
 4. Connect a custom domain and verify HTTPS.
 5. Submit the sitemap (`/sitemap.xml`) to Google Search Console and request indexing.
-6. Apply to AdSense only once there is real content and some organic traffic.
+6. Apply to AdSense once the readiness triggers in `docs/SEO-ADSENSE.md` are met (target:
+   mid-to-late January 2027 if traffic/indexing triggers hold, otherwise February).
 
 See [`docs/SEO-ADSENSE.md`](docs/SEO-ADSENSE.md) for the full checklist.

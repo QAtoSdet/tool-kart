@@ -5,6 +5,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { SiteJsonLd } from "@/components/seo/SiteJsonLd";
 import { AdSenseScript } from "@/components/ads/AdSenseScript";
 import { Analytics } from "@/components/Analytics";
+import { ConsentDefaults } from "@/components/ConsentDefaults";
 import { SITE } from "@/lib/site";
 
 const inter = Inter({
@@ -47,6 +48,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <SiteJsonLd />
+        <ConsentDefaults />
         <AdSenseScript />
         <Analytics />
         <SiteShell>{children}</SiteShell>

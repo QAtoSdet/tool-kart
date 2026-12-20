@@ -2,8 +2,10 @@
  * Ad + analytics configuration, read from public env vars.
  *
  * Ads stay OFF until NEXT_PUBLIC_ADS_ENABLED === "true" AND a client ID is set,
- * so the site renders no ad markup before AdSense approval. Flipping the env
- * vars in the Vercel dashboard turns ads on with no code changes.
+ * so the site renders no ad markup before the AdSense application. At
+ * application time both vars are set and the site redeployed BEFORE review is
+ * requested, so the AdSense code and /ads.txt are live for the reviewer
+ * (ads may not fill until approval). See docs/SEO-ADSENSE.md.
  */
 
 export const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS_ENABLED === "true";

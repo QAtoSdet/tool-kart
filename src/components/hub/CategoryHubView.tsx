@@ -53,6 +53,21 @@ export function CategoryHubView({ hub }: { hub: CategoryHub }) {
             </Link>
           ))}
         </div>
+
+        <section aria-labelledby="hub-guidance-heading" className="mt-12 max-w-3xl">
+          <h2
+            id="hub-guidance-heading"
+            className="text-xl font-semibold text-slate-900 dark:text-white"
+          >
+            Choosing the right {hub.shortTitle.toLowerCase().replace(/s$/, "")}
+          </h2>
+          <p className="mt-2 text-slate-600 dark:text-slate-300">{hub.whoFor}</p>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-slate-600 dark:text-slate-300">
+            {hub.choosing.map((tip) => (
+              <li key={tip}>{tip}</li>
+            ))}
+          </ul>
+        </section>
       </Container>
     </>
   );
