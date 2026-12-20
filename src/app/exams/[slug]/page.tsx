@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getRelatedExams } from "@/lib/exams";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { AdSlot } from "@/components/ads/AdSlot";
@@ -8,7 +9,7 @@ import { PrivacyBadge } from "@/components/PrivacyBadge";
 import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
 import { buildMetadata } from "@/components/seo/metadata";
 import { ExamResizer } from "@/components/exams/ExamResizer";
-import { getAvailableExams, getExamBySlug, getRelatedExams, sizeRange } from "@/lib/exams";
+import { getAvailableExams, getExamBySlug, sizeRange } from "@/lib/exams";
 
 export const dynamicParams = false;
 
