@@ -353,19 +353,19 @@ describe("Batch 8 Hindi parity", () => {
   it("renders the image compressor and format converter widgets in Hindi", () => {
     const { container, unmount } = render(<HindiImageCompressorPage />);
     expect(container.querySelector("article")).toHaveAttribute("lang", "hi");
-    expect(screen.getByRole("button", { name: "इमेज चुनें" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "फ़ोटो चुनें" })).toBeInTheDocument();
     expect(screen.getAllByText(/Photo ka size kaise kam kare/).length).toBeGreaterThan(0);
     const passport = dimensionsFromPhysical(3.5, 4.5, "cm", 300);
     expect(container.textContent).toContain(`${passport.width} × ${passport.height} pixel`);
     unmount();
     render(<HindiFormatConverterPage />);
-    expect(screen.getByRole("button", { name: "इमेज चुनें" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "फ़ोटो चुनें" })).toBeInTheDocument();
     expect(screen.getByText("PNG ko JPG me kaise badle?")).toBeInTheDocument();
   });
 
   it("shows the Hindi HEIC fallback error in the format converter", async () => {
     render(<HindiFormatConverterPage />);
-    const input = screen.getByLabelText("इमेज चुनें");
+    const input = screen.getByLabelText("फ़ोटो चुनें");
     const heic = new File(["x"], "photo.heic", { type: "image/heic" });
     fireEvent.change(input, { target: { files: [heic] } });
     expect(await screen.findByRole("alert")).toHaveTextContent(/इस डिवाइस पर नहीं खुल सकी/);

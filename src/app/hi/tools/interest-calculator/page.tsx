@@ -54,7 +54,7 @@ const labels: InterestLabels = {
   simpleCol: "साधारण",
   compoundCol: "चक्रवृद्धि",
   depositedCol: "जमा",
-  valueCol: "कीमत",
+  valueCol: "मूल्य",
   yearByYear: "साल-दर-साल हिसाब",
   yr: "साल",
   mo: "महीने",

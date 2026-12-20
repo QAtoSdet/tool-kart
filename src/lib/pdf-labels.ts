@@ -77,10 +77,10 @@ export const HINDI_PDF_LABELS: PdfLabels = {
     merge: { label: "PDF जोड़ें (Merge)", hint: "दो या अधिक PDF जोड़ें, खींचकर या ↑ ↓ से क्रम बदलें, पेज हटाने या घुमाने के लिए पेज पर टैप करें। और फ़ाइलें कभी भी जोड़ सकते हैं — सूची बदली नहीं जाती।", action: "PDF जोड़ें" },
     split: { label: "PDF अलग करें (Split)", hint: "एक PDF चुनें, फिर पेज टैप करें, रेंज लिखें, या हर N पेज पर अलग करें।", action: "PDF अलग करें" },
     optimize: { label: "PDF छोटा करें (Optimize)", hint: "PDF को ज़्यादा compact तरीके से फिर सेव करता है। टेक्स्ट PDF के लिए अच्छा; स्कैन किए पेज मुश्किल से छोटे होते हैं।", action: "Optimize करें" },
-    compress: { label: "KB तक Compress करें", hint: "अपने फ़ॉर्म की साइज़ सीमा चुनें (यह सामान्य सीमा है — सही आंकड़ा अपने नोटिस में देखें)। स्कैन तस्वीरें छोटी की जाती हैं; टेक्स्ट selectable रहता है।", action: "PDF Compress करें" },
-    images: { label: "Image से PDF", hint: "JPG या PNG फ़ोटो/स्कैन जोड़ें, क्रम बदलें, और एक PDF पाएँ — हर पेज पर एक तस्वीर।", action: "PDF बनाएँ" },
+    compress: { label: "KB तक छोटा करें", hint: "अपने फ़ॉर्म की साइज़ सीमा चुनें (यह सामान्य सीमा है — सही आंकड़ा अपने नोटिस में देखें)। स्कैन फ़ोटो छोटी की जाती हैं; टेक्स्ट selectable रहता है।", action: "PDF छोटा करें" },
+    images: { label: "Image से PDF", hint: "JPG या PNG फ़ोटो/स्कैन जोड़ें, क्रम बदलें, और एक PDF पाएँ — हर पेज पर एक फ़ोटो।", action: "PDF बनाएँ" },
   },
-  choosePdfs: "PDF चुनें", choosePdf: "PDF चुनें", chooseImages: "तस्वीरें चुनें", addMore: "और फ़ाइलें जोड़ें",
+  choosePdfs: "PDF चुनें", choosePdf: "PDF चुनें", chooseImages: "फ़ोटो चुनें", addMore: "और फ़ाइलें जोड़ें",
   dropHint: "या फ़ाइलें यहाँ खींचकर छोड़ें", pages: "पेज", page: "पेज", remove: "हटाएँ", moveUp: "ऊपर ले जाएँ", moveDown: "नीचे ले जाएँ",
   rotatePage: "पेज घुमाएँ", removePage: "पेज हटाएँ", keepPage: "पेज रखें", removed: "हटाया गया",
   needTwo: "कम से कम एक और PDF जोड़ें — फ़ाइलें एक-एक करके भी जोड़ सकते हैं।",
@@ -94,7 +94,7 @@ export const HINDI_PDF_LABELS: PdfLabels = {
   selectAll: "सभी चुनें", clearSelection: "साफ़ करें", selectedCount: (n) => `${n} पेज चुने गए`,
   targetLabel: "साइज़ सीमा", customKb: "अपनी सीमा (KB)", targetHint: "आम फ़ॉर्म सीमाएँ दिखाई गई हैं; हमेशा अपने नोटिस की सही सीमा इस्तेमाल करें। यहाँ 1 KB = 1000 बाइट माना जाता है, इसलिए परिणाम सीमा के अंदर रहता है।",
   pageSize: "पेज साइज़", orientation: "दिशा (Orientation)", margin: "किनारा (Margin)",
-  sizeA4: "A4", sizeLetter: "Letter", sizeFit: "तस्वीर के अनुसार",
+  sizeA4: "A4", sizeLetter: "Letter", sizeFit: "फ़ोटो के अनुसार",
   orientAuto: "Auto", orientPortrait: "Portrait (खड़ा)", orientLandscape: "Landscape (आड़ा)", noMargin: "कोई नहीं",
   processing: "प्रोसेस हो रहा है…", download: "डाउनलोड करें",
   downloadZip: (n) => `सभी ${n} ZIP में डाउनलोड करें`,
@@ -109,9 +109,9 @@ export const HINDI_PDF_LABELS: PdfLabels = {
   splitFiles: (n) => `${n} PDF फ़ाइलों में अलग किया।`,
   optimizedSmaller: (pct, b, a) => `Optimize हुआ: ${pct}% छोटा (${b} → ${a})।`,
   optimizedNoGain: (b, a) => `यह PDF खास छोटा नहीं हो सका (${b} → ${a})। शायद यह स्कैन किए पेज हैं या पहले से compact है, इसलिए मूल फ़ाइल रखें।`,
-  compressedMet: (b, a, t) => `Compress हुआ: ${b} → ${a}, आपकी ${t} KB सीमा के अंदर।`,
+  compressedMet: (b, a, t) => `छोटा हुआ: ${b} → ${a}, आपकी ${t} KB सीमा के अंदर।`,
   compressedMissed: (b, a, t) => `सबसे छोटा इतना ही हो सका: ${b} → ${a} — फिर भी आपकी ${t} KB सीमा से ऊपर। नीचे नोट देखें।`,
-  imagesResult: (p, s) => `आपकी तस्वीरों से ${p}-पेज PDF (${s}) बनाया।`,
+  imagesResult: (p, s) => `आपकी फ़ोटो से ${p}-पेज PDF (${s}) बनाया।`,
   pageChipNote: "पेज चिप्स हर पेज का साइज़ और आकार (खड़ा/आड़ा) दिखाते हैं।",
 };
 
@@ -139,17 +139,17 @@ export function hindiPdfMessage(
     case "all-pages-removed": return "सारे पेज हटा दिए गए, इसलिए जोड़ने को कुछ नहीं बचा। कम से कम एक पेज रखें।";
     case "split-every-invalid": return "हर कितने पेज पर अलग करें? 1 या उससे बड़ा पूरा नंबर डालें।";
     case "ranges-empty": return "हर फ़ाइल के लिए एक रेंज लिखें, सेमीकोलन से अलग करके — उदाहरण 1-3; 4-6; 8।";
-    case "need-image": return "कम से कम एक JPG या PNG तस्वीर चुनें।";
+    case "need-image": return "कम से कम एक JPG या PNG फ़ोटो चुनें।";
     case "image-empty": return `"${name}" खाली है (0 बाइट)।`;
     case "not-jpg-png": return `"${name}" JPG या PNG नहीं है। WebP और अन्य फ़ॉर्मेट पहले बदलने होंगे — image format converter इस्तेमाल करें, फिर JPG यहाँ जोड़ें।`;
-    case "image-unreadable": return `"${name}" पढ़ी नहीं जा सकी। तस्वीर खराब हो सकती है — इसे फिर से JPG के रूप में सेव करके देखें।`;
+    case "image-unreadable": return `"${name}" पढ़ी नहीं जा सकी। फ़ोटो खराब हो सकती है — इसे फिर से JPG के रूप में सेव करके देखें।`;
     case "target-range": return "10 KB से 10240 KB (10 MB) के बीच की साइज़ सीमा डालें।";
     case "signed": return `"${name}" पर डिजिटल हस्ताक्षर है। नई फ़ाइल में हस्ताक्षर मान्य नहीं रहेगा, इसलिए जहाँ हस्ताक्षर वाली कॉपी चाहिए वहाँ मूल फ़ाइल रखें।`;
     case "form-fields-merge": return `"${name}" में भरने वाले फ़ॉर्म फ़ील्ड हैं। जुड़ी हुई PDF में वे भरने योग्य नहीं रहेंगे, इसलिए पहले फ़ॉर्म भरें और अपने PDF रीडर के "Print to PDF" से सेव करें।`;
     case "form-fields-extract": return `"${name}" में भरने वाले फ़ॉर्म फ़ील्ड हैं। निकाले गए पेजों में वे भरने योग्य नहीं रहेंगे।`;
     case "file-all-removed": return `"${name}" के सारे पेज हटा दिए गए, इसलिए यह जुड़ी PDF में कुछ नहीं जोड़ती।`;
-    case "no-jpeg-scans": return "इस PDF में फिर से compress करने लायक JPEG स्कैन तस्वीरें नहीं हैं (यह ज़्यादातर टेक्स्ट है, या स्कैन किसी और फ़ॉर्मेट में हैं), इसलिए यहाँ सिर्फ़ compact तरीके से फिर सेव करना ही हो सकता है। ऐसी स्कैन PDF को आमतौर पर कम रेज़ोल्यूशन पर फिर स्कैन करना, या पेज JPG के रूप में सेव करके Image से PDF से फिर बनाना पड़ता है।";
-    case "recompressed": return "साइज़ सीमा तक पहुँचने के लिए PDF के अंदर की स्कैन तस्वीरें कम क्वालिटी पर फिर बनाई गई हैं, इसलिए पेज थोड़े धुंधले लग सकते हैं। टेक्स्ट selectable रहता है। अपलोड करने से पहले देख लें कि नाम, नंबर और मोहर पढ़े जा सकते हैं।";
+    case "no-jpeg-scans": return "इस PDF में फिर से compress करने लायक JPEG स्कैन फ़ोटो नहीं हैं (यह ज़्यादातर टेक्स्ट है, या स्कैन किसी और फ़ॉर्मेट में हैं), इसलिए यहाँ सिर्फ़ compact तरीके से फिर सेव करना ही हो सकता है। ऐसी स्कैन PDF को आमतौर पर कम रेज़ोल्यूशन पर फिर स्कैन करना, या पेज JPG के रूप में सेव करके Image से PDF से फिर बनाना पड़ता है।";
+    case "recompressed": return "साइज़ सीमा तक पहुँचने के लिए PDF के अंदर की स्कैन फ़ोटो कम क्वालिटी पर फिर बनाई गई हैं, इसलिए पेज थोड़े धुंधले लग सकते हैं। टेक्स्ट selectable रहता है। अपलोड करने से पहले देख लें कि नाम, नंबर और मोहर पढ़े जा सकते हैं।";
     case "still-above-limit": return `फिर compress करने के बाद भी यह PDF ${params.kb} KB है — आपकी ${params.targetKb} KB सीमा से ऊपर। कम रेज़ोल्यूशन पर फिर स्कैन करें, Split PDF से गैर-ज़रूरी पेज हटाएँ, या JPG से Image to PDF द्वारा फिर बनाएँ।`;
     default: return undefined;
   }

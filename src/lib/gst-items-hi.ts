@@ -69,7 +69,7 @@ export const GST_ITEM_NAMES_HI_CURRENT_MAIN: Record<string, string> = {
   "Commercial goods vehicles (trucks, delivery vans)": "व्यावसायिक माल वाहन (ट्रक, डिलीवरी वैन)",
   "Tobacco products (cigarettes, cigars, cheroots and similar)":
     "तंबाकू उत्पाद (सिगरेट, सिगार आदि)",
-  "Large cars (flat 40%, no cess)": "बड़ी कारें (सीधा 40%, कोई उपकर नहीं)",
+  "Large cars (flat 40%, no cess)": "बड़ी कारें — सीधा 40%, कोई उपकर (सेस) नहीं",
 };
 
 /**
@@ -113,7 +113,7 @@ export const GST_ITEM_NAMES_HI_PR1_DRAFT: Record<string, string> = {
   "Sublimation paper": "सब्लिमेशन पेपर",
   "Sugared or flavoured aerated waters (aerated / carbonated drinks)": "मीठे या स्वाद वाले सोडा पेय (कार्बोनेटेड ड्रिंक)",
   "Motorcycles above 350 cc": "350 cc से ऊपर की मोटरसाइकिलें",
-  "Motor cars other than small cars (large cars, flat 40%, no cess)": "छोटी कारों के अलावा अन्य कारें (बड़ी कारें, सीधा 40%, कोई उपकर नहीं)",
+  "Motor cars other than small cars (large cars, flat 40%, no cess)": "छोटी कारों के अलावा अन्य कारें — बड़ी कारें, सीधा 40%, कोई उपकर (सेस) नहीं",
   "Pan masala": "पान मसाला",
   "Unmanufactured tobacco and tobacco refuse (other than tobacco leaves)": "अनिर्मित तंबाकू और तंबाकू का कचरा (तंबाकू के पत्ते छोड़कर)",
   "Cigars, cheroots, cigarillos and cigarettes": "सिगार, चेरूट, सिगरिलो और सिगरेट",

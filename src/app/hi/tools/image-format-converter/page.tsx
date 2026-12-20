@@ -11,9 +11,9 @@ import { buildMetadata } from "@/components/seo/metadata";
 // Hindi copy drafted by Muse under Vikas's standing approval (20 Dec 2026); not native-reviewed.
 const englishPath = "/tools/image-format-converter";
 const path = `/hi${englishPath}`;
-const title = "इमेज फ़ॉर्मेट बदलें — PNG, JPG और WebP";
+const title = "फ़ोटो फ़ॉर्मेट बदलें — PNG, JPG और WebP";
 const metaDescription =
-  "HEIC, PNG, JPG और WebP इमेज मुफ़्त में बदलें — iPhone की HEIC फ़ोटो आपके डिवाइस पर ही खुलती है। फ़ाइल अपलोड नहीं होती।";
+  "HEIC, PNG, JPG और WebP फ़ोटो मुफ़्त में बदलें — iPhone की HEIC फ़ोटो आपके डिवाइस पर ही खुलती है। फ़ाइल अपलोड नहीं होती।";
 
 export const metadata: Metadata = buildMetadata({
   title: "PNG को JPG में बदलें — फ़ॉर्मेट कन्वर्टर",
@@ -24,18 +24,18 @@ export const metadata: Metadata = buildMetadata({
 
 const faqs: FaqItem[] = [
   {
-    question: "कौन से इमेज फ़ॉर्मेट बदल सकते हैं?",
+    question: "कौन से फ़ोटो फ़ॉर्मेट बदल सकते हैं?",
     answer:
-      "JPG, PNG, WebP और HEIC/HEIF (iPhone) इमेज को JPG, PNG या WebP में बदल सकते हैं। HEIC फ़ोटो आपके डिवाइस पर ही खुलती है और अपलोड नहीं होती।",
+      "JPG, PNG, WebP और HEIC/HEIF (iPhone) फ़ोटो को JPG, PNG या WebP में बदल सकते हैं। HEIC फ़ोटो आपके डिवाइस पर ही खुलती है और अपलोड नहीं होती।",
   },
   {
-    question: "क्या बदलने से इमेज का साइज़ बदलेगा?",
+    question: "क्या बदलने से फ़ोटो का साइज़ बदलेगा?",
     answer:
       "नहीं। कन्वर्टर मूल पिक्सल साइज़ वही रखता है। साइज़ भी बदलना हो तो इमेज compressor इस्तेमाल करें।",
   },
   {
     question: "JPG में बदलने पर पारदर्शी हिस्से का क्या होता है?",
-    answer: "JPG में पारदर्शिता नहीं होती, इसलिए बदली हुई इमेज में पारदर्शी हिस्से सफ़ेद भर दिए जाते हैं।",
+    answer: "JPG में पारदर्शिता नहीं होती, इसलिए बदली हुई फ़ोटो में पारदर्शी हिस्से सफ़ेद भर दिए जाते हैं।",
   },
   {
     question: "क्या बदलते समय क्वालिटी और फ़ाइल साइज़ तय कर सकते हैं?",
@@ -43,8 +43,8 @@ const faqs: FaqItem[] = [
       "हाँ। JPG और WebP के लिए क्वालिटी स्लाइडर फ़ाइल साइज़ और साफ़पन के बीच संतुलन करता है: 85–92% पर आमतौर पर मूल जैसा ही दिखता है पर फ़ाइल बहुत छोटी हो जाती है, और कम मान पर फ़ाइल और छोटी होती है। PNG lossless है, इसलिए क्वालिटी लागू नहीं होती। डाउनलोड से पहले नया साइज़ दिखता है और मूल पिक्सल साइज़ कभी नहीं बदलता।",
   },
   {
-    question: "क्या मेरी इमेज अपलोड होती है?",
-    answer: "नहीं। बदलना आपके ब्राउज़र में होता है। आपकी इमेज आपके डिवाइस पर रहती है, सर्वर पर नहीं भेजी जाती।",
+    question: "क्या मेरी फ़ोटो अपलोड होती है?",
+    answer: "नहीं। बदलना आपके ब्राउज़र में होता है। आपकी फ़ोटो आपके डिवाइस पर रहती है, सर्वर पर नहीं भेजी जाती।",
   },
 ];
 
@@ -61,7 +61,7 @@ export default function HindiFormatConverterPage() {
         path={path}
         englishPath={englishPath}
         hub={{ name: "इमेज टूल", href: "/image-tools" }}
-        privacyText="इमेज बदलना आपके ब्राउज़र में ही होता है। आपकी फ़ोटो हमारे सर्वर पर न भेजी जाती है, न सेव होती है।"
+        privacyText="फ़ोटो बदलना आपके ब्राउज़र में ही होता है। आपकी फ़ोटो हमारे सर्वर पर न भेजी जाती है, न सेव होती है।"
         faqs={faqs}
         explainer={
           <>
@@ -73,7 +73,7 @@ export default function HindiFormatConverterPage() {
             />
             <h2 className={h2}>निजी तौर पर फ़ॉर्मेट बदलें</h2>
             <p>
-              इमेज को उस फ़ॉर्मेट में बदलें जो वेबसाइट, फ़ॉर्म या ऐप माँगता है। कन्वर्टर JPG, PNG और WebP चलाता है, मूल
+              फ़ोटो को उस फ़ॉर्मेट में बदलें जो वेबसाइट, फ़ॉर्म या ऐप माँगता है। कन्वर्टर JPG, PNG और WebP चलाता है, मूल
               पिक्सल साइज़ वही रखता है, और सब कुछ आपके ब्राउज़र में करता है। HEIC/HEIF (iPhone) फ़ोटो भी चलती है — वह आपके डिवाइस पर ही खुलती है।
             </p>
             <p>
