@@ -16,6 +16,16 @@ Health check: **533 automated tests passing (51 files)**, production build clean
 server serves every route. Stack pinned to **Next.js 15.5.x + React 19.0** (the newer Next 16
 line caused a runtime crash and must not be used until stable).
 
+
+## Update 2026-12-20 (affiliate scaffold, PR-pending)
+- Disclosure-ready affiliate scaffold for finance tools/guides and exam pages:
+  typed config in `src/lib/affiliates.ts` ships **empty**, gated by
+  `NEXT_PUBLIC_AFFILIATES_ENABLED`; templates render nothing until Vikas is
+  approved for a programme and adds links via PR. Built-in EN/HI disclosure,
+  finance not-advice disclaimer, `rel="sponsored nofollow noopener"`, privacy
+  policy affiliate section. See `docs/AFFILIATES.md`. Not merged/deployed yet;
+  no programme joined and no tracking links exist.
+
 ---
 
 ## ✅ Completed
