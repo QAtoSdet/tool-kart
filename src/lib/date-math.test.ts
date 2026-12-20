@@ -8,6 +8,14 @@ import {
   calculateAge,
   addDays,
   toISO,
+  parseDMYDate,
+  toDMY,
+  addToDate,
+  signedDaysBetween,
+  businessDaysBetween,
+  turnsAgeOn,
+  checkEligibility,
+  weekdayName,
 } from "./date-math";
 
 describe("isLeapYear", () => {
@@ -124,5 +132,132 @@ describe("addDays", () => {
   });
   it("subtracts with negative values", () => {
     expect(toISO(addDays({ year: 2024, month: 1, day: 1 }, -1))).toBe("2023-12-31");
+  });
+});
+
+describe("parseDMYDate (typed DD/MM/YYYY entry)", () => {
+  it("parses Indian-format dates with / - . separators", () => {
+    expect(parseDMYDate("15/08/2001")).toEqual({ year: 2001, month: 8, day: 15 });
+    expect(parseDMYDate("5-1-2027")).toEqual({ year: 2027, month: 1, day: 5 });
+    expect(parseDMYDate("29.02.2024")).toEqual({ year: 2024, month: 2, day: 29 });
+  });
+  it("rejects impossible dates instead of rolling over", () => {
+    expect(parseDMYDate("29/02/2023")).toBeNull(); // not a leap year
+    expect(parseDMYDate("31/04/2026")).toBeNull(); // April has 30 days
+    expect(parseDMYDate("15/13/2001")).toBeNull();
+    expect(parseDMYDate("2001-08-15")).toBeNull(); // ISO is not DD/MM/YYYY
+    expect(parseDMYDate("")).toBeNull();
+  });
+  it("round-trips with toDMY", () => {
+    expect(toDMY({ year: 2001, month: 8, day: 5 })).toBe("05/08/2001");
+  });
+});
+
+describe("addToDate (add/subtract years, months, weeks, days)", () => {
+  it("adds days and weeks across leap day", () => {
+    expect(toISO(addToDate({ year: 2024, month: 2, day: 28 }, { days: 1 }))).toBe("2024-02-29");
+    expect(toISO(addToDate({ year: 2026, month: 12, day: 20 }, { weeks: 2 }))).toBe("2027-01-03");
+  });
+  it("clamps month-end when adding months (31 Jan + 1 month)", () => {
+    expect(toISO(addToDate({ year: 2023, month: 1, day: 31 }, { months: 1 }))).toBe("2023-02-28");
+    expect(toISO(addToDate({ year: 2024, month: 1, day: 31 }, { months: 1 }))).toBe("2024-02-29");
+  });
+  it("clamps month-end when subtracting months (31 Mar - 1 month)", () => {
+    expect(toISO(addToDate({ year: 2023, month: 3, day: 31 }, { months: -1 }))).toBe("2023-02-28");
+    expect(toISO(addToDate({ year: 2023, month: 1, day: 31 }, { months: -1 }))).toBe("2022-12-31");
+  });
+  it("adds years to a leap-day date with the Feb 28 convention", () => {
+    expect(toISO(addToDate({ year: 2024, month: 2, day: 29 }, { years: 1 }))).toBe("2025-02-28");
+    expect(toISO(addToDate({ year: 2024, month: 2, day: 29 }, { years: 4 }))).toBe("2028-02-29");
+  });
+  it("applies months before days", () => {
+    // 31 Jan + 1 month (clamped to 28 Feb) + 1 day = 1 Mar.
+    expect(toISO(addToDate({ year: 2023, month: 1, day: 31 }, { months: 1, days: 1 }))).toBe("2023-03-01");
+  });
+  it("subtracts a combined offset", () => {
+    expect(
+      toISO(addToDate({ year: 2027, month: 1, day: 1 }, { years: -18 })),
+    ).toBe("2009-01-01");
+  });
+});
+
+describe("signedDaysBetween / businessDaysBetween", () => {
+  it("signs the direction", () => {
+    const a = { year: 2026, month: 12, day: 20 };
+    const b = { year: 2027, month: 1, day: 1 };
+    expect(signedDaysBetween(a, b)).toBe(12);
+    expect(signedDaysBetween(b, a)).toBe(-12);
+  });
+  it("counts Mon-Fri days, start exclusive, end inclusive (weekends only)", () => {
+    // Fri 2026-12-18 -> Mon 2026-12-21 passes Sat, Sun, Mon: 1 business day.
+    expect(weekdayName({ year: 2026, month: 12, day: 18 })).toBe("Friday");
+    expect(
+      businessDaysBetween({ year: 2026, month: 12, day: 18 }, { year: 2026, month: 12, day: 21 }),
+    ).toBe(1);
+    // A full Mon->Mon week contains 5 business days.
+    expect(
+      businessDaysBetween({ year: 2026, month: 12, day: 21 }, { year: 2026, month: 12, day: 28 }),
+    ).toBe(5);
+    expect(
+      businessDaysBetween({ year: 2026, month: 12, day: 21 }, { year: 2026, month: 12, day: 21 }),
+    ).toBe(0);
+  });
+  it("is antisymmetric for reversed ranges", () => {
+    const a = { year: 2026, month: 12, day: 18 };
+    const b = { year: 2026, month: 12, day: 28 };
+    expect(businessDaysBetween(b, a)).toBe(-businessDaysBetween(a, b));
+  });
+});
+
+describe("checkEligibility (completed years on a cut-off date)", () => {
+  const birth = { year: 2009, month: 1, day: 1 };
+  it("counts turning the minimum age exactly on the cut-off as meeting it", () => {
+    const r = checkEligibility(birth, { year: 2027, month: 1, day: 1 }, { minYears: 18 });
+    expect(r.completedYears).toBe(18);
+    expect(r.meetsMin).toBe(true);
+    expect(r.eligible).toBe(true);
+  });
+  it("fails the minimum one day before the birthday", () => {
+    const r = checkEligibility(birth, { year: 2026, month: 12, day: 31 }, { minYears: 18 });
+    expect(r.completedYears).toBe(17);
+    expect(r.meetsMin).toBe(false);
+    expect(r.eligible).toBe(false);
+  });
+  it("maximum is completed years <= max, up to the day before turning max+1", () => {
+    const older = { year: 1999, month: 1, day: 2 };
+    // On 2027-01-01 they are 27 completed years (turn 28 tomorrow): within max 27.
+    expect(checkEligibility(older, { year: 2027, month: 1, day: 1 }, { maxYears: 27 }).meetsMax).toBe(true);
+    // On their 28th birthday completed years = 28: outside max 27.
+    expect(checkEligibility(older, { year: 2027, month: 1, day: 2 }, { maxYears: 27 }).meetsMax).toBe(false);
+  });
+  it("checks min and max together and reports exact age", () => {
+    const r = checkEligibility(
+      { year: 2001, month: 8, day: 15 },
+      { year: 2027, month: 1, day: 1 },
+      { minYears: 18, maxYears: 27 },
+    );
+    expect(r.age).toEqual({ years: 25, months: 4, days: 17 });
+    expect(r.eligible).toBe(true);
+  });
+  it("no limits given means no verdict", () => {
+    const r = checkEligibility(birth, { year: 2027, month: 1, day: 1 }, {});
+    expect(r.meetsMin).toBeNull();
+    expect(r.meetsMax).toBeNull();
+    expect(r.eligible).toBe(false);
+  });
+  it("turnsAgeOn uses the Feb 28 convention for leap-day births", () => {
+    expect(toISO(turnsAgeOn({ year: 2008, month: 2, day: 29 }, 18))).toBe("2026-02-28");
+    expect(toISO(turnsAgeOn({ year: 2009, month: 1, day: 1 }, 18))).toBe("2027-01-01");
+  });
+});
+
+describe("calculateAge totals", () => {
+  it("reports total weeks/months and the next birthday date", () => {
+    const age = calculateAge({ year: 2001, month: 8, day: 15 }, { year: 2027, month: 1, day: 1 });
+    expect(age.totalMonths).toBe(25 * 12 + 4);
+    expect(age.totalWeeks * 7 + age.weekRemainderDays).toBe(age.totalDays);
+    expect(toISO(age.nextBirthdayDate)).toBe("2027-08-15");
+    expect(age.turningAge).toBe(26);
+    expect(age.daysToNextBirthday).toBe(226);
   });
 });

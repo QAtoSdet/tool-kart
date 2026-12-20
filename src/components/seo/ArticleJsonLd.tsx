@@ -18,6 +18,8 @@ export function ArticleJsonLd({
   dateModified,
   faqs,
   inLanguage = "en",
+  howToSteps,
+  howToName,
 }: {
   title: string;
   description: string;
@@ -27,6 +29,9 @@ export function ArticleJsonLd({
   faqs?: FaqItem[];
   /** BCP 47 language of the article, e.g. "hi" for Hindi pages. */
   inLanguage?: string;
+  /** Optional numbered steps; when provided a HowTo entity is added to the graph. */
+  howToSteps?: string[];
+  howToName?: string;
 }) {
   const url = `${SITE.url.replace(/\/$/, "")}${path}`;
 
@@ -53,6 +58,19 @@ export function ArticleJsonLd({
         "@type": "Question",
         name: f.question,
         acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    });
+  }
+
+  if (howToSteps && howToSteps.length > 0) {
+    graph.push({
+      "@type": "HowTo",
+      name: howToName ?? title,
+      inLanguage,
+      step: howToSteps.map((step, i) => ({
+        "@type": "HowToStep",
+        position: i + 1,
+        text: step,
       })),
     });
   }

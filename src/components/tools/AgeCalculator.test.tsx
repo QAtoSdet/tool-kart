@@ -33,6 +33,63 @@ describe("AgeCalculator", () => {
     fireEvent.change(screen.getByLabelText("End date"), {
       target: { value: "2024-01-11" },
     });
-    expect(screen.getByText(/10 days/)).toBeInTheDocument();
+    expect(screen.getByText(/between these dates/)).toHaveTextContent(/10 days/);
+  });
+});
+
+describe("AgeCalculator depth (Batch 2)", () => {
+  it("accepts typed DD/MM/YYYY and shows totals + next birthday", () => {
+    render(<AgeCalculator />);
+    fireEvent.change(screen.getByLabelText(/type it/i), { target: { value: "15/08/2001" } });
+    fireEvent.change(screen.getByLabelText("Age as of"), { target: { value: "2027-01-01" } });
+    expect(screen.getByText(/25 years, 4 months and 17 days/)).toBeInTheDocument();
+    expect(screen.getByText("Completed years")).toBeInTheDocument();
+    expect(screen.getByText(/15\/8\/2027/)).toBeInTheDocument();
+  });
+
+  it("rejects an impossible typed date with a specific error", () => {
+    render(<AgeCalculator />);
+    fireEvent.change(screen.getByLabelText(/type it/i), { target: { value: "29/02/2023" } });
+    expect(screen.getByRole("alert")).toHaveTextContent(/real date of birth/i);
+  });
+
+  it("eligibility: turning 18 exactly on the cut-off meets the minimum", () => {
+    render(<AgeCalculator />);
+    fireEvent.change(screen.getByLabelText(/type it/i), { target: { value: "01/01/2009" } });
+    fireEvent.change(screen.getByLabelText("Cut-off date"), { target: { value: "2027-01-01" } });
+    fireEvent.change(screen.getByLabelText(/Minimum age/), { target: { value: "18" } });
+    fireEvent.change(screen.getByLabelText(/Maximum age/), { target: { value: "27" } });
+    expect(screen.getByText(/Within the age limits/)).toBeInTheDocument();
+    expect(screen.getByText(/18 completed years/)).toBeInTheDocument();
+  });
+
+  it("eligibility: one day short of the minimum is outside", () => {
+    render(<AgeCalculator />);
+    fireEvent.change(screen.getByLabelText(/type it/i), { target: { value: "02/01/2009" } });
+    fireEvent.change(screen.getByLabelText("Cut-off date"), { target: { value: "2027-01-01" } });
+    fireEvent.change(screen.getByLabelText(/Minimum age/), { target: { value: "18" } });
+    expect(screen.getByText(/Outside the age limits/)).toBeInTheDocument();
+  });
+
+  it("adds months with month-end clamping", () => {
+    render(<AgeCalculator />);
+    fireEvent.change(screen.getByLabelText("From date"), { target: { value: "2023-01-31" } });
+    fireEvent.change(screen.getByLabelText("months"), { target: { value: "1" } });
+    expect(screen.getByText(/28 February 2023/)).toBeInTheDocument();
+  });
+
+  it("subtracts years from a date", () => {
+    render(<AgeCalculator />);
+    fireEvent.change(screen.getByLabelText("From date"), { target: { value: "2027-01-01" } });
+    fireEvent.click(screen.getByRole("button", { name: "Subtract" }));
+    fireEvent.change(screen.getByLabelText("years"), { target: { value: "18" } });
+    expect(screen.getByText(/1 January 2009/)).toBeInTheDocument();
+  });
+
+  it("days between shows weekdays count", () => {
+    render(<AgeCalculator />);
+    fireEvent.change(screen.getByLabelText("Start date"), { target: { value: "2026-12-18" } });
+    fireEvent.change(screen.getByLabelText("End date"), { target: { value: "2026-12-21" } });
+    expect(screen.getByText(/Weekdays \(Mon–Fri\) in between: 1/)).toBeInTheDocument();
   });
 });

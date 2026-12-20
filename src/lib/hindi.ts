@@ -18,13 +18,14 @@ export interface HindiPage {
 
 export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/percentage-calculator", name: "प्रतिशत कैलकुलेटर", lastModified: "2026-12-20" },
-  { enPath: "/tools/age-calculator", name: "उम्र कैलकुलेटर", lastModified: "2026-11-14" },
+  { enPath: "/tools/age-calculator", name: "उम्र कैलकुलेटर", lastModified: "2026-12-20" },
   { enPath: "/tools/compress-image-to-kb", name: "फ़ोटो का साइज़ KB में कम करें", lastModified: "2026-12-20" },
   { enPath: "/tools/signature-cleaner", name: "हस्ताक्षर साफ़ करें और साइज़ बदलें", lastModified: "2026-12-20" },
   { enPath: "/tools/emi-calculator", name: "EMI कैलकुलेटर", lastModified: "2026-12-20" },
   { enPath: "/tools/gst-calculator", name: "GST कैलकुलेटर", lastModified: "2026-12-20" },
   { enPath: "/guides/gst-rates-list-by-item", name: "GST दर सूची हिंदी में", lastModified: "2026-12-20" },
   { enPath: "/exams/ssc-chsl-photo-signature-size", name: "SSC हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/guides/aadhaar-photo-update", name: "आधार फ़ोटो अपडेट: ऑनलाइन अपलोड क्यों नहीं होता", lastModified: "2026-12-20" },
 ];
 
 export const hindiPath = (enPath: string) => `/hi${enPath}`;
