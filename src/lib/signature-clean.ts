@@ -15,6 +15,8 @@
  * All pixel math is pure (operates on a Uint8ClampedArray) so it can be tested without a canvas.
  */
 
+import { isHeicFile, prepareImageFile } from "./heic";
+
 /** Default threshold: pixels with luminance above this become white. */
 export const DEFAULT_BG_THRESHOLD = 180;
 /** Default foreground boost: dark pixels are pushed toward black by this factor (0–1). */
@@ -146,13 +148,20 @@ export async function cleanSignature(
     throw new Error("cleanSignature can only run in the browser");
   }
 
+  // HEIC (iPhone) signatures are decoded on-device first (lazy decoder).
+  const source = isHeicFile({ name: (file as File).name ?? "", type: file.type })
+    ? await prepareImageFile(
+        file instanceof File ? file : new File([file], "signature.heic", { type: file.type }),
+      )
+    : file;
+
   // Load the image.
   let img: HTMLImageElement | ImageBitmap;
-  const url = file instanceof File || file instanceof Blob ? URL.createObjectURL(file) : null;
+  const url = URL.createObjectURL(source);
   try {
     if (typeof createImageBitmap === "function") {
       // Respect EXIF orientation so a sideways phone photo cleans upright.
-      img = await createImageBitmap(file, { imageOrientation: "from-image" });
+      img = await createImageBitmap(source, { imageOrientation: "from-image" });
     } else {
       const el = new Image();
       await new Promise<void>((resolve, reject) => {

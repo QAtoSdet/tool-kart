@@ -1,5 +1,33 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Final batch A: HEIC + ZIP + PAN/passport — autonomous merge)
+- Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
+  untouched; no Search Console action. **New Hindi copy drafted, NOT
+  native-reviewed** (HEIC fallback errors, ZIP buttons, PAN preset notes,
+  passport/PAN FAQs).
+- HEIC/HEIF decode: iPhone photos now open in compress-to-KB, image
+  compressor, format converter, signature cleaner, exam resizer and
+  image-to-PDF. Native decode first (Safari); otherwise heic2any (libheif)
+  is dynamic-imported only when a HEIC file is chosen — never in first-load
+  JS (bundle-checked). Decode failure keeps a specific fallback message
+  (EN+Hindi) instead of a generic error. Decoding is on-device; no upload.
+- Batch ZIP: image batch results and split-PDF multi-file outputs download
+  as one store-only ZIP (src/lib/zip.ts, no dependency; JPG/PDF don't deflate
+  usefully), filenames deduped case-insensitively (-2, -3, ...).
+- PAN presets added from Protean's official scanned-upload spec (checked
+  20 Dec 2026, tin.tin.proteantech.in/pan/form49Adsc.html): photo colour JPEG
+  2.5 × 3.5 cm at 200 DPI max 20 KB (197 × 276 px), signature 4.5 × 2 cm max
+  10 KB (354 × 157 px). Protean's e-Sign guide allows 50 KB each, so the
+  stricter sizes pass both; Aadhaar e-KYC needs no upload. No UTIITSL preset:
+  no official UTIITSL upload spec could be verified (its form instructions
+  cover the printed photo only), so the preset note says to check its screen.
+- No passport preset, deliberately: passportindia.gov.in (checked 20 Dec
+  2026) says the photograph is captured live at the PSK/POPSK and publishes
+  no online photo-upload KB/pixel spec; only minors below 4 and
+  manual/other-centre applications carry/affix a printed 4.5 × 3.5 cm photo.
+  The compress-to-KB FAQ (EN+Hindi) now states this instead of implying a
+  passport upload size exists.
+
 ## Update 2026-12-20 (Batch 9 Platform — autonomous merge)
 - Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
   untouched; no Search Console action. **New Hindi copy drafted, NOT

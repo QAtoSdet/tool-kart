@@ -17,6 +17,7 @@ import {
 import { ImageToKb, ENGLISH_IMAGE_TO_KB_LABELS, type ImageToKbLabels } from "./ImageToKb";
 import { HINDI_IMAGE_TO_KB_LABELS } from "@/lib/image-to-kb-labels-hi";
 import { useImagePaste } from "./useImagePaste";
+import { prepareImageFile } from "@/lib/heic";
 
 /**
  * Standalone signature cleaner: clean a photographed signature (whiten the
@@ -70,8 +71,7 @@ export const ENGLISH_SIGNATURE_LABELS: SignatureCleanerLabels = {
   step2Hint:
     "Pick your exam preset, frame the signature if needed, then make the JPG. The checklist confirms size, dimensions and format before you upload.",
   different: "Use a different photo",
-  errHeic:
-    "HEIC/HEIF photos (the default on many iPhones) can't be opened here. Convert the photo to JPG first, or change your camera setting to “Most Compatible”.",
+  errHeic: "This HEIC/HEIF photo couldn't be opened on this device. Try converting it to JPG first, or change your iPhone camera setting to \u201CMost Compatible\u201D and retake it.",
   errTooLarge: "That file is too large to process safely on a phone. Shrink or re-export it first.",
   errEmpty: "That file is empty or damaged, so it can't be opened. Try a different copy.",
   errNotImage: "Please choose an image file (JPG, PNG or WebP).",
@@ -98,8 +98,7 @@ export const HINDI_SIGNATURE_LABELS: SignatureCleanerLabels = {
   step2Hint:
     "अपनी परीक्षा का प्रीसेट चुनें, ज़रूरत हो तो हस्ताक्षर फ्रेम करें, फिर JPG बनाएँ। अपलोड से पहले जाँच-सूची साइज़, पिक्सल और फ़ॉर्मेट की पुष्टि करती है।",
   different: "दूसरी फ़ोटो इस्तेमाल करें",
-  errHeic:
-    "HEIC/HEIF फ़ोटो (कई iPhone में यही डिफ़ॉल्ट होता है) यहाँ नहीं खुल सकती। पहले फ़ोटो को JPG में बदलें, या कैमरा सेटिंग में “Most Compatible” चुनें।",
+  errHeic: "यह HEIC/HEIF फ़ोटो इस डिवाइस पर नहीं खुल सकी। पहले इसे JPG में बदलकर देखें, या iPhone कैमरा सेटिंग में “Most Compatible” चुनकर दोबारा फ़ोटो लें।",
   errTooLarge: "यह फ़ाइल फ़ोन पर सुरक्षित रूप से प्रोसेस करने के लिए बहुत बड़ी है। पहले इसे छोटा करें।",
   errEmpty: "यह फ़ाइल खाली या खराब है, इसलिए नहीं खुल सकती। दूसरी कॉपी चुनकर देखें।",
   errNotImage: "कृपया कोई इमेज फ़ाइल चुनें (JPG, PNG या WebP)।",
@@ -148,18 +147,16 @@ export function SignatureCleanerTool({ locale = "en" }: { locale?: "en" | "hi" }
 
   const problemMessage = useCallback(
     (problem: ImageFileProblem): string =>
-      problem === "heic"
-        ? t.errHeic
-        : problem === "too-large"
-          ? t.errTooLarge
-          : problem === "empty"
-            ? t.errEmpty
-            : t.errNotImage,
+      problem === "too-large"
+        ? t.errTooLarge
+        : problem === "empty"
+          ? t.errEmpty
+          : t.errNotImage,
     [t],
   );
 
   const onSelect = useCallback(
-    (files: File[]) => {
+    async (files: File[]) => {
       const file = files[0];
       if (!file) return;
       const problem = validateImageFile(file);
@@ -167,11 +164,19 @@ export function SignatureCleanerTool({ locale = "en" }: { locale?: "en" | "hi" }
         setError(`${file.name}: ${problemMessage(problem)}`);
         return;
       }
+      // HEIC signatures are decoded to JPG on the device (lazy decoder).
+      let prepared: File;
+      try {
+        prepared = await prepareImageFile(file);
+      } catch {
+        setError(`${file.name}: ${t.errHeic}`);
+        return;
+      }
       setError(null);
       setCleaned(null);
-      setOriginal(file);
+      setOriginal(prepared);
     },
-    [problemMessage],
+    [problemMessage, t],
   );
   useImagePaste(onSelect);
 

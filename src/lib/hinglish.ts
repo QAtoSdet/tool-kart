@@ -351,7 +351,7 @@ export function formatConverterHinglish(): HinglishItem[] {
     {
       question: "HEIC photo JPG me kaise badle?",
       answer:
-        "HEIC/HEIF yahan support nahi hoti. iPhone ki camera setting mein \"Most Compatible\" chunne se photo JPG mein banti hai; purani HEIC photo ko pehle kisi aur tareeke se JPG banana hoga.",
+        "HEIC/HEIF photo yahin khul jaati hai: upar HEIC photo chunein, JPG format chunein aur Convert dabayein. Photo aapke device par hi decode hoti hai, upload nahi hoti. Agar koi file na khule to tool wajah bata deta hai.",
     },
   ];
 }

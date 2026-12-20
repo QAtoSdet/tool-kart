@@ -6,6 +6,8 @@ import { Field, Input } from "@/components/ui/Input";
 import { formatBytes, reductionPercent } from "@/lib/image-compression";
 import { formatPageSelection } from "@/lib/pdf-pages";
 import { ENGLISH_PDF_LABELS, HINDI_PDF_LABELS, hindiPdfMessage } from "@/lib/pdf-labels";
+import { isHeicFile, prepareImageFile } from "@/lib/heic";
+import { createZipBlob, dedupeFileNames } from "@/lib/zip";
 // Type-only import: pdf-lib (≈170 kB) is loaded on demand when files are added / run.
 import type { ImageOrientation, ImagePageSize, PdfFileInfo, PdfMode, PdfResult, PdfToolError } from "@/lib/pdf-tools";
 
@@ -76,10 +78,20 @@ export function PdfTools({ fixedMode, lang = "en" }: { fixedMode?: PdfMode; lang
       for (const file of incoming) {
         if (file.size === 0) { errors.push(labels.emptyFile(file.name)); continue; }
         if (mode === "images") {
-          if (!/\.(jpe?g|png)$/i.test(file.name) && !["image/jpeg", "image/png"].includes(file.type)) {
+          const isJpgPng = /\.(jpe?g|png)$/i.test(file.name) || ["image/jpeg", "image/png"].includes(file.type);
+          if (!isJpgPng && !isHeicFile(file)) {
             errors.push(labels.notImage(file.name)); continue;
           }
-          accepted.push({ id: nextId++, file, removed: [], rotations: {}, imageRotation: 0, thumb: typeof URL.createObjectURL === "function" ? URL.createObjectURL(file) : undefined });
+          // HEIC photos are decoded to JPG on the device (lazy decoder).
+          let prepared = file;
+          if (isHeicFile(file)) {
+            try {
+              prepared = await prepareImageFile(file);
+            } catch {
+              errors.push(labels.heicError(file.name)); continue;
+            }
+          }
+          accepted.push({ id: nextId++, file: prepared, removed: [], rotations: {}, imageRotation: 0, thumb: typeof URL.createObjectURL === "function" ? URL.createObjectURL(prepared) : undefined });
         } else {
           if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") {
             errors.push(labels.notPdf(file.name)); continue;
@@ -201,6 +213,18 @@ export function PdfTools({ fixedMode, lang = "en" }: { fixedMode?: PdfMode; lang
     setTimeout(() => URL.revokeObjectURL(url), 3000);
   }, []);
 
+  /** All split outputs in one ZIP (store-only; PDFs don't deflate much). */
+  const downloadZip = useCallback(async () => {
+    if (!result || result.outputs.length < 2) return;
+    const blob = await createZipBlob(
+      result.outputs.map((o) => ({ name: o.fileName, blob: o.blob })),
+    );
+    download(blob, "split-pdf-files.zip");
+  }, [result, download]);
+
+  // Output names deduped for display/download (split ranges can collide).
+  const outputNames = result ? dedupeFileNames(result.outputs.map((o) => o.fileName)) : [];
+
   const keptPages = items.reduce((s, i) => s + Math.max(0, (i.info?.pageCount ?? 0) - i.removed.length), 0);
   const ready =
     mode === "merge" ? items.length >= 2 && keptPages > 0
@@ -240,7 +264,7 @@ export function PdfTools({ fixedMode, lang = "en" }: { fixedMode?: PdfMode; lang
       >
         <p className="text-sm text-slate-600 dark:text-slate-300">{current.hint}</p>
         <input ref={inputRef} type="file"
-          accept={mode === "images" ? ".jpg,.jpeg,.png,image/jpeg,image/png" : ".pdf,application/pdf"}
+          accept={mode === "images" ? ".jpg,.jpeg,.png,.heic,.heif,image/jpeg,image/png,image/heic,image/heif" : ".pdf,application/pdf"}
           multiple={multi} className="hidden"
           aria-label={mode === "images" ? labels.chooseImages : labels.choosePdf}
           onChange={(e) => { void addFiles(e.target.files ? Array.from(e.target.files) : []); e.target.value = ""; }} />
@@ -487,16 +511,21 @@ export function PdfTools({ fixedMode, lang = "en" }: { fixedMode?: PdfMode; lang
               })}
             </ul>
           ) : null}
+          {result.outputs.length > 1 ? (
+            <Button type="button" onClick={downloadZip}>
+              {labels.downloadZip(result.outputs.length)}
+            </Button>
+          ) : null}
           <ul className="max-h-80 space-y-2 overflow-auto">
-            {result.outputs.map((o) => (
-              <li key={o.fileName} className="flex items-center justify-between gap-3 rounded-lg bg-white p-3 dark:bg-slate-900">
+            {result.outputs.map((o, i) => (
+              <li key={outputNames[i]} className="flex items-center justify-between gap-3 rounded-lg bg-white p-3 dark:bg-slate-900">
                 <span className="min-w-0 break-all text-sm text-slate-700 dark:text-slate-200">
-                  {o.fileName}{" "}
+                  {outputNames[i]}{" "}
                   <span className="text-xs text-slate-500 dark:text-slate-400">
                     ({o.pageCount} {o.pageCount === 1 ? labels.page : labels.pages}, {formatBytes(o.blob.size)})
                   </span>
                 </span>
-                <Button type="button" size="sm" variant="secondary" onClick={() => download(o.blob, o.fileName)}>
+                <Button type="button" size="sm" variant="secondary" onClick={() => download(o.blob, outputNames[i])}>
                   {labels.download}
                 </Button>
               </li>

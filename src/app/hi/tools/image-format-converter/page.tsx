@@ -13,7 +13,7 @@ const englishPath = "/tools/image-format-converter";
 const path = `/hi${englishPath}`;
 const title = "इमेज फ़ॉर्मेट बदलें — PNG, JPG और WebP";
 const metaDescription =
-  "PNG, JPG और WebP के बीच इमेज मुफ़्त में बदलें। फ़ाइल आपके ब्राउज़र में रहती है, अपलोड नहीं होती। HEIC समर्थित नहीं है।";
+  "HEIC, PNG, JPG और WebP इमेज मुफ़्त में बदलें — iPhone की HEIC फ़ोटो आपके डिवाइस पर ही खुलती है। फ़ाइल अपलोड नहीं होती।";
 
 export const metadata: Metadata = buildMetadata({
   title: "PNG को JPG में बदलें — फ़ॉर्मेट कन्वर्टर",
@@ -26,7 +26,7 @@ const faqs: FaqItem[] = [
   {
     question: "कौन से इमेज फ़ॉर्मेट बदल सकते हैं?",
     answer:
-      "JPG, PNG और WebP इमेज को इन तीनों में से किसी भी फ़ॉर्मेट में बदल सकते हैं। HEIC और HEIF फ़ाइलें समर्थित नहीं हैं।",
+      "JPG, PNG, WebP और HEIC/HEIF (iPhone) इमेज को JPG, PNG या WebP में बदल सकते हैं। HEIC फ़ोटो आपके डिवाइस पर ही खुलती है और अपलोड नहीं होती।",
   },
   {
     question: "क्या बदलने से इमेज का साइज़ बदलेगा?",
@@ -74,7 +74,7 @@ export default function HindiFormatConverterPage() {
             <h2 className={h2}>निजी तौर पर फ़ॉर्मेट बदलें</h2>
             <p>
               इमेज को उस फ़ॉर्मेट में बदलें जो वेबसाइट, फ़ॉर्म या ऐप माँगता है। कन्वर्टर JPG, PNG और WebP चलाता है, मूल
-              पिक्सल साइज़ वही रखता है, और सब कुछ आपके ब्राउज़र में करता है। HEIC और HEIF फ़ोटो समर्थित नहीं हैं।
+              पिक्सल साइज़ वही रखता है, और सब कुछ आपके ब्राउज़र में करता है। HEIC/HEIF (iPhone) फ़ोटो भी चलती है — वह आपके डिवाइस पर ही खुलती है।
             </p>
             <p>
               फ़ाइल साइज़ या पिक्सल साइज़ भी घटाना हो तो{" "}

@@ -12,6 +12,19 @@ vi.mock("@/lib/signature-clean", async () => {
   };
 });
 
+
+// HEIC decode is mocked: by default it fails, exercising the fallback message.
+vi.mock("@/lib/heic", async () => {
+  const actual = await vi.importActual<typeof import("@/lib/heic")>("@/lib/heic");
+  return {
+    ...actual,
+    prepareImageFile: vi.fn(async (f: File) => {
+      if (actual.isHeicFile(f)) throw new actual.HeicDecodeError("mock decode failure");
+      return f;
+    }),
+  };
+});
+
 import { SignatureCleanerTool } from "./SignatureCleanerTool";
 import { cleanSignature } from "@/lib/signature-clean";
 import { SIGNATURE_PRESETS } from "@/lib/image-presets";
@@ -56,7 +69,7 @@ describe("SignatureCleanerTool", () => {
     expect(screen.getByRole("button", { name: /under 20 KB/ })).toBeInTheDocument();
   });
 
-  it("rejects HEIC with a specific message", async () => {
+  it("shows the fallback message when HEIC decoding fails", async () => {
     const user = userEvent.setup();
     render(<SignatureCleanerTool />);
     const file = new File([new Uint8Array(1000)], "sign.heic", { type: "image/heic" });

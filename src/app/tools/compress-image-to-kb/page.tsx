@@ -39,9 +39,19 @@ const faqs: FaqItem[] = [
       "Portals differ, so this tool uses the stricter 1,000 bytes per KB. A file it makes for 50 KB is at most 50,000 bytes, which also fits a portal that counts 1 KB as 1,024 bytes.",
   },
   {
-    question: "Can I resize a passport photo for a form?",
+    question: "Can I resize a passport-size photo for a form?",
     answer:
       "Yes. Pick a passport-photo preset above — for example IBPS/SBI photo (20–50 KB at 200 × 230 pixels) or CTET photo (10–100 KB at 3.5 × 4.5 cm). Frame your face with the crop tool, or skip framing and the centre is used — never stretched either way. For any other form, choose its KB limit and, if it states a pixel size, set the max width.",
+  },
+  {
+    question: "What size photo do I need for an Indian passport application?",
+    answer:
+      "None to upload. At a Passport Seva Kendra or Post Office Passport Seva Kendra your photograph is captured live, and passportindia.gov.in publishes no online photo-upload KB or pixel size — so there is no honest 'passport photo KB' preset, and sites inventing one should not be trusted. Only minors below 4 carry a printed 4.5 × 3.5 cm photo with a white background, and manual/other-centre applications affix the same printed size. Checked on passportindia.gov.in on 20 December 2026.",
+  },
+  {
+    question: "What size photo and signature does a PAN card application need?",
+    answer:
+      "On Protean (formerly NSDL e-Gov), the scanned-upload spec is a colour JPEG photo of 2.5 × 3.5 cm at 200 DPI, max 20 KB, and a signature of 4.5 × 2 cm at 200 DPI, max 10 KB — both are presets above (197 × 276 and 354 × 157 pixels). Protean's e-Sign guide allows up to 50 KB each, so the stricter sizes pass both; the Aadhaar e-KYC route needs no upload at all. UTIITSL publishes no equivalent upload spec we could verify, so check its upload screen. Checked on Protean's official guidelines on 20 December 2026.",
   },
   {
     question: "My form gives a range, like 10–20 KB. What should I pick?",
@@ -51,7 +61,7 @@ const faqs: FaqItem[] = [
   {
     question: "Can I compress several photos at once?",
     answer:
-      "Yes — choose or drop up to 10 images and they are processed one by one on your device, each with its own result and download button. Processing them sequentially keeps memory use low on budget Android phones. Nothing is uploaded.",
+      "Yes — choose or drop up to 10 images (HEIC iPhone photos included; they decode on your device) and they are processed one by one, each with its own download button, plus one ZIP download for the whole batch. Processing them sequentially keeps memory use low on budget Android phones. Nothing is uploaded.",
   },
   {
     question: "What size photo do I need to update my Aadhaar card photo?",
@@ -92,7 +102,7 @@ export default function CompressImageToKbPage() {
               Made for exam and job application forms
             </h2>
             <p>
-              SSC, UPSC, IBPS, railway, passport and university portals all reject photos and
+              SSC, UPSC, IBPS, railway, PAN and university portals all reject photos and
               signatures above a size limit, usually somewhere between 10 KB and 200 KB. Instead of
               guessing quality settings and trying again, choose the limit and this tool finds the
               best-looking version that fits.
@@ -100,7 +110,9 @@ export default function CompressImageToKbPage() {
             <p>
               The form presets above cover the common ones — SSC and RRB signatures, IBPS/SBI
               photo and signature at their exact pixel sizes, UPSC, JEE Main, NEET and CTET
-              photos — including the minimum size some portals enforce. Applying for one of
+              photos, and the Protean PAN photo and signature — including the minimum size some
+              portals enforce. Indian passport applications have no photo upload (the PSK
+              captures it live), so there is deliberately no passport preset. Applying for one of
               these exams? Each{" "}
               <Link href="/exams" className="text-blue-600 underline">
                 exam page

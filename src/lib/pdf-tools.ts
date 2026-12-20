@@ -423,7 +423,7 @@ export async function imagesToPdf(items: ImageItem[], options: ImageToPdfOptions
     const kind = imageKind(bytes);
     if (!kind) {
       throw new PdfToolError(
-        `"${item.file.name}" isn't a JPG or PNG. HEIC, WebP and other formats need converting first — use the image format converter, then add the JPG here.`,
+        `"${item.file.name}" isn't a JPG or PNG. WebP and other formats need converting first — use the image format converter, then add the JPG here. (HEIC photos are decoded when added through the tool.)`,
         "not-jpg-png",
         { name: item.file.name },
       );

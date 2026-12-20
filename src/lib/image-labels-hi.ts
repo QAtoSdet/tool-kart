@@ -10,8 +10,7 @@ export const HINDI_COMPRESSOR_LABELS: CompressorLabels = {
   dropPrompt: "इमेज यहाँ खींचकर छोड़ें, या",
   choose: "इमेज चुनें",
   pasteHint: "आप Ctrl+V (Mac पर Cmd+V) से इमेज पेस्ट भी कर सकते हैं।",
-  errHeic:
-    "HEIC/HEIF फ़ोटो (कई iPhone में यही डिफ़ॉल्ट होता है) यहाँ नहीं खुल सकती। पहले फ़ोटो को JPG में बदलें, या कैमरा सेटिंग में “Most Compatible” चुनें।",
+  errHeic: "यह HEIC/HEIF फ़ोटो इस डिवाइस पर नहीं खुल सकी। पहले इसे JPG में बदलकर देखें, या iPhone कैमरा सेटिंग में “Most Compatible” चुनकर दोबारा फ़ोटो लें।",
   errTooLarge: (mb) =>
     `यह फ़ाइल ${mb} MB से बड़ी है, जो फ़ोन पर सुरक्षित रूप से प्रोसेस करने के लिए बहुत ज़्यादा है। पहले इसे छोटा करें या दोबारा एक्सपोर्ट करें, फिर कोशिश करें।`,
   errEmpty: "यह फ़ाइल खाली या खराब है, इसलिए नहीं खुल सकती। इमेज की कोई दूसरी कॉपी चुनकर देखें।",
@@ -68,14 +67,14 @@ export const HINDI_COMPRESSOR_LABELS: CompressorLabels = {
 };
 
 export const HINDI_CONVERTER_LABELS: ConverterLabels = {
-  dropPrompt: "JPG, PNG या WebP इमेज यहाँ खींचकर छोड़ें, या",
+  dropPrompt: "JPG, PNG, WebP या HEIC इमेज यहाँ खींचकर छोड़ें, या",
   choose: "इमेज चुनें",
   pasteHint: "आप Ctrl+V (Mac पर Cmd+V) से इमेज पेस्ट भी कर सकते हैं।",
-  errHeic: "HEIC/HEIF फ़ाइलें समर्थित नहीं हैं। कृपया पहले इमेज को JPG, PNG या WebP में बदलें।",
+  errHeic: "यह HEIC/HEIF फ़ोटो इस डिवाइस पर नहीं खुल सकी। पहले इसे JPG में बदलकर देखें, या iPhone कैमरा सेटिंग में “Most Compatible” चुनकर दोबारा फ़ोटो लें।",
   errTooLarge: (mb) =>
     `यह फ़ाइल ${mb} MB से बड़ी है, जो फ़ोन पर सुरक्षित रूप से प्रोसेस करने के लिए बहुत ज़्यादा है। पहले इसे छोटा करें या दोबारा एक्सपोर्ट करें, फिर कोशिश करें।`,
   errEmpty: "यह फ़ाइल खाली या खराब है, इसलिए नहीं खुल सकती। इमेज की कोई दूसरी कॉपी चुनकर देखें।",
-  errNotImage: "कृपया JPG, PNG या WebP इमेज चुनें।",
+  errNotImage: "कृपया JPG, PNG, WebP या HEIC इमेज चुनें।",
   errOpen: "यह इमेज खुल नहीं सकी। शायद यह खराब है — कोई दूसरी कॉपी चुनकर देखें।",
   convertTo: "किस फ़ॉर्मेट में बदलें",
   sameAsOriginal: " (मूल जैसा ही)",

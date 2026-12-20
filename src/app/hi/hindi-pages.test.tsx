@@ -1,4 +1,17 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+
+// HEIC decode is mocked: by default it fails, exercising the fallback message.
+vi.mock("@/lib/heic", async () => {
+  const actual = await vi.importActual<typeof import("@/lib/heic")>("@/lib/heic");
+  return {
+    ...actual,
+    prepareImageFile: vi.fn(async (f: File) => {
+      if (actual.isHeicFile(f)) throw new actual.HeicDecodeError("mock decode failure");
+      return f;
+    }),
+  };
+});
+
 import { render, screen, fireEvent, within } from "@testing-library/react";
 import HindiAgePage, { metadata as ageHiMeta } from "./tools/age-calculator/page";
 import { metadata as ageEnMeta } from "../tools/age-calculator/page";
@@ -312,12 +325,12 @@ describe("Batch 8 Hindi parity", () => {
     expect(screen.getByText("PNG ko JPG me kaise badle?")).toBeInTheDocument();
   });
 
-  it("shows Hindi validation errors in the format converter (HEIC)", () => {
+  it("shows the Hindi HEIC fallback error in the format converter", async () => {
     render(<HindiFormatConverterPage />);
     const input = screen.getByLabelText("इमेज चुनें");
     const heic = new File(["x"], "photo.heic", { type: "image/heic" });
     fireEvent.change(input, { target: { files: [heic] } });
-    expect(screen.getByRole("alert")).toHaveTextContent(/HEIC\/HEIF फ़ाइलें समर्थित नहीं हैं/);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/इस डिवाइस पर नहीं खुल सकी/);
   });
 
   it("renders the Hindi PDF tools hub with Hindi modes and Hinglish", () => {

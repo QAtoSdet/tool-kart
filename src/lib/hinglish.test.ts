@@ -173,7 +173,7 @@ describe("image/PDF Hinglish (Batch 8)", () => {
   it("converter answers cover PNG→JPG transparency and HEIC", () => {
     const items = formatConverterHinglish();
     expect(items[0].answer).toMatch(/transparent hissa safed/);
-    expect(items[2].answer).toMatch(/HEIC\/HEIF yahan support nahi/);
+    expect(items[2].answer).toMatch(/HEIC\/HEIF photo yahin khul jaati hai/);
   });
   it("PDF answers carry the computed page list", () => {
     expect(pdfToolsHinglish()[1].answer).toContain("4 page (1, 2, 3, 5)");

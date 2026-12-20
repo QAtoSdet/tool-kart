@@ -16,8 +16,22 @@ vi.mock("@/lib/image-compression", async () => {
   };
 });
 
+
+// HEIC decode is mocked: by default it fails, exercising the fallback message.
+vi.mock("@/lib/heic", async () => {
+  const actual = await vi.importActual<typeof import("@/lib/heic")>("@/lib/heic");
+  return {
+    ...actual,
+    prepareImageFile: vi.fn(async (f: File) => {
+      if (actual.isHeicFile(f)) throw new actual.HeicDecodeError("mock decode failure");
+      return f;
+    }),
+  };
+});
+
 import { ImageFormatConverter } from "./ImageFormatConverter";
 import { compressImage } from "@/lib/image-compression";
+import { prepareImageFile } from "@/lib/heic";
 
 beforeEach(() => {
   globalThis.URL.createObjectURL = vi.fn(() => "blob:mock");
@@ -47,7 +61,20 @@ describe("ImageFormatConverter", () => {
     expect(screen.getByRole("button", { name: "Download converted image" })).toBeInTheDocument();
   });
 
-  it("rejects HEIC files with a clear message", async () => {
+  it("decodes HEIC to JPG on-device and converts it", async () => {
+    vi.mocked(prepareImageFile).mockResolvedValueOnce(
+      new File([new Uint8Array(500)], "photo.jpg", { type: "image/jpeg" }),
+    );
+    render(<ImageFormatConverter />);
+    const heic = new File([new Uint8Array(10)], "photo.heic", { type: "image/heic" });
+    fireEvent.drop(screen.getByText(/drag & drop a jpg/i).closest("div")!, {
+      dataTransfer: { files: [heic] },
+    });
+    expect(await screen.findByLabelText("Convert to")).toBeInTheDocument();
+    expect(screen.getByText(/photo\.jpg/)).toBeInTheDocument();
+  });
+
+  it("shows the fallback message when HEIC decoding fails", async () => {
     render(<ImageFormatConverter />);
     const heic = new File([new Uint8Array(10)], "photo.heic", { type: "image/heic" });
 
@@ -55,7 +82,7 @@ describe("ImageFormatConverter", () => {
       dataTransfer: { files: [heic] },
     });
 
-    expect(await screen.findByRole("alert")).toHaveTextContent(/HEIC\/HEIF files are not supported/i);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/couldn't be opened on this device/i);
     expect(screen.queryByLabelText("Convert to")).not.toBeInTheDocument();
   });
 
@@ -67,7 +94,7 @@ describe("ImageFormatConverter", () => {
       dataTransfer: { files: [textFile] },
     });
 
-    expect(await screen.findByRole("alert")).toHaveTextContent(/choose a JPG, PNG or WebP image/i);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/choose a JPG, PNG, WebP or HEIC image/i);
   });
 });
 

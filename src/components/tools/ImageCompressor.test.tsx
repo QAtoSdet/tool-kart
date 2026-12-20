@@ -17,6 +17,19 @@ vi.mock("@/lib/image-compression", async () => {
   };
 });
 
+
+// HEIC decode is mocked: by default it fails, exercising the fallback message.
+vi.mock("@/lib/heic", async () => {
+  const actual = await vi.importActual<typeof import("@/lib/heic")>("@/lib/heic");
+  return {
+    ...actual,
+    prepareImageFile: vi.fn(async (f: File) => {
+      if (actual.isHeicFile(f)) throw new actual.HeicDecodeError("mock decode failure");
+      return f;
+    }),
+  };
+});
+
 import { ImageCompressor } from "./ImageCompressor";
 import { compressImage } from "@/lib/image-compression";
 
@@ -117,7 +130,7 @@ describe("ImageCompressor — resize modes, paste, validation", () => {
     );
   });
 
-  it("accepts a pasted image and explains HEIC files", async () => {
+  it("accepts a pasted image and explains HEIC decode failure", async () => {
     render(<ImageCompressor />);
     fireEvent.paste(window, {
       clipboardData: { files: [new File([new Uint8Array(10)], "shot.png", { type: "image/png" })] },
@@ -128,6 +141,6 @@ describe("ImageCompressor — resize modes, paste, validation", () => {
     fireEvent.drop(dropZone, {
       dataTransfer: { files: [new File([new Uint8Array(10)], "IMG_1.heic", { type: "image/heic" })] },
     });
-    expect(await screen.findByRole("alert")).toHaveTextContent(/HEIC\/HEIF photos/i);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/couldn't be opened on this device/i);
   });
 });

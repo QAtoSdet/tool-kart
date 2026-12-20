@@ -17,6 +17,7 @@ import {
   type OutputFormat,
 } from "@/lib/image-compression";
 import { useImagePaste } from "./useImagePaste";
+import { isHeicFile, prepareImageFile } from "@/lib/heic";
 import { HINDI_CONVERTER_LABELS } from "@/lib/image-labels-hi";
 
 interface ConversionResult {
@@ -46,13 +47,13 @@ export interface ConverterLabels {
 }
 
 export const ENGLISH_CONVERTER_LABELS: ConverterLabels = {
-  dropPrompt: "Drag & drop a JPG, PNG or WebP image here, or",
+  dropPrompt: "Drag & drop a JPG, PNG, WebP or HEIC image here, or",
   choose: "Choose image",
   pasteHint: "You can also paste an image with Ctrl+V (Cmd+V on a Mac).",
-  errHeic: "HEIC/HEIF files are not supported. Please convert the image to JPG, PNG or WebP first.",
+  errHeic: "This HEIC/HEIF photo couldn't be opened on this device. Try converting it to JPG first, or change your iPhone camera setting to \u201CMost Compatible\u201D and retake it.",
   errTooLarge: (mb) => `That file is over ${mb} MB, which is too large to process safely on a phone. Shrink or re-export it first, then try again.`,
   errEmpty: "That file is empty or damaged, so it can't be opened. Try a different copy of the image.",
-  errNotImage: "Please choose a JPG, PNG or WebP image.",
+  errNotImage: "Please choose a JPG, PNG, WebP or HEIC image.",
   errOpen: "Couldn't open that image. It may be damaged — try a different copy.",
   convertTo: "Convert to",
   sameAsOriginal: " (same as original)",
@@ -113,36 +114,46 @@ export function ImageFormatConverter({
     };
   }, [result]);
 
-  const onSelectFiles = useCallback((files: File[]) => {
+  const onSelectFiles = useCallback(async (files: File[]) => {
     const selected = files[0];
     if (!selected) return;
-    runIdRef.current++;
+    const myRun = ++runIdRef.current;
     setError(null);
     setResult(null);
     const problem = validateImageFile(selected);
-    const detected = detectImageFormat(selected);
-    if (problem || !detected) {
+    const wasHeic = isHeicFile(selected);
+    if (problem || (!wasHeic && !detectImageFormat(selected))) {
       setFile(null);
       setInputFormat(null);
       setOriginalUrl(null);
       setOriginalDims(null);
       setError(
-        problem === "heic"
-          ? t.errHeic
-          : problem === "too-large"
-            ? t.errTooLarge(Math.round(MAX_IMAGE_BYTES / (1024 * 1024)))
-            : problem === "empty"
-              ? t.errEmpty
-              : t.errNotImage,
+        problem === "too-large"
+          ? t.errTooLarge(Math.round(MAX_IMAGE_BYTES / (1024 * 1024)))
+          : problem === "empty"
+            ? t.errEmpty
+            : t.errNotImage,
       );
       return;
     }
-
-    setFile(selected);
+    // HEIC photos are decoded to JPG on the device (lazy decoder chunk);
+    // converting HEIC -> JPG is then a real conversion, not a re-save.
+    let prepared: File;
+    try {
+      prepared = await prepareImageFile(selected);
+    } catch {
+      if (myRun === runIdRef.current) setError(t.errHeic);
+      return;
+    }
+    if (myRun !== runIdRef.current) return;
+    const detected = wasHeic ? null : detectImageFormat(prepared);
+    setFile(prepared);
     setInputFormat(detected);
     // Don't default to re-saving in the same format; keep the user's choice otherwise.
-    setFormat((current) => (current === detected ? defaultConversionTarget(detected) : current));
-    const url = URL.createObjectURL(selected);
+    if (detected) {
+      setFormat((current) => (current === detected ? defaultConversionTarget(detected) : current));
+    }
+    const url = URL.createObjectURL(prepared);
     setOriginalUrl(url);
     setOriginalDims(null);
     const img = new Image();
@@ -227,7 +238,7 @@ export function ImageFormatConverter({
         <input
           ref={inputRef}
           type="file"
-          accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+          accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/png,image/webp,image/heic,image/heif"
           className="hidden"
           aria-label={t.choose}
           onChange={(event) => onSelectFiles(Array.from(event.target.files ?? []))}
