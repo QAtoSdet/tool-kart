@@ -11,6 +11,7 @@ import { buildMetadata } from "@/components/seo/metadata";
 import { ExamResizer } from "@/components/exams/ExamResizer";
 import { AffiliatePlacement } from "@/components/affiliate/AffiliatePlacement";
 import { getAvailableExams, getExamBySlug, sizeRange } from "@/lib/exams";
+import { findHindiPage, hindiPath } from "@/lib/hindi";
 
 export const dynamicParams = false;
 
@@ -39,6 +40,8 @@ export default async function ExamPage({ params }: Props) {
   if (!exam) notFound();
   const path = `/exams/${exam.slug}`;
   const related = getRelatedExams(exam);
+  // Exam pages with a Hindi version link to it visibly (hreflang alone is easy to miss).
+  const hindi = findHindiPage(path);
   const resizable = exam.uploads.some((u) => u.uploadable);
 
   return (
@@ -63,6 +66,18 @@ export default async function ExamPage({ params }: Props) {
           <header className="mb-4">
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{exam.title}</h1>
             <p className="mt-2 text-slate-600 dark:text-slate-300">{exam.summary}</p>
+            {hindi ? (
+              <p className="mt-2 text-sm">
+                <Link
+                  href={hindiPath(hindi.enPath)}
+                  hrefLang="hi"
+                  lang="hi"
+                  className="text-blue-600 underline dark:text-blue-400"
+                >
+                  हिंदी में देखें: {hindi.name}
+                </Link>
+              </p>
+            ) : null}
             <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
               Conducted by {exam.conductingBody}. Checked against the official{" "}
               {exam.sources.length > 1 ? "documents" : "document"} on{" "}

@@ -84,6 +84,35 @@ export default function PdfToolsPage() {
               </Link>
               , usually works better.
             </p>
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+              Which PDF tool do you need?
+            </h2>
+            <ul className="list-disc space-y-2 pl-6">
+              <li>
+                <strong>One file from many:</strong> merge — for example, certificates and ID
+                scans combined into the single PDF an online form asks for, in the order the
+                form lists them.
+              </li>
+              <li>
+                <strong>Only some pages:</strong> split/extract — send page 2 of a statement
+                without sending the whole document.
+              </li>
+              <li>
+                <strong>File too large:</strong> optimize works on text PDFs (exported from
+                Word, Excel or a browser). Scanned PDFs are mostly images, so they barely
+                shrink this way.
+              </li>
+            </ul>
+            <p>
+              Preparing documents for an online form? The guide to{" "}
+              <Link
+                href="/guides/merge-and-split-pdf-for-online-forms"
+                className="text-blue-600 underline dark:text-blue-400"
+              >
+                merging and splitting PDFs for online forms
+              </Link>{" "}
+              walks through the order, page ranges and size limits step by step.
+            </p>
             <p>
               Doing one specific job? The dedicated{" "}
               <Link href="/tools/merge-pdf" className="text-blue-600 underline dark:text-blue-400">
