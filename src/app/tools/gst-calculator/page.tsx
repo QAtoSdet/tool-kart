@@ -73,7 +73,11 @@ export default function GstCalculatorPage() {
             </p>
             <p>
               Handy for shopkeepers, freelancers and small businesses preparing invoices, or for
-              anyone checking the tax portion of a bill.
+              anyone checking the tax portion of a bill. Not sure which rate applies? Search the{" "}
+              <Link href="/guides/gst-rates-list-by-item" className="text-blue-600 underline">
+                GST rates list by item
+              </Link>{" "}
+              first, then calculate here.
             </p>
             <p lang="hi">
               यह कैलकुलेटर{" "}

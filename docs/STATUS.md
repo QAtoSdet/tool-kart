@@ -214,3 +214,13 @@ Your checklist:
 
 ## Update 2026-12-13 (Search Console automation)
 - npm run gsc-index (scripts/gsc-index.mjs, URLs in scripts/gsc-index.json): drives Search Console URL Inspection in Chrome via playwright-core, reports whether each URL is on Google, and clicks Request indexing for those that are not (max 10 per run, remembers requests in .gsc-index-state.json for 30 days). Sign-in is manual once (profile in .gsc-profile/); no password is stored. Flags: --status, --force, --limit N, --dry-run. Selectors were checked against the live UI for inspection and the success dialog; the quota message was not seen, so it is matched on the word 'quota'.
+
+## Update 2026-12-20 (GST rates list finder — PR pending, not deployed)
+- Upgraded /guides/gst-rates-list-by-item into a searchable finder: ~80 rows (was ~50),
+  fuller 18%/40% coverage, HSN/SAC headings where the official source states them, search +
+  slab filter with the full table server-rendered, snippet-friendly slab summaries, and the
+  special 3% gold/jewellery rate. Sources: PIB factsheet (20 Sep 2025), PIB 56th Council
+  release + annexures (3 Sep 2025), CBIC Notification 19/2025-Central Tax (Rate) for pan
+  masala/tobacco at 40% and biris at 18% from 1 Feb 2026, and PIB 57th Council release
+  (8 Oct 2026) / Notifications 02/2026–10/2026-Central Tax (Rate) for 1 Nov 2026 changes.
+  Checked 20 Dec 2026; guide lastModified bumped. Awaiting owner review/merge — not deployed.

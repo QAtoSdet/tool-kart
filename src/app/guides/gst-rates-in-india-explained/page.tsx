@@ -102,7 +102,7 @@ export default function GstGuidePage() {
           particular product depends on its HSN classification, so check the official notification
           when it matters, for example on an invoice. For the rate on everyday items such as roti,
           stationery, medicines and cement, see the{" "}
-          <Link href="/guides/gst-rates-list-by-item">GST rate list by item</Link>.
+          <Link href="/guides/gst-rates-list-by-item">GST rates list by item</Link>.
         </p>
 
         <h2 id="cgst-sgst-igst">CGST, SGST and IGST</h2>
