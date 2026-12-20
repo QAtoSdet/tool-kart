@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Field, Input, Select } from "@/components/ui/Input";
 import { CopyButton } from "@/components/ui/CopyButton";
@@ -12,6 +12,7 @@ import {
   type GstMode,
   type GstSupplyType,
 } from "@/lib/gst";
+import { copyText, enumParam, numericParam, shareUrl } from "@/lib/share-state";
 
 /** Every visible string, so the Hindi page can reuse the widget. */
 export interface GstLabels {
@@ -39,6 +40,8 @@ export interface GstLabels {
   errorAmount: string;
   errorRate: string;
   notAdvice: string;
+  copyLink: string;
+  shareNote: string;
 }
 
 export const ENGLISH_GST_LABELS: GstLabels = {
@@ -67,6 +70,8 @@ export const ENGLISH_GST_LABELS: GstLabels = {
   errorRate: "Enter a GST rate between 0 and 100.",
   notAdvice:
     "Calculation aid only, not tax advice. Confirm the rate and place-of-supply rules for your item before invoicing.",
+  copyLink: "Copy shareable link",
+  shareNote: "The link contains only the amount, rate and options above — nothing else.",
 };
 
 /** Rupees with paise, Indian grouping — invoice lines must reconcile to the paisa. */
@@ -108,6 +113,35 @@ export function GstCalculator({
   const [customRate, setCustomRate] = useState("");
   const [mode, setMode] = useState<GstMode>("add");
   const [supplyType, setSupplyType] = useState<GstSupplyType>("intra");
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  // Shareable state (Batch 9): reopen with the sender's inputs. Only the
+  // numbers/options typed here go in the link; history is never auto-written.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const amt = numericParam(q, "amt");
+    if (amt) setAmount(amt);
+    const rateParam = numericParam(q, "rate");
+    if (rateParam) {
+      if ([...GST_RATES, ...OLD_GST_RATES].some((r) => String(r) === rateParam)) {
+        setRateChoice(rateParam);
+      } else {
+        setRateChoice("custom");
+        setCustomRate(rateParam);
+      }
+    }
+    const m = enumParam(q, "mode", ["add", "remove"] as const);
+    if (m) setMode(m);
+    const supply = enumParam(q, "supply", ["intra", "inter"] as const);
+    if (supply) setSupplyType(supply);
+  }, []);
+
+  const copyLink = async () => {
+    const ok = await copyText(
+      shareUrl({ amt: amount, rate: String(rate), mode, supply: supplyType }),
+    );
+    setLinkCopied(ok);
+  };
 
   const rate = rateChoice === "custom" ? Number(customRate) : Number(rateChoice);
 
@@ -248,7 +282,15 @@ export function GstCalculator({
           <div className="flex flex-wrap justify-end gap-2">
             <CopyButton value={formatPaise(result.total)} label={labels.copyTotal} copiedLabel={labels.copied} />
             <CopyButton value={invoiceText} label={labels.copyInvoice} copiedLabel={labels.copied} />
+            <button
+              type="button"
+              onClick={copyLink}
+              className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              {linkCopied ? labels.copied : labels.copyLink}
+            </button>
           </div>
+          <p className="text-right text-xs text-slate-500 dark:text-slate-400">{labels.shareNote}</p>
         </div>
       ) : null}
 

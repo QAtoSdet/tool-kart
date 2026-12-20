@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { Field, Input } from "@/components/ui/Input";
@@ -9,6 +9,7 @@ import {
   adjustByPercent, discountFromPercent, discountFromPrices, divisionFor,
   marksNeeded, marksPercentage, percentChange, percentDifference, percentOf, trim, whatPercent,
 } from "@/lib/percentage";
+import { copyText, enumParam, numericParam, shareUrl } from "@/lib/share-state";
 
 /** Every visible string in the calculator, so the Hindi page can reuse the same widget. */
 export interface PercentageLabels {
@@ -24,6 +25,7 @@ export interface PercentageLabels {
   adjustHeading: string; increase: string; decrease: string; result: string;
   differenceHeading: string; differenceHelp: string; firstValue: string; secondValue: string;
   invalid: string;
+  copyLink: string; shareNote: string;
 }
 
 export const ENGLISH_PERCENTAGE_LABELS: PercentageLabels = {
@@ -49,6 +51,8 @@ export const ENGLISH_PERCENTAGE_LABELS: PercentageLabels = {
   differenceHelp: "Difference ÷ average of the two values × 100. Use this when neither value is the original; use increase/decrease above when one value came first.",
   firstValue: "First value", secondValue: "Second value",
   invalid: "Check the numbers — totals must be above 0 and obtained marks cannot exceed the total.",
+  copyLink: "Copy shareable link",
+  shareNote: "The link contains only the numbers above — nothing else.",
 };
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
@@ -80,6 +84,45 @@ export function PercentageCalculator({ labels = ENGLISH_PERCENTAGE_LABELS }: { l
 
   const [diffA, setDiffA] = useState("80");
   const [diffB, setDiffB] = useState("100");
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  // Shareable state (Batch 9): reopen with the sender's numbers. Opt-in
+  // copy-link only; history is never auto-written.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const set = (key: string, fn: (v: string) => void) => {
+      const v = numericParam(q, key);
+      if (v) fn(v);
+    };
+    set("p", setP1); set("v", setV1); set("x", setX2); set("y", setY2);
+    set("old", setOldV); set("new", setNewV);
+    set("nt", setNeededTotal); set("ng", setNeededTarget);
+    set("mrp", setMrp); set("off", setOff); set("sp", setSelling);
+    set("adj", setAdjValue); set("adjp", setAdjPercent);
+    set("da", setDiffA); set("db", setDiffB);
+    const dm = enumParam(q, "dm", ["percent", "price"] as const);
+    if (dm) setDiscountMode(dm);
+    const dir = enumParam(q, "dir", ["increase", "decrease"] as const);
+    if (dir) setAdjDir(dir);
+    const marksParam = q.get("marks");
+    if (marksParam) {
+      const parsed = marksParam.split(",").slice(0, 20).map((pair) => {
+        const [obtained, total] = pair.split(":");
+        return { obtained: obtained ?? "", total: total ?? "" };
+      }).filter((m) => Number.isFinite(Number(m.obtained)) && Number.isFinite(Number(m.total)) && m.obtained !== "" && m.total !== "");
+      if (parsed.length > 0) setMarks(parsed);
+    }
+  }, []);
+
+  const copyLink = async () => {
+    const ok = await copyText(shareUrl({
+      p: p1, v: v1, x: x2, y: y2, old: oldV, new: newV,
+      marks: marks.map((m) => `${m.obtained}:${m.total}`).join(","),
+      nt: neededTotal, ng: neededTarget, mrp, off, sp: selling, dm: discountMode,
+      adj: adjValue, adjp: adjPercent, dir: adjDir, da: diffA, db: diffB,
+    }));
+    setLinkCopied(ok);
+  };
 
   const num = (s: string) => (s.trim() === "" ? NaN : Number(s));
   const r1 = Number.isFinite(num(p1)) && Number.isFinite(num(v1)) ? percentOf(num(p1), num(v1)) : null;
@@ -108,6 +151,12 @@ export function PercentageCalculator({ labels = ENGLISH_PERCENTAGE_LABELS }: { l
 
   return (
     <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        <span className="text-xs text-slate-500 dark:text-slate-400">{labels.shareNote}</span>
+        <button type="button" onClick={copyLink} className={btn}>
+          {linkCopied ? labels.copied : labels.copyLink}
+        </button>
+      </div>
       <Card>
         <h2 className="mb-3 text-base font-semibold text-slate-900 dark:text-white">{labels.ofHeading}</h2>
         <div className="flex flex-wrap items-end gap-3">

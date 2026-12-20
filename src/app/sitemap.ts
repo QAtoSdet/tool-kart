@@ -92,7 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return {
       url: `${base}${path === "/" ? "" : path}`,
       // The exams hub was regrouped with guidance copy on 2026-12-20.
-      lastModified: path === "/exams" ? "2026-12-20" : STATIC_LASTMOD,
+      lastModified: path === "/exams" || path === "/about" ? "2026-12-20" : STATIC_LASTMOD,
       changeFrequency: (isHome || isGuidesIndex ? "monthly" : "yearly") as "monthly" | "yearly",
       priority: isHome ? 1 : isGuidesIndex ? 0.6 : 0.4,
     };

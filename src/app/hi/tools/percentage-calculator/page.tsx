@@ -63,6 +63,8 @@ const labels: PercentageLabels = {
   differenceHelp: "अंतर ÷ दोनों मानों का औसत × 100। जब कोई मान 'पुराना' न हो तब यह लगाएँ; एक मान पहले का हो तो ऊपर बढ़ोतरी/कमी लगाएँ।",
   firstValue: "पहला मान", secondValue: "दूसरा मान",
   invalid: "संख्याएँ जाँचें — कुल अंक 0 से ऊपर हों और प्राप्त अंक कुल से ज़्यादा न हों।",
+  copyLink: "शेयर करने का लिंक कॉपी करें",
+  shareNote: "लिंक में सिर्फ़ ऊपर की संख्याएँ हैं — और कुछ नहीं।",
 };
 
 const faqs: FaqItem[] = [
@@ -109,7 +111,18 @@ const formula = "rounded-md bg-slate-100 px-3 py-2 font-medium text-slate-900 da
 export default function HindiPercentageCalculatorPage() {
   return (
     <>
-      <ToolJsonLd name={title} description={metaDescription} path={path} faqs={faqs} inLanguage="hi" />
+      <ToolJsonLd
+        name={title}
+        description={metaDescription}
+        path={path}
+        faqs={faqs}
+        inLanguage="hi"
+        howToSteps={[
+          "अपना मोड चुनें: संख्या का प्रतिशत, अंकों का प्रतिशत, छूट, बढ़ोतरी/कमी या प्रतिशत अंतर।",
+          "अपनी संख्याएँ डालें — जवाब तुरंत दिखता है।",
+          "नतीजा कॉपी करें, या शेयर लिंक कॉपी करें जो आपकी संख्याओं के साथ खुलेगा।",
+        ]}
+      />
       <HindiToolPage
         title={title}
         description="प्रतिशत के आम सवाल एक ही जगह: अंकों का प्रतिशत, छूट, बढ़ोतरी/कमी और प्रतिशत अंतर। नंबर बदलते ही जवाब तुरंत दिखता है।"

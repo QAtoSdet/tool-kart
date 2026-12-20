@@ -95,6 +95,23 @@ export function ToolPage({
               </Link>
             </p>
           ) : null}
+          {tool ? (
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+              By the Tool Kart team · Last updated{" "}
+              <time dateTime={tool.lastModified}>
+                {new Date(`${tool.lastModified}T00:00:00Z`).toLocaleDateString("en-IN", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                  timeZone: "UTC",
+                })}
+              </time>{" "}
+              ·{" "}
+              <Link href="/about#how-we-check-facts" className="underline">
+                How we check facts
+              </Link>
+            </p>
+          ) : null}
         </header>
 
         <div className="mb-6">

@@ -4,7 +4,7 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import type { FaqItem } from "@/components/tools/ToolPage";
 import { getToolBySlug } from "@/lib/tools";
-import { getAvailableGuides, getGuideBySlug, type Guide } from "@/lib/guides";
+import { getGuideBySlug, getRelatedGuides, type Guide } from "@/lib/guides";
 import { AffiliatePlacement } from "@/components/affiliate/AffiliatePlacement";
 import { findHindiPage, hindiPath } from "@/lib/hindi";
 
@@ -50,7 +50,8 @@ export function ContentPage({
   const tool = getToolBySlug(relatedToolSlug);
   // Guides with a Hindi version link to it visibly (hreflang alone is easy to miss).
   const hindi = findHindiPage(`/guides/${slug}`);
-  const moreGuides = getAvailableGuides().filter((g) => g.slug !== slug);
+  const moreGuides = getRelatedGuides(slug);
+  const guide = getGuideBySlug(slug);
 
   return (
     <Container className="py-8">
@@ -76,6 +77,16 @@ export function ContentPage({
                 className="text-blue-600 underline dark:text-blue-400"
               >
                 हिंदी में देखें: {hindi.name}
+              </Link>
+            </p>
+          ) : null}
+          {guide ? (
+            <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+              By the Tool Kart team · Published{" "}
+              <time dateTime={guide.datePublished}>{guide.datePublished}</time> · Last updated{" "}
+              <time dateTime={guide.lastModified}>{guide.lastModified}</time> ·{" "}
+              <Link href="/about#how-we-check-facts" className="underline">
+                How we check facts
               </Link>
             </p>
           ) : null}
@@ -176,7 +187,7 @@ function MoreGuides({ guides }: { guides: Guide[] }) {
         id="more-guides-heading"
         className="mb-4 text-lg font-semibold text-slate-900 dark:text-white"
       >
-        More guides
+        Related guides
       </h2>
       <div className="grid gap-3 sm:grid-cols-2">
         {guides.map((guide) => (

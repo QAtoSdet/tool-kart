@@ -46,6 +46,30 @@ export default function AboutPage() {
         <Link href="/privacy">Privacy Policy</Link>.
       </p>
 
+      <h2 id="how-we-check-facts">How we check facts</h2>
+      <p>
+        Exam photo and signature sizes come from the conducting body&apos;s own notice, and each
+        exam page names its source document and the date we last checked it. Tax, GST and
+        interest figures come from official sources (Income Tax Department, CBIC/PIB, RBI
+        notifications) with the assessment year or effective date stated on the page. Calculator
+        results are estimates to help you plan — not financial or tax advice, and not a guarantee
+        that a portal will accept a file. Where a rule could not be verified from an official
+        source, we leave it out rather than guess. If you spot an error, tell us via the{" "}
+        <Link href="/contact">contact page</Link> and we will correct it and update the page date.
+      </p>
+      <p>
+        We do not publish star ratings or reviews of our own tools, and no page claims a rating
+        we have not earned. Tool and guide pages show when they were last updated.
+      </p>
+
+      <h2>Works offline for pages you have visited</h2>
+      <p>
+        After your first visit, your browser saves the pages and tools you open, so they can
+        reopen without internet — handy on a train or with a weak signal. A tool you have never
+        opened on that device is not saved and needs a connection the first time. Everything
+        still runs on your device; offline saving never uploads your files or numbers.
+      </p>
+
       <h2>Feedback</h2>
       <p>
         Have a tool you&apos;d like to see, or found a bug? We&apos;d love to hear from you on the{" "}

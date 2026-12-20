@@ -43,8 +43,16 @@ export function ArticleJsonLd({
       url,
       datePublished,
       dateModified,
-      author: { "@type": "Organization", name: SITE.name },
-      publisher: { "@type": "Organization", name: SITE.name },
+      author: {
+        "@type": "Organization",
+        name: SITE.name,
+        url: `${SITE.url.replace(/\/$/, "")}/about`,
+      },
+      publisher: {
+        "@type": "Organization",
+        name: SITE.name,
+        url: SITE.url.replace(/\/$/, ""),
+      },
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
       inLanguage,
     },

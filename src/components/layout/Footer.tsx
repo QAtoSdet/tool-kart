@@ -25,7 +25,7 @@ export function Footer() {
         <div>
           <p className="font-semibold text-slate-900 dark:text-white">{SITE.name}</p>
           <p className="mt-2 max-w-xs text-sm text-slate-600 dark:text-slate-400">
-            {SITE.tagline}. Everything runs in your browser — your files never leave your device.
+            {SITE.tagline}. Everything runs in your browser — your files never leave your device. Pages you have visited can reopen offline.
           </p>
         </div>
         <nav aria-label="Tools">

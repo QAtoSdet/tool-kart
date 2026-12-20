@@ -55,14 +55,27 @@ const faqs: FaqItem[] = [
   },
 ];
 
+const howToSteps = [
+  "Pick the mode you need: percent of a number, marks, discount, increase/decrease or difference.",
+  "Type your numbers — results update as you type.",
+  "Copy the result, or copy a shareable link that reopens with your numbers filled in.",
+];
+
 export default function PercentageCalculatorPage() {
   return (
     <>
-      <ToolJsonLd name={tool.name} description={tool.description} path={path} faqs={faqs} />
+      <ToolJsonLd
+        name={tool.name}
+        description={tool.description}
+        path={path}
+        faqs={faqs}
+        howToSteps={howToSteps}
+      />
       <ToolPage
         slug={tool.slug}
         title="Percentage Calculator"
         description="Marks, discount, percent-of, increase/decrease and percentage difference — in one place."
+        howToSteps={howToSteps}
         explainer={
           <>
             <h2 className="text-xl font-semibold text-slate-900 dark:text-white">

@@ -1,0 +1,49 @@
+/**
+ * Shareable calculator state (Batch 9 audit + completion).
+ *
+ * Calculators with URL-param state + opt-in copy-link button:
+ * age, EMI, SIP, income tax, interest/FD/RD, CGPA, unit converter
+ * (Batches 2/4/5/6), and GST + percentage (Batch 9, via this helper).
+ *
+ * Deliberately NO URL state, because the inputs are personal or secret:
+ * QR generator (UPI id, Wi-Fi password, vCard), password generator (the
+ * output is a secret), word counter (the user's text), and every file tool
+ * (image/PDF/signature — files never leave the device, and even a preset
+ * choice would reveal which exam/form the user is applying to).
+ *
+ * Rules for every share link: opt-in button only (history is never
+ * auto-written), only the numbers the user typed, no names/files/text.
+ */
+
+/** Read a numeric-string param, or undefined when absent/non-numeric. */
+export function numericParam(params: URLSearchParams, key: string): string | undefined {
+  const raw = params.get(key);
+  if (raw === null || raw.trim() === "") return undefined;
+  return Number.isFinite(Number(raw)) ? raw : undefined;
+}
+
+/** Read a param only when it is one of the allowed values. */
+export function enumParam<T extends string>(
+  params: URLSearchParams,
+  key: string,
+  allowed: readonly T[],
+): T | undefined {
+  const raw = params.get(key);
+  return raw !== null && (allowed as readonly string[]).includes(raw) ? (raw as T) : undefined;
+}
+
+/** Absolute share URL for the current page with the given params. */
+export function shareUrl(params: Record<string, string>): string {
+  const q = new URLSearchParams(params);
+  return `${window.location.origin}${window.location.pathname}?${q.toString()}`;
+}
+
+/** Copy text, resolving false instead of throwing when clipboard is blocked. */
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
