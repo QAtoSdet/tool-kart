@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { EXAMS, getExamBySlug, getExamRoutes, sizeRange } from "./exams";
+import { EXAM_GROUPS, EXAMS, getExamBySlug, getExamRoutes, getExamsByGroup, getRelatedExams, sizeRange } from "./exams";
 
 describe("exam registry", () => {
   it("has unique slugs and unique upload ids within each exam", () => {
@@ -34,6 +34,30 @@ describe("exam registry", () => {
 
   it("builds /exams/<slug> routes", () => {
     expect(getExamRoutes()).toContain("/exams/upsc-photo-signature-size");
+  });
+
+  it("curates related exams: 3 siblings, all real, never itself, no duplicates", () => {
+    for (const e of EXAMS) {
+      expect(e.related.length, e.slug).toBe(3);
+      expect(new Set(e.related).size, e.slug).toBe(3);
+      expect(e.related, e.slug).not.toContain(e.slug);
+      expect(getRelatedExams(e).map((r) => r.slug), e.slug).toEqual(e.related);
+    }
+  });
+
+  it("puts every exam in exactly one hub group", () => {
+    const grouped = getExamsByGroup().flatMap((g) => g.exams.map((e) => e.slug));
+    expect(grouped.sort()).toEqual(EXAMS.map((e) => e.slug).sort());
+    for (const e of EXAMS) expect(EXAM_GROUPS.map((g) => g.name)).toContain(e.group);
+  });
+
+  it("keeps content lastModified a valid date no earlier than the source check", () => {
+    for (const e of EXAMS) {
+      if (e.lastModified) {
+        expect(e.lastModified, e.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(e.lastModified >= e.lastChecked, e.slug).toBe(true);
+      }
+    }
   });
 
   it("formats size ranges", () => {

@@ -8,7 +8,7 @@ import { PrivacyBadge } from "@/components/PrivacyBadge";
 import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
 import { buildMetadata } from "@/components/seo/metadata";
 import { ExamResizer } from "@/components/exams/ExamResizer";
-import { getAvailableExams, getExamBySlug, sizeRange } from "@/lib/exams";
+import { getAvailableExams, getExamBySlug, getRelatedExams, sizeRange } from "@/lib/exams";
 
 export const dynamicParams = false;
 
@@ -36,7 +36,7 @@ export default async function ExamPage({ params }: Props) {
   const exam = getExamBySlug((await params).slug);
   if (!exam) notFound();
   const path = `/exams/${exam.slug}`;
-  const others = getAvailableExams().filter((e) => e.slug !== exam.slug);
+  const related = getRelatedExams(exam);
   const resizable = exam.uploads.some((u) => u.uploadable);
 
   return (
@@ -46,7 +46,7 @@ export default async function ExamPage({ params }: Props) {
         description={exam.description}
         path={path}
         datePublished={exam.lastChecked}
-        dateModified={exam.lastChecked}
+        dateModified={exam.lastModified ?? exam.lastChecked}
         faqs={exam.faqs}
       />
       <Container className="py-8">
@@ -62,13 +62,38 @@ export default async function ExamPage({ params }: Props) {
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{exam.title}</h1>
             <p className="mt-2 text-slate-600 dark:text-slate-300">{exam.summary}</p>
             <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-              Checked against the official {exam.sources.length > 1 ? "documents" : "document"} on{" "}
+              Conducted by {exam.conductingBody}. Checked against the official{" "}
+              {exam.sources.length > 1 ? "documents" : "document"} on{" "}
               <time dateTime={exam.lastChecked}>{checkedLabel(exam.lastChecked)}</time>.{" "}
               <a href="#sources" className="text-blue-600 underline dark:text-blue-400">
                 See sources
               </a>
             </p>
+            {exam.cycleNote ? (
+              <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-100">
+                <strong>Cycle status:</strong> {exam.cycleNote}
+              </p>
+            ) : null}
           </header>
+
+          <section
+            aria-labelledby="quick-answer-heading"
+            className="mb-8 rounded-lg border border-blue-200 bg-blue-50 p-4 dark:border-blue-900/50 dark:bg-blue-950/30"
+          >
+            <h2 id="quick-answer-heading" className="text-lg font-semibold text-slate-900 dark:text-white">
+              {exam.name} photo and signature size — quick answer
+            </h2>
+            <ul className="mt-2 list-disc space-y-1 pl-6 text-slate-700 dark:text-slate-200">
+              {exam.uploads.map((u) => (
+                <li key={u.id}>
+                  <span className="font-semibold">{u.label}:</span>{" "}
+                  {u.uploadable
+                    ? `${sizeRange(u)}${u.format ? `, ${u.format}` : ""}${u.dimensions ? `, ${u.dimensions}` : ""}`
+                    : "not uploaded — captured live in the form"}
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <section aria-labelledby="req-heading" className="mb-8">
             <h2 id="req-heading" className="mb-3 text-xl font-semibold text-slate-900 dark:text-white">
@@ -139,6 +164,32 @@ export default async function ExamPage({ params }: Props) {
             ) : null}
           </section>
 
+          <section aria-labelledby="checklist-heading" className="mb-10">
+            <h2 id="checklist-heading" className="mb-3 text-xl font-semibold text-slate-900 dark:text-white">
+              {exam.name} upload checklist
+            </h2>
+            <ol className="list-decimal space-y-2 pl-6 text-slate-700 dark:text-slate-300">
+              {exam.uploads.map((u) =>
+                u.uploadable ? (
+                  <li key={u.id}>
+                    {u.label}: a {u.format ?? "file"} of {sizeRange(u)}
+                    {u.dimensions ? ` (${u.dimensions})` : ""}. Check the minimum as well as the
+                    maximum — files below the minimum are rejected too.
+                  </li>
+                ) : (
+                  <li key={u.id}>
+                    {u.label}: nothing to upload — it is captured live in the form, so keep your
+                    camera ready and retake it if it doesn&apos;t look like you.
+                  </li>
+                ),
+              )}
+              <li>
+                Re-read your own notice before submitting. If it differs from this page, the notice
+                wins — and several exams allow no correction to uploads afterwards.
+              </li>
+            </ol>
+          </section>
+
           <section aria-labelledby="faq-heading" className="mb-10">
             <h2 id="faq-heading" className="mb-4 text-xl font-semibold text-slate-900 dark:text-white">
               Frequently asked questions
@@ -166,6 +217,12 @@ export default async function ExamPage({ params }: Props) {
               ))}
             </ul>
             <p className="mt-2">
+              Page updated {checkedLabel(exam.lastModified ?? exam.lastChecked)} (clearer quick
+              answer, cycle status and related-exam links); the figures themselves were last
+              checked against the official source on {checkedLabel(exam.lastChecked)} and are
+              unchanged.
+            </p>
+            <p className="mt-2">
               Rules can change with each new notice. Always check your own exam notice before submitting;
               if it differs from this page, the notice wins. Spotted a change?{" "}
               <Link href="/contact" className="text-blue-600 underline dark:text-blue-400">
@@ -175,28 +232,39 @@ export default async function ExamPage({ params }: Props) {
             </p>
           </section>
 
-          <section aria-labelledby="other-exams-heading" className="border-t border-slate-200 pt-8 dark:border-slate-700">
-            <h2 id="other-exams-heading" className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-              Other exams
+          <section aria-labelledby="related-exams-heading" className="border-t border-slate-200 pt-8 dark:border-slate-700">
+            <h2 id="related-exams-heading" className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
+              Related exams
             </h2>
             <ul className="grid gap-3 sm:grid-cols-2">
-              {others.map((e) => (
+              {related.map((e) => (
                 <li key={e.slug}>
                   <Link
                     href={`/exams/${e.slug}`}
-                    className="block rounded-lg border border-slate-200 p-3 text-sm font-medium text-slate-900 hover:border-blue-300 hover:bg-blue-50/50 dark:border-slate-700 dark:text-white dark:hover:bg-blue-950/20"
+                    className="block rounded-lg border border-slate-200 p-3 text-sm hover:border-blue-300 hover:bg-blue-50/50 dark:border-slate-700 dark:hover:bg-blue-950/20"
                   >
-                    {e.name} photo and signature size
+                    <span className="font-medium text-slate-900 dark:text-white">
+                      {e.name} photo and signature size
+                    </span>
+                    <span className="mt-1 block text-slate-600 dark:text-slate-400">
+                      {e.uploads
+                        .map((u) => `${u.label}: ${u.uploadable ? sizeRange(u) : "captured live"}`)
+                        .join(" · ")}
+                    </span>
                   </Link>
                 </li>
               ))}
             </ul>
             <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
-              Exam not listed? Use{" "}
+              Applying for a different exam? See{" "}
+              <Link href="/exams" className="text-blue-600 underline dark:text-blue-400">
+                all exam photo and signature sizes
+              </Link>
+              , or use{" "}
               <Link href="/tools/compress-image-to-kb" className="text-blue-600 underline dark:text-blue-400">
                 compress image to KB
               </Link>{" "}
-              with the size from your notice, or read{" "}
+              with the size from your notice and read{" "}
               <Link href="/guides/compress-image-to-50kb-100kb" className="text-blue-600 underline dark:text-blue-400">
                 how to compress an image for an online form
               </Link>

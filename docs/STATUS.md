@@ -214,3 +214,19 @@ Your checklist:
 
 ## Update 2026-12-13 (Search Console automation)
 - npm run gsc-index (scripts/gsc-index.mjs, URLs in scripts/gsc-index.json): drives Search Console URL Inspection in Chrome via playwright-core, reports whether each URL is on Google, and clicks Request indexing for those that are not (max 10 per run, remembers requests in .gsc-index-state.json for 30 days). Sign-in is manual once (profile in .gsc-profile/); no password is stored. Flags: --status, --force, --limit N, --dry-run. Selectors were checked against the live UI for inspection and the success dialog; the quota message was not seen, so it is matched on the word 'quota'.
+
+## Update 2026-12-20 (exam cluster SEO — PR pending, not deployed)
+- Exam cluster improvements prepared as a pull request (not merged/deployed): /exams hub
+  regrouped (SSC & Railways, Banking & insurance, Entrance, Civil services & teaching,
+  State) with guidance copy, per-card official-notice check dates and a "Before you upload"
+  checklist; every exam page gains a quick-answer block, an upload checklist, a visible
+  cycle-status note where the cited notice shows the cycle has closed (NEET 2026, CTET
+  Sep 2026, KEAM 2026, RRB Group D CEN 08/2024, NICL AO, TNPSC, SSC CHSL, RRB NTPC; JEE Main
+  Session 2 opens 5 Jan 2027), and curated related-exam links (3 siblings + hub) instead of
+  links to all 11 other exams.
+- New FAQs reuse figures already sourced from the notices: SSC CHSL passport-photo wording
+  and signature-resize steps, IBPS declaration/thumb split out, NEET thumb-impression range.
+  No figure changed; `lastChecked` untouched, new `lastModified` (2026-12-20) drives sitemap
+  lastmod and Article dateModified so freshness signals stay honest.
+- After deploy: request indexing in Search Console for the exam pages, priority ctet,
+  ibps-sbi, jee-main, neet-ug, ssc-chsl (discovered-not-indexed on 13 Dec), then the rest.
