@@ -216,6 +216,23 @@ Your checklist:
 - **Earnings reality:** ₹0 until AdSense approval + traffic; ₹5,000–10,000/month is a 6–12 month
   effort driven by Task 11, not the build. See the top of `docs/ROADMAP.md`.
 
+## Update 2026-12-20 (exam cluster SEO — merged, Batch B)
+- Exam cluster improvements merged in PR #2 on 20 Dec 2026 (owner approved after phone
+  preview and wording checks): /exams hub regrouped (SSC & Railways, Banking & insurance,
+  Entrance, Civil services & teaching, State) with guidance copy, per-card official-notice
+  check dates and a "Before you upload" checklist; every exam page gains a quick-answer
+  block, an upload checklist, a visible cycle-status note where the cited notice shows the
+  cycle has closed (NEET 2026, CTET Sep 2026, KEAM 2026, RRB Group D CEN 08/2024, NICL AO,
+  TNPSC, SSC CHSL, RRB NTPC; JEE Main Session 2 opens 5 Jan 2027), and curated related-exam
+  links (3 siblings + hub) instead of links to all 11 other exams. The affiliate placement
+  mount from PR #6 is retained after the FAQs (renders nothing until enabled).
+- New FAQs reuse figures already sourced from the notices: SSC CHSL passport-photo wording
+  and signature-resize steps, IBPS declaration/thumb split out, NEET thumb-impression range.
+  No figure changed; `lastChecked` untouched, new `lastModified` (2026-12-20) drives sitemap
+  lastmod and Article dateModified so freshness signals stay honest.
+- After deploy: request indexing in Search Console for the exam pages, priority ctet,
+  ibps-sbi, jee-main, neet-ug, ssc-chsl (discovered-not-indexed on 13 Dec), then the rest.
+
 ## Update 2026-12-13 (late)
 - Built GST rate-by-item guide (/guides/gst-rates-list-by-item, 57 pages); linked from the GST slabs guide. Not deployed yet.
 - Fixed CgpaChart crash when a single board is shown without a custom intro; CgpaChart caption names only displayed boards.

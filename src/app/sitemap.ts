@@ -68,7 +68,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const exam = getExamBySlug(path.replace("/exams/", ""));
       return {
         url: `${base}${path}`,
-        lastModified: exam?.lastChecked ?? STATIC_LASTMOD,
+        // Content edits (lastModified) may be newer than the last official-source check.
+        lastModified:
+          exam === undefined
+            ? STATIC_LASTMOD
+            : [exam.lastChecked, exam.lastModified ?? exam.lastChecked].sort().at(-1),
         changeFrequency: "monthly" as const,
         priority: 0.8,
       };
@@ -87,7 +91,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const isGuidesIndex = path === "/guides" || path === "/exams";
     return {
       url: `${base}${path === "/" ? "" : path}`,
-      lastModified: STATIC_LASTMOD,
+      // The exams hub was regrouped with guidance copy on 2026-12-20.
+      lastModified: path === "/exams" ? "2026-12-20" : STATIC_LASTMOD,
       changeFrequency: (isHome || isGuidesIndex ? "monthly" : "yearly") as "monthly" | "yearly",
       priority: isHome ? 1 : isGuidesIndex ? 0.6 : 0.4,
     };

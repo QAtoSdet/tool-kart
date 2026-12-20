@@ -42,6 +42,14 @@ export interface Exam {
   /** Meta description. */
   description: string;
   conductingBody: string;
+  /** Hub grouping, e.g. "SSC & Railways". */
+  group: string;
+  /** Curated sibling exam slugs for internal linking (not every other exam). */
+  related: string[];
+  /** Cycle status restated from the cited notice (closed cycle, next window), if known. */
+  cycleNote?: string;
+  /** ISO date the page content last changed; may be newer than lastChecked. */
+  lastModified?: string;
   /** One-paragraph summary shown under the H1. */
   summary: string;
   uploads: ExamUpload[];
@@ -63,6 +71,9 @@ export const EXAMS: Exam[] = [
     description:
       "Official SSC CGL 2026 rules: the photo is captured live and the signature must be a 10–20 KB JPG. Resize your signature free, privately, in your browser.",
     conductingBody: "Staff Selection Commission (SSC)",
+    group: "SSC & Railways",
+    related: ["ssc-chsl-photo-signature-size", "rrb-ntpc-photo-signature-size", "upsc-photo-signature-size"],
+    lastModified: "2026-12-20",
     summary:
       "For CGL 2026 you no longer upload a passport photo. The portal captures a live photo through your webcam or the mobile app. The only image you upload is your signature, which must be a JPG between 10 KB and 20 KB.",
     uploads: [
@@ -135,6 +146,10 @@ export const EXAMS: Exam[] = [
     description:
       "Official SSC CHSL 2026 rules: the photo is captured live and the signature must be a 10–20 KB JPG. Resize your signature free, privately, in your browser.",
     conductingBody: "Staff Selection Commission (SSC)",
+    group: "SSC & Railways",
+    related: ["ssc-cgl-photo-signature-size", "rrb-ntpc-photo-signature-size", "ctet-photo-signature-size"],
+    cycleNote: "Applications for CHSL 2026 closed on 7 October 2026, so these are the closed cycle's rules. Check the next CHSL notice when it is published \u2014 the limits may change.",
+    lastModified: "2026-12-20",
     summary:
       "For CHSL 2026 you don't upload a photo. The portal captures a live photo through your webcam or the SSC mobile app. The only image you upload is your signature, a JPG between 10 KB and 20 KB.",
     uploads: [
@@ -176,6 +191,16 @@ export const EXAMS: Exam[] = [
           "No. The photo is captured live during the application through your webcam or the SSC mobile app. Only the signature is uploaded as a file.",
       },
       {
+        question: "What is the SSC CHSL photo size (passport photo size)?",
+        answer:
+          "There is no photo file size to meet. For CHSL 2026 you don't upload a passport photo: the photograph is captured live through your webcam or the SSC mobile app. The only image you upload is your signature, a JPG of 10–20 KB.",
+      },
+      {
+        question: "How do I resize my SSC signature to 10–20 KB?",
+        answer:
+          "Sign wide rather than tall in dark ink, crop close to the signature, and use the resizer on this page to land inside 10–20 KB — below 10 KB is rejected just as surely as above 20 KB. A blurred or very small signature is also rejected, whatever the file size.",
+      },
+      {
         question: "What is the SSC CHSL signature size?",
         answer:
           "A JPG or JPEG between 10 KB and 20 KB, about 6.0 cm wide and 2.0 cm high (one annexure in the notice says 4.0 × 2.0 cm).",
@@ -203,6 +228,10 @@ export const EXAMS: Exam[] = [
     description:
       "Official RRB NTPC 2026 rules: live photo, and a 30–49 KB JPG signature of at least 140 × 60 pixels. Resize it free and private in your browser.",
     conductingBody: "Railway Recruitment Boards (RRBs), Ministry of Railways",
+    group: "SSC & Railways",
+    related: ["rrb-group-d-photo-signature-size", "ssc-cgl-photo-signature-size", "ssc-chsl-photo-signature-size"],
+    cycleNote: "NTPC Graduate and Under Graduate applications closed in November 2026, so these are that cycle's rules. Check the next RRB notice before applying.",
+    lastModified: "2026-12-20",
     summary:
       "For the 2026 RRB NTPC applications (Graduate CEN 06/2026 and Under Graduate CEN 07/2026) you don't upload a photo: the portal captures a live one. The signature is the only image you upload, and it must be a JPG between 30 KB and 49 KB.",
     uploads: [
@@ -305,6 +334,9 @@ export const EXAMS: Exam[] = [
     description:
       "Official UPSC upload rules: photo JPG 20–200 KB with the face covering 75%, plus a triple signature JPG of 20–100 KB. Resize both here, free and private.",
     conductingBody: "Union Public Service Commission (UPSC)",
+    group: "Civil services & teaching",
+    related: ["tnpsc-group-4-photo-signature-size", "ibps-sbi-photo-signature-size", "ssc-cgl-photo-signature-size"],
+    lastModified: "2026-12-20",
     summary:
       "UPSC applications need a passport-size photo, a live photo captured in the portal, and a triple signature: your signature written three times, one below the other, scanned as a single image.",
     uploads: [
@@ -389,6 +421,9 @@ export const EXAMS: Exam[] = [
     description:
       "Official IBPS and SBI upload rules: photo 20–50 KB, signature 10–20 KB, left thumb 20–50 KB, declaration 50–100 KB. Resize each, free and private.",
     conductingBody: "Institute of Banking Personnel Selection (IBPS); SBI's 2026 recruitment form uses the same IBPS-hosted portal",
+    group: "Banking & insurance",
+    related: ["nicl-ao-photo-signature-size", "upsc-photo-signature-size", "tnpsc-group-4-photo-signature-size"],
+    lastModified: "2026-12-20",
     summary:
       "IBPS bank applications and SBI's Junior Associates 2026 form (on the same IBPS-hosted portal) ask for four scanned images: photo, signature, left thumb impression and a handwritten declaration. You also capture a live photo. The portal won't let you continue until every file meets its size.",
     uploads: [
@@ -462,6 +497,16 @@ export const EXAMS: Exam[] = [
           "Left thumb impression: JPG, 20–50 KB, 240 × 240 pixels at 200 DPI. Handwritten declaration: JPG, 50–100 KB, 800 × 400 pixels at 200 DPI, in English and not in capitals.",
       },
       {
+        question: "What is the IBPS handwritten declaration size?",
+        answer:
+          "A JPG between 50 KB and 100 KB, 800 × 400 pixels at 200 DPI. Write it in English, in your own handwriting, in black ink on white paper, copying the exact wording from your notice — not in capital letters.",
+      },
+      {
+        question: "What is the IBPS left thumb impression size?",
+        answer:
+          "A JPG between 20 KB and 50 KB, 240 × 240 pixels at 200 DPI, on white paper in black or blue ink. If you have no left thumb, the notice allows the right thumb and lists further alternatives.",
+      },
+      {
         question: "My signature is under 10 KB. What do I do?",
         answer:
           "Rescan it at 200 DPI or take a sharper, larger photo of it, and don't crop it to a tiny size. The tool on this page raises quality to reach the minimum where it can, and warns you if the image is simply too small.",
@@ -493,6 +538,10 @@ export const EXAMS: Exam[] = [
     description:
       "Official JEE Main 2027 rules (NTA bulletin): photo JPG 10–200 KB, signature JPG 10–100 KB, plus a live photo. Resize both free and private.",
     conductingBody: "National Testing Agency (NTA)",
+    group: "Entrance exams",
+    related: ["neet-ug-photo-signature-size", "keam-photo-signature-size", "ctet-photo-signature-size"],
+    cycleNote: "Session 1 applications have closed; Session 2 applications open on 5 January 2027, per the bulletin. Check the Session 2 notice for any change before applying.",
+    lastModified: "2026-12-20",
     summary:
       "The JEE Main 2027 application asks for a live photo captured in the form, plus two uploaded images: a recent passport-size photo and your signature, both as JPG files. Your Class 10 certificate is uploaded as a PDF.",
     uploads: [
@@ -582,6 +631,10 @@ export const EXAMS: Exam[] = [
     description:
       "Official NEET UG 2026 rules from the NTA bulletin: photo 10–200 KB, signature 10–100 KB, thumb and finger impressions. Resize them free and private.",
     conductingBody: "National Testing Agency (NTA)",
+    group: "Entrance exams",
+    related: ["jee-main-photo-signature-size", "keam-photo-signature-size", "ctet-photo-signature-size"],
+    cycleNote: "The NEET UG 2026 cycle has finished, so the figures below are from the 2026 bulletin. NTA publishes a new bulletin each year (usually around February) \u2014 check the NEET 2027 bulletin before applying.",
+    lastModified: "2026-12-20",
     summary:
       "The NEET UG 2026 application needed a live photo, a recent passport-size photo, a signature, and left and right hand finger and thumb impressions, all as JPG files.",
     uploads: [
@@ -637,6 +690,11 @@ export const EXAMS: Exam[] = [
         answer: "A clearly legible JPG between 10 KB and 100 KB, according to the NEET (UG) 2026 bulletin.",
       },
       {
+        question: "What is the NEET thumb impression size?",
+        answer:
+          "Left and right hand finger and thumb impressions are one JPG upload. The 2026 bulletin gives two ranges in different sections — 10–200 KB and 50–300 KB — so aim for 50–200 KB, which satisfies both. Unclear impressions are rejected.",
+      },
+      {
         question: "Do I need to upload a postcard-size photo for NEET?",
         answer:
           "Not for 2026. The bulletin asks you to upload a passport-size photo and capture a live photo, and to keep printed passport- and postcard-size copies for later.",
@@ -659,6 +717,10 @@ export const EXAMS: Exam[] = [
     description:
       "Official CTET rules from the CBSE bulletin: photo JPG 10–100 KB (3.5 × 4.5 cm), signature JPG 3–30 KB (3.5 × 1.5 cm). Resize both free and private.",
     conductingBody: "Central Board of Secondary Education (CBSE)",
+    group: "Civil services & teaching",
+    related: ["tnpsc-group-4-photo-signature-size", "neet-ug-photo-signature-size", "keam-photo-signature-size"],
+    cycleNote: "These rules are from the CTET September 2026 bulletin, whose application windows have closed. CBSE publishes a new bulletin for each edition \u2014 check the next one when it is out.",
+    lastModified: "2026-12-20",
     summary:
       "CTET asks for two scanned images, both mandatory and both JPG: your latest photo (10–100 KB) and your signature (3–30 KB). There's no live photo capture.",
     uploads: [
@@ -723,6 +785,10 @@ export const EXAMS: Exam[] = [
     description:
       "Official KEAM 2026 rules from CEE Kerala: photo 150 × 200 pixels and signature 150 × 100 pixels, both JPG of 1–100 KB. Reduce the file size free and private.",
     conductingBody: "Commissioner for Entrance Examinations (CEE), Kerala",
+    group: "Entrance exams",
+    related: ["jee-main-photo-signature-size", "neet-ug-photo-signature-size", "tnpsc-group-4-photo-signature-size"],
+    cycleNote: "The KEAM 2026 application cycle has ended. CEE Kerala publishes new guidelines for each year \u2014 check the next prospectus before applying.",
+    lastModified: "2026-12-20",
     summary:
       "The KEAM 2026 application asked for two JPG images, a photograph and a signature, each between 1 KB and 100 KB and each at an exact pixel size. Certificates are uploaded separately as PDFs.",
     uploads: [
@@ -799,6 +865,10 @@ export const EXAMS: Exam[] = [
     description:
       "Official RRB Group D (CEN 08/2024) rules: photo JPEG 50–100 KB, 320 × 240 px; signature 30–50 KB, 140 × 60 px. Resize both free, privately, in your browser.",
     conductingBody: "Railway Recruitment Boards (RRBs)",
+    group: "SSC & Railways",
+    related: ["rrb-ntpc-photo-signature-size", "ssc-chsl-photo-signature-size", "ssc-cgl-photo-signature-size"],
+    cycleNote: "These rules are from CEN 08/2024, whose application window closed on 22 February 2025. A new CEN will have its own notice \u2014 check its limits before applying.",
+    lastModified: "2026-12-20",
     summary:
       "The Group D (Level 1) application under CEN 08/2024 asked for a colour photograph of 50–100 KB and a signature of 30–50 KB, both as JPEG. Group D limits differ from RRB NTPC, so don't reuse files made for NTPC.",
     uploads: [
@@ -879,6 +949,10 @@ export const EXAMS: Exam[] = [
     description:
       "Official NICL AO 2026-27 rules: photo 20–50 KB, signature 10–20 KB, left thumb 20–50 KB, handwritten declaration 50–100 KB. Resize free and private.",
     conductingBody: "National Insurance Company Limited (NICL)",
+    group: "Banking & insurance",
+    related: ["ibps-sbi-photo-signature-size", "upsc-photo-signature-size", "tnpsc-group-4-photo-signature-size"],
+    cycleNote: "Registration for NICL AO 2026-27 closed on 28 October 2026. NICL publishes a new advertisement for each recruitment \u2014 check the next one.",
+    lastModified: "2026-12-20",
     summary:
       "The NICL Administrative Officer (Scale I) application needed four JPG images: a photograph, a signature, a left thumb impression and a handwritten declaration. A live photo is also captured during the form.",
     uploads: [
@@ -979,6 +1053,10 @@ export const EXAMS: Exam[] = [
     description:
       "Official TNPSC Group 4 rules (Notification 11/2026): photo 130 × 170 px, 20–50 KB with name and date strip; signature 10–20 KB. Resize free and private.",
     conductingBody: "Tamil Nadu Public Service Commission (TNPSC)",
+    group: "State exams",
+    related: ["upsc-photo-signature-size", "ctet-photo-signature-size", "keam-photo-signature-size"],
+    cycleNote: "Applications under Notification 11/2026 closed on 5 November 2026 and the exam is on 10 January 2027. Confirm the limits in the next TNPSC notification.",
+    lastModified: "2026-12-20",
     summary:
       "TNPSC Group IV (Combined Civil Services Examination IV) needs a studio photo with your name and date printed under it (20–50 KB) and a signature in a 6 × 2 cm box (10–20 KB), both saved as JPG at 200 DPI.",
     uploads: [
@@ -1067,4 +1145,41 @@ export function getExamRoutes(): string[] {
 export function sizeRange(u: ExamUpload): string | null {
   if (u.maxKb === undefined) return null;
   return u.minKb ? `${u.minKb}–${u.maxKb} KB` : `up to ${u.maxKb} KB`;
+}
+
+/** Hub groups in display order, each with its exams in registry order. */
+export const EXAM_GROUPS: { name: string; blurb: string }[] = [
+  {
+    name: "SSC & Railways",
+    blurb: "SSC and RRB now capture your photo live in the form; the signature file is the part candidates get wrong, especially the minimum KB.",
+  },
+  {
+    name: "Banking & insurance",
+    blurb: "Bank and insurance forms ask for four scans — photo, signature, left thumb impression and a handwritten declaration — and the portal checks every file size.",
+  },
+  {
+    name: "Entrance exams",
+    blurb: "NTA and state entrance forms combine an uploaded passport photo with a live capture; check which cycle's bulletin your figures come from.",
+  },
+  {
+    name: "Civil services & teaching",
+    blurb: "UPSC's triple signature and CTET's unusually small limits catch candidates out; both are spelled out from the official instructions.",
+  },
+  {
+    name: "State exams",
+    blurb: "State commissions set their own rules, including details like a name-and-date strip on the photo.",
+  },
+];
+
+export function getExamsByGroup(): { name: string; blurb: string; exams: Exam[] }[] {
+  return EXAM_GROUPS.map((g) => ({ ...g, exams: EXAMS.filter((e) => e.group === g.name) })).filter(
+    (g) => g.exams.length > 0,
+  );
+}
+
+/** Curated sibling exams for internal linking, in the order listed on the exam. */
+export function getRelatedExams(exam: Exam): Exam[] {
+  return exam.related
+    .map((slug) => getExamBySlug(slug))
+    .filter((e): e is Exam => e !== undefined && e.slug !== exam.slug);
 }
