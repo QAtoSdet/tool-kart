@@ -15,7 +15,18 @@ import { compressToTargetSize } from "@/lib/image-compression";
 
 const mocked = vi.mocked(compressToTargetSize);
 
+// jsdom never loads images; stand in a 1200×900 photo for the cropper preview.
+class FakeImage {
+  naturalWidth = 1200;
+  naturalHeight = 900;
+  onload: (() => void) | null = null;
+  set src(_v: string) {
+    queueMicrotask(() => this.onload?.());
+  }
+}
+
 beforeEach(() => {
+  vi.stubGlobal("Image", FakeImage);
   globalThis.URL.createObjectURL = vi.fn(() => "blob:mock");
   globalThis.URL.revokeObjectURL = vi.fn();
   vi.clearAllMocks();
@@ -136,7 +147,7 @@ describe("ImageToKb — form presets, batch, paste, validation", () => {
     render(<ImageToKb allowBatch showFormPresets />);
     await user.upload(screen.getByLabelText("Choose image") as HTMLInputElement, photo());
     await user.selectOptions(screen.getByLabelText(/form preset/i), "ibps-photo");
-    expect(screen.getByText(/centre-cropped/i)).toBeInTheDocument();
+    expect(screen.getByText(/frame your face below/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /official rules/i })).toHaveAttribute(
       "href",
       "/exams/ibps-sbi-photo-signature-size",
@@ -305,5 +316,31 @@ describe("ImageToKb — Batch 1b checklist, padding, camera, filenames", () => {
     await user.click(await screen.findByRole("button", { name: /download jpg/i }));
     expect(clicks).toEqual(["ssc-signature-15kb.jpg"]);
     vi.restoreAllMocks();
+  });
+});
+
+describe("ImageToKb — manual crop framing", () => {
+  it("shows the cropper for a single file and passes the framing to the compressor", async () => {
+    mocked.mockResolvedValue({ blob: new Blob([new Uint8Array(19_000)]), width: 200, height: 230, quality: 0.8 });
+    const user = userEvent.setup();
+    render(<ImageToKb showFormPresets />);
+    await user.upload(screen.getByLabelText("Choose image") as HTMLInputElement, photo());
+    expect(await screen.findByText(/frame your image/i)).toBeInTheDocument();
+    // Untouched framing = centre-crop exactly as before (no crop option sent).
+    await user.click(screen.getByRole("button", { name: /under 50 KB/ }));
+    await waitFor(() =>
+      expect(mocked).toHaveBeenCalledWith(expect.any(File), 50, undefined, 0, undefined),
+    );
+    // Zoom in, then the crop selection rides along with the exact preset size.
+    await user.selectOptions(screen.getByLabelText(/form preset/i), "ibps-photo");
+    fireEvent.change(screen.getByLabelText("Zoom"), { target: { value: "2" } });
+    await user.click(screen.getByRole("button", { name: /under 50 KB/ }));
+    await waitFor(() => {
+      const call = mocked.mock.calls.at(-1)!;
+      expect(call[4]?.exactWidth).toBe(200);
+      expect(call[4]?.exactHeight).toBe(230);
+      expect(call[4]?.crop?.rect.width).toBeGreaterThan(0);
+      expect(call[4]?.crop!.rect.width / call[4]?.crop!.rect.height).toBeCloseTo(200 / 230, 2);
+    });
   });
 });

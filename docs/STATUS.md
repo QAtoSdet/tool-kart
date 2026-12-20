@@ -1,5 +1,19 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Manual crop UI — PR-pending, not merged)
+- Optional manual framing on compress-to-KB (EN + Hindi, incl. exam-page
+  resizer) and the image compressor: drag, pinch/wheel/slider zoom (1–4×),
+  90° rotate both ways, reset, keyboard arrows/+/-; aspect locked to the
+  selected form preset / exam exact size / crop shape, free framing keeps
+  the image aspect. Face-oval guide for photos, inset strip for signatures.
+- Skipping framing keeps the previous centre-crop exactly (default state
+  reports no crop). Batches still centre-crop. Crop rect is in rotated
+  coordinates; pipeline draws it at full resolution, never stretched;
+  EXIF orientation applied at decode (`imageOrientation: "from-image"`).
+- Geometry in `src/lib/image-crop.ts` (unit-tested); no new dependency.
+- New Hindi crop copy drafted, needs native review before merge.
+  Ads/affiliates/GA untouched; everything client-side, no uploads.
+
 ## Update 2026-12-20 (Batch 1b image quick wins — PR-pending, not merged)
 - Exam-page resizer now enforces exact pixel sizes where the sourced notice
   states them unambiguously (`exactWidth`/`exactHeight` in `src/lib/exams.ts`:

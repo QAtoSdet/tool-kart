@@ -68,8 +68,8 @@ export const FORM_PRESETS: FormPreset[] = [
     exactHeight: 230,
     examSlug: "ibps-sbi-photo-signature-size",
     uploadId: "photo",
-    note: "Passport-style photo, made at the preferred 200 × 230 px. Your photo is centre-cropped to that shape, so keep your face in the middle.",
-    noteHi: "पासपोर्ट साइज़ फ़ोटो (4.5 cm ऊँची × 3.5 cm चौड़ी)। फ़ोटो बीच से क्रॉप होकर 200 × 230 पिक्सल बनेगी, इसलिए चेहरा बीच में रखें।",
+    note: "Passport-style photo, made at the preferred 200 × 230 px. Frame your face below, or skip framing and the centre is used.",
+    noteHi: "पासपोर्ट साइज़ फ़ोटो (4.5 cm ऊँची × 3.5 cm चौड़ी), 200 × 230 पिक्सल। नीचे चेहरा फ्रेम करें, या फ्रेम न करें तो बीच का हिस्सा इस्तेमाल होगा।",
   },
   {
     id: "ibps-signature",
@@ -81,8 +81,8 @@ export const FORM_PRESETS: FormPreset[] = [
     exactHeight: 60,
     examSlug: "ibps-sbi-photo-signature-size",
     uploadId: "signature",
-    note: "Sign wide rather than tall; the image is made at the preferred 140 × 60 px, centre-cropped to that shape.",
-    noteHi: "हस्ताक्षर चौड़ा करें, ऊँचा नहीं; इमेज बीच से क्रॉप होकर 140 × 60 पिक्सल बनेगी।",
+    note: "Sign wide rather than tall; the image is made at the preferred 140 × 60 px. Frame the signature below, or skip framing and the centre is used.",
+    noteHi: "हस्ताक्षर चौड़ा करें, ऊँचा नहीं; इमेज 140 × 60 पिक्सल बनेगी। नीचे हस्ताक्षर फ्रेम करें, या फ्रेम न करें तो बीच का हिस्सा इस्तेमाल होगा।",
   },
   {
     id: "upsc-photo",
@@ -150,8 +150,8 @@ export const FORM_PRESETS: FormPreset[] = [
     exactHeight: 531,
     examSlug: "ctet-photo-signature-size",
     uploadId: "photo",
-    note: "3.5 cm wide × 4.5 cm tall, made at 300 DPI (413 × 531 px) and centre-cropped, so keep your face in the middle.",
-    noteHi: "3.5 cm चौड़ी × 4.5 cm ऊँची फ़ोटो, 300 DPI पर (413 × 531 पिक्सल) बीच से क्रॉप करके बनती है, इसलिए चेहरा बीच में रखें।",
+    note: "3.5 cm wide × 4.5 cm tall, made at 300 DPI (413 × 531 px). Frame your face below, or skip framing and the centre is used.",
+    noteHi: "3.5 cm चौड़ी × 4.5 cm ऊँची फ़ोटो, 300 DPI पर (413 × 531 पिक्सल)। नीचे चेहरा फ्रेम करें, या फ्रेम न करें तो बीच का हिस्सा इस्तेमाल होगा।",
   },
 ];
 

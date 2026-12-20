@@ -44,7 +44,7 @@ const faqs: FaqItem[] = [
   {
     question: "Can I resize to exact pixels, a percentage, or centimetres?",
     answer:
-      "Yes. Choose Exact pixels (with an aspect-ratio lock), Percentage, or Centimetres/millimetres at a DPI you set — for example a 3.5 × 4.5 cm passport photo at 300 DPI becomes 413 × 531 pixels. If the shape you ask for differs from your photo, it is centre-cropped to fill it rather than stretched, and the optional crop shapes (passport, square, 16:9, signature strip) do the same before resizing.",
+      "Yes. Choose Exact pixels (with an aspect-ratio lock), Percentage, or Centimetres/millimetres at a DPI you set — for example a 3.5 × 4.5 cm passport photo at 300 DPI becomes 413 × 531 pixels. If the shape you ask for differs from your photo, frame it with the crop tool or the centre is used — never stretched. The optional crop shapes (passport, square, 16:9, signature strip) lock the framing shape before resizing.",
   },
   {
     question: "Will this work on my phone?",

@@ -41,7 +41,7 @@ const faqs: FaqItem[] = [
   {
     question: "Can I resize a passport photo for a form?",
     answer:
-      "Yes. Pick a passport-photo preset above — for example IBPS/SBI photo (20–50 KB at 200 × 230 pixels) or CTET photo (10–100 KB at 3.5 × 4.5 cm). Your photo is centre-cropped to that shape, never stretched, so keep your face in the middle of the frame. For any other form, choose its KB limit and, if it states a pixel size, set the max width.",
+      "Yes. Pick a passport-photo preset above — for example IBPS/SBI photo (20–50 KB at 200 × 230 pixels) or CTET photo (10–100 KB at 3.5 × 4.5 cm). Frame your face with the crop tool, or skip framing and the centre is used — never stretched either way. For any other form, choose its KB limit and, if it states a pixel size, set the max width.",
   },
   {
     question: "My form gives a range, like 10–20 KB. What should I pick?",

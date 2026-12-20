@@ -249,6 +249,42 @@ export function defaultConversionTarget(input: OutputFormat): OutputFormat {
   return input === "image/jpeg" ? "image/png" : "image/jpeg";
 }
 
+/**
+ * A user-chosen crop: rectangle in ROTATED image coordinates plus the
+ * clockwise quarter-turn rotation applied before cropping (see image-crop.ts).
+ * When present it wins over centre-cropping — the user framed it themselves.
+ */
+export interface CropSelection {
+  rect: CropRect;
+  rotation: 0 | 90 | 180 | 270;
+}
+
+/**
+ * Draw `source` (a rect in rotated coordinates) of `bitmap` into the target
+ * box, applying the quarter-turn rotation. Never stretches beyond the
+ * rect→target scale the caller chose. Exported for the crop preview.
+ */
+export function drawCroppedImage(
+  ctx: CanvasRenderingContext2D,
+  bitmap: CanvasImageSource & Dimensions,
+  source: CropRect,
+  rotation: CropSelection["rotation"],
+  target: Dimensions,
+): void {
+  if (rotation === 0) {
+    ctx.drawImage(bitmap, source.x, source.y, source.width, source.height, 0, 0, target.width, target.height);
+    return;
+  }
+  ctx.save();
+  ctx.translate(target.width / 2, target.height / 2);
+  ctx.scale(target.width / source.width, target.height / source.height);
+  ctx.translate(-(source.x + source.width / 2), -(source.y + source.height / 2));
+  ctx.rotate((rotation * Math.PI) / 180);
+  ctx.translate(-bitmap.width / 2, -bitmap.height / 2);
+  ctx.drawImage(bitmap, 0, 0);
+  ctx.restore();
+}
+
 export interface CompressOptions {
   maxWidth?: number;
   maxHeight?: number;
@@ -261,6 +297,8 @@ export interface CompressOptions {
   exactHeight?: number;
   /** Centre-crop to this aspect ratio (width/height) before resizing, e.g. 3.5/4.5. */
   cropToAspect?: number;
+  /** User-framed crop; wins over cropToAspect/centre-crop when given. */
+  crop?: CropSelection;
   /** 0..1 quality for lossy formats (jpeg/webp). Ignored for png. */
   quality: number;
   format: OutputFormat;
@@ -291,9 +329,11 @@ export async function compressImage(
       : null;
   // Exact sizes are filled by centre-cropping to their aspect ratio, never stretching.
   const cropAspect = options.cropToAspect ?? (exact ? exact.width / exact.height : undefined);
-  const source = cropAspect
-    ? centerCropRect({ width: bitmap.width, height: bitmap.height }, cropAspect)
-    : { x: 0, y: 0, width: bitmap.width, height: bitmap.height };
+  const source =
+    options.crop?.rect ??
+    (cropAspect
+      ? centerCropRect({ width: bitmap.width, height: bitmap.height }, cropAspect)
+      : { x: 0, y: 0, width: bitmap.width, height: bitmap.height });
   const target =
     exact ?? fitWithin({ width: source.width, height: source.height }, options.maxWidth, options.maxHeight);
 
@@ -308,16 +348,12 @@ export async function compressImage(
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, target.width, target.height);
   }
-  ctx.drawImage(
-    bitmap as CanvasImageSource,
-    source.x,
-    source.y,
-    source.width,
-    source.height,
-    0,
-    0,
-    target.width,
-    target.height,
+  drawCroppedImage(
+    ctx,
+    bitmap as CanvasImageSource & Dimensions,
+    source,
+    options.crop?.rotation ?? 0,
+    target,
   );
 
   if (typeof (bitmap as ImageBitmap).close === "function") {
@@ -331,7 +367,9 @@ export async function compressImage(
 async function loadBitmap(file: File | Blob): Promise<ImageBitmap | HTMLImageElement> {
   if (typeof createImageBitmap === "function") {
     try {
-      return await createImageBitmap(file);
+      // EXIF orientation applied at decode, so a portrait phone photo is
+      // upright before any user rotation/crop maths sees its dimensions.
+      return await createImageBitmap(file, { imageOrientation: "from-image" });
     } catch {
       // Fall through to the <img> approach.
     }
@@ -487,6 +525,8 @@ export interface TargetSizeOptions {
    */
   exactWidth?: number;
   exactHeight?: number;
+  /** User-framed crop; wins over centre-cropping to the exact aspect. */
+  crop?: CropSelection;
 }
 
 export async function compressToTargetSize(
@@ -506,9 +546,11 @@ export async function compressToTargetSize(
       options?.exactWidth && options.exactWidth > 0 && options?.exactHeight && options.exactHeight > 0
         ? { width: Math.round(options.exactWidth), height: Math.round(options.exactHeight) }
         : null;
-    const source = exact
-      ? centerCropRect({ width: bitmap.width, height: bitmap.height }, exact.width / exact.height)
-      : { x: 0, y: 0, width: bitmap.width, height: bitmap.height };
+    const source =
+      options?.crop?.rect ??
+      (exact
+        ? centerCropRect({ width: bitmap.width, height: bitmap.height }, exact.width / exact.height)
+        : { x: 0, y: 0, width: bitmap.width, height: bitmap.height });
     const start =
       exact ?? fitWithin({ width: source.width, height: source.height }, maxWidth, options?.maxHeight);
     const canvas = document.createElement("canvas");
@@ -521,16 +563,12 @@ export async function compressToTargetSize(
       // White background so transparent PNGs don't turn black in JPEG.
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, dims.width, dims.height);
-      ctx.drawImage(
-        bitmap as CanvasImageSource,
-        source.x,
-        source.y,
-        source.width,
-        source.height,
-        0,
-        0,
-        dims.width,
-        dims.height,
+      drawCroppedImage(
+        ctx,
+        bitmap as CanvasImageSource & Dimensions,
+        source,
+        options?.crop?.rotation ?? 0,
+        dims,
       );
       return canvasToBlob(canvas, "image/jpeg", quality);
     };
