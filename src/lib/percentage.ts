@@ -73,14 +73,32 @@ export function marksPercentage(rows: MarksRow[]): MarksResult {
  * own pass marks and division rules, so callers must present this as the
  * common convention, not a universal rule.
  */
+export type DivisionBand =
+  | "distinction" | "first" | "second" | "third" | "pass-range" | "below-pass";
+
+/** Which division band a percentage falls in, or null outside 0–100. */
+export function divisionBandFor(percentage: number): DivisionBand | null {
+  if (!Number.isFinite(percentage) || percentage < 0 || percentage > 100) return null;
+  if (percentage >= 75) return "distinction";
+  if (percentage >= 60) return "first";
+  if (percentage >= 50) return "second";
+  if (percentage >= 40) return "third";
+  if (percentage >= 33) return "pass-range";
+  return "below-pass";
+}
+
+const DIVISION_TEXT_EN: Record<DivisionBand, string> = {
+  distinction: "Distinction (75% and above, common convention)",
+  first: "First division (60% and above)",
+  second: "Second division (50% to below 60%)",
+  third: "Third division (40% to below 50%)",
+  "pass-range": "Pass range in many boards (33% to below 40%) — check your board's pass mark",
+  "below-pass": "Below 33% — below the pass mark in most boards; check your board's rule",
+};
+
 export function divisionFor(percentage: number): string {
-  if (!Number.isFinite(percentage) || percentage < 0 || percentage > 100) return "";
-  if (percentage >= 75) return "Distinction (75% and above, common convention)";
-  if (percentage >= 60) return "First division (60% and above)";
-  if (percentage >= 50) return "Second division (50% to below 60%)";
-  if (percentage >= 40) return "Third division (40% to below 50%)";
-  if (percentage >= 33) return "Pass range in many boards (33% to below 40%) — check your board's pass mark";
-  return "Below 33% — below the pass mark in most boards; check your board's rule";
+  const band = divisionBandFor(percentage);
+  return band === null ? "" : DIVISION_TEXT_EN[band];
 }
 
 /** Marks needed out of `total` to reach `targetPercent`. */

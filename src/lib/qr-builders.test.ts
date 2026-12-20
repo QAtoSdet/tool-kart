@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
   buildEmailPayload, buildPhonePayload, buildSmsPayload, buildUpiPayload,
-  buildUrlPayload, buildVcardPayload, buildWifiPayload, contrastRatio,
-  contrastWarning, isValidVpa,
+  buildTextPayload, buildUrlPayload, buildVcardPayload, buildWifiPayload, contrastRatio,
+  lowContrastRatio, isValidVpa,
 } from "./qr-builders";
 
 describe("UPI payload", () => {
@@ -76,10 +76,34 @@ describe("other builders", () => {
   });
 });
 
+
+describe("error codes (UI localises these)", () => {
+  it("returns a stable code for every validation failure", () => {
+    const code = (r: { ok: boolean; error?: string }) => (r.ok ? null : r.error);
+    expect(code(buildUpiPayload({ vpa: "" }))).toBe("upiIdMissing");
+    expect(code(buildUpiPayload({ vpa: "notavpa" }))).toBe("upiIdInvalid");
+    expect(code(buildUpiPayload({ vpa: "shop@okaxis", amount: "10.999" }))).toBe("upiAmountInvalid");
+    expect(code(buildUpiPayload({ vpa: "shop@okaxis", amount: "0" }))).toBe("upiAmountNotPositive");
+    expect(code(buildUrlPayload(""))).toBe("urlMissing");
+    expect(code(buildUrlPayload("nodot"))).toBe("urlIncomplete");
+    expect(code(buildUrlPayload("https://exa mple.com"))).toBe("urlInvalid");
+    expect(code(buildWifiPayload({ ssid: " ", security: "nopass" }))).toBe("wifiSsidMissing");
+    expect(code(buildWifiPayload({ ssid: "Cafe", security: "WPA" }))).toBe("wifiPasswordMissing");
+    expect(code(buildVcardPayload({ name: " " }))).toBe("contactNameMissing");
+    expect(code(buildVcardPayload({ name: "X", email: "bad" }))).toBe("contactEmailInvalid");
+    expect(code(buildEmailPayload({ to: "bad" }))).toBe("emailInvalid");
+    expect(code(buildPhonePayload("abc"))).toBe("phoneInvalid");
+    expect(code(buildSmsPayload({ phone: "abc" }))).toBe("phoneInvalid");
+    expect(code(buildTextPayload("  "))).toBe("textMissing");
+  });
+});
+
 describe("contrast", () => {
   it("black on white is 21:1 and warns on low contrast", () => {
     expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21, 0);
-    expect(contrastWarning("#000000", "#ffffff")).toBeNull();
-    expect(contrastWarning("#ffff00", "#ffffff")).toMatch(/Low contrast/);
+    expect(lowContrastRatio("#000000", "#ffffff")).toBeNull();
+    const low = lowContrastRatio("#ffff00", "#ffffff");
+    expect(low).not.toBeNull();
+    expect(low!).toBeLessThan(3);
   });
 });

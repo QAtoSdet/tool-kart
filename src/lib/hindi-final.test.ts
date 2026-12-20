@@ -35,6 +35,33 @@ describe("Hindi coverage (final batch)", () => {
     expect(HINDI_EXAMS).toHaveLength(11);
   });
 
+  it("Hindi exam rules mirror every English rule, per upload (84 rules)", () => {
+    let total = 0;
+    for (const copy of HINDI_EXAMS) {
+      const exam = EXAMS.find((e) => e.slug === copy.slug)!;
+      expect(Object.keys(copy.rulesHi).sort(), copy.slug).toEqual(
+        exam.uploads.map((u) => u.id).sort(),
+      );
+      for (const upload of exam.uploads) {
+        expect(copy.rulesHi[upload.id], `${copy.slug}/${upload.id}`).toHaveLength(
+          upload.rules.length,
+        );
+        for (const rule of copy.rulesHi[upload.id]) expect(rule.trim()).not.toBe("");
+        total += upload.rules.length;
+      }
+    }
+    expect(total).toBe(84);
+    // Declaration texts stay verbatim English.
+    const ibps = getHindiExamCopy("ibps-sbi-photo-signature-size")!;
+    expect(ibps.rulesHi.declaration.join(" ")).toContain(
+      "I, _______ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid.",
+    );
+    const nicl = getHindiExamCopy("nicl-ao-photo-signature-size")!;
+    expect(nicl.rulesHi.declaration.join(" ")).toContain(
+      "I, ___ (Name of the candidate), hereby declare that all information submitted by me in the application form is correct, true and valid.",
+    );
+  });
+
   it("Hindi guide copy covers the 9 guides without bespoke Hindi pages", () => {
     const bespoke = new Set(["aadhaar-photo-update", "gst-rates-list-by-item"]);
     for (const guide of GUIDES) {

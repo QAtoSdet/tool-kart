@@ -11,7 +11,7 @@ import {
 import {
   buildEmailPayload, buildPhonePayload, buildSmsPayload, buildTextPayload,
   buildUpiPayload, buildUrlPayload, buildVcardPayload, buildWifiPayload,
-  contrastWarning, type BuildResult, type QrKind, type WifiSecurity,
+  lowContrastRatio, type BuildResult, type QrErrorCode, type QrKind, type WifiSecurity,
 } from "@/lib/qr-builders";
 
 /** Every visible string, so the Hindi page reuses the same widget. */
@@ -29,6 +29,8 @@ export interface QrLabels {
   downloadPng: string; downloadSvg: string; copyImage: string; copied: string;
   copyFailed: string; generatedAlt: string; emptyHint: string; encodes: string;
   tooLong: string; generateFailed: string; optional: string;
+  errors: Record<QrErrorCode, string>;
+  lowContrast: string; // {ratio}
 }
 
 export const ENGLISH_QR_LABELS: QrLabels = {
@@ -64,6 +66,24 @@ export const ENGLISH_QR_LABELS: QrLabels = {
   tooLong: `Text is too long (max ${MAX_QR_INPUT_LENGTH} characters).`,
   generateFailed: "Could not generate a QR code for this input.",
   optional: "optional",
+  errors: {
+    upiIdMissing: "Enter the payee UPI ID (VPA), e.g. name@okhdfcbank.",
+    upiIdInvalid: "That UPI ID does not look valid. It should look like name@bank — check for spaces or a missing @handle.",
+    upiAmountInvalid: "Amount must be a positive number with at most 2 decimal places, e.g. 250 or 250.50.",
+    upiAmountNotPositive: "Amount must be more than ₹0. Leave it blank to let the payer enter the amount.",
+    urlMissing: "Enter a URL, e.g. https://example.com.",
+    urlIncomplete: "That URL does not look complete — check the domain name.",
+    urlInvalid: "That does not look like a valid URL.",
+    wifiSsidMissing: "Enter the Wi-Fi network name (SSID).",
+    wifiPasswordMissing: "Enter the Wi-Fi password, or choose “No password” for an open network.",
+    contactNameMissing: "Enter the contact name.",
+    contactEmailInvalid: "That email address does not look valid.",
+    emailInvalid: "Enter a valid email address.",
+    phoneInvalid: "Enter a valid phone number, with country code if needed (e.g. +91…).",
+    textMissing: "Enter some text to encode.",
+  },
+  lowContrast:
+    "Low contrast ({ratio}:1) — many scanners will fail to read this. Use a much darker foreground on a light background.",
 };
 
 const KIND_ORDER: QrKind[] = ["upi", "url", "wifi", "vcard", "email", "sms", "phone", "text"];
@@ -109,8 +129,9 @@ export function QrCodeGenerator({ labels = ENGLISH_QR_LABELS }: { labels?: QrLab
   const payload = built.ok ? built.payload : "";
   // Only show a builder error once the user has typed something in this mode.
   const touched = Object.entries(fields).some(([k, v]) => v && k !== "wifiSecurity" && !(k === "url" && v === "https://"));
-  const builderError = !built.ok && touched ? built.error : null;
-  const contrast = contrastWarning(options.dark, options.light);
+  const builderError = !built.ok && touched ? labels.errors[built.error] : null;
+  const lowRatio = lowContrastRatio(options.dark, options.light);
+  const contrast = lowRatio !== null ? labels.lowContrast.replace("{ratio}", lowRatio.toFixed(1)) : null;
 
   useEffect(() => {
     if (!payload || !isValidQrInput(payload)) {

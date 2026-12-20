@@ -29,7 +29,8 @@ export interface AgeLabels {
   ageOnPrefix: string; completedYearsSuffix: string;
   verdictYes: string; verdictNo: string; verdictNoLimits: string;
   minLabel: string; maxLabel: string; met: string; notMet: string;
-  youTurn: string; onDate: string; eligNote: string;
+  /** Template with {age} and {date} placeholders, e.g. "you turn {age} on {date}." */
+  turnsAgeOn: string; eligNote: string;
   errorCutoffOrder: string; errorLimitOrder: string;
   addHeading: string; addIntro: string; baseDate: string;
   add: string; subtract: string; resultDate: string; monthEndNote: string;
@@ -67,7 +68,7 @@ export const ENGLISH_AGE_LABELS: AgeLabels = {
   verdictNo: "Outside the age limits you entered.",
   verdictNoLimits: "Enter a minimum and/or maximum age to get a verdict.",
   minLabel: "Minimum", maxLabel: "Maximum", met: "met", notMet: "not met",
-  youTurn: "you turn", onDate: "on",
+  turnsAgeOn: "you turn {age} on {date}.",
   eligNote: "How boundaries count here: turning the minimum age exactly on the cut-off date counts as meeting it. The maximum is met while your completed years are at or below it — up to the day before you turn one year more. If your notice gives “born between …” dates or age relaxation for your category, those rules prevail — always check the notice itself. No exam's limits are built in; the limits above are the ones you typed.",
   errorCutoffOrder: "Date of birth can't be after the cut-off date. Check both dates.",
   errorLimitOrder: "Minimum age can't be more than maximum age.",
@@ -296,10 +297,10 @@ function Eligibility({ labels, birth, cutoff, setCutoff, minAge, setMinAge, maxA
           )}
           <ul className="list-disc space-y-1 pl-5 text-sm">
             {min !== null && result.meetsMin !== null ? (
-              <li>{labels.minLabel} {min}: {result.meetsMin ? labels.met : labels.notMet} — {labels.youTurn} {min} {labels.onDate} {longDate(turnsAgeOn(birth, min))}.</li>
+              <li>{labels.minLabel} {min}: {result.meetsMin ? labels.met : labels.notMet} — {labels.turnsAgeOn.replace("{age}", String(min)).replace("{date}", longDate(turnsAgeOn(birth, min)))}</li>
             ) : null}
             {max !== null && result.meetsMax !== null ? (
-              <li>{labels.maxLabel} {max}: {result.meetsMax ? labels.met : labels.notMet} — {labels.youTurn} {max + 1} {labels.onDate} {longDate(turnsAgeOn(birth, max + 1))}.</li>
+              <li>{labels.maxLabel} {max}: {result.meetsMax ? labels.met : labels.notMet} — {labels.turnsAgeOn.replace("{age}", String(max + 1)).replace("{date}", longDate(turnsAgeOn(birth, max + 1)))}</li>
             ) : null}
           </ul>
         </div>

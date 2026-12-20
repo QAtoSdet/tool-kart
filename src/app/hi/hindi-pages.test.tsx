@@ -59,6 +59,22 @@ describe("Hindi percentage calculator", () => {
     expect(screen.getAllByRole("button", { name: "नतीजा कॉपी करें" }).length).toBeGreaterThanOrEqual(3);
   });
 
+  it("shows Hindi division bands and उत्तीर्णांक wording, not English/pass अंक", () => {
+    const { container } = render(<HindiPercentagePage />);
+    // Default marks (202/250 = 80.8%) land in the distinction band.
+    expect(screen.getByText(/डिस्टिंक्शन \(75% या उससे ज़्यादा, आम चलन के अनुसार\)/)).toBeInTheDocument();
+    expect(container.textContent).toContain("आपके बोर्ड/विश्वविद्यालय के उत्तीर्णांक");
+    expect(container.textContent).not.toContain("पास अंक");
+    expect(container.textContent).not.toContain("Distinction");
+    // Drop the marks below 33% for the below-pass band.
+    for (const input of screen.getAllByLabelText("प्राप्त अंक")) {
+      fireEvent.change(input, { target: { value: "10" } });
+    }
+    expect(
+      screen.getByText(/33% से कम — ज़्यादातर बोर्डों में उत्तीर्णांक से कम; अपने बोर्ड का नियम जाँचें/),
+    ).toBeInTheDocument();
+  });
+
   it("emits Hindi FAQ structured data", () => {
     const { container } = render(<HindiPercentagePage />);
     const graphs = [...container.querySelectorAll('script[type="application/ld+json"]')].map((s) =>
@@ -92,6 +108,24 @@ describe("Hindi age calculator", () => {
     fireEvent.change(screen.getByLabelText("शुरू की तारीख़"), { target: { value: "2024-01-01" } });
     fireEvent.change(screen.getByLabelText("आख़िरी तारीख़"), { target: { value: "2024-01-11" } });
     expect(screen.getByText("10 दिन")).toBeInTheDocument();
+  });
+
+  it("eligibility verdict, turns-age sentence and maximum-age wording in Hindi", () => {
+    const { container } = render(<HindiAgePage />);
+    fireEvent.change(screen.getByLabelText(/जन्म तिथि \(लिखें\)/), { target: { value: "01/01/2009" } });
+    fireEvent.change(screen.getByLabelText("कट-ऑफ़ तारीख़"), { target: { value: "2027-01-01" } });
+    fireEvent.change(screen.getByLabelText(/न्यूनतम उम्र/), { target: { value: "18" } });
+    fireEvent.change(screen.getByLabelText(/अधिकतम उम्र/), { target: { value: "27" } });
+    expect(screen.getByText(/आपकी उम्र आपके द्वारा डाली गई उम्र-सीमा के अंदर है।/)).toBeInTheDocument();
+    expect(screen.getByText(/आपके 18 साल 1 जनवरी 2027 को पूरे होंगे।/)).toBeInTheDocument();
+    expect(screen.getByText(/आपके 28 साल 1 जनवरी 2037 को पूरे होंगे।/)).toBeInTheDocument();
+    // Maximum-age sentence in both the eligibility note and the FAQ.
+    const maxSentence =
+      "अधिकतम उम्र के मामले में, जब तक आपके पूरे हुए साल अधिकतम उम्र के बराबर या उससे कम हैं, आप सीमा के अंदर माने जाएँगे — यानी अधिकतम उम्र से एक साल ज़्यादा पूरे होने से एक दिन पहले तक।";
+    expect(container.textContent!.split(maxSentence).length - 1).toBeGreaterThanOrEqual(2);
+    // Outside verdict.
+    fireEvent.change(screen.getByLabelText(/न्यूनतम उम्र/), { target: { value: "21" } });
+    expect(screen.getByText(/आपकी उम्र आपके द्वारा डाली गई उम्र-सीमा के बाहर है।/)).toBeInTheDocument();
   });
 
   it("links both language versions with hreflang", () => {
@@ -274,6 +308,9 @@ describe("Hindi SSC signature page", () => {
       en: expect.stringMatching(/\/exams\/ssc-chsl-photo-signature-size$/),
     });
     expect(screen.getByText("SSC signature 20 KB me kaise kare?")).toBeInTheDocument();
+    expect(container.textContent).toContain("काली स्याही के पेन");
+    expect(container.textContent).not.toContain("गहरे नीले");
+    expect(container.textContent).not.toContain("गहरे रंग के पेन");
   });
 });
 
@@ -369,6 +406,14 @@ describe("Batch 8 Hindi parity", () => {
         if (u.uploadable) expect(text, `${slug}/${u.id}`).toContain(`${u.minKb}–${u.maxKb} KB`);
       }
       expect(text).toContain(exam.lastChecked);
+      expect(text).not.toContain("गहरे नीले");
+      expect(text).toContain("काली स्याही के पेन");
+      const copy = HINDI_EXAMS.find((e) => e.slug === slug)!;
+      for (const u of exam.uploads) {
+        for (const rule of copy.rulesHi[u.id]) {
+          expect(text, `${slug}/${u.id}`).toContain(rule);
+        }
+      }
       for (const source of exam.sources) {
         const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
         expect(hrefs).toContain(source.url);

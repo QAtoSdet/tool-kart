@@ -120,7 +120,7 @@ export function gstHinglish(): HinglishItem[] {
     },
     {
       question: "GST kaise jode (price mein GST add kare)?",
-      answer: `GST = price × rate ÷ 100. ${simple.amount} par ${simple.rate}% GST = ₹${num(s.gst)}, yaani kul ₹${num(s.total)}. Isme ₹${num(s.cgst)} CGST aur ₹${num(s.sgst)} SGST hota hai.`,
+      answer: `GST = price × rate ÷ 100. ${simple.amount} par ${simple.rate}% GST = ₹${num(s.gst)}, yaani kul ₹${num(s.total)}. Agar supplier aur place of supply ek hi state mein hon to isme ₹${num(s.cgst)} CGST aur ₹${num(s.sgst)} SGST hota hai; place of supply dusre state mein ho ya import ho to pura ₹${num(s.gst)} IGST hoga.`,
     },
     {
       question: "GST kaise ghataye (GST waali price se asli price nikale)?",
@@ -128,7 +128,7 @@ export function gstHinglish(): HinglishItem[] {
     },
     {
       question: "IGST kab lagta hai, CGST SGST kab?",
-      answer: `Usi state mein sale par GST aadha CGST aur aadha SGST banta hai: ${simple.amount} par ${simple.rate}% GST = ₹${num(s.gst)}, yaani ₹${num(s.cgst)} CGST + ₹${num(s.sgst)} SGST. Dusre state mein sale par pura ₹${num(s.gst)} IGST lagta hai. Kul GST dono mein barabar rehta hai, sirf invoice ki line badalti hai. Upar "dusre state" wala option chunein.`,
+      answer: `Supplier aur place of supply (aapoorti ka sthan) ek hi state mein hon to GST aadha CGST aur aadha SGST banta hai: ${simple.amount} par ${simple.rate}% GST = ₹${num(s.gst)}, yaani ₹${num(s.cgst)} CGST + ₹${num(s.sgst)} SGST. Place of supply dusre state mein ho, ya import ho, to pura ₹${num(s.gst)} IGST lagta hai. Place of supply GST niyamon se tay hota hai — sirf supplier ka state dekhkar tay na karein, aur yeh calculator place of supply tay nahi karta. Kul GST dono mein barabar rehta hai, sirf invoice ki line badalti hai. Upar supply ka prakaar (place of supply ke hisaab se) wala sahi option chunein.`,
     },
     {
       question: "Abhi GST ke rate kya hain?",
@@ -208,7 +208,7 @@ export function sipHinglish(): HinglishItem[] {
     },
     {
       question: "SIP par tax kitna lagega?",
-      answer: `Equity mutual fund mein 1 saal se zyada rakhe gains (long-term) par 1.25 lakh se upar ke gains par 12.5% tax aur 4% cess lagta hai. Upar wale example mein gains ${formatINR(sip.estimatedReturns)} hain, to andaazan tax lagbhag ${formatINR(tax.totalTax)} hoga. Ye sirf andaaza hai, tax salah nahi.`,
+      answer: `Equity mutual fund mein 1 saal se zyada rakhi units ke gains par LTCG lagta hai: saal mein 1.25 lakh se upar ke gains par 12.5% tax aur 4% cess. 1 saal ya kam rakhi units ke gains par STCG 20% (aur cess) lagta hai. Upar wale example mein gains ${formatINR(sip.estimatedReturns)} hain, to andaazan LTCG tax lagbhag ${formatINR(tax.totalTax)} hoga. Ye sirf andaaza hai — asal SIP mein har kist ki units alag samay se rakhi hoti hain, isliye kuch LTCG aur kuch STCG mein aa sakti hain. Ye tax salah nahi.`,
     },
   ];
 }
@@ -228,7 +228,7 @@ export function incomeTaxHinglish(): HinglishItem[] {
     },
     {
       question: "HRA exemption kaise nikale?",
-      answer: `Teen rakam mein se sabse kam wali exemption milti hai: asal HRA, kiraya minus basic ka 10%, aur metro mein basic ka 50% (non-metro 40%). Example: basic 6 lakh, HRA 3 lakh, kiraya 2.4 lakh, metro — exemption ${formatINR(hra.exemption)} hogi. HRA sirf purane regime mein milta hai.`,
+      answer: `Teen rakam mein se sabse kam wali exemption milti hai: asal HRA, kiraya minus (basic + DA) ka 10%, aur metro mein (basic + DA) ka 50% (non-metro 40%). Example: basic + DA 6 lakh, HRA 3 lakh, kiraya 2.4 lakh, metro — exemption ${formatINR(hra.exemption)} hogi. HRA sirf purane regime mein milta hai.`,
     },
   ];
 }
