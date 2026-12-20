@@ -126,10 +126,10 @@ export const CATEGORY_HUBS: CategoryHub[] = [
   {
     category: "Documents",
     slug: "document-tools",
-    title: "Document Tools — Merge, Split & Optimize PDFs",
+    title: "Document Tools — Merge, Split & Compress PDFs",
     shortTitle: "Document Tools",
     description:
-      "Free PDF tools that run in your browser: merge PDFs, extract pages and optimize text PDFs. Your documents are never uploaded.",
+      "Free PDF tools that run in your browser: merge, split, compress to a KB limit and turn images into PDFs. Your documents are never uploaded.",
     intro:
       "Work with PDFs privately. Bank statements, ID scans and forms stay on your device, because everything happens in your browser.",
     whoFor:
@@ -137,7 +137,8 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     choosing: [
       "Form wants one file? Merge PDFs in the order the form lists the documents, then check the page count before submitting.",
       "Form wants one page? Split/extract just that page instead of sending the whole document.",
-      "Scan too large? Optimize a text PDF to reduce its size; note merge/split cannot preserve fillable form fields.",
+      "Scan too large for a form limit? Compress PDF to KB recompresses scan images toward 100/200/500 KB; optimize suits text PDFs. Note merge/split cannot preserve fillable form fields.",
+      "Only have photos of documents? Image to PDF puts JPG/PNG scans into one A4 PDF in the order you choose.",
       "Bank statements, ID scans and forms stay on your device — processing happens in your browser.",
     ],
     lastModified: "2026-12-20",

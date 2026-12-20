@@ -10,9 +10,9 @@ const tool = getToolBySlug("merge-pdf")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Merge PDF: Combine PDF Files Into One, Free",
+  title: "Merge PDF: Reorder, Remove & Rotate Pages, Free",
   description:
-    "Merge two or more PDF files into a single document, right in your browser. Free, no watermark, and your files are never uploaded.",
+    "Merge PDFs into one document in your browser: add more files any time, reorder, remove or rotate pages. Free, no watermark, no upload.",
   path,
   keywords: tool.keywords,
 });
@@ -21,12 +21,12 @@ const faqs: FaqItem[] = [
   {
     question: "How do I merge PDF files into one?",
     answer:
-      "Choose the PDFs together in the file picker — on Windows hold Ctrl while clicking, on a Mac hold Cmd. They are joined in the order listed on the page, and you download one combined PDF.",
+      "Add the PDFs — together in the picker or one at a time; adding more never replaces the list. Drag files (or use the ↑ ↓ buttons) into order, tap page chips to remove blank or wrong pages, rotate sideways pages, then press Merge PDFs.",
   },
   {
     question: "How do I control the order of the merged PDF?",
     answer:
-      "Files are merged in the order you select them in the picker. To change the order, clear the list and pick them again in the sequence you want — the numbered list on the page always shows the merge order.",
+      "Drag a file to its new position, or use its ↑ ↓ buttons (keyboard-friendly). The numbered list always shows the merge order, with each file's page count and size, plus a total pages/size readout before you merge.",
   },
   {
     question: "Is there a limit on file size or number of PDFs?",
@@ -51,8 +51,9 @@ const faqs: FaqItem[] = [
 ];
 
 const howToSteps: string[] = [
-  "Select all the PDF files you want to combine, together in the file picker.",
-  "Check the numbered list shows your intended order.",
+  "Add the PDF files — together or one at a time; you can add more later.",
+  "Drag or use ↑ ↓ to order them; tap page chips to remove pages, ↻ to rotate.",
+  "Check the total pages and size readout.",
   "Press Merge PDFs and download the single combined file.",
 ];
 
@@ -83,7 +84,15 @@ export default function MergePdfPage() {
               matters.
             </p>
             <p>
-              Going the other way — pulling pages out of a PDF — use the{" "}
+              Only have photos of documents?{" "}
+              <Link href="/tools/image-to-pdf" className="text-blue-600 underline dark:text-blue-400">
+                Image to PDF
+              </Link>{" "}
+              builds the PDF first. Merged file over a form limit?{" "}
+              <Link href="/tools/compress-pdf" className="text-blue-600 underline dark:text-blue-400">
+                Compress PDF to KB
+              </Link>{" "}
+              shrinks it. Going the other way — pulling pages out of a PDF — use the{" "}
               <Link href="/tools/split-pdf" className="text-blue-600 underline dark:text-blue-400">
                 split PDF tool
               </Link>

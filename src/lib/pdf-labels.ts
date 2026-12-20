@@ -1,0 +1,111 @@
+/** Widget labels for the PDF tools. Hindi copy is drafted, NOT native-reviewed. */
+export interface PdfLabels {
+  modes: Record<"merge" | "split" | "optimize" | "compress" | "images", { label: string; hint: string; action: string }>;
+  choosePdfs: string; choosePdf: string; chooseImages: string; addMore: string;
+  dropHint: string; pages: string; page: string; remove: string; moveUp: string; moveDown: string;
+  rotatePage: string; removePage: string; keepPage: string; removed: string;
+  needTwo: string; totalReadout: (files: number, pages: number, size: string) => string;
+  splitMethod: string; splitSelect: string; splitRanges: string; splitEvery: string;
+  pagesToExtract: string; pagesHint: string; tapPages: string;
+  rangesLabel: string; rangesHint: string; everyLabel: string; everyHint: string;
+  keepTogether: string; selectAll: string; clearSelection: string; selectedCount: (n: number) => string;
+  targetLabel: string; customKb: string; targetHint: string;
+  pageSize: string; orientation: string; margin: string;
+  sizeA4: string; sizeLetter: string; sizeFit: string;
+  orientAuto: string; orientPortrait: string; orientLandscape: string; noMargin: string;
+  processing: string; download: string; genericError: string; notPdf: (name: string) => string;
+  notImage: (name: string) => string; emptyFile: (name: string) => string;
+  mergedResult: (files: number, pages: number) => string;
+  extractedTogether: (pages: number) => string;
+  extractedEach: (n: number) => string;
+  splitFiles: (n: number) => string;
+  optimizedSmaller: (pct: number, before: string, after: string) => string;
+  optimizedNoGain: (before: string, after: string) => string;
+  compressedMet: (before: string, after: string, targetKb: number) => string;
+  compressedMissed: (before: string, after: string, targetKb: number) => string;
+  imagesResult: (pages: number, size: string) => string;
+  pageChipNote: string;
+}
+
+export const ENGLISH_PDF_LABELS: PdfLabels = {
+  modes: {
+    merge: { label: "Merge PDFs", hint: "Add two or more PDFs, drag or use ↑ ↓ to reorder, tap a page chip to remove or rotate it. Add more files any time — the list is never replaced.", action: "Merge PDFs" },
+    split: { label: "Split PDF", hint: "Choose one PDF, then tap pages, type ranges, or split every N pages.", action: "Split PDF" },
+    optimize: { label: "Optimize PDF", hint: "Re-saves the PDF more compactly. Best for text PDFs; scanned pages barely shrink.", action: "Optimize PDF" },
+    compress: { label: "Compress to KB", hint: "Pick the size limit from your form (a generic limit — check your notice for the exact figure). Scan images are re-encoded smaller; text stays selectable.", action: "Compress PDF" },
+    images: { label: "Image to PDF", hint: "Add JPG or PNG photos/scans, reorder them, and get one PDF — one image per page.", action: "Make PDF" },
+  },
+  choosePdfs: "Choose PDFs", choosePdf: "Choose PDF", chooseImages: "Choose images", addMore: "Add more files",
+  dropHint: "or drag files here", pages: "pages", page: "page", remove: "Remove", moveUp: "Move up", moveDown: "Move down",
+  rotatePage: "Rotate page", removePage: "Remove page", keepPage: "Keep page", removed: "removed",
+  needTwo: "Add at least one more PDF — you can add files one at a time.",
+  totalReadout: (f, p, s) => `${f} files · ${p} pages kept · ${s} total`,
+  splitMethod: "How to split", splitSelect: "Tap / type pages", splitRanges: "One file per range", splitEvery: "Every N pages",
+  pagesToExtract: "Pages to extract", pagesHint: "For example 1-3, 5, 8-10 — or type all. Tapping page chips below updates this box.",
+  tapPages: "Tap pages to select or deselect them:",
+  rangesLabel: "Ranges, one file each", rangesHint: "Separate ranges with semicolons: 1-3; 4-6; 8 makes three PDFs.",
+  everyLabel: "Pages per file", everyHint: "For example 2 splits a 5-page PDF into files of 2, 2 and 1 pages.",
+  keepTogether: "Keep the selected pages together in one PDF (instead of one file per page)",
+  selectAll: "Select all", clearSelection: "Clear", selectedCount: (n) => `${n} page${n === 1 ? "" : "s"} selected`,
+  targetLabel: "Size limit", customKb: "Custom (KB)", targetHint: "Common form limits are shown; always use the exact limit in your notice. 1 KB counts as 1000 bytes here, so the result is under the limit either way a portal counts.",
+  pageSize: "Page size", orientation: "Orientation", margin: "Margin",
+  sizeA4: "A4", sizeLetter: "Letter", sizeFit: "Fit to image",
+  orientAuto: "Auto", orientPortrait: "Portrait", orientLandscape: "Landscape", noMargin: "None",
+  processing: "Processing…", download: "Download",
+  genericError: "Something went wrong while processing this PDF. Please try a different file.",
+  notPdf: (n) => `"${n}" is not a PDF, so it was not added. Add PDF files here; photos go in Image to PDF.`,
+  notImage: (n) => `"${n}" is not a JPG or PNG, so it was not added. Convert HEIC/WebP first with the image format converter.`,
+  emptyFile: (n) => `"${n}" is empty (0 bytes), so it was not added.`,
+  mergedResult: (f, p) => `Merged ${f} files into one ${p}-page PDF.`,
+  extractedTogether: (p) => `Extracted ${p} pages into one PDF.`,
+  extractedEach: (n) => `Extracted ${n} page${n === 1 ? "" : "s"}, one PDF each.`,
+  splitFiles: (n) => `Split into ${n} PDF file${n === 1 ? "" : "s"}.`,
+  optimizedSmaller: (pct, b, a) => `Optimized: ${pct}% smaller (${b} → ${a}).`,
+  optimizedNoGain: (b, a) => `This PDF couldn't be made noticeably smaller (${b} → ${a}). It's probably scanned pages or already compact, so keep the original.`,
+  compressedMet: (b, a, t) => `Compressed: ${b} → ${a}, under your ${t} KB limit.`,
+  compressedMissed: (b, a, t) => `Smallest we could make it: ${b} → ${a} — still above your ${t} KB limit. See the note below.`,
+  imagesResult: (p, s) => `Made a ${p}-page PDF (${s}) from your images.`,
+  pageChipNote: "Page chips show each page's size and shape (portrait/landscape).",
+};
+
+// Drafted Hindi — flagged for native review by Vikas on return.
+export const HINDI_PDF_LABELS: PdfLabels = {
+  modes: {
+    merge: { label: "PDF जोड़ें (Merge)", hint: "दो या अधिक PDF जोड़ें, खींचकर या ↑ ↓ से क्रम बदलें, पेज हटाने या घुमाने के लिए पेज पर टैप करें। और फ़ाइलें कभी भी जोड़ सकते हैं — सूची बदली नहीं जाती।", action: "PDF जोड़ें" },
+    split: { label: "PDF अलग करें (Split)", hint: "एक PDF चुनें, फिर पेज टैप करें, रेंज लिखें, या हर N पेज पर अलग करें।", action: "PDF अलग करें" },
+    optimize: { label: "PDF छोटा करें (Optimize)", hint: "PDF को ज़्यादा compact तरीके से फिर सेव करता है। टेक्स्ट PDF के लिए अच्छा; स्कैन किए पेज मुश्किल से छोटे होते हैं।", action: "Optimize करें" },
+    compress: { label: "KB तक Compress करें", hint: "अपने फ़ॉर्म की साइज़ सीमा चुनें (यह सामान्य सीमा है — सही आंकड़ा अपने नोटिस में देखें)। स्कैन तस्वीरें छोटी की जाती हैं; टेक्स्ट selectable रहता है।", action: "PDF Compress करें" },
+    images: { label: "Image से PDF", hint: "JPG या PNG फ़ोटो/स्कैन जोड़ें, क्रम बदलें, और एक PDF पाएँ — हर पेज पर एक तस्वीर।", action: "PDF बनाएँ" },
+  },
+  choosePdfs: "PDF चुनें", choosePdf: "PDF चुनें", chooseImages: "तस्वीरें चुनें", addMore: "और फ़ाइलें जोड़ें",
+  dropHint: "या फ़ाइलें यहाँ खींचकर छोड़ें", pages: "पेज", page: "पेज", remove: "हटाएँ", moveUp: "ऊपर ले जाएँ", moveDown: "नीचे ले जाएँ",
+  rotatePage: "पेज घुमाएँ", removePage: "पेज हटाएँ", keepPage: "पेज रखें", removed: "हटाया गया",
+  needTwo: "कम से कम एक और PDF जोड़ें — फ़ाइलें एक-एक करके भी जोड़ सकते हैं।",
+  totalReadout: (f, p, s) => `${f} फ़ाइलें · ${p} पेज रखे गए · कुल ${s}`,
+  splitMethod: "कैसे अलग करें", splitSelect: "पेज टैप / लिखें", splitRanges: "हर रेंज की एक फ़ाइल", splitEvery: "हर N पेज",
+  pagesToExtract: "निकालने वाले पेज", pagesHint: "उदाहरण 1-3, 5, 8-10 — या all लिखें। नीचे पेज टैप करने से यह बॉक्स बदलता है।",
+  tapPages: "पेज चुनने या हटाने के लिए टैप करें:",
+  rangesLabel: "रेंज, हर एक की अलग फ़ाइल", rangesHint: "रेंज को सेमीकोलन से अलग करें: 1-3; 4-6; 8 से तीन PDF बनेंगे।",
+  everyLabel: "प्रति फ़ाइल पेज", everyHint: "उदाहरण: 2 लिखने से 5-पेज PDF 2, 2 और 1 पेज की फ़ाइलों में बँटेगा।",
+  keepTogether: "चुने गए पेज एक ही PDF में रखें (हर पेज की अलग फ़ाइल की जगह)",
+  selectAll: "सभी चुनें", clearSelection: "साफ़ करें", selectedCount: (n) => `${n} पेज चुने गए`,
+  targetLabel: "साइज़ सीमा", customKb: "अपनी सीमा (KB)", targetHint: "आम फ़ॉर्म सीमाएँ दिखाई गई हैं; हमेशा अपने नोटिस की सही सीमा इस्तेमाल करें। यहाँ 1 KB = 1000 बाइट माना जाता है, इसलिए परिणाम सीमा के अंदर रहता है।",
+  pageSize: "पेज साइज़", orientation: "दिशा (Orientation)", margin: "किनारा (Margin)",
+  sizeA4: "A4", sizeLetter: "Letter", sizeFit: "तस्वीर के अनुसार",
+  orientAuto: "Auto", orientPortrait: "Portrait (खड़ा)", orientLandscape: "Landscape (आड़ा)", noMargin: "कोई नहीं",
+  processing: "प्रोसेस हो रहा है…", download: "डाउनलोड करें",
+  genericError: "इस PDF को प्रोसेस करते समय कुछ गड़बड़ हुई। कृपया दूसरी फ़ाइल आज़माएँ।",
+  notPdf: (n) => `"${n}" PDF नहीं है, इसलिए नहीं जोड़ी गई। यहाँ PDF फ़ाइलें जोड़ें; फ़ोटो के लिए Image से PDF इस्तेमाल करें।`,
+  notImage: (n) => `"${n}" JPG या PNG नहीं है, इसलिए नहीं जोड़ी गई। HEIC/WebP को पहले image format converter से बदलें।`,
+  emptyFile: (n) => `"${n}" खाली है (0 बाइट), इसलिए नहीं जोड़ी गई।`,
+  mergedResult: (f, p) => `${f} फ़ाइलें जोड़कर एक ${p}-पेज PDF बनाया।`,
+  extractedTogether: (p) => `${p} पेज निकालकर एक PDF बनाया।`,
+  extractedEach: (n) => `${n} पेज निकाले, हर एक की अलग PDF।`,
+  splitFiles: (n) => `${n} PDF फ़ाइलों में अलग किया।`,
+  optimizedSmaller: (pct, b, a) => `Optimize हुआ: ${pct}% छोटा (${b} → ${a})।`,
+  optimizedNoGain: (b, a) => `यह PDF खास छोटा नहीं हो सका (${b} → ${a})। शायद यह स्कैन किए पेज हैं या पहले से compact है, इसलिए मूल फ़ाइल रखें।`,
+  compressedMet: (b, a, t) => `Compress हुआ: ${b} → ${a}, आपकी ${t} KB सीमा के अंदर।`,
+  compressedMissed: (b, a, t) => `सबसे छोटा इतना ही हो सका: ${b} → ${a} — फिर भी आपकी ${t} KB सीमा से ऊपर। नीचे नोट देखें।`,
+  imagesResult: (p, s) => `आपकी तस्वीरों से ${p}-पेज PDF (${s}) बनाया।`,
+  pageChipNote: "पेज चिप्स हर पेज का साइज़ और आकार (खड़ा/आड़ा) दिखाते हैं।",
+};

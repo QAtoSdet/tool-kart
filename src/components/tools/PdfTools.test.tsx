@@ -1,16 +1,27 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 // The component loads this module with a dynamic import; vi.mock covers that too.
 vi.mock("@/lib/pdf-tools", () => ({
   mergePdfFiles: vi.fn(),
+  mergePdfItems: vi.fn(),
   splitPdfFile: vi.fn(),
+  splitPdfRanges: vi.fn(),
+  splitPdfEveryN: vi.fn(),
   optimizePdfFile: vi.fn(),
+  compressPdfToKb: vi.fn(),
+  imagesToPdf: vi.fn(),
+  inspectPdfFile: vi.fn(async () => ({
+    pageCount: 3,
+    pages: [1, 2, 3].map((page) => ({ page, widthPt: 595, heightPt: 842, rotation: 0 })),
+    hasFormFields: false,
+    isSigned: false,
+  })),
 }));
 
 import { PdfTools } from "./PdfTools";
-import { mergePdfFiles, optimizePdfFile, splitPdfFile } from "@/lib/pdf-tools";
+import { compressPdfToKb, imagesToPdf, mergePdfItems, optimizePdfFile, splitPdfEveryN, splitPdfFile } from "@/lib/pdf-tools";
 
 const pdfFile = (name: string, size = 1000) =>
   new File([new Uint8Array(size)], name, { type: "application/pdf" });
@@ -29,7 +40,7 @@ async function setup(mode: "Merge PDFs" | "Split PDF" | "Optimize PDF") {
   await user.click(screen.getByRole("button", { name: mode, pressed: mode === "Merge PDFs" }));
   return user;
 }
-const input = () => screen.getByLabelText("Choose PDF file") as HTMLInputElement;
+const input = () => screen.getByLabelText("Choose PDF") as HTMLInputElement;
 const actionButton = (name: string) =>
   screen.getAllByRole("button", { name }).find((b) => !b.hasAttribute("aria-pressed"))!;
 
@@ -48,18 +59,44 @@ describe("PdfTools", () => {
     expect(input().value).toBe("");
   });
 
-  it("needs two files to merge, and lists them in merge order", async () => {
+  it("needs two files to merge, appends more files, and lists them in merge order", async () => {
     const user = await setup("Merge PDFs");
     await user.upload(input(), pdfFile("one.pdf"));
     expect(actionButton("Merge PDFs")).toBeDisabled();
     await user.upload(input(), [pdfFile("a.pdf"), pdfFile("b.pdf")]);
     expect(actionButton("Merge PDFs")).toBeEnabled();
-    expect(screen.getByText(/1\. a\.pdf/)).toBeInTheDocument();
-    expect(screen.getByText(/2\. b\.pdf/)).toBeInTheDocument();
+    expect(screen.getByText(/1\. one\.pdf/)).toBeInTheDocument();
+    expect(screen.getByText(/2\. a\.pdf/)).toBeInTheDocument();
+    expect(screen.getByText(/3\. b\.pdf/)).toBeInTheDocument();
+    expect(await screen.findByText(/3 files · 9 pages kept/)).toBeInTheDocument();
+  });
+
+  it("reorders with keyboard buttons and removes files and pages", async () => {
+    vi.mocked(mergePdfItems).mockResolvedValue({ outputs: [output("merged.pdf", 900, 5)], warnings: [] });
+    const user = await setup("Merge PDFs");
+    await user.upload(input(), [pdfFile("a.pdf"), pdfFile("b.pdf")]);
+    await user.click(screen.getByRole("button", { name: "Move down: a.pdf" }));
+    expect(screen.getByText(/1\. b\.pdf/)).toBeInTheDocument();
+    // Remove page 2 of the first listed file (b.pdf) via its chip.
+    const chips = await screen.findAllByRole("button", { name: /Remove page 2/ });
+    await user.click(chips[0]);
+    await user.click(actionButton("Merge PDFs"));
+    await waitFor(() => expect(mergePdfItems).toHaveBeenCalled());
+    const items = vi.mocked(mergePdfItems).mock.calls[0][0];
+    expect(items[0].file.name).toBe("b.pdf");
+    expect(items[0].removedPages).toEqual([2]);
+  });
+
+  it("rejects a non-PDF with a specific message", async () => {
+    await setup("Merge PDFs");
+    const el = input();
+    Object.defineProperty(el, "files", { value: [new File(["x"], "photo.jpg", { type: "image/jpeg" })], configurable: true });
+    fireEvent.change(el);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/"photo\.jpg" is not a PDF/);
   });
 
   it("shows warnings returned by the library", async () => {
-    vi.mocked(mergePdfFiles).mockResolvedValue({
+    vi.mocked(mergePdfItems).mockResolvedValue({
       outputs: [output("merged.pdf", 900, 3)],
       warnings: ['"form.pdf" has fillable form fields.'],
     });
@@ -151,7 +188,7 @@ describe("PdfTools — fixed mode (dedicated merge/split pages)", () => {
     const user = userEvent.setup();
     render(<PdfTools fixedMode="merge" />);
     expect(screen.queryByRole("group", { name: "PDF action" })).not.toBeInTheDocument();
-    expect(screen.getByText(/Choose two or more PDFs/)).toBeInTheDocument();
+    expect(screen.getByText(/Add two or more PDFs/)).toBeInTheDocument();
     await user.upload(input(), [pdfFile("a.pdf"), pdfFile("b.pdf")]);
     expect(actionButton("Merge PDFs")).toBeEnabled();
   });
@@ -163,5 +200,67 @@ describe("PdfTools — fixed mode (dedicated merge/split pages)", () => {
     expect(screen.getByLabelText("Pages to extract")).toBeInTheDocument();
     await user.upload(input(), pdfFile("x.pdf"));
     expect(actionButton("Split PDF")).toBeEnabled();
+  });
+});
+
+describe("PdfTools — Batch 3 modes", () => {
+  it("tap-to-select chips sync the range box", async () => {
+    const user = userEvent.setup();
+    render(<PdfTools fixedMode="split" />);
+    await user.upload(input(), pdfFile("x.pdf"));
+    const chip2 = await screen.findByRole("button", { name: /page 2 \(595/ });
+    await user.click(chip2);
+    // Default "1-3, 5" intersected with the 3-page file selects 1-3; tapping 2 leaves 1, 3.
+    expect(screen.getByLabelText("Pages to extract")).toHaveValue("1, 3");
+    expect(screen.getByText(/2 pages selected/)).toBeInTheDocument();
+  });
+
+  it("splits every N pages", async () => {
+    vi.mocked(splitPdfEveryN).mockResolvedValue({
+      outputs: [output("x-pages-1-2.pdf", 10, 2), output("x-page-3.pdf", 10, 1)],
+      warnings: [],
+    });
+    const user = userEvent.setup();
+    render(<PdfTools fixedMode="split" />);
+    await user.upload(input(), pdfFile("x.pdf"));
+    await user.click(screen.getByRole("button", { name: "Every N pages" }));
+    await user.click(actionButton("Split PDF"));
+    await waitFor(() => expect(splitPdfEveryN).toHaveBeenCalledWith(expect.any(File), 2));
+    expect(await screen.findByRole("status")).toHaveTextContent("Split into 2 PDF files.");
+  });
+
+  it("compresses to a preset KB limit with before/after readout", async () => {
+    vi.mocked(compressPdfToKb).mockResolvedValue({
+      outputs: [output("scan-compressed.pdf", 90000, 2)],
+      warnings: [],
+      metTarget: true,
+      targetBytes: 100000,
+    });
+    const user = userEvent.setup();
+    render(<PdfTools fixedMode="compress" />);
+    await user.upload(input(), pdfFile("scan.pdf", 400000));
+    await user.click(screen.getByRole("button", { name: "100 KB" }));
+    await user.click(actionButton("Compress PDF"));
+    await waitFor(() => expect(compressPdfToKb).toHaveBeenCalledWith(expect.any(File), 100));
+    expect(await screen.findByRole("status")).toHaveTextContent(/under your 100 KB limit/);
+  });
+
+  it("builds a PDF from images with page options", async () => {
+    vi.mocked(imagesToPdf).mockResolvedValue({ outputs: [output("images.pdf", 5000, 2)], warnings: [] });
+    const user = userEvent.setup();
+    render(<PdfTools fixedMode="images" />);
+    const imgInput = screen.getByLabelText("Choose images") as HTMLInputElement;
+    await user.upload(imgInput, [
+      new File(["x"], "a.jpg", { type: "image/jpeg" }),
+      new File(["y"], "b.png", { type: "image/png" }),
+    ]);
+    await user.click(actionButton("Make PDF"));
+    await waitFor(() =>
+      expect(imagesToPdf).toHaveBeenCalledWith(
+        [expect.objectContaining({ rotation: 0 }), expect.objectContaining({ rotation: 0 })],
+        { pageSize: "a4", orientation: "auto", marginMm: 10 },
+      ),
+    );
+    expect(await screen.findByRole("status")).toHaveTextContent(/Made a 2-page PDF/);
   });
 });

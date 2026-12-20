@@ -193,7 +193,7 @@ export const GUIDES: Guide[] = [
       "merge pdf without uploading",
     ],
     datePublished: "2026-12-13",
-    lastModified: "2026-12-13",
+    lastModified: "2026-12-20",
   },
   {
     slug: "compress-image-to-50kb-100kb",

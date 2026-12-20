@@ -121,7 +121,7 @@ export const TOOLS: Tool[] = [
     slug: "pdf-tools",
     name: "PDF Tools",
     description:
-      "Merge PDFs, extract pages, or optimize a text PDF to a smaller file, all without uploading it.",
+      "Merge, split, compress to a KB limit, turn images into a PDF, or optimize — all without uploading your documents.",
     category: "Documents",
     icon: "📄",
     keywords: [
@@ -137,7 +137,7 @@ export const TOOLS: Tool[] = [
     slug: "merge-pdf",
     name: "Merge PDF",
     description:
-      "Combine two or more PDF files into one document, in your browser. No upload, no watermark, free.",
+      "Combine PDFs into one document: reorder files, remove or rotate pages, add more any time. No upload, no watermark.",
     category: "Documents",
     icon: "📄",
     keywords: [
@@ -149,13 +149,13 @@ export const TOOLS: Tool[] = [
       "join pdf files",
     ],
     available: true,
-    lastModified: "2026-12-12",
+    lastModified: "2026-12-20",
   },
   {
     slug: "split-pdf",
     name: "Split PDF",
     description:
-      "Extract pages from a PDF — each page you pick becomes its own PDF file. Free, private, no upload.",
+      "Tap pages to extract, split by ranges or every N pages. Free, private, no upload.",
     category: "Documents",
     icon: "📄",
     keywords: [
@@ -166,7 +166,43 @@ export const TOOLS: Tool[] = [
       "split pdf into single pages",
     ],
     available: true,
-    lastModified: "2026-12-12",
+    lastModified: "2026-12-20",
+  },
+  {
+    slug: "image-to-pdf",
+    name: "Image to PDF",
+    description:
+      "Turn JPG/PNG photos and scans into one PDF: A4, Letter or fit-to-image, reorder and rotate. No upload.",
+    category: "Documents",
+    icon: "🖼️",
+    keywords: [
+      "image to pdf",
+      "jpg to pdf",
+      "photo to pdf",
+      "png to pdf",
+      "convert image to pdf online",
+      "scan to pdf",
+    ],
+    available: true,
+    lastModified: "2026-12-20",
+  },
+  {
+    slug: "compress-pdf",
+    name: "Compress PDF to KB",
+    description:
+      "Shrink a PDF under a 100, 200 or 500 KB form limit by recompressing scan images. Private, no upload.",
+    category: "Documents",
+    icon: "🗜️",
+    keywords: [
+      "compress pdf to 100kb",
+      "compress pdf to 200kb",
+      "compress pdf to 500kb",
+      "reduce pdf size in kb",
+      "pdf size reducer",
+      "compress pdf online",
+    ],
+    available: true,
+    lastModified: "2026-12-20",
   },
   {
     slug: "qr-code-generator",
