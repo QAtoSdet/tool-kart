@@ -41,8 +41,8 @@ export default function AboutPage() {
 
       <h2>How we keep it free</h2>
       <p>
-        The site is supported by non-intrusive advertising and uses lightweight analytics to
-        understand which tools are useful. We explain exactly what that involves in our{" "}
+        The site may be supported by non-intrusive advertising and, when configured, lightweight
+        analytics to understand which tools are useful. We explain exactly what that involves in our{" "}
         <Link href="/privacy">Privacy Policy</Link>.
       </p>
 

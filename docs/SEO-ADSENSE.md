@@ -13,25 +13,41 @@ apply, make sure the site has:
 - **Clear navigation** so a reviewer (and a user) can move around easily.
 - **Good performance and mobile usability** (fast load, no layout shift, works on phones).
 - **Some organic traffic.** Apply once pages are indexed and getting a trickle of visitors,
-  not on day one.
+  not on day one. Readiness triggers (judgement calls, not Google thresholds): content PRs
+  deployed and indexing requested; indexed share rising toward ~55/61 sitemap URLs;
+  ~10–20 Search Console clicks in the latest 28 days and rising; GA4 live for ≥2 weeks.
+  Target window: **mid-to-late January 2027 if triggers hold, otherwise February.**
 
 ### Payment facts
 - AdSense pays out once your balance reaches the **$100 threshold** (roughly **₹8,500**), via
   bank transfer. Below that, earnings roll over month to month.
 - The RPM you see is already your share; Google takes its cut before reporting.
 
-### Turning ads on in this project
-1. Get approved and obtain your publisher ID (`ca-pub-XXXXXXXXXXXXXXXX`).
-2. Set in the environment:
+### Application sequence in this project (order matters)
+Do NOT request review before the ad code and ads.txt are live — a site with no code and a
+404 ads.txt cannot pass connection checks.
+1. Create the AdSense account, add the site, and obtain the publisher ID
+   (`ca-pub-XXXXXXXXXXXXXXXX`).
+2. Set in Vercel:
    - `NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX`
    - `NEXT_PUBLIC_ADS_ENABLED=true`
-3. Redeploy. The `AdSlot` component starts rendering ads in its reserved positions. No
-   per-page code changes are needed.
+   - Optionally `NEXT_PUBLIC_AD_SLOT_TOOL_TOP` / `_TOOL_BOTTOM` / `_CONTENT_BOTTOM` if using
+     manual ad units instead of Auto ads.
+3. Redeploy, then verify live: AdSense script in page source; `/ads.txt` returns 200 with
+   the correct line. Ads may not fill until approval — normal.
+4. In AdSense, enable **Privacy & messaging → European regulations message** (EEA/UK/CH
+   consent) and publish it. The site already sets Consent Mode defaults (denied in
+   EEA/UK/CH until the visitor consents via that message); GA4 is likewise consent-gated
+   there and only loads in production when `NEXT_PUBLIC_GA_ID` is set.
+5. Complete site verification in AdSense, then **Request review**.
 
 ### Keep ads compliant
 - Non-intrusive placements only. Don't push content below the fold with ads, don't encourage
   clicks, don't place ads on empty/error pages.
-- Keep the layout stable (reserve ad space) to protect Core Web Vitals and avoid layout shift.
+- Keep the layout stable to protect Core Web Vitals: active `AdSlot`s reserve height
+  (250px mobile / 90px desktop) in server-rendered markup, so content below does not jump
+  when an ad loads. Keep placements clear of tool action buttons (Calculate/Convert/
+  Download/Copy) to avoid accidental clicks.
 
 ## Part 2 — SEO approach
 
@@ -69,4 +85,4 @@ improve them first — that is the fastest traffic win.
 
 ### ads.txt and exam/guide ad slot (added 2026-12-13)
 
-/ads.txt is generated from NEXT_PUBLIC_ADSENSE_CLIENT, so setting the client ID is enough. Exam pages and guides have one 'content-bottom' slot after the FAQs (optional env NEXT_PUBLIC_AD_SLOT_CONTENT_BOTTOM).
+/ads.txt is generated from NEXT_PUBLIC_ADSENSE_CLIENT, so setting the client ID (and redeploying) is enough — verify it returns 200 before requesting review. Exam pages and guides have one 'content-bottom' slot after the FAQs (optional env NEXT_PUBLIC_AD_SLOT_CONTENT_BOTTOM).

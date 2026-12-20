@@ -3,10 +3,9 @@
 This app is build-verified and production-ready. The steps below are the ones only you can do
 (they need your accounts). Follow them in order to go live.
 
-## 0. Before you start — one required edit
-Set a real contact email in `src/lib/site.ts` (`contactEmail`, currently `hello@example.com`).
-AdSense and users expect a working contact method. Optionally also update `SITE.name` if you
-want a different brand than "ToolNest".
+## 0. Before you start
+The contact email in `src/lib/site.ts` is already set (`toolkart.help@gmail.com`) — just make
+sure that inbox is monitored, as AdSense and users expect a working contact method.
 
 ## 1. Put the code on GitHub
 ```bash
@@ -29,8 +28,8 @@ Note: `.env*` is gitignored, so no secrets are committed. Good.
    | Variable | Value | Notes |
    | --- | --- | --- |
    | `NEXT_PUBLIC_SITE_URL` | `https://yourdomain.com` | Your real domain (no trailing slash) |
-   | `NEXT_PUBLIC_ADS_ENABLED` | `false` | Keep false until AdSense approves |
-   | `NEXT_PUBLIC_ADSENSE_CLIENT` | *(blank for now)* | Fill after approval |
+   | `NEXT_PUBLIC_ADS_ENABLED` | `false` | Keep false until AdSense application day (see §6) |
+   | `NEXT_PUBLIC_ADSENSE_CLIENT` | *(blank for now)* | Fill at AdSense application, before requesting review |
    | `NEXT_PUBLIC_GA_ID` | `G-XXXXXXXXXX` | Optional, once you create a GA4 property |
 5. Click **Deploy**. You'll get a `*.vercel.app` URL within a minute.
 
@@ -91,21 +90,28 @@ npm run indexnow -- --all --dry-run      # print what would be sent; send nothin
   not deployed or not matching; 429 = too many requests.
 - Don't resubmit unchanged URLs repeatedly (that can get you rate-limited). Don't run `--all` by hand
   right before the first automatic run, or the same URLs go out twice.
-## 5. Google Analytics (optional but recommended)
+## 5. Google Analytics (do this before AdSense — it judges application timing)
 1. Create a GA4 property at analytics.google.com, copy the `G-XXXXXXXXXX` measurement ID.
-2. Set `NEXT_PUBLIC_GA_ID` in Vercel and redeploy. Analytics loads in production only.
+2. Set `NEXT_PUBLIC_GA_ID` in Vercel and redeploy. Analytics loads in production only, with
+   Consent Mode defaults denying analytics storage in EEA/UK/CH regions until consent.
+3. Let it run for at least two weeks so application timing is based on real pageviews.
 
-## 6. Apply to AdSense (do this LAST, after traffic starts)
-Do not apply on day one. First let the site get indexed and accumulate a little organic
-traffic (a few weeks). Then:
-1. Sign up at adsense.google.com, add your site.
-2. Add the verification snippet if asked (or confirm site ownership).
-3. Wait for review (days to weeks). See `docs/SEO-ADSENSE.md` for the full prerequisite list —
-   this build already satisfies the structural ones (privacy/terms/about/contact pages,
-   original content, fast static pages, mobile-friendly, clear nav).
-4. Once approved: in Vercel set `NEXT_PUBLIC_ADS_ENABLED=true` and
-   `NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX`, optionally the per-slot IDs, and
-   redeploy. Ads appear with no code changes.
+## 6. Apply to AdSense (only once the readiness triggers are met)
+Do not apply on day one, and do not submit a site with no ad code live. Target window:
+**mid-to-late January 2027 if the triggers hold, otherwise February** — triggers are in
+`docs/SEO-ADSENSE.md` (PRs deployed + indexing requested, indexed share rising toward
+~55/61, ~10–20 clicks in the latest 28 days and rising, GA4 live ≥2 weeks). Then, in order:
+1. Sign up at adsense.google.com, add your site, and get the publisher/client ID.
+2. In Vercel set `NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX` and
+   `NEXT_PUBLIC_ADS_ENABLED=true` (optionally the per-slot IDs), then redeploy. This makes
+   the AdSense code and `/ads.txt` live — required before review. Ads may not fill yet;
+   that is normal pre-approval.
+3. Verify live: AdSense script in the page source and `https://www.tool-kart.com/ads.txt`
+   returning 200 with the correct `google.com, pub-…, DIRECT, …` line.
+4. In AdSense, enable **Privacy & messaging → European regulations message** (EEA/UK/CH
+   consent) and publish it. Decide Auto ads vs manual slot IDs.
+5. Complete site verification in AdSense, then **Request review**. Wait days to weeks;
+   avoid redesigns/URL changes during review and never click any ads that appear.
 
 ## 7. Post-launch — the part that actually earns money
 Revenue is ₹0 until approval + traffic. Then, per `docs/ROADMAP.md`:

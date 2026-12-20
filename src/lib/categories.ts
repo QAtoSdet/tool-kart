@@ -21,6 +21,10 @@ export interface CategoryHub {
   description: string;
   /** Short intro paragraph shown under the H1. */
   intro: string;
+  /** Who this hub is for — guidance copy under the tool cards. */
+  whoFor: string;
+  /** "Choosing the right tool" tips, rendered as a list under the cards. */
+  choosing: string[];
   /** ISO date of the last meaningful update (sitemap lastmod). */
   lastModified: string;
 }
@@ -35,7 +39,15 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Free Indian finance calculators: income tax (new vs old regime), loan EMI, GST with CGST/SGST split, SIP returns and compound interest. No sign-up.",
     intro:
       "Plan loans, taxes and investments with calculators built for Indian users. Each runs in your browser — your numbers never leave your device.",
-    lastModified: "2026-11-10",
+    whoFor:
+      "Anyone comparing a loan, tax regime, GST amount or investment before committing money — salaried taxpayers, borrowers, small-business owners and first-time investors in India.",
+    choosing: [
+      "Comparing a loan offer? Start with the EMI calculator, then check the total interest over the full tenure, not just the monthly payment.",
+      "Choosing a tax regime? Run the income-tax calculator with your actual deductions — the old regime only wins when deductions are large enough.",
+      "Billing or buying? The GST calculator adds or removes GST and splits CGST/SGST; the GST guides explain which slab applies.",
+      "Every figure is an estimate for planning, not financial advice — verify against your bank, employer or CA before acting.",
+    ],
+    lastModified: "2026-12-20",
   },
   {
     category: "Image",
@@ -46,7 +58,15 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Free online image tools: convert, compress and resize JPG, PNG and WebP images right in your browser. No uploads, fully private.",
     intro:
       "Edit images without uploading them. These tools run entirely in your browser, so your photos never leave your device.",
-    lastModified: "2026-11-14",
+    whoFor:
+      "Students and job applicants fixing photo/signature uploads for exam and government forms, plus anyone shrinking images for WhatsApp, email or a website without uploading them.",
+    choosing: [
+      "Form asks for an exact KB limit? Use Compress Image to KB and type the limit from your notice — it finds the settings automatically.",
+      "Just need a smaller file? The image compressor lets you trade quality and dimensions yourself, with a before/after preview.",
+      "Wrong file type? Convert between JPG, PNG and WebP first, then compress — converting alone can make a file bigger.",
+      "Photos and signatures are processed in your browser only; nothing is uploaded or stored.",
+    ],
+    lastModified: "2026-12-20",
   },
   {
     category: "Calculators",
@@ -57,7 +77,14 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Free everyday calculators: exact age from date of birth, percentages, CGPA to percentage for CBSE and universities, and a word counter. No sign-up.",
     intro:
       "Quick, private calculators for everyday tasks — from working out your exact age to converting your CGPA for a job form.",
-    lastModified: "2026-11-10",
+    whoFor:
+      "Students filling admission and job forms, and anyone who needs a quick exact answer — age from date of birth, a percentage, or a CGPA conversion — without installing an app.",
+    choosing: [
+      "Converting CGPA for a form? Pick your board or university first — CBSE, VTU, GTU and Anna University each use a different formula.",
+      "Need age for eligibility? The age calculator gives exact years, months and days, which matters when a notice sets a cut-off date.",
+      "Checking marks or discounts? The percentage calculator handles \"what percent\", \"percent of\" and increase/decrease in one place.",
+    ],
+    lastModified: "2026-12-20",
   },
   {
     category: "Converters",
@@ -68,7 +95,14 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Free online unit converters for length, weight, area and temperature, including sq ft to sq m and Celsius to Fahrenheit. Instant and private.",
     intro:
       "Convert between common units instantly — length, weight, area and temperature — all in your browser.",
-    lastModified: "2026-11-09",
+    whoFor:
+      "Home buyers and renters comparing flat sizes, cooks following recipes in unfamiliar units, and anyone converting length, weight, area or temperature quickly and privately.",
+    choosing: [
+      "Comparing property sizes? Convert sq ft to sq m (and back) so listings quoted in different units line up.",
+      "Cooking or travelling? Weight and temperature conversions cover grams/ounces and Celsius/Fahrenheit.",
+      "Results are instant and calculated in your browser — handy for checking a figure mid-conversation.",
+    ],
+    lastModified: "2026-12-20",
   },
   {
     category: "Generators",
@@ -79,7 +113,14 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Free online generators: create QR codes from any text or URL, and generate strong random passwords. Private, no sign-up.",
     intro:
       "Generate QR codes and strong passwords in your browser — nothing is sent to a server.",
-    lastModified: "2026-11-09",
+    whoFor:
+      "Anyone setting up accounts, sharing a link or payment QR, or replacing a reused password with a strong unique one — without trusting a server with the result.",
+    choosing: [
+      "Sharing a link, Wi-Fi details or text? The QR generator creates a downloadable PNG or SVG entirely in your browser.",
+      "Creating an account? Generate a long random password here, then store it in a password manager — never reuse it elsewhere.",
+      "Generated passwords and QR contents never leave your device; there is no account and nothing is logged.",
+    ],
+    lastModified: "2026-12-20",
   },
   {
     category: "Documents",
@@ -90,7 +131,15 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Free PDF tools that run in your browser: merge PDFs, extract pages and optimize text PDFs. Your documents are never uploaded.",
     intro:
       "Work with PDFs privately. Bank statements, ID scans and forms stay on your device, because everything happens in your browser.",
-    lastModified: "2026-11-14",
+    whoFor:
+      "Applicants assembling documents for online forms — merging certificates into one PDF, extracting a single page, or shrinking a scan under an upload limit — who do not want to upload ID documents to a stranger's server.",
+    choosing: [
+      "Form wants one file? Merge PDFs in the order the form lists the documents, then check the page count before submitting.",
+      "Form wants one page? Split/extract just that page instead of sending the whole document.",
+      "Scan too large? Optimize a text PDF to reduce its size; note merge/split cannot preserve fillable form fields.",
+      "Bank statements, ID scans and forms stay on your device — processing happens in your browser.",
+    ],
+    lastModified: "2026-12-20",
   },
 ];
 

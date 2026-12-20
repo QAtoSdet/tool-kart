@@ -78,8 +78,7 @@ These are plausible ranges, not guarantees. SEO outcomes vary widely.
 - [x] **Task 7 — Legal/info pages** (Privacy, Terms, About, Contact) for AdSense + trust.
   Original content; Privacy Policy accurately states client-side processing and discloses
   AdSense cookies + analytics (matches the privacy badge, no overclaiming). All linked from the
-  footer. 5 tests (page renders + footer link-check). **Action needed before launch:** set a
-  real contact email in `src/lib/site.ts` (currently a placeholder).
+  footer. Contact email is set (`toolkart.help@gmail.com`) — keep that inbox monitored.
 - [x] **Task 8 — SEO infrastructure.** `sitemap.xml` + `robots.txt` generated from the central
   route list (new tools auto-included); per-tool WebApplication + FAQPage JSON-LD (Task 2) plus
   site-wide WebSite + Organization JSON-LD in the root layout. All routes statically prerendered
@@ -88,17 +87,20 @@ These are plausible ranges, not guarantees. SEO outcomes vary widely.
   (Task 10); the architecture is built for strong scores but the number isn't machine-verified
   here.
 - [x] **Task 9 — AdSlot component (switch-ready) + analytics.** `AdSlot` renders a dev
-  placeholder, nothing in production pre-approval, and real AdSense `<ins>` markup once
-  `NEXT_PUBLIC_ADS_ENABLED=true` + `NEXT_PUBLIC_ADSENSE_CLIENT` are set — no per-page edits.
-  AdSense library loads only when ads are active; Google Analytics loads only in production
-  with a GA ID. Config centralized in `lib/ads.ts`; env vars documented in `.env.example`. 6
-  tests. Verified live: with ads off, the page injects no AdSense/GA/`<ins>` markup.
+  placeholder, nothing in production while ads are off, and real AdSense `<ins>` markup inside
+  a height-reserved wrapper (CLS protection) once `NEXT_PUBLIC_ADS_ENABLED=true` +
+  `NEXT_PUBLIC_ADSENSE_CLIENT` are set at application time — no per-page edits.
+  AdSense library loads only when ads are active; Google Analytics 4 loads only in production
+  with a GA ID. Consent Mode defaults deny storage in EEA/UK/CH until consent via Google's
+  European message. Config centralized in `lib/ads.ts`; env vars documented in `.env.example`.
+  With ads/GA off, the page injects no AdSense/GA/consent markup.
 - [~] **Task 10 — Deploy to Vercel, connect domain, Search Console, AdSense readiness.**
   Build-verified and production-ready: all 12 routes return 200 on `npm run start`, 93 tests
   pass, `.env*` is gitignored. Full step-by-step in `docs/DEPLOYMENT.md`. **Remaining steps are
   manual (need your accounts):** push to GitHub, deploy on Vercel, connect domain, submit
-  sitemap to Search Console, apply to AdSense after traffic builds. One required edit first: set
-  a real contact email in `src/lib/site.ts`.
+  sitemap to Search Console. AdSense comes later, once readiness triggers hold (mid-to-late
+  January 2027 target, otherwise February): set client ID + ads enabled in Vercel, redeploy,
+  verify `/ads.txt`, enable the European consent message, then request review.
 - [~] **Task 11 — Ongoing growth engine (started).** Added 5 high-value tools, taking the site
   from 5 → **10 tools**: GST Calculator, SIP Calculator, Percentage Calculator, Word & Character
   Counter, Password Generator (all client-side, each with explainer + FAQ + OG image, 24 new

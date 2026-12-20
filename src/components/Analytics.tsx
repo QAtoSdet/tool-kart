@@ -2,9 +2,11 @@ import Script from "next/script";
 import { GA_ID } from "@/lib/ads";
 
 /**
- * Google Analytics (gtag) loader. Loads only in production and only when a
+ * Google Analytics 4 (gtag) loader. Loads only in production and only when a
  * measurement ID is configured, so local development and pre-launch builds send
- * no analytics traffic.
+ * no analytics traffic. ConsentDefaults (root layout) sets Consent Mode
+ * defaults before this runs: analytics storage is denied by default in
+ * EEA/UK/CH regions until the visitor consents via Google's message.
  */
 export function Analytics() {
   if (process.env.NODE_ENV !== "production" || !GA_ID) return null;

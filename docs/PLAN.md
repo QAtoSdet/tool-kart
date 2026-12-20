@@ -222,7 +222,7 @@ to page 1. The earlier decision was that community distribution isn't possible; 
 | **Week of 21 Dec** | 1.2 per-board CGPA pages, 1.7 Hinglish copy, 1.6 exam wording, start 1.4 SIP gaps. Weekly export. |
 | **28 Dec – 3 Jan** | **2 Jan re-export:** compare per page against the KPI table; decide what to double down on. Start 1.5 GST items if the official lists are readable. |
 | **January** | Validate and (if demand shows) build Image to PDF / Compress PDF; exam batch 3 as notices appear; share/WhatsApp buttons; first outreach if the owner agrees. |
-| **February** | NEET 2027 refresh; apply the 31 Jan learnings; AdSense only once traffic is steady (it doesn't help ranking). |
+| **February** | NEET 2027 refresh; apply the 31 Jan learnings; AdSense in mid-to-late January if readiness triggers hold, otherwise February, only once traffic is steady (it doesn't help ranking). |
 
 Hard rule for all of the above: no page ships with a figure we couldn't source, and no claim in a title
 or description that the page doesn't deliver (that lowers CTR and trust).
@@ -385,9 +385,11 @@ manual (need your accounts).
     Google's ~10): homepage, `/guides`, the 6 new tools + image compressor, all 8 guides, all 6
     hubs. The 10 original tools were already submitted on 25 Oct.
   - Next time a page is added: submit it in Bing URL Submission too (or automate with IndexNow).
-- ⬜ **(Later)** Once real traffic builds: apply to AdSense; then set
-  `NEXT_PUBLIC_ADS_ENABLED=true` + `NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-…` and redeploy.
-- ⬜ **(Optional)** Set up GA4; set `NEXT_PUBLIC_GA_ID`.
+- ⬜ **(Later)** AdSense, once readiness triggers hold (mid-to-late Jan 2027 target, else
+  February): create account/add site, set `NEXT_PUBLIC_ADS_ENABLED=true` +
+  `NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-…` in Vercel, redeploy, verify `/ads.txt`, enable the
+  European consent message, then request review. Never submit before code/ads.txt are live.
+- ⬜ Set up GA4 before AdSense (judges timing); set `NEXT_PUBLIC_GA_ID`, let it run ≥2 weeks.
 
 ---
 
