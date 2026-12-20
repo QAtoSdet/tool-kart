@@ -81,16 +81,16 @@ export default function MergeAndSplitPdfGuidePage() {
         <h2 id="merge">Merge several documents into one PDF</h2>
         <ol>
           <li>
-            Make sure each document is a PDF. For a photo or a scanned image, save or print it to
-            PDF first.
+            Make sure each document is a PDF. For photos or scanned images, use{" "}
+            <a href="/tools/image-to-pdf">image to PDF</a> to build one A4 PDF first.
           </li>
           <li>
-            Open the <a href="/tools/merge-pdf">merge PDF tool</a> and select all the files
-            together in the file picker. On Windows hold Ctrl while clicking, on a Mac hold Cmd.
+            Open the <a href="/tools/merge-pdf">merge PDF tool</a> and add the files — together
+            or one at a time; adding more never replaces the list.
           </li>
           <li>
-            Check the numbered list. The files are joined in that order, so if the notice asks for
-            ID proof before certificates, clear the list and pick the files again in that sequence.
+            Drag files (or use ↑ ↓) into the order the notice asks for, tap page chips to remove
+            blank pages, and rotate sideways pages. Check the total pages/size readout.
           </li>
           <li>Press Merge PDFs and download the single file.</li>
         </ol>
@@ -98,8 +98,9 @@ export default function MergeAndSplitPdfGuidePage() {
         <h2 id="split">Extract just the page you need</h2>
         <p>
           When a form asks for one page, such as the page with your photo from a long
-          application printout, use the <a href="/tools/split-pdf">split PDF tool</a>. Type the page
-          number, or a list such as 1-3, 5. By default each page becomes its own PDF. Tick the
+          application printout, use the <a href="/tools/split-pdf">split PDF tool</a>. Tap the
+          page chips, type a list such as 1-3, 5, split by ranges (1-3; 4-6) or every N pages.
+          By default each tapped page becomes its own PDF. Tick the
           option to keep the selected pages together if the form wants them as one file.
         </p>
 
@@ -107,8 +108,9 @@ export default function MergeAndSplitPdfGuidePage() {
         <ul>
           <li>
             <strong>The merged file is still too big.</strong> Joining files does not compress
-            them. If the pages are scans, scan at a lower resolution, or save each page as a JPG
-            and bring it under the limit with{" "}
+            them. Run it through <a href="/tools/compress-pdf">compress PDF to KB</a> with the
+            exact limit from your notice — it recompresses scan images and says honestly if it
+            cannot reach the limit. Or save each page as a JPG and bring it under the limit with{" "}
             <a href="/tools/compress-image-to-kb">compress image to KB</a> before turning the
             pages back into a PDF. For a text PDF, the optimize option in{" "}
             <a href="/tools/pdf-tools">PDF Tools</a> can help, and it shows the size before and

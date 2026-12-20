@@ -53,7 +53,9 @@ const POPULAR_LINKS = [
   { href: "/exams", label: "Exam Photo & Signature Sizes", blurb: "Official limits for SSC, RRB, UPSC, IBPS, JEE, NEET and CTET" },
   { href: "/tools/compress-image-to-kb", label: "Compress Image to KB", blurb: "Get a photo under 20, 50 or 100 KB" },
   { href: "/tools/merge-pdf", label: "Merge PDF", blurb: "Combine PDF files without uploading them" },
-  { href: "/tools/pdf-tools", label: "PDF Tools", blurb: "Merge, split and optimize PDFs in one place" },
+  { href: "/tools/pdf-tools", label: "PDF Tools", blurb: "Merge, split, compress to KB and image to PDF" },
+  { href: "/tools/compress-pdf", label: "Compress PDF to KB", blurb: "Fit a scan under a 100, 200 or 500 KB form limit" },
+  { href: "/tools/image-to-pdf", label: "Image to PDF", blurb: "Turn document photos into one A4 PDF" },
   { href: "/tools/signature-cleaner", label: "Signature Cleaner & Resizer", blurb: "Clean a paper signature to your exam's exact KB" },
 ] as const;
 

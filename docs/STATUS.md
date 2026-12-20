@@ -1,5 +1,30 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Batch 3 PDF form jobs — autonomous merge)
+- Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
+  untouched; no Search Console action taken. **New Hindi copy is drafted, NOT
+  native-reviewed — flagged for Vikas's review on return** (PDF widget labels +
+  Hindi merge/split/image-to-pdf/compress-pdf pages). Lib error messages remain
+  English on Hindi pages.
+- Merge PDF: add-more (list never replaced), drag + ↑/↓ reorder, remove files,
+  per-page chips (size/shape) with remove + rotate, page/size readout, drag-drop,
+  specific validation (non-PDF/empty/password/damaged named per file).
+- Split PDF: tap-to-select page chips synced with typed ranges, one-file-per-range
+  groups (`1-3; 4-6`), split every N pages, keep-together retained.
+- New Image to PDF (`/tools/image-to-pdf`): JPG/PNG, A4/Letter/fit-to-image,
+  auto/portrait/landscape, margins, reorder/rotate, thumbnails; HEIC/WebP get a
+  specific convert-first message. New Compress PDF to KB (`/tools/compress-pdf`):
+  generic 100/200/500 KB + 1 MB presets and custom limit (no portal spec invented),
+  compact re-save then embedded-JPEG recompression ladder (text stays selectable,
+  pages never rasterised), before/after readout, explicit miss warning when the
+  limit cannot be met. PDF Tools hub now offers all five modes.
+- No new dependency; pdf-lib stays lazy-loaded (page chips instead of a pdf.js
+  renderer, to protect low-end Android bundle). Registry/hub/homepage/sitemap/
+  hreflang/internal links wired; guide updated.
+- Indexing queue additions (for Vikas, needs his Search Console sign-in):
+  `/tools/image-to-pdf`, `/tools/compress-pdf`, the four Hindi PDF pages, and
+  re-request merge/split/pdf-tools after deploy.
+
 ## Update 2026-12-20 (Batch 2 age/date depth + Aadhaar-truth page — autonomous merge)
 - Merged under Vikas's standing approval while travelling (implement, audit and
   merge depth batches without per-PR approval). Ads/affiliates/GA untouched;

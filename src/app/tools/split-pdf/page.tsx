@@ -10,9 +10,9 @@ const tool = getToolBySlug("split-pdf")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Split PDF: Extract Pages From a PDF, Free",
+  title: "Split PDF: Tap Pages, Ranges or Every N, Free",
   description:
-    "Extract pages from a PDF: each page you pick becomes its own PDF file. Free, private, and everything runs in your browser.",
+    "Extract pages from a PDF by tapping page chips, typing ranges, or splitting every N pages. Free, private, no upload.",
   path,
   keywords: tool.keywords,
 });
@@ -21,7 +21,7 @@ const faqs: FaqItem[] = [
   {
     question: "How do I extract pages from a PDF?",
     answer:
-      "Choose your PDF, type the pages you want — such as 1-3, 5, 8-10, or all — and press Split PDF. Each selected page is saved as its own single-page PDF, which you download one by one.",
+      "Choose your PDF, then tap the page chips you want (or type 1-3, 5, 8-10, or all — the chips and the box stay in sync). Press Split PDF; each selected page is saved as its own single-page PDF, or tick the box to keep them together in one file.",
   },
   {
     question: "Can I get several pages together in one new PDF?",
@@ -51,9 +51,9 @@ const faqs: FaqItem[] = [
 ];
 
 const howToSteps: string[] = [
-  "Choose the PDF you want pages from.",
-  "Type the pages to extract, such as 1-3, 5, 8-10 — or all.",
-  "Optionally tick the box to keep the chosen pages together in one PDF.",
+  "Choose the PDF you want pages from — its page count and page chips appear.",
+  "Tap pages to select them, type ranges, choose one-file-per-range, or split every N pages.",
+  "Optionally tick the box to keep tapped pages together in one PDF.",
   "Press Split PDF and download the result.",
 ];
 
@@ -73,8 +73,9 @@ export default function SplitPdfPage() {
             </h2>
             <p>
               Upload forms often ask for one specific page — a mark sheet, an address proof, a
-              signed declaration. Type the page numbers you want and each becomes its own PDF, or
-              tick the box to keep them together in one new PDF. The result is saved straight from
+              signed declaration. Tap the page chips (each shows the page&apos;s size and shape)
+              or type page numbers; split by ranges like 1-3; 4-6 for one file per range, or
+              every N pages for fixed-size chunks. The result is saved straight from
               your browser. Nothing is uploaded, so the rest of the document stays private.
             </p>
             <p>
@@ -83,7 +84,11 @@ export default function SplitPdfPage() {
               when it sees either.
             </p>
             <p>
-              Combining files instead? Use the{" "}
+              Extracted file still over a size limit?{" "}
+              <Link href="/tools/compress-pdf" className="text-blue-600 underline dark:text-blue-400">
+                Compress PDF to KB
+              </Link>{" "}
+              fits it under 100/200/500 KB. Combining files instead? Use the{" "}
               <Link href="/tools/merge-pdf" className="text-blue-600 underline dark:text-blue-400">
                 merge PDF tool
               </Link>

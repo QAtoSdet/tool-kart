@@ -25,6 +25,10 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/gst-calculator", name: "GST कैलकुलेटर", lastModified: "2026-12-20" },
   { enPath: "/guides/gst-rates-list-by-item", name: "GST दर सूची हिंदी में", lastModified: "2026-12-20" },
   { enPath: "/exams/ssc-chsl-photo-signature-size", name: "SSC हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/tools/merge-pdf", name: "PDF जोड़ें (Merge PDF)", lastModified: "2026-12-20" },
+  { enPath: "/tools/split-pdf", name: "PDF अलग करें (Split PDF)", lastModified: "2026-12-20" },
+  { enPath: "/tools/image-to-pdf", name: "Image से PDF बनाएँ", lastModified: "2026-12-20" },
+  { enPath: "/tools/compress-pdf", name: "PDF को KB तक Compress करें", lastModified: "2026-12-20" },
   { enPath: "/guides/aadhaar-photo-update", name: "आधार फ़ोटो अपडेट: ऑनलाइन अपलोड क्यों नहीं होता", lastModified: "2026-12-20" },
 ];
 

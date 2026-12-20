@@ -10,9 +10,9 @@ const tool = getToolBySlug("pdf-tools")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "PDF Tools: Merge, Split & Optimize, No Upload",
+  title: "PDF Tools: Merge, Split, Compress, Image to PDF",
   description:
-    "Merge PDF files, extract pages, or optimize a text PDF to a smaller size. Free, and it runs in your browser so documents are never uploaded.",
+    "Merge, split, compress to a KB limit, turn images into a PDF, or optimize — free, in your browser, documents never uploaded.",
   path,
   keywords: tool.keywords,
 });
@@ -21,12 +21,12 @@ const faqs: FaqItem[] = [
   {
     question: "How do I merge PDF files?",
     answer:
-      "Choose Merge PDFs, then select two or more files together in the file picker. They are joined in the order shown in the list, and you download one PDF.",
+      "Choose Merge PDFs and add files in any order — adding more never replaces the list. Drag or use ↑ ↓ to reorder, tap page chips to remove or rotate pages, then download one combined PDF.",
   },
   {
     question: "How does splitting work?",
     answer:
-      "Choose Split PDF, pick a file and type the pages you want, such as 1-3, 5, 8-10, or all. Each selected page is saved as its own single-page PDF.",
+      "Choose Split PDF, pick a file, then tap page chips, type pages such as 1-3, 5, split by ranges (1-3; 4-6) or every N pages.",
   },
   {
     question: "Will Optimize make my PDF smaller?",
@@ -51,8 +51,8 @@ const faqs: FaqItem[] = [
 ];
 
 const howToSteps: string[] = [
-  "Choose Merge, Split or Optimize.",
-  "Select your PDF file(s). For Split, type the pages you want.",
+  "Choose Merge, Split, Compress to KB, Image to PDF or Optimize.",
+  "Add your file(s); reorder, tap pages, or pick a size limit as needed.",
   "Press the button, check the result and download.",
 ];
 
@@ -63,7 +63,7 @@ export default function PdfToolsPage() {
       <ToolPage
         slug={tool.slug}
         title="PDF Tools"
-        description="Merge PDFs, extract pages, or optimize a text PDF — privately, in your browser."
+        description="Merge, split, compress to KB, image to PDF and optimize — privately, in your browser."
         howToSteps={howToSteps}
         explainer={
           <>
@@ -76,9 +76,13 @@ export default function PdfToolsPage() {
               everything here runs on your device and nothing is sent to a server.
             </p>
             <p>
-              Need to shrink a scanned PDF for an upload limit? Optimizing won&apos;t help much,
-              because scans are mostly images. Scanning at a lower resolution, or saving the pages as
-              JPG and using{" "}
+              Need to shrink a scanned PDF for an upload limit? Use the Compress to KB mode above
+              (or the dedicated{" "}
+              <Link href="/tools/compress-pdf" className="text-blue-600 underline dark:text-blue-400">
+                compress PDF to KB
+              </Link>{" "}
+              page): it re-encodes scan images toward 100/200/500 KB and says honestly if it
+              can&apos;t reach the limit. For a single photo,{" "}
               <Link href="/tools/compress-image-to-kb" className="text-blue-600 underline dark:text-blue-400">
                 compress image to KB
               </Link>
@@ -98,9 +102,15 @@ export default function PdfToolsPage() {
                 without sending the whole document.
               </li>
               <li>
-                <strong>File too large:</strong> optimize works on text PDFs (exported from
-                Word, Excel or a browser). Scanned PDFs are mostly images, so they barely
-                shrink this way.
+                <strong>File too large:</strong> compress to KB for scanned PDFs with a form
+                limit; optimize for text PDFs (exported from Word, Excel or a browser).
+              </li>
+              <li>
+                <strong>Only photos:</strong>{" "}
+                <Link href="/tools/image-to-pdf" className="text-blue-600 underline dark:text-blue-400">
+                  image to PDF
+                </Link>{" "}
+                puts JPG/PNG document photos into one A4 PDF in your chosen order.
               </li>
             </ul>
             <p>
