@@ -15,6 +15,19 @@
  *
  * Out of scope (stated in the UI): special-rate income such as capital gains, lottery or crypto,
  * and non-salary standard deductions.
+ *
+ * Official sources (checked 20 Dec 2026), AY 2026-27 (FY 2025-26); Budget 2026 kept the same
+ * figures for FY 2026-27 / Tax Year 2026-27:
+ * - Slabs (both regimes, all age groups), surcharge bands, 87A rebate (₹60,000 ≤ ₹12L new;
+ *   ₹12,500 ≤ ₹5L old), 4% cess, 80C/80CCC/80CCD(1) combined ₹1,50,000, 80CCD(1B) ₹50,000,
+ *   80D ₹25,000/₹50,000 (self/family and parents separately), 24(b) self-occupied ₹2,00,000:
+ *   Income Tax Department, "Salaried Individuals for AY 2026-27",
+ *   https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1
+ * - New-regime slabs, ₹12L nil-tax / ₹12.75L salaried, ₹75,000 standard deduction: PIB,
+ *   Union Budget 2025-26 summary, 1 Feb 2025.
+ * - Old-regime standard deduction ₹50,000 and HRA exemption = least of actual HRA, rent paid
+ *   minus 10% of basic+DA, and 50% (metro) / 40% (non-metro) of basic+DA: CBDT ITR-3
+ *   validation rules AY 2026-27 (incometax.gov.in).
  */
 
 export type Regime = "new" | "old";
@@ -103,6 +116,9 @@ export interface TaxInput {
 
 export interface RegimeResult {
   regime: Regime;
+  standardDeduction: number;
+  /** Old-regime deductions/exemptions applied (0 in the new regime). */
+  deductionsApplied: number;
   taxableIncome: number;
   taxBeforeRebate: number;
   /** Section 87A rebate plus any marginal relief on the rebate. */
@@ -137,6 +153,8 @@ export function calculateRegime(input: TaxInput, regime: Regime): RegimeResult {
 
   return {
     regime,
+    standardDeduction: Math.min(stdDed, gross),
+    deductionsApplied: otherDed,
     taxableIncome,
     taxBeforeRebate: Math.round(taxBeforeRebate),
     rebate: Math.round(rebate),
@@ -165,4 +183,153 @@ export function compareRegimes(input: TaxInput): Comparison {
     better: diff === 0 ? "equal" : diff > 0 ? "new" : "old",
     savings: Math.abs(diff),
   };
+}
+
+// ---------------------------------------------------------------------------
+// Deduction breakdown (old regime), slab breakdown, effective rate
+// ---------------------------------------------------------------------------
+
+/** Statutory caps, AY 2026-27 (sources in the file header). */
+export const DEDUCTION_CAPS = {
+  /** 80C + 80CCC + 80CCD(1) combined. */
+  section80C: 1_50_000,
+  /** 80D self/family, and separately for parents; higher figure if a senior citizen is covered. */
+  section80D: 25_000,
+  section80DSenior: 50_000,
+  /** 80CCD(1B) additional NPS, over and above the 80C cap. */
+  nps80CCD1B: 50_000,
+  /** 24(b) home-loan interest, self-occupied property. */
+  homeLoanInterest24B: 2_00_000,
+} as const;
+
+export interface DeductionInput {
+  section80C?: number;
+  /** Health-insurance premium, self/spouse/dependent children. */
+  section80DSelf?: number;
+  selfSeniorCitizen?: boolean;
+  /** Health-insurance premium for parents. */
+  section80DParents?: number;
+  parentsSeniorCitizen?: boolean;
+  /** Additional NPS under 80CCD(1B). */
+  nps80CCD1B?: number;
+  /** HRA exemption already worked out by hraExemption(). */
+  hraExemption?: number;
+  /** Home-loan interest, self-occupied (24(b)). */
+  homeLoanInterest?: number;
+  /** Anything else the user claims (80G, 80E, 80TTA, …), taken as entered. */
+  other?: number;
+}
+
+export interface DeductionLine {
+  key: keyof DeductionInput;
+  entered: number;
+  allowed: number;
+  cap: number | null;
+}
+
+export interface DeductionBreakdown {
+  lines: DeductionLine[];
+  total: number;
+}
+
+const nonNeg = (n: number | undefined) => Math.max(0, n || 0);
+
+/** Apply each statutory cap and total the old-regime deductions. */
+export function deductionBreakdown(input: DeductionInput): DeductionBreakdown {
+  const capped = (key: keyof DeductionInput, entered: number, cap: number): DeductionLine => ({
+    key,
+    entered,
+    allowed: Math.min(entered, cap),
+    cap,
+  });
+  const uncapped = (key: keyof DeductionInput, entered: number): DeductionLine => ({
+    key,
+    entered,
+    allowed: entered,
+    cap: null,
+  });
+  const lines: DeductionLine[] = [
+    capped("section80C", nonNeg(input.section80C), DEDUCTION_CAPS.section80C),
+    capped(
+      "section80DSelf",
+      nonNeg(input.section80DSelf),
+      input.selfSeniorCitizen ? DEDUCTION_CAPS.section80DSenior : DEDUCTION_CAPS.section80D,
+    ),
+    capped(
+      "section80DParents",
+      nonNeg(input.section80DParents),
+      input.parentsSeniorCitizen ? DEDUCTION_CAPS.section80DSenior : DEDUCTION_CAPS.section80D,
+    ),
+    capped("nps80CCD1B", nonNeg(input.nps80CCD1B), DEDUCTION_CAPS.nps80CCD1B),
+    uncapped("hraExemption", nonNeg(input.hraExemption)),
+    capped("homeLoanInterest", nonNeg(input.homeLoanInterest), DEDUCTION_CAPS.homeLoanInterest24B),
+    uncapped("other", nonNeg(input.other)),
+  ];
+  return { lines, total: lines.reduce((sum, l) => sum + l.allowed, 0) };
+}
+
+export interface HraInput {
+  /** Basic salary + DA, per year. */
+  basicPlusDa: number;
+  /** HRA received from the employer, per year. */
+  hraReceived: number;
+  /** Rent actually paid, per year. */
+  rentPaid: number;
+  /** Metro city (50% of basic+DA) vs non-metro (40%). */
+  metro: boolean;
+}
+
+export interface HraResult {
+  exemption: number;
+  /** The three statutory limits; the exemption is the least of them (never below 0). */
+  limits: { actualHra: number; rentMinus10PercentBasic: number; percentOfBasic: number };
+}
+
+/** HRA exemption u/s 10(13A), old regime only: least of the three limits. */
+export function hraExemption({ basicPlusDa, hraReceived, rentPaid, metro }: HraInput): HraResult {
+  const basic = nonNeg(basicPlusDa);
+  const limits = {
+    actualHra: nonNeg(hraReceived),
+    rentMinus10PercentBasic: Math.max(0, nonNeg(rentPaid) - 0.1 * basic),
+    percentOfBasic: (metro ? 0.5 : 0.4) * basic,
+  };
+  return {
+    exemption: Math.min(limits.actualHra, limits.rentMinus10PercentBasic, limits.percentOfBasic),
+    limits,
+  };
+}
+
+export interface SlabRow {
+  from: number;
+  /** Upper bound; null for the top slab. */
+  to: number | null;
+  ratePercent: number;
+  incomeInSlab: number;
+  tax: number;
+}
+
+/** Slab-by-slab tax on taxable income (before rebate, surcharge and cess). */
+export function slabBreakdown(regime: Regime, ageGroup: AgeGroup, taxableIncome: number): SlabRow[] {
+  const slabs = regime === "new" ? NEW_SLABS : oldSlabs(ageGroup);
+  const income = Math.max(0, taxableIncome || 0);
+  const rows: SlabRow[] = [];
+  let lower = 0;
+  for (const { upTo, rate } of slabs) {
+    const inSlab = Math.max(0, Math.min(income, upTo) - lower);
+    rows.push({
+      from: lower,
+      to: upTo === Infinity ? null : upTo,
+      ratePercent: rate * 100,
+      incomeInSlab: Math.round(inSlab),
+      tax: Math.round(inSlab * rate),
+    });
+    lower = upTo;
+  }
+  return rows;
+}
+
+/** Total tax as a percentage of gross income (0 when gross is 0). */
+export function effectiveRatePercent(totalTax: number, grossIncome: number): number {
+  if (!(grossIncome > 0)) return 0;
+  return (totalTax / grossIncome) * 100;
 }

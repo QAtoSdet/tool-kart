@@ -1,5 +1,39 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Batch 5 Finance II: SIP + income tax + interest depth — autonomous merge)
+- Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
+  untouched; no Search Console action taken. **New Hindi copy is drafted, NOT
+  native-reviewed — flagged for Vikas's review on return** (SIP/tax/interest
+  widget labels, three new Hindi tool pages, Hinglish answers).
+- Tax figures verified 20 Dec 2026 from official sources only: Income Tax
+  Department "Salaried Individuals for AY 2026-27" (slabs both regimes,
+  surcharge, 87A ₹60,000/₹12,500, 4% cess, 80C ₹1.5L, 80CCD(1B) ₹50k, 80D
+  ₹25k/₹50k, 24(b) ₹2L), PIB Budget 2025-26 (new slabs, ₹12L/₹12.75L,
+  ₹75,000 standard deduction), CBDT ITR-3 validation rules AY 2026-27 (old
+  standard deduction ₹50,000, HRA least-of-three 50%/40%), PIB Finance (No.2)
+  Act 2024 capital gains (equity STCG 20% 111A, LTCG 12.5% above ₹1.25L
+  112A). AY 2026-27 / FY 2025-26 labelled; slabs unchanged for FY 2026-27.
+  "Not financial/tax advice" framing EN+Hindi on all three tools.
+- SIP: sliders synced with typed inputs, year-by-year table (invested/gains/
+  value), inflation toggle (today's money), equity tax estimate panel
+  (long/short-term toggle, cess included, surcharge excluded and stated),
+  copy result + shareable link. Target/step-up/lumpsum/return-finder kept.
+- Income tax: deduction breakdown (80C, 80D self/parents with senior toggles,
+  NPS 80CCD(1B), HRA with basic/HRA/rent/metro inputs, 24(b), other) with caps
+  applied and shown, old vs new side-by-side with verdict, slab-by-slab tables,
+  standard deduction row, effective rate, income slider, copy/share.
+- Interest: FD mode (quarterly compounding) and RD mode (monthly deposit,
+  quarterly compounding) with maturity/interest split bar and year table,
+  simple-vs-compound comparison kept, generic TDS note (no threshold stated),
+  sliders, copy/share.
+- Hindi parity: new /hi/tools/sip-calculator, /hi/tools/income-tax-calculator,
+  /hi/tools/interest-calculator (full widget labels, FAQ/schema, Hinglish
+  answers computed by the same lib functions), hreflang/sitemap via hindi.ts,
+  finance-cluster internal links EN+Hindi, guides cross-linked.
+- Indexing queue additions (for Vikas, needs his Search Console sign-in):
+  /hi/tools/sip-calculator, /hi/tools/income-tax-calculator,
+  /hi/tools/interest-calculator, and re-request the three English tools.
+
 ## Update 2026-12-20 (Batch 4 Finance I: EMI + GST depth — autonomous merge)
 - Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
   untouched; no Search Console action taken. **New Hindi copy is drafted, NOT

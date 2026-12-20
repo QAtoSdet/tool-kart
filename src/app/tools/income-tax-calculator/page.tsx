@@ -9,18 +9,18 @@ const tool = getToolBySlug("income-tax-calculator")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Income Tax Calculator FY 2026-27: New vs Old",
+  title: "Income Tax Calculator AY 2026-27: New vs Old",
   description:
-    "Free income tax calculator for FY 2026-27: compare the new and old regimes with standard deduction, 87A rebate, surcharge and cess. Runs in your browser.",
+    "Free income tax calculator AY 2026-27: new vs old regime with 80C, 80D, HRA and NPS deduction breakdown, 87A rebate, surcharge and cess.",
   path,
   keywords: tool.keywords,
 });
 
 const faqs: FaqItem[] = [
   {
-    question: "Did the tax slabs change for FY 2026-27?",
+    question: "Which year does this calculator use?",
     answer:
-      "No. Budget 2026 kept the slabs, the ₹75,000 standard deduction and the Section 87A rebate the same as FY 2025-26 under both regimes. The new regime remains the default.",
+      "Assessment Year 2026-27, for income earned in FY 2025-26, using the Income Tax Department's published slabs, rebate and deduction limits (checked 20 December 2026 on incometax.gov.in). Budget 2026 kept the same slabs, ₹75,000 standard deduction and Section 87A rebate for FY 2026-27, so the figures apply there too. The new regime remains the default.",
   },
   {
     question: "Is income up to ₹12 lakh really tax-free?",
@@ -30,12 +30,17 @@ const faqs: FaqItem[] = [
   {
     question: "Which deductions does the old regime allow?",
     answer:
-      "Common ones are Section 80C (PF, PPF, ELSS, life insurance, up to ₹1.5 lakh), 80D health insurance, HRA exemption and home-loan interest on a self-occupied house. Add their total in the deductions box. The new regime does not allow these.",
+      "Common ones are Section 80C (PF, PPF, ELSS, life insurance, up to ₹1.5 lakh), 80D health insurance (₹25,000, or ₹50,000 if a senior citizen is covered; parents separately), extra NPS under 80CCD(1B) up to ₹50,000, HRA exemption and home-loan interest up to ₹2 lakh on a self-occupied house. Enter each in the breakdown — caps are applied for you. The new regime does not allow these.",
   },
   {
     question: "Does this include surcharge and cess?",
     answer:
       "Yes. It adds surcharge above ₹50 lakh (with marginal relief) and the 4% health and education cess. It does not cover income taxed at special rates, such as capital gains, lottery winnings or crypto.",
+  },
+  {
+    question: "How is HRA exemption calculated?",
+    answer:
+      "It is the least of three amounts: the HRA you actually receive, rent paid minus 10% of basic salary plus DA, and 50% of basic plus DA in a metro city (40% elsewhere). Enter basic plus DA, HRA received and rent paid, and the calculator applies the rule.",
   },
   {
     question: "Is my salary information stored?",
@@ -47,8 +52,8 @@ const faqs: FaqItem[] = [
 const howToSteps: string[] = [
   "Enter your gross annual income and choose your age group.",
   "Tick the salaried box to apply the standard deduction.",
-  "Add your old-regime deductions (80C, 80D, HRA, home-loan interest).",
-  "Compare the tax under both regimes and see which one saves more.",
+  "Add your old-regime deductions in the breakdown (80C, 80D, NPS, HRA, home-loan interest) — caps apply automatically.",
+  "Compare the tax under both regimes, slab by slab, and see which one saves more. Copy the result or a shareable link.",
 ];
 
 export default function IncomeTaxCalculatorPage() {
@@ -57,7 +62,7 @@ export default function IncomeTaxCalculatorPage() {
       <ToolJsonLd name={tool.name} description={tool.description} path={path} faqs={faqs} howToSteps={howToSteps} />
       <ToolPage
         slug={tool.slug}
-        title="Income Tax Calculator (FY 2026-27)"
+        title="Income Tax Calculator (AY 2026-27)"
         description="Compare your tax under the new and old regimes and pick the one that costs you less."
         howToSteps={howToSteps}
         explainer={
@@ -86,7 +91,16 @@ export default function IncomeTaxCalculatorPage() {
               <a href="/guides/old-vs-new-tax-regime" className="text-blue-600 underline">
                 old vs new tax regime guide
               </a>{" "}
-              for worked examples and the break-even point.
+              for worked examples and the break-even point, estimate tax on mutual-fund gains in
+              the{" "}
+              <a href="/tools/sip-calculator" className="text-blue-600 underline">SIP calculator</a>,
+              or check FD/RD interest in the{" "}
+              <a href="/tools/interest-calculator" className="text-blue-600 underline">interest calculator</a>.
+            </p>
+            <p>
+              Figures are for AY 2026-27 (FY 2025-26) from the Income Tax Department
+              (incometax.gov.in, checked 20 December 2026); slabs are unchanged for FY 2026-27.
+              This is general information, not tax advice.
             </p>
           </>
         }

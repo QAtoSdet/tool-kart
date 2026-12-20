@@ -30,6 +30,9 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/image-to-pdf", name: "Image से PDF बनाएँ", lastModified: "2026-12-20" },
   { enPath: "/tools/compress-pdf", name: "PDF को KB तक Compress करें", lastModified: "2026-12-20" },
   { enPath: "/guides/aadhaar-photo-update", name: "आधार फ़ोटो अपडेट: ऑनलाइन अपलोड क्यों नहीं होता", lastModified: "2026-12-20" },
+  { enPath: "/tools/sip-calculator", name: "SIP कैलकुलेटर", lastModified: "2026-12-20" },
+  { enPath: "/tools/income-tax-calculator", name: "आयकर कैलकुलेटर", lastModified: "2026-12-20" },
+  { enPath: "/tools/interest-calculator", name: "FD, RD और ब्याज कैलकुलेटर", lastModified: "2026-12-20" },
 ];
 
 export const hindiPath = (enPath: string) => `/hi${enPath}`;

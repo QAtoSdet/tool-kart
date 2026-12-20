@@ -102,7 +102,9 @@ export default function SimpleVsCompoundInterestGuidePage() {
         </ul>
         <p>
           Run your own figures in the{" "}
-          <a href="/tools/interest-calculator">simple and compound interest calculator</a>.
+          <a href="/tools/interest-calculator">FD, RD and interest calculator</a> — FD and RD
+          modes compound quarterly, and the interest is taxable (TDS may apply), which you can
+          estimate in the <a href="/tools/income-tax-calculator">income tax calculator</a>.
         </p>
 
         <h2 id="twenty-years">Why the gap grows over time</h2>

@@ -87,3 +87,56 @@ export function validateInterestInput({ principal, ratePercent, years, months }:
   if (total > MAX_YEARS) return `Enter a time period of up to ${MAX_YEARS} years.`;
   return null;
 }
+
+// ---------------------------------------------------------------------------
+// FD and RD modes
+// ---------------------------------------------------------------------------
+
+/**
+ * Fixed deposit maturity with quarterly compounding (how most Indian bank FDs compound):
+ *   A = P × (1 + R/400)^(4T). Interest split is A − P.
+ */
+export function fdMaturity(principal: number, ratePercent: number, years: number): InterestResult {
+  return compoundInterest(principal, ratePercent, years, "quarterly");
+}
+
+export interface RdResult {
+  /** Monthly deposit × number of months. */
+  deposited: number;
+  interest: number;
+  maturity: number;
+  months: number;
+}
+
+/**
+ * Recurring deposit: fixed monthly deposit, interest compounded quarterly.
+ * Standard bank formula M = R × [((1+i)^n − 1) / (1 − (1+i)^(−1/3))], where R is the monthly
+ * deposit, i the quarterly rate (R%/400) and n the number of quarters. Deposits are assumed
+ * at the start of each month; exact bank figures can differ by a few rupees with deposit dates.
+ */
+export function rdMaturity(monthlyDeposit: number, ratePercent: number, months: number): RdResult {
+  const deposited = monthlyDeposit * months;
+  if (monthlyDeposit <= 0 || months <= 0) return { deposited: 0, interest: 0, maturity: 0, months: 0 };
+  if (ratePercent === 0) return { deposited, interest: 0, maturity: deposited, months };
+  const i = ratePercent / 400;
+  const quarters = months / 3;
+  const maturity = monthlyDeposit * ((Math.pow(1 + i, quarters) - 1) / (1 - Math.pow(1 + i, -1 / 3)));
+  return { deposited, interest: maturity - deposited, maturity, months };
+}
+
+export interface RdYearRow {
+  years: number;
+  deposited: number;
+  maturity: number;
+}
+
+/** Year-by-year RD balance (deposited vs value), ending at the full tenure. */
+export function rdYearlySchedule(monthlyDeposit: number, ratePercent: number, months: number): RdYearRow[] {
+  const points: number[] = [];
+  for (let m = 12; m < months; m += 12) points.push(m);
+  if (months > 0) points.push(months);
+  return points.map((m) => {
+    const r = rdMaturity(monthlyDeposit, ratePercent, m);
+    return { years: m / 12, deposited: r.deposited, maturity: r.maturity };
+  });
+}

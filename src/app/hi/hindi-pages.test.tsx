@@ -107,7 +107,7 @@ describe("hreflang between English and Hindi", () => {
   });
 
   it("gives pages without a Hindi version no alternates", () => {
-    expect(languageAlternates("/tools/sip-calculator")).toBeUndefined();
+    expect(languageAlternates("/tools/unit-converter")).toBeUndefined();
   });
 
   it("puts both language versions in the sitemap with matching alternates", () => {

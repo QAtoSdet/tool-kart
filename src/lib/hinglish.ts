@@ -14,6 +14,9 @@ import { calculateEmi, formatINR, loanSchedule } from "@/lib/emi";
 import { calculateGst } from "@/lib/gst";
 import { percentChange, percentOf, trim, whatPercent } from "@/lib/percentage";
 import { calculateAge, checkEligibility } from "@/lib/date-math";
+import { calculateReverseSip, calculateSip, estimateEquityTax } from "@/lib/sip";
+import { compareRegimes, hraExemption } from "@/lib/income-tax";
+import { fdMaturity, rdMaturity } from "@/lib/interest";
 
 export interface HinglishItem {
   question: string;
@@ -130,6 +133,66 @@ export function ageHinglish(): HinglishItem[] {
       question: "18 saal kab poore honge, ye kaise pata kare?",
       answer:
         "Janm tithi mein 18 saal jodein — neeche wale add/subtract hisse mein janm tithi daalkar saal mein 18 likhein. Agar janm 29 February ko hua hai aur us saal 29 February nahi aati, to ye calculator 28 February ko saal poora maanta hai; apne notice ka niyam bhi dekh lein.",
+    },
+  ];
+}
+
+export function sipHinglish(): HinglishItem[] {
+  const sip = calculateSip({ monthlyInvestment: 5000, annualRatePercent: 12, years: 10 });
+  const target = calculateReverseSip({ targetAmount: 10000000, annualRatePercent: 12, years: 15 });
+  const tax = estimateEquityTax(sip.futureValue, sip.estimatedReturns, "long-term");
+  return [
+    {
+      question: "5000 ki SIP 10 saal mein kitni hogi?",
+      answer: `12% saalana return maanein to 5000 rupaye mahina, 10 saal mein kul ${formatINR(sip.investedAmount)} lagega aur value lagbhag ${formatINR(sip.futureValue)} hogi. Return pakka nahi hota, ye sirf andaaza hai. Upar apni rakam aur saal badal kar dekhein.`,
+    },
+    {
+      question: "1 crore ke liye kitni SIP karni hogi?",
+      answer: `12% return par 15 saal mein 1 crore ke liye lagbhag ${formatINR(target.requiredMonthlyInvestment)} mahina ki SIP lagegi. Samay zyada dein to mahina rakam kam ho jaati hai. Upar "Target amount" wala hissa istemal karein.`,
+    },
+    {
+      question: "SIP par tax kitna lagega?",
+      answer: `Equity mutual fund mein 1 saal se zyada rakhe gains (long-term) par 1.25 lakh se upar ke gains par 12.5% tax aur 4% cess lagta hai. Upar wale example mein gains ${formatINR(sip.estimatedReturns)} hain, to andaazan tax lagbhag ${formatINR(tax.totalTax)} hoga. Ye sirf andaaza hai, tax salah nahi.`,
+    },
+  ];
+}
+
+export function incomeTaxHinglish(): HinglishItem[] {
+  const cmp = compareRegimes({ grossIncome: 1500000, salaried: true, ageGroup: "below60", oldRegimeDeductions: 150000 });
+  const hra = hraExemption({ basicPlusDa: 600000, hraReceived: 300000, rentPaid: 240000, metro: true });
+  return [
+    {
+      question: "15 lakh salary par kitna tax lagega?",
+      answer: `Naye regime mein 75000 standard deduction ke baad taxable income ${formatINR(cmp.newRegime.taxableIncome)} hogi aur tax lagbhag ${formatINR(cmp.newRegime.totalTax)}. Purane regime mein 1.5 lakh 80C ke baad bhi tax lagbhag ${formatINR(cmp.oldRegime.totalTax)} hoga, isliye naya regime lagbhag ${formatINR(cmp.savings)} sasta padega. Ye AY 2026-27 ke hisaab se andaaza hai, tax salah nahi.`,
+    },
+    {
+      question: "12 lakh tak tax free hai kya?",
+      answer:
+        "Naye regime mein taxable income 12 lakh tak ho to 60000 tak ki 87A rebate se tax zero ho jaata hai. Salary walo ko 75000 standard deduction bhi milta hai, isliye 12.75 lakh tak ki salary par tax nahi lagta.",
+    },
+    {
+      question: "HRA exemption kaise nikale?",
+      answer: `Teen rakam mein se sabse kam wali exemption milti hai: asal HRA, kiraya minus basic ka 10%, aur metro mein basic ka 50% (non-metro 40%). Example: basic 6 lakh, HRA 3 lakh, kiraya 2.4 lakh, metro — exemption ${formatINR(hra.exemption)} hogi. HRA sirf purane regime mein milta hai.`,
+    },
+  ];
+}
+
+export function interestHinglish(): HinglishItem[] {
+  const fd = fdMaturity(100000, 7, 5);
+  const rd = rdMaturity(5000, 7, 60);
+  return [
+    {
+      question: "1 lakh ki FD 5 saal mein kitni hogi?",
+      answer: `7% byaj par quarterly compounding se 1 lakh ki FD 5 saal mein lagbhag ${formatINR(fd.total)} hogi, yaani byaj lagbhag ${formatINR(fd.interest)}. Apne bank ki dar upar daalein; byaj par tax lagta hai aur TDS bhi kat sakta hai.`,
+    },
+    {
+      question: "5000 ki RD 5 saal mein kitni hogi?",
+      answer: `7% byaj par 5000 rupaye mahina, 5 saal mein kul ${formatINR(rd.deposited)} jama hoga aur maturity lagbhag ${formatINR(rd.maturity)} hogi, yaani byaj lagbhag ${formatINR(rd.interest)}.`,
+    },
+    {
+      question: "Simple interest aur compound interest mein kya farak hai?",
+      answer:
+        "Simple interest sirf asal rakam par lagta hai, compound interest mein byaj par bhi byaj milta hai. Isliye FD aur RD mein samay ke saath compound zyada deta hai. Upar dono ka hisaab saath-saath dekh sakte hain.",
     },
   ];
 }

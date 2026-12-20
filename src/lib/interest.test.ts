@@ -4,6 +4,9 @@ import {
   growthSchedule,
   simpleInterest,
   validateInterestInput,
+  fdMaturity,
+  rdMaturity,
+  rdYearlySchedule,
 } from "./interest";
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
@@ -105,5 +108,31 @@ describe("validation", () => {
     [{ ...ok, years: 51 }, /up to 50/],
   ])("rejects %o", (input, msg) => {
     expect(validateInterestInput(input)).toMatch(msg);
+  });
+});
+
+describe("FD maturity (quarterly compounding)", () => {
+  it("₹1L at 7% for 5 years → ₹1,41,478", () => {
+    const fd = fdMaturity(1_00_000, 7, 5);
+    expect(Math.round(fd.total)).toBe(1_41_478);
+    expect(Math.round(fd.interest)).toBe(41_478);
+  });
+  it("beats simple interest at the same rate", () => {
+    expect(fdMaturity(1_00_000, 7, 5).total).toBeGreaterThan(simpleInterest(1_00_000, 7, 5).total);
+  });
+});
+
+describe("RD maturity (monthly deposit, quarterly compounding)", () => {
+  it("₹5,000/month at 7% for 5 years → deposits ₹3,00,000, maturity ≈ ₹3,59,664", () => {
+    const rd = rdMaturity(5_000, 7, 60);
+    expect(rd.deposited).toBe(3_00_000);
+    expect(Math.round(rd.maturity)).toBe(3_59_664);
+    expect(Math.round(rd.interest)).toBe(59_664);
+  });
+  it("0% returns deposits only; yearly schedule ends at maturity", () => {
+    expect(rdMaturity(5_000, 0, 12).maturity).toBe(60_000);
+    const rows = rdYearlySchedule(5_000, 7, 60);
+    expect(rows).toHaveLength(5);
+    expect(Math.round(rows[4].maturity)).toBe(3_59_664);
   });
 });

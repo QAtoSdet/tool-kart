@@ -67,8 +67,9 @@ export default function OldVsNewTaxRegimeGuidePage() {
         <p>
           Each year, salaried taxpayers in India pick between two ways of calculating income tax.
           Budget 2026 left both regimes unchanged for FY 2026-27 (income earned from April 2026 to
-          March 2027), so the choice works the same way as last year. Here is how they differ and
-          how to tell which one costs you less.
+          March 2027), so the choice works the same way as for AY 2026-27 (FY 2025-26 income).
+          Figures below are from the Income Tax Department (incometax.gov.in, checked 20 December
+          2026). Here is how they differ and how to tell which one costs you less.
         </p>
 
         <h2 id="side-by-side">The two regimes side by side</h2>
@@ -110,7 +111,11 @@ export default function OldVsNewTaxRegimeGuidePage() {
         </ul>
         <p>
           Try your own numbers in the{" "}
-          <a href="/tools/income-tax-calculator">income tax calculator</a>.
+          <a href="/tools/income-tax-calculator">income tax calculator</a> — it now breaks
+          deductions down by 80C, 80D, NPS, HRA and home-loan interest, with caps applied. For
+          tax on investment gains, see the{" "}
+          <a href="/tools/sip-calculator">SIP calculator</a>; for deposit interest, the{" "}
+          <a href="/tools/interest-calculator">FD/RD interest calculator</a>.
         </p>
 
         <h2 id="break-even">The break-even point</h2>

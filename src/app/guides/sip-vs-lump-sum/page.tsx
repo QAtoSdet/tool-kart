@@ -108,7 +108,9 @@ export default function SipVsLumpSumGuidePage() {
         </p>
         <p>
           Use the <a href="/tools/sip-calculator">SIP calculator</a> to project your own monthly
-          amount, rate and duration.
+          amount, rate and duration — including a year-by-year table and an estimated tax on
+          equity gains. Compare deposit growth in the{" "}
+          <a href="/tools/interest-calculator">FD/RD interest calculator</a>.
         </p>
 
         <h2 id="why-lump-sum-wins">Why lump sum often wins the maths</h2>

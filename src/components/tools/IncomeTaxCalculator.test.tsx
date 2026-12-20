@@ -11,14 +11,15 @@ describe("IncomeTaxCalculator", () => {
     const [newTotal, oldTotal] = totals();
     expect(newTotal).toHaveTextContent("₹97,500");
     expect(oldTotal).toHaveTextContent("₹2,10,600");
-    expect(screen.getByRole("status")).toHaveTextContent(/new regime.*saves.*₹1,13,100/i);
+    expect(screen.getAllByRole("status").some((el) => /new regime.*saves.*₹1,13,100/i.test(el.textContent ?? ""))).toBe(true);
   });
 
   it("recommends the old regime when deductions are large", () => {
     render(<IncomeTaxCalculator />);
     fireEvent.change(screen.getByLabelText("Annual income (₹)"), { target: { value: "2000000" } });
-    fireEvent.change(screen.getByLabelText("Old-regime deductions (₹)"), { target: { value: "800000" } });
-    expect(screen.getByRole("status")).toHaveTextContent(/old regime.*saves.*₹28,600/i);
+    // Default 80C ₹1.5L plus ₹6.5L other deductions = ₹8L total.
+    fireEvent.change(screen.getByLabelText(/Other deductions/), { target: { value: "650000" } });
+    expect(screen.getAllByRole("status").some((el) => /old regime.*saves.*₹28,600/i.test(el.textContent ?? ""))).toBe(true);
   });
 
   it("shows an error for a negative income", () => {
