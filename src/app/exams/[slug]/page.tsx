@@ -153,7 +153,7 @@ export default async function ExamPage({ params }: Props) {
                 className="mb-10 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900"
               >
                 <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Resize for {exam.name}</h2>
-                <ExamResizer uploads={exam.uploads} />
+                <ExamResizer uploads={exam.uploads} examSlug={exam.slug} />
               </section>
             </>
           ) : null}

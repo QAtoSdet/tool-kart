@@ -25,8 +25,8 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-// NOTE: labels added for batch/paste/presets (errHeic … belowMinShort) are drafted
-// Hindi and need native review before merge, like any new Hindi copy.
+// NOTE: labels added for batch/paste/presets and Batch 1b (checklist, padding,
+// camera) are drafted Hindi and need native review before merge.
 const labels: ImageToKbLabels = {
   errNotImage: "कृपया कोई इमेज फ़ाइल चुनें (JPG, PNG या WebP)।",
   errHeic:
@@ -68,7 +68,21 @@ const labels: ImageToKbLabels = {
   alreadyUnder: " — यह पहले से ही सीमा के अंदर थी।",
   download: "JPG डाउनलोड करें",
   footnote:
-    "नतीजा हमेशा JPG फ़ाइल होता है, जिसे लगभग हर फ़ॉर्म स्वीकार करता है। साइज़ में 1 KB = 1,000 बाइट गिना जाता है, ताकि फ़ाइल उन पोर्टल पर भी सीमा के अंदर रहे जो 1 KB = 1,024 बाइट मानते हैं।",
+    "नतीजा हमेशा JPG फ़ाइल होता है, जिसे लगभग हर फ़ॉर्म स्वीकार करता है। साइज़ में 1 KB = 1,000 बाइट गिना जाता है, ताकि फ़ाइल उन पोर्टल पर भी सीमा के अंदर रहे जो 1 KB = 1,024 बाइट मानते हैं। ब्राउज़र में दोबारा बनने से EXIF और लोकेशन जानकारी भी हट जाती है।",
+  // Batch 1b labels below are drafted Hindi — native review needed before merge.
+  takePhoto: "फ़ोटो लें",
+  checklistTitle: "फ़ॉर्म के नियमों से जाँच",
+  checkSize: "फ़ाइल साइज़ {size} (सीमा {min}–{max} KB)",
+  checkDimensions: "साइज़ {w} × {h} पिक्सल (ज़रूरी {ew} × {eh} पिक्सल)",
+  checkFormat: "फ़ॉर्मेट JPG",
+  pass: "सही",
+  fail: "गलत",
+  padButton: "फ़ाइल को {min} KB न्यूनतम तक बढ़ाएँ (पैडिंग)",
+  padDisclosure:
+    "पैडिंग JPG के अंदर खाली डेटा जोड़ती है ताकि पोर्टल साइज़ स्वीकार कर ले। असली इमेज — पिक्सल, साइज़ और क्वालिटी — बिल्कुल नहीं बदलती। यह आपकी पसंद है और सिर्फ़ बटन दबाने पर होता है।",
+  paddedNote: "आपके कहने पर पैडिंग जोड़ी गई; इमेज नहीं बदली।",
+  exactNote:
+    "इस फ़ॉर्म में ठीक {w} × {h} पिक्सल चाहिए। आपकी इमेज बीच से क्रॉप होकर उसी आकार की बनेगी (खींचकर बिगाड़ी नहीं जाएगी), इसलिए चेहरा या हस्ताक्षर बीच में रखें।",
 };
 
 const faqs: FaqItem[] = [
@@ -101,6 +115,11 @@ const faqs: FaqItem[] = [
     question: "आधार कार्ड की फ़ोटो बदलने के लिए फ़ोटो कितने KB की बनाऊँ?",
     answer:
       "आधार के लिए कोई फ़ोटो अपलोड नहीं होती। UIDAI के अनुसार फ़ोटो बायोमेट्रिक जानकारी है और सिर्फ़ आधार नामांकन/अपडेट केंद्र पर ऑपरेटर द्वारा ली जाती है; ऑनलाइन सिर्फ़ पता अपडेट होता है। इसलिए आधार फ़ोटो के लिए कोई KB या पिक्सल साइज़ तैयार करने की ज़रूरत नहीं है — किसी वेबसाइट को आधार फ़ोटो “अपलोड” करने के लिए पैसे न दें।",
+  },
+  {
+    question: "नतीजा न्यूनतम KB से कम है, पैडिंग क्या है?",
+    answer:
+      "कुछ पोर्टल बहुत छोटी फ़ाइल अस्वीकार कर देते हैं, और छोटा हस्ताक्षर सबसे अच्छी क्वालिटी पर भी न्यूनतम तक नहीं पहुँच पाता। ऐसा हो तो टूल पैडिंग का विकल्प देता है: JPG के अंदर खाली डेटा जोड़कर साइज़ न्यूनतम तक बढ़ाया जाता है, असली इमेज बिल्कुल नहीं बदलती। यह साफ़ लिखा होता है और सिर्फ़ बटन दबाने पर होता है। जहाँ संभव हो, बड़ी और साफ़ फ़ोटो से शुरू करना ही बेहतर है।",
   },
   {
     question: "क्या मेरी फ़ोटो कहीं अपलोड होती है?",
@@ -150,6 +169,13 @@ export default function HindiCompressImageToKbPage() {
               </Link>{" "}
               (अंग्रेज़ी में) SSC, RRB, UPSC, IBPS, SBI, JEE Main, NEET और CTET के आधिकारिक नियम बताते हैं, और यही
               टूल उस परीक्षा की सीमा पर पहले से सेट रहता है।
+            </p>
+
+            <h2 className={h2}>Photo ko 50 KB kaise karein?</h2>
+            <p>
+              Photo choose karein, upar form preset chunein (jaise SSC signature 10–20 KB ya IBPS photo
+              20–50 KB), phir button dabayein. Result ke neeche checklist dikhegi — size, pixel aur JPG
+              format sahi hai ya nahi. Photo upload nahi hoti, sab kuch aapke phone par hi hota hai.
             </p>
 
             <h2 className={h2}>अच्छे नतीजे के लिए सुझाव</h2>

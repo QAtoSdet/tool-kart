@@ -27,6 +27,10 @@ describe("FORM_PRESETS", () => {
       expect(upload!.uploadable).toBe(true);
       expect(preset.minKb).toBe(upload!.minKb);
       expect(preset.maxKb).toBe(upload!.maxKb);
+      // Exact pixels must match the structured size on the sourced upload,
+      // so the KB-tool preset and exam-page resizer can never disagree.
+      expect(preset.exactWidth).toBe(upload!.exactWidth);
+      expect(preset.exactHeight).toBe(upload!.exactHeight);
       expect(preset.minKb).toBeLessThan(preset.maxKb);
     },
   );

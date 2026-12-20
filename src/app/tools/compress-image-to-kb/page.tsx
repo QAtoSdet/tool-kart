@@ -59,6 +59,11 @@ const faqs: FaqItem[] = [
       "None — there is no Aadhaar photo upload. UIDAI treats the photograph as biometric data, captured by an operator at an Aadhaar enrolment or update centre; online services cover address and document updates, not the photo. You don't need to prepare a file of any KB or pixel size, and you should not pay any website that claims to upload an Aadhaar photo for you. See UIDAI's own updating-data page for the official process.",
   },
   {
+    question: "My result is below the minimum KB. What is padding?",
+    answer:
+      "Some portals reject files that are too small, and a tiny signature can't reach the minimum even at top quality. If that happens, the tool offers optional padding: harmless filler data added inside the JPG so its size reaches the minimum, with the image itself completely unchanged. It is clearly labelled, only happens when you tap the button, and the checklist then shows Pass. Starting from a larger, sharper scan is still the better fix where you can.",
+  },
+  {
     question: "Is my photo uploaded anywhere?",
     answer:
       "No. The resizing happens entirely in your browser, so your photo, signature or ID never leaves your device.",
@@ -69,7 +74,7 @@ const howToSteps: string[] = [
   "Choose your photo or signature, drag it onto the box, or paste it with Ctrl+V. You can add up to 10 images at once.",
   "Pick your exam's form preset, the size limit your form asks for, or type your own.",
   "Optionally set a max width if the form also limits pixel size.",
-  "Press the button, check the before/after size, then download the JPG.",
+  "Press the button, check the pass/fail checklist against your form rules, then download the JPG.",
 ];
 
 export default function CompressImageToKbPage() {

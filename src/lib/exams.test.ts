@@ -152,3 +152,45 @@ describe("official figures (checked 2026-11-14)", () => {
     expect(range("tnpsc-group-4-photo-signature-size", "signature")).toEqual([10, 20, true]);
   });
 });
+
+describe("exact pixel sizes (Batch 1b exam resizer)", () => {
+  const exact = (slug: string, id: string) => {
+    const u = getExamBySlug(slug)!.uploads.find((x) => x.id === id)!;
+    return [u.exactWidth, u.exactHeight];
+  };
+
+  it("carries exact sizes only where the notice states them unambiguously", () => {
+    expect(exact("ibps-sbi-photo-signature-size", "photo")).toEqual([200, 230]);
+    expect(exact("ibps-sbi-photo-signature-size", "signature")).toEqual([140, 60]);
+    expect(exact("ibps-sbi-photo-signature-size", "thumb")).toEqual([240, 240]);
+    expect(exact("ibps-sbi-photo-signature-size", "declaration")).toEqual([800, 400]);
+    expect(exact("nicl-ao-photo-signature-size", "photo")).toEqual([200, 230]);
+    expect(exact("ctet-photo-signature-size", "photo")).toEqual([413, 531]); // 3.5×4.5 cm @300 DPI
+    expect(exact("ctet-photo-signature-size", "signature")).toEqual([413, 177]); // 3.5×1.5 cm @300 DPI
+    expect(exact("keam-photo-signature-size", "photo")).toEqual([150, 200]);
+    expect(exact("keam-photo-signature-size", "signature")).toEqual([150, 100]);
+    expect(exact("tnpsc-group-4-photo-signature-size", "photo")).toEqual([130, 170]);
+    expect(exact("tnpsc-group-4-photo-signature-size", "signature")).toEqual([230, 75]);
+    expect(exact("rrb-group-d-photo-signature-size", "signature")).toEqual([140, 60]);
+  });
+
+  it("does not invent exact sizes for about/range/minimum/conflicting wording", () => {
+    // SSC "about 6.0 cm" vs annexure 4.0 cm; RRB NTPC "at least"; UPSC range;
+    // RRB Group D photo mm vs px orientation conflict; JEE/NEET state none.
+    expect(exact("ssc-chsl-photo-signature-size", "signature")).toEqual([undefined, undefined]);
+    expect(exact("rrb-ntpc-photo-signature-size", "signature")).toEqual([undefined, undefined]);
+    expect(exact("upsc-photo-signature-size", "signature")).toEqual([undefined, undefined]);
+    expect(exact("rrb-group-d-photo-signature-size", "photo")).toEqual([undefined, undefined]);
+    expect(exact("jee-main-photo-signature-size", "photo")).toEqual([undefined, undefined]);
+    expect(exact("neet-ug-photo-signature-size", "photo")).toEqual([undefined, undefined]);
+  });
+
+  it("exact sizes always come in pairs on uploadable items", () => {
+    for (const e of EXAMS) {
+      for (const u of e.uploads) {
+        expect(!!u.exactWidth, `${e.slug}/${u.id}`).toBe(!!u.exactHeight);
+        if (u.exactWidth) expect(u.uploadable, `${e.slug}/${u.id}`).toBe(true);
+      }
+    }
+  });
+});

@@ -18,6 +18,14 @@ export interface ExamUpload {
   maxKb?: number;
   /** Dimensions as the notice words them, e.g. "200 × 230 pixels (preferred)". */
   dimensions?: string;
+  /**
+   * Exact pixel size to produce, only where the notice states one unambiguously
+   * (or a physical size converted at a stated/documented DPI, e.g. CTET cm at
+   * 300 DPI). The exam-page resizer centre-crops to this size, never stretches.
+   * Omit where the notice says "about", gives a range/minimum, or conflicts.
+   */
+  exactWidth?: number;
+  exactHeight?: number;
   format?: string;
   /** False for things captured live in the portal (nothing to resize). */
   uploadable: boolean;
@@ -434,6 +442,8 @@ export const EXAMS: Exam[] = [
         maxKb: 50,
         format: "JPG/JPEG",
         dimensions: "200 × 230 pixels (preferred), 4.5 cm × 3.5 cm",
+        exactWidth: 200,
+        exactHeight: 230,
         uploadable: true,
         rules: [
           "Recent passport-style colour photo against a light, preferably white, background.",
@@ -449,6 +459,8 @@ export const EXAMS: Exam[] = [
         maxKb: 20,
         format: "JPG/JPEG",
         dimensions: "140 × 60 pixels (preferred)",
+        exactWidth: 140,
+        exactHeight: 60,
         uploadable: true,
         rules: ["Sign on white paper with a black ink pen.", "Not in CAPITAL LETTERS."],
       },
@@ -459,6 +471,8 @@ export const EXAMS: Exam[] = [
         maxKb: 50,
         format: "JPG/JPEG",
         dimensions: "240 × 240 pixels at 200 DPI (3 cm × 3 cm)",
+        exactWidth: 240,
+        exactHeight: 240,
         uploadable: true,
         rules: [
           "On white paper with black or blue ink.",
@@ -472,6 +486,8 @@ export const EXAMS: Exam[] = [
         maxKb: 100,
         format: "JPG/JPEG",
         dimensions: "800 × 400 pixels at 200 DPI (10 cm × 5 cm)",
+        exactWidth: 800,
+        exactHeight: 400,
         uploadable: true,
         rules: [
           "Written in English, in your own handwriting, on white paper with black ink. Not in CAPITAL LETTERS.",
@@ -731,6 +747,8 @@ export const EXAMS: Exam[] = [
         maxKb: 100,
         format: "JPG/JPEG",
         dimensions: "3.5 cm (width) × 4.5 cm (height)",
+        exactWidth: 413,
+        exactHeight: 531,
         uploadable: true,
         rules: [
           "Use your latest photo. It is matched against you at the exam centre.",
@@ -744,6 +762,8 @@ export const EXAMS: Exam[] = [
         maxKb: 30,
         format: "JPG/JPEG",
         dimensions: "3.5 cm (length) × 1.5 cm (height)",
+        exactWidth: 413,
+        exactHeight: 177,
         uploadable: true,
         rules: ["Scan your own signature.", "Keep it within the 3.5 × 1.5 cm shape: wide and short."],
       },
@@ -799,6 +819,8 @@ export const EXAMS: Exam[] = [
         maxKb: 100,
         format: "JPG/JPEG",
         dimensions: "150 pixels wide × 200 pixels high",
+        exactWidth: 150,
+        exactHeight: 200,
         uploadable: true,
         rules: [
           "In colour, against a light background (white is preferred).",
@@ -814,6 +836,8 @@ export const EXAMS: Exam[] = [
         maxKb: 100,
         format: "JPG/JPEG",
         dimensions: "150 pixels wide × 100 pixels high",
+        exactWidth: 150,
+        exactHeight: 100,
         uploadable: true,
         rules: [
           "Sign on a plain white sheet with black or blue ink, clearly.",
@@ -822,7 +846,7 @@ export const EXAMS: Exam[] = [
       },
     ],
     notes: [
-      "The tool on this page changes the file size in KB. The pixel sizes (150 × 200 and 150 × 100) must be set separately in an image editor before or after.",
+      "The tool on this page makes the exact pixel sizes (150 × 200 photo, 150 × 100 signature) and the KB size together, centre-cropping to the right shape.",
       "Certificates (nationality, Class X, nativity, date of birth, and any claim proofs) are uploaded as PDF files, each under 500 KB.",
       "Once you finish the upload step, the images can't be changed, so check them on screen first.",
       "These rules are from the KEAM 2026 upload guidelines. The 2026 application cycle has ended (profile checks closed on 21 March 2026). CEE Kerala publishes new guidelines for each year, so check the next prospectus before applying.",
@@ -895,6 +919,8 @@ export const EXAMS: Exam[] = [
         maxKb: 50,
         format: "JPEG, minimum 100 DPI",
         dimensions: "50 mm × 20 mm or 140 × 60 pixels (preferred)",
+        exactWidth: 140,
+        exactHeight: 60,
         uploadable: true,
         rules: [
           "Sign on white paper with a black ink pen only.",
@@ -963,6 +989,8 @@ export const EXAMS: Exam[] = [
         maxKb: 50,
         format: "JPG/JPEG",
         dimensions: "200 × 230 pixels (preferred), 4.5 cm × 3.5 cm",
+        exactWidth: 200,
+        exactHeight: 230,
         uploadable: true,
         rules: [
           "A recent passport-style colour picture against a light background, white preferred.",
@@ -978,6 +1006,8 @@ export const EXAMS: Exam[] = [
         maxKb: 20,
         format: "JPG/JPEG",
         dimensions: "140 × 60 pixels (preferred)",
+        exactWidth: 140,
+        exactHeight: 60,
         uploadable: true,
         rules: ["Sign on white paper with a black ink pen.", "Capital letters are not accepted."],
       },
@@ -988,6 +1018,8 @@ export const EXAMS: Exam[] = [
         maxKb: 50,
         format: "JPG/JPEG",
         dimensions: "240 × 240 pixels at 200 DPI (3 cm × 3 cm)",
+        exactWidth: 240,
+        exactHeight: 240,
         uploadable: true,
         rules: [
           "On white paper with black or blue ink. It must be properly scanned and not smudged.",
@@ -1001,6 +1033,8 @@ export const EXAMS: Exam[] = [
         maxKb: 100,
         format: "JPG/JPEG",
         dimensions: "800 × 400 pixels at 200 DPI (10 cm × 5 cm)",
+        exactWidth: 800,
+        exactHeight: 400,
         uploadable: true,
         rules: [
           "Written by you, in English, in black ink on white paper, and not in capital letters.",
@@ -1067,6 +1101,8 @@ export const EXAMS: Exam[] = [
         maxKb: 50,
         format: "JPG, saved as Photograph.jpg, 200 DPI",
         dimensions: "3.5 cm × 4.5 cm (130 × 170 pixels), including a 1.5 cm (55 pixel) strip for name and date",
+        exactWidth: 130,
+        exactHeight: 170,
         uploadable: true,
         rules: [
           "Colour, passport size, white background, taken in a photo studio on or after the date of the notification.",
@@ -1082,6 +1118,8 @@ export const EXAMS: Exam[] = [
         maxKb: 20,
         format: "JPG, saved as Signature.jpg, 200 DPI",
         dimensions: "6.0 cm × 2.0 cm box (230 × 75 pixels)",
+        exactWidth: 230,
+        exactHeight: 75,
         uploadable: true,
         rules: [
           "Draw a 6.0 × 2.0 cm box on white paper and sign inside it with a blue or black ink pen.",

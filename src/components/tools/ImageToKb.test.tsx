@@ -218,3 +218,92 @@ describe("ImageToKb — form presets, batch, paste, validation", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(/over 25 MB/i);
   });
 });
+
+describe("ImageToKb — Batch 1b checklist, padding, camera, filenames", () => {
+  const jpegBlob = (size: number) => {
+    const bytes = new Uint8Array(size).fill(0x11);
+    bytes[0] = 0xff;
+    bytes[1] = 0xd8;
+    bytes[size - 2] = 0xff;
+    bytes[size - 1] = 0xd9;
+    return new Blob([bytes.buffer as ArrayBuffer], { type: "image/jpeg" });
+  };
+
+  it("shows a pass/fail checklist against the chosen preset", async () => {
+    mocked.mockResolvedValue({ blob: jpegBlob(32_000), width: 200, height: 230, quality: 0.8 });
+    const user = userEvent.setup();
+    render(<ImageToKb allowBatch showFormPresets />);
+    await user.upload(screen.getByLabelText("Choose image") as HTMLInputElement, photo());
+    await user.selectOptions(screen.getByLabelText(/form preset/i), "ibps-photo");
+    await user.click(screen.getByRole("button", { name: /under 50 KB/ }));
+    expect(await screen.findByText(/check against the form rules/i)).toBeInTheDocument();
+    expect(screen.getByText(/file size 32 KB \(allowed 20–50 KB\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/dimensions 200 × 230 px \(required 200 × 230 px\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/format jpg/i)).toBeInTheDocument();
+    expect(screen.getAllByText("Pass")).toHaveLength(3);
+    expect(screen.queryByText("Fail")).not.toBeInTheDocument();
+  });
+
+  it("offers disclosed opt-in padding below the minimum, never silently", async () => {
+    mocked.mockResolvedValue({ blob: jpegBlob(8_000), width: 140, height: 60, quality: 1 });
+    const user = userEvent.setup();
+    render(<ImageToKb defaultKb={20} minKb={10} presets={[]} />);
+    await user.upload(screen.getByLabelText("Choose image") as HTMLInputElement, photo());
+    await user.click(screen.getByRole("button", { name: /under 20 KB/ }));
+    // Fail verdict + disclosure first; size unchanged until the user opts in.
+    expect(await screen.findByText("Fail")).toBeInTheDocument();
+    expect(screen.getByText(/padding adds harmless filler data/i)).toBeInTheDocument();
+    expect(screen.getByText(/image itself.*is unchanged/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /pad file to reach the 10 kb minimum/i }));
+    await waitFor(() => expect(screen.queryByText("Fail")).not.toBeInTheDocument());
+    expect(screen.getByText(/padding added at your request/i)).toBeInTheDocument();
+    expect(screen.getAllByText("Pass").length).toBeGreaterThan(0);
+  });
+
+  it("enforces exact dimensions passed by an exam page", async () => {
+    mocked.mockResolvedValue({ blob: jpegBlob(32_000), width: 200, height: 230, quality: 0.8 });
+    const user = userEvent.setup();
+    render(
+      <ImageToKb defaultKb={50} minKb={20} presets={[]} exactWidth={200} exactHeight={230} downloadBaseName="ibps-sbi-photo" />,
+    );
+    expect(screen.getByText(/exactly 200 × 230 px/i)).toBeInTheDocument();
+    expect(screen.queryByLabelText(/max width/i)).not.toBeInTheDocument();
+    await user.upload(screen.getByLabelText("Choose image") as HTMLInputElement, photo());
+    await user.click(screen.getByRole("button", { name: /under 50 KB/ }));
+    await waitFor(() =>
+      expect(mocked).toHaveBeenCalledWith(expect.any(File), 50, undefined, 20, {
+        exactWidth: 200,
+        exactHeight: 230,
+      }),
+    );
+    expect(await screen.findByText(/dimensions 200 × 230 px/i)).toBeInTheDocument();
+  });
+
+  it("has a camera capture input", () => {
+    render(<ImageToKb />);
+    const camera = screen.getByLabelText("Take photo") as HTMLInputElement;
+    expect(camera).toHaveAttribute("capture", "environment");
+    expect(camera).toHaveAttribute("accept", "image/*");
+  });
+
+  it("downloads with a preset-aware filename", async () => {
+    mocked.mockResolvedValue({ blob: jpegBlob(15_000), width: 472, height: 236, quality: 0.8 });
+    const clicks: string[] = [];
+    const origCreate = document.createElement.bind(document);
+    vi.spyOn(document, "createElement").mockImplementation((tag: string) => {
+      const el = origCreate(tag);
+      if (tag === "a") {
+        el.addEventListener("click", () => clicks.push((el as HTMLAnchorElement).download));
+      }
+      return el;
+    });
+    const user = userEvent.setup();
+    render(<ImageToKb allowBatch showFormPresets />);
+    await user.upload(screen.getByLabelText("Choose image") as HTMLInputElement, photo());
+    await user.selectOptions(screen.getByLabelText(/form preset/i), "ssc-signature");
+    await user.click(screen.getByRole("button", { name: /under 20 KB/ }));
+    await user.click(await screen.findByRole("button", { name: /download jpg/i }));
+    expect(clicks).toEqual(["ssc-signature-15kb.jpg"]);
+    vi.restoreAllMocks();
+  });
+});
