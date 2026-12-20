@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/Card";
 import { Field, Input } from "@/components/ui/Input";
 import { CopyButton } from "@/components/ui/CopyButton";
 import {
-  adjustByPercent, discountFromPercent, discountFromPrices, divisionFor,
+  adjustByPercent, discountFromPercent, discountFromPrices, divisionBandFor,
   marksNeeded, marksPercentage, percentChange, percentDifference, percentOf, trim, whatPercent,
 } from "@/lib/percentage";
 import { copyText, enumParam, numericParam, shareUrl } from "@/lib/share-state";
@@ -19,6 +19,8 @@ export interface PercentageLabels {
   copy: string; copied: string; copyResult: string;
   marksHeading: string; marksHelp: string; subject: string; obtained: string; total: string;
   addSubject: string; remove: string; overall: string; divisionNote: string;
+  divisionDistinction: string; divisionFirst: string; divisionSecond: string;
+  divisionThird: string; divisionPassRange: string; divisionBelowPass: string;
   neededHeading: string; targetPercent: string; marksNeededText: string;
   discountHeading: string; mrp: string; percentOff: string; sellingPrice: string;
   discountAmount: string; youPay: string; gstNote: string; gstLinkText: string; gstHref: string;
@@ -38,6 +40,12 @@ export const ENGLISH_PERCENTAGE_LABELS: PercentageLabels = {
   subject: "Subject", obtained: "Obtained", total: "Total",
   addSubject: "Add subject", remove: "Remove", overall: "Overall",
   divisionNote: "Division bands are the common convention in India; your board or university's own pass mark and division rules are what count.",
+  divisionDistinction: "Distinction (75% and above, common convention)",
+  divisionFirst: "First division (60% and above)",
+  divisionSecond: "Second division (50% to below 60%)",
+  divisionThird: "Third division (40% to below 50%)",
+  divisionPassRange: "Pass range in many boards (33% to below 40%) — check your board's pass mark",
+  divisionBelowPass: "Below 33% — below the pass mark in most boards; check your board's rule",
   neededHeading: "How many marks do I need?",
   targetPercent: "Target percentage", marksNeededText: "marks needed out of",
   discountHeading: "Discount: MRP to selling price", mrp: "MRP (₹)",
@@ -219,7 +227,14 @@ export function PercentageCalculator({ labels = ENGLISH_PERCENTAGE_LABELS }: { l
             </p>
             <CopyButton value={`${marksResult.obtained}/${marksResult.total} = ${trim(marksResult.percentage)}%`} {...copyProps} />
             <p className="w-full text-sm text-slate-600 dark:text-slate-400">
-              {divisionFor(marksResult.percentage)}. {labels.divisionNote}
+              {{
+                distinction: labels.divisionDistinction,
+                first: labels.divisionFirst,
+                second: labels.divisionSecond,
+                third: labels.divisionThird,
+                "pass-range": labels.divisionPassRange,
+                "below-pass": labels.divisionBelowPass,
+              }[divisionBandFor(marksResult.percentage) ?? "below-pass"]}. {labels.divisionNote}
             </p>
           </div>
         ) : <p className={err}>{labels.invalid}</p>}

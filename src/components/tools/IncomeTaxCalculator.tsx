@@ -29,7 +29,8 @@ export interface IncomeTaxLabels {
   section80C: string;
   section80DSelf: string;
   section80DParents: string;
-  seniorCovered: string;
+  seniorCoveredSelf: string;
+  seniorCoveredParents: string;
   nps: string;
   homeLoan: string;
   otherDeductions: string;
@@ -86,7 +87,8 @@ export const ENGLISH_INCOME_TAX_LABELS: IncomeTaxLabels = {
   section80C: "80C — PF, PPF, ELSS, insurance (₹)",
   section80DSelf: "80D health premium — self/family (₹)",
   section80DParents: "80D health premium — parents (₹)",
-  seniorCovered: "Senior citizen covered (cap ₹50,000)",
+  seniorCoveredSelf: "You / your family include a senior citizen (cap ₹50,000)",
+  seniorCoveredParents: "Your parents include a senior citizen (cap ₹50,000)",
   nps: "NPS extra 80CCD(1B) (₹)",
   homeLoan: "Home-loan interest 24(b), self-occupied (₹)",
   otherDeductions: "Other deductions — 80G, 80E, 80TTA… (₹)",
@@ -95,9 +97,9 @@ export const ENGLISH_INCOME_TAX_LABELS: IncomeTaxLabels = {
   basic: "Basic + DA per year (₹)",
   hraReceived: "HRA received per year (₹)",
   rentPaid: "Rent paid per year (₹)",
-  metro: "Metro city (50% of basic)",
-  nonMetro: "Non-metro (40% of basic)",
-  hraExemptionIs: "HRA exemption (least of actual HRA, rent − 10% of basic, and the % of basic): {amount}",
+  metro: "Metro city (50% of basic + DA)",
+  nonMetro: "Non-metro (40% of basic + DA)",
+  hraExemptionIs: "HRA exemption (least of actual HRA, rent − 10% of basic + DA, and the % of basic + DA): {amount}",
   totalDeductions: "Total old-regime deductions counted",
   errorIncome: "Enter a valid annual income.",
   errorDeductions: "Deductions can't be negative — check the amounts.",
@@ -358,14 +360,14 @@ export function IncomeTaxCalculator({ labels = ENGLISH_INCOME_TAX_LABELS }: { la
             {numField("it-80d-self", labels.section80DSelf, dSelf, setDSelf, cappedNote("section80DSelf"))}
             <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
               <input type="checkbox" checked={dSelfSenior} onChange={(e) => setDSelfSenior(e.target.checked)} className="h-4 w-4 accent-blue-600" />
-              {labels.seniorCovered}
+              {labels.seniorCoveredSelf}
             </label>
           </div>
           <div className="space-y-2">
             {numField("it-80d-parents", labels.section80DParents, dParents, setDParents, cappedNote("section80DParents"))}
             <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
               <input type="checkbox" checked={dParentsSenior} onChange={(e) => setDParentsSenior(e.target.checked)} className="h-4 w-4 accent-blue-600" />
-              {labels.seniorCovered}
+              {labels.seniorCoveredParents}
             </label>
           </div>
           {numField("it-homeloan", labels.homeLoan, homeLoan, setHomeLoan, cappedNote("homeLoanInterest"))}

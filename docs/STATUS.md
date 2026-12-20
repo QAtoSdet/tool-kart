@@ -1,5 +1,22 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Hindi top-issues fix — standing approval)
+- Fixed all 12 §0 fix-first items from hindi-review-backlog-2026-12-20.md:
+  black-ink exam template + all 84 exam rules now rendered in Hindi
+  (rulesHi parity-tested), percentage उत्तीर्णांक + Hindi division bands,
+  age eligibility-maximum precision + verdict/turns grammar, Aadhaar iris
+  anatomy + फ़ोटो gender, tax रिबेट/कर-मुक्त सीमा/HRA कर-मुक्त हिस्सा
+  terminology, GST place-of-supply (Hindi + Hinglish + guide), PAN/passport
+  official-spec honesty restored, QR builder errors localised (error codes),
+  CGPA caveats restored, SIP LTCG/STCG caveat rewritten, HRA basic+DA
+  labels + distinct 80D senior toggles. Safe terminology consistency:
+  शेयर लिंक, नतीजा, पारदर्शी.
+- **Changed Hindi remains drafted, NOT native-reviewed** — Vikas to review.
+  Left for his decision: finance register (tool loanwords vs guide formal
+  Hindi), compress/resize/optional house style, remaining §1–§9 polish.
+- Indexing after deploy: re-inspect changed Hindi pages (exam pages,
+  percentage, age, tax, GST, QR, CGPA, SIP, compress-to-KB) within quota.
+
 ## Update 2026-12-20 (Final batch B: remaining Hindi — autonomous merge)
 - Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
   untouched; no Search Console action. **All Hindi copy below is drafted, NOT

@@ -45,6 +45,7 @@ export function hindiExamMetadata(slug: string): Metadata {
 }
 
 const h2 = "text-xl font-semibold text-slate-900 dark:text-white";
+const h3 = "text-lg font-semibold text-slate-900 dark:text-white";
 const link = "text-blue-600 underline dark:text-blue-400";
 
 export function HindiExamPage({ slug }: { slug: string }) {
@@ -63,8 +64,8 @@ export function HindiExamPage({ slug }: { slug: string }) {
       answer: exam.uploads.map((u) => `${labelHi(u)}: ${sizeText(u)}${u.format ? `, ${u.format}` : ""}`).join("। ") + "।",
     },
     {
-      question: `फ़ाइल ${mainUpload.maxKb} KB के अंदर कैसे करूँ?`,
-      answer: `सफ़ेद काग़ज़ पर गहरे रंग के पेन से लिखें या साफ़ फ़ोटो लें, खाली हिस्सा क्रॉप करें, फिर हमारे फ़ोटो साइज़ टूल में ${mainUpload.maxKb} KB सीमा चुनकर JPG डाउनलोड करें। फ़ाइल ${mainUpload.minKb} KB से छोटी भी न हो, यह भी देख लें — न्यूनतम सीमा से छोटी फ़ाइल भी अस्वीकार होती है।`,
+      question: `${labelHi(mainUpload)} की फ़ाइल ${mainUpload.maxKb} KB के अंदर कैसे करूँ?`,
+      answer: `सफ़ेद काग़ज़ पर काली स्याही के पेन से लिखें या साफ़ फ़ोटो लें, खाली हिस्सा क्रॉप करें, फिर हमारे फ़ोटो साइज़ टूल में ${mainUpload.maxKb} KB सीमा चुनकर JPG डाउनलोड करें। फ़ाइल ${mainUpload.minKb} KB से छोटी भी न हो, यह भी देख लें — न्यूनतम सीमा से छोटी फ़ाइल भी अस्वीकार होती है।`,
     },
     {
       question: "क्या मेरी फ़ोटो अपलोड होती है?",
@@ -105,6 +106,16 @@ export function HindiExamPage({ slug }: { slug: string }) {
                 </li>
               ))}
             </ul>
+            {exam.uploads.map((u) => (
+              <div key={u.id}>
+                <h3 className={h3}>{labelHi(u)} के नियम</h3>
+                <ul className="list-disc space-y-1 pl-5">
+                  {(copy.rulesHi[u.id] ?? []).map((r) => (
+                    <li key={r}>{r}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
             {copy.notesHi.map((n) => (
               <p key={n}>{n}</p>
             ))}
@@ -112,7 +123,7 @@ export function HindiExamPage({ slug }: { slug: string }) {
 
             <h2 className={h2}>फ़ाइल सही साइज़ में कैसे करें</h2>
             <ol className="list-decimal space-y-1 pl-5">
-              <li>सफ़ेद काग़ज़ पर काले या गहरे नीले पेन से साफ़ लिखें, या दिन की रोशनी में साफ़ फ़ोटो लें।</li>
+              <li>सफ़ेद काग़ज़ पर काली स्याही के पेन से साफ़ लिखें, या दिन की रोशनी में साफ़ फ़ोटो लें।</li>
               <li>खाली हिस्सा क्रॉप करें ताकि फ़ोटो या हस्ताक्षर तस्वीर में बड़ा और साफ़ दिखे।</li>
               <li>
                 <Link href="/hi/tools/compress-image-to-kb" className={link}>

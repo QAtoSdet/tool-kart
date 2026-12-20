@@ -57,6 +57,24 @@ const labels: QrLabels = {
   tooLong: "टेक्स्ट बहुत लंबा है (अधिकतम 2000 अक्षर)।",
   generateFailed: "इस जानकारी से QR कोड नहीं बन सका।",
   optional: "वैकल्पिक",
+  errors: {
+    upiIdMissing: "पैसे पाने वाले की UPI ID (VPA) डालें, जैसे name@okhdfcbank।",
+    upiIdInvalid: "यह UPI ID सही नहीं लग रही। यह name@bank जैसी होनी चाहिए — खाली जगह (space) तो नहीं है या @ के बाद का हैंडल तो नहीं छूटा, जाँच लें। कोड बनाने से पहले ID दोबारा मिलाएँ।",
+    upiAmountInvalid: "रकम धनात्मक संख्या होनी चाहिए और दशमलव के बाद ज़्यादा से ज़्यादा 2 अंक हों, जैसे 250 या 250.50।",
+    upiAmountNotPositive: "रकम ₹0 से ज़्यादा होनी चाहिए। पैसे देने वाले को खुद रकम डालनी हो तो यह खाना खाली छोड़ दें।",
+    urlMissing: "URL डालें, जैसे https://example.com।",
+    urlIncomplete: "यह URL पूरा नहीं लग रहा — डोमेन नाम जाँच लें।",
+    urlInvalid: "यह सही URL नहीं लग रहा।",
+    wifiSsidMissing: "Wi-Fi नेटवर्क का नाम (SSID) डालें।",
+    wifiPasswordMissing: "Wi-Fi पासवर्ड डालें, या खुले नेटवर्क के लिए “पासवर्ड नहीं (open)” चुनें।",
+    contactNameMissing: "संपर्क का नाम डालें।",
+    contactEmailInvalid: "यह ईमेल पता सही नहीं लग रहा।",
+    emailInvalid: "सही ईमेल पता डालें।",
+    phoneInvalid: "सही फ़ोन नंबर डालें, ज़रूरत हो तो देश कोड समेत (जैसे +91…)।",
+    textMissing: "कोड में डालने के लिए कुछ टेक्स्ट लिखें।",
+  },
+  lowContrast:
+    "रंगों का अंतर (contrast) बहुत कम है ({ratio}:1) — कई स्कैनर इसे पढ़ नहीं पाएँगे। हल्की पृष्ठभूमि पर बहुत गहरा आगे का रंग चुनें।",
 };
 
 const faqs: FaqItem[] = [

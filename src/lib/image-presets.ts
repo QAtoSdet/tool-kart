@@ -245,8 +245,8 @@ export const FORM_PRESETS: FormPreset[] = [
     exactHeight: 276,
     uploadId: "photo",
     sourceUrl: "https://tin.tin.proteantech.in/pan/form49Adsc.html",
-    note: "Protean's scanned-upload spec: colour JPEG, 2.5 × 3.5 cm at 200 DPI, max 20 KB (its e-Sign guide allows 50 KB, so 20 KB passes both). The Aadhaar e-KYC route needs no photo upload. UTIITSL limits differ — check its upload screen.",
-    noteHi: "Protean का स्कैन-अपलोड नियम: रंगीन JPEG, 200 DPI पर 2.5 × 3.5 cm, ज़्यादा से ज़्यादा 20 KB (e-Sign गाइड में 50 KB तक है, इसलिए 20 KB दोनों में चलेगा)। Aadhaar e-KYC तरीके में फ़ोटो अपलोड नहीं होती। UTIITSL की सीमा अलग है — उसकी अपलोड स्क्रीन देखें।",
+    note: "Protean's scanned-upload spec: colour JPEG, 2.5 × 3.5 cm at 200 DPI, max 20 KB (its e-Sign guide allows 50 KB, so 20 KB passes both). The Aadhaar e-KYC route needs no photo upload. UTIITSL publishes no equivalent upload spec we could verify — check its upload screen.",
+    noteHi: "Protean का स्कैन-अपलोड नियम: रंगीन JPEG, 200 DPI पर 2.5 × 3.5 cm, ज़्यादा से ज़्यादा 20 KB (e-Sign गाइड में 50 KB तक है, इसलिए 20 KB दोनों में चलेगा)। Aadhaar e-KYC तरीके में फ़ोटो अपलोड नहीं होती। UTIITSL का समकक्ष अपलोड नियम हमें सत्यापित रूप से नहीं मिला — उसकी अपलोड स्क्रीन देखें।",
   },
   {
     id: "pan-protean-signature",
@@ -259,8 +259,8 @@ export const FORM_PRESETS: FormPreset[] = [
     exactHeight: 157,
     uploadId: "signature",
     sourceUrl: "https://tin.tin.proteantech.in/pan/form49Adsc.html",
-    note: "Protean's scanned-upload spec: colour JPEG, 4.5 × 2 cm at 200 DPI, max 10 KB (its e-Sign guide allows 50 KB, so 10 KB passes both). Sign on white paper; the Aadhaar e-KYC route needs no signature upload. UTIITSL limits differ — check its upload screen.",
-    noteHi: "Protean का स्कैन-अपलोड नियम: रंगीन JPEG, 200 DPI पर 4.5 × 2 cm, ज़्यादा से ज़्यादा 10 KB (e-Sign गाइड में 50 KB तक है, इसलिए 10 KB दोनों में चलेगा)। सफ़ेद कागज़ पर हस्ताक्षर करें; Aadhaar e-KYC तरीके में हस्ताक्षर अपलोड नहीं होता। UTIITSL की सीमा अलग है — उसकी अपलोड स्क्रीन देखें।",
+    note: "Protean's scanned-upload spec: colour JPEG, 4.5 × 2 cm at 200 DPI, max 10 KB (its e-Sign guide allows 50 KB, so 10 KB passes both). Sign on white paper; the Aadhaar e-KYC route needs no signature upload. UTIITSL publishes no equivalent upload spec we could verify — check its upload screen.",
+    noteHi: "Protean का स्कैन-अपलोड नियम: रंगीन JPEG, 200 DPI पर 4.5 × 2 cm, ज़्यादा से ज़्यादा 10 KB (e-Sign गाइड में 50 KB तक है, इसलिए 10 KB दोनों में चलेगा)। सफ़ेद कागज़ पर हस्ताक्षर करें; Aadhaar e-KYC तरीके में हस्ताक्षर अपलोड नहीं होता। UTIITSL का समकक्ष अपलोड नियम हमें सत्यापित रूप से नहीं मिला — उसकी अपलोड स्क्रीन देखें।",
   },
 ];
 

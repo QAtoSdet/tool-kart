@@ -70,6 +70,9 @@ describe("FORM_PRESETS", () => {
       dimensionsFromPhysical(4.5, 2, "cm", 200),
     );
     for (const p of [photo, sig]) {
+      // UTIITSL honesty: no verified equivalent spec, in either language.
+      expect(p.noteHi).toContain("सत्यापित रूप से नहीं मिला");
+      expect(p.note).toContain("no equivalent upload spec we could verify");
       expect(p.sourceUrl).toContain("proteantech.in");
       expect(p.examSlug).toBeUndefined();
     }

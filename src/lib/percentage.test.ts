@@ -28,7 +28,7 @@ describe("percentChange", () => {
 });
 
 import {
-  marksPercentage, divisionFor, marksNeeded, discountFromPercent,
+  marksPercentage, divisionFor, divisionBandFor, marksNeeded, discountFromPercent,
   discountFromPrices, adjustByPercent, percentDifference,
 } from "./percentage";
 
@@ -48,6 +48,21 @@ describe("marksPercentage", () => {
     expect(divisionFor(80.8)).toMatch(/Distinction/);
     expect(divisionFor(65)).toMatch(/First division/);
     expect(divisionFor(55)).toMatch(/Second division/);
+    expect(divisionBandFor(75)).toBe("distinction");
+    expect(divisionBandFor(60)).toBe("first");
+    expect(divisionBandFor(50)).toBe("second");
+    expect(divisionBandFor(40)).toBe("third");
+    expect(divisionBandFor(33)).toBe("pass-range");
+    expect(divisionBandFor(32.99)).toBe("below-pass");
+    expect(divisionBandFor(-1)).toBeNull();
+    expect(divisionBandFor(101)).toBeNull();
+    expect(divisionFor(35)).toBe(
+      "Pass range in many boards (33% to below 40%) — check your board's pass mark",
+    );
+    expect(divisionFor(20)).toBe(
+      "Below 33% — below the pass mark in most boards; check your board's rule",
+    );
+    expect(divisionFor(101)).toBe("");
     expect(marksNeeded(500, 90)).toBe(450);
     expect(marksNeeded(0, 90)).toBeNull();
   });

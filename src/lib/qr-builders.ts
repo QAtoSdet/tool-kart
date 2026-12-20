@@ -2,7 +2,7 @@
  * Typed QR payload builders — pure and unit-tested.
  *
  * Each builder returns either the exact string to encode or a specific,
- * user-facing error. Nothing here sends or stores anything: a UPI payload is
+ * user-facing error code. Nothing here sends or stores anything: a UPI payload is
  * only the standard `upi://pay` URI that the payer's own UPI app opens, and a
  * Wi-Fi payload is the standard `WIFI:` string scanners understand. The tool
  * never processes a payment and never collects credentials.
@@ -10,10 +10,18 @@
 
 export type QrKind = "upi" | "url" | "wifi" | "vcard" | "email" | "sms" | "phone" | "text";
 
-export type BuildResult = { ok: true; payload: string } | { ok: false; error: string };
+/** Stable error codes; the UI maps each to a localised message (see QrLabels.errors). */
+export type QrErrorCode =
+  | "upiIdMissing" | "upiIdInvalid" | "upiAmountInvalid" | "upiAmountNotPositive"
+  | "urlMissing" | "urlIncomplete" | "urlInvalid"
+  | "wifiSsidMissing" | "wifiPasswordMissing"
+  | "contactNameMissing" | "contactEmailInvalid" | "emailInvalid"
+  | "phoneInvalid" | "textMissing";
+
+export type BuildResult = { ok: true; payload: string } | { ok: false; error: QrErrorCode };
 
 const ok = (payload: string): BuildResult => ({ ok: true, payload });
-const err = (error: string): BuildResult => ({ ok: false, error });
+const err = (error: QrErrorCode): BuildResult => ({ ok: false, error });
 
 /**
  * A UPI Virtual Payment Address (VPA) looks like `name@bank` / `9876543210@paytm`:
@@ -43,9 +51,9 @@ export interface UpiInput {
  */
 export function buildUpiPayload(input: UpiInput): BuildResult {
   const vpa = input.vpa.trim();
-  if (!vpa) return err("Enter the payee UPI ID (VPA), e.g. name@okhdfcbank.");
+  if (!vpa) return err("upiIdMissing");
   if (!isValidVpa(vpa))
-    return err("That UPI ID does not look valid. It should look like name@bank — check for spaces or a missing @handle.");
+    return err("upiIdInvalid");
 
   const params = new URLSearchParams();
   params.set("pa", vpa);
@@ -55,9 +63,9 @@ export function buildUpiPayload(input: UpiInput): BuildResult {
   const amountRaw = input.amount?.trim();
   if (amountRaw) {
     if (!/^\d+(\.\d{1,2})?$/.test(amountRaw))
-      return err("Amount must be a positive number with at most 2 decimal places, e.g. 250 or 250.50.");
+      return err("upiAmountInvalid");
     const amount = Number(amountRaw);
-    if (!(amount > 0)) return err("Amount must be more than ₹0. Leave it blank to let the payer enter the amount.");
+    if (!(amount > 0)) return err("upiAmountNotPositive");
     params.set("am", amount.toFixed(2));
     params.set("cu", "INR");
   }
@@ -70,14 +78,14 @@ export function buildUpiPayload(input: UpiInput): BuildResult {
 
 export function buildUrlPayload(raw: string): BuildResult {
   const url = raw.trim();
-  if (!url) return err("Enter a URL, e.g. https://example.com.");
+  if (!url) return err("urlMissing");
   const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(url) ? url : `https://${url}`;
   try {
     const parsed = new URL(withScheme);
-    if (!parsed.hostname.includes(".")) return err("That URL does not look complete — check the domain name.");
+    if (!parsed.hostname.includes(".")) return err("urlIncomplete");
     return ok(parsed.toString());
   } catch {
-    return err("That does not look like a valid URL.");
+    return err("urlInvalid");
   }
 }
 
@@ -95,10 +103,10 @@ export function buildWifiPayload(input: {
   hidden?: boolean;
 }): BuildResult {
   const ssid = input.ssid.trim();
-  if (!ssid) return err("Enter the Wi-Fi network name (SSID).");
+  if (!ssid) return err("wifiSsidMissing");
   const password = input.password ?? "";
   if (input.security !== "nopass" && !password)
-    return err("Enter the Wi-Fi password, or choose “No password” for an open network.");
+    return err("wifiPasswordMissing");
   const parts = [`WIFI:T:${input.security}`, `S:${escapeWifi(ssid)}`];
   if (input.security !== "nopass") parts.push(`P:${escapeWifi(password)}`);
   if (input.hidden) parts.push("H:true");
@@ -118,9 +126,9 @@ export function buildVcardPayload(input: {
   url?: string;
 }): BuildResult {
   const name = input.name.trim();
-  if (!name) return err("Enter the contact name.");
+  if (!name) return err("contactNameMissing");
   const email = input.email?.trim();
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err("That email address does not look valid.");
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err("contactEmailInvalid");
   const lines = ["BEGIN:VCARD", "VERSION:3.0", `FN:${escapeVcard(name)}`];
   if (input.org?.trim()) lines.push(`ORG:${escapeVcard(input.org.trim())}`);
   if (input.phone?.trim()) lines.push(`TEL;TYPE=CELL:${input.phone.trim().replace(/[\s()-]/g, "")}`);
@@ -132,7 +140,7 @@ export function buildVcardPayload(input: {
 
 export function buildEmailPayload(input: { to: string; subject?: string; body?: string }): BuildResult {
   const to = input.to.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return err("Enter a valid email address.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return err("emailInvalid");
   const params = new URLSearchParams();
   if (input.subject?.trim()) params.set("subject", input.subject.trim());
   if (input.body?.trim()) params.set("body", input.body.trim());
@@ -146,19 +154,19 @@ function cleanPhone(raw: string): string {
 
 export function buildPhonePayload(raw: string): BuildResult {
   const phone = cleanPhone(raw);
-  if (!/^\+?\d{5,15}$/.test(phone)) return err("Enter a valid phone number, with country code if needed (e.g. +91…).");
+  if (!/^\+?\d{5,15}$/.test(phone)) return err("phoneInvalid");
   return ok(`tel:${phone}`);
 }
 
 export function buildSmsPayload(input: { phone: string; message?: string }): BuildResult {
   const phone = cleanPhone(input.phone);
-  if (!/^\+?\d{5,15}$/.test(phone)) return err("Enter a valid phone number, with country code if needed (e.g. +91…).");
+  if (!/^\+?\d{5,15}$/.test(phone)) return err("phoneInvalid");
   const message = input.message?.trim();
   return ok(message ? `sms:${phone}?body=${encodeURIComponent(message)}` : `sms:${phone}`);
 }
 
 export function buildTextPayload(raw: string): BuildResult {
-  if (!raw.trim()) return err("Enter some text to encode.");
+  if (!raw.trim()) return err("textMissing");
   return ok(raw);
 }
 
@@ -185,9 +193,7 @@ export function contrastRatio(hexA: string, hexB: string): number {
  * Scanners need strong dark-on-light contrast. Below ~3:1 many phone cameras
  * struggle; an inverted (light-on-dark) code fails on some scanners outright.
  */
-export function contrastWarning(dark: string, light: string): string | null {
+export function lowContrastRatio(dark: string, light: string): number | null {
   const ratio = contrastRatio(dark, light);
-  if (ratio < 3)
-    return `Low contrast (${ratio.toFixed(1)}:1) — many scanners will fail to read this. Use a much darker foreground on a light background.`;
-  return null;
+  return ratio < 3 ? ratio : null;
 }
