@@ -248,6 +248,32 @@ Your checklist:
 - Built /exams/nicl-ao-photo-signature-size from the official NICL advertisement (found via Playwright on nationalinsurance.nic.co.in/recruitment, text via pypdf). Not deployed yet. Request indexing after deploy.
 - SSC MTS/Havaldar: no official 2026 notification found (trade sites say expected Dec 2026). Build when ssc.gov.in publishes it; check ssc.gov.in notices again in late Dec.
 
+## Update 2026-12-20 (Hindi/Hinglish pages — merged)
+- Hindi/Hinglish pages merged in PR #4 on 20 Dec 2026 after native Hindi review by
+  Vikas (completed 2026-12-20; wording approved as drafted). This completes the
+  six-PR SEO/monetisation set (#1–#6) alongside Batches A and B.
+- Strengthened the Hindi percentage page around the evidenced Hinglish query
+  "51000 ka 75 percent kitna hoga" (~pos 12): Hinglish block moved to the top of the
+  explainer, evidenced question first, Hindi FAQ with the direct answer (38,250),
+  Hinglish keywords.
+- New Hindi GST rates list (/hi/guides/gst-rates-list-by-item): Hindi item names
+  (src/lib/gst-items-hi.ts) over the same data as the English guide, so rates cannot
+  drift; source/caveat in Hindi; linked from the Hindi GST calculator. The name map
+  covers PR #1's expanded 82-row dataset (incl. 3% gold/jewellery), so the Hindi page
+  shows all 82 rows in Hindi with no English fallbacks.
+- New Hindi SSC signature page (/hi/exams/ssc-chsl-photo-signature-size): live-photo
+  rule and 10–20 KB JPG signature from the official SSC CHSL/CGL 2026 notices already
+  cited on the English pages, CHSL cycle-closed note, steps linking the Hindi
+  compress-to-KB tool, Hinglish block ("SSC signature 20 KB me kaise kare?").
+- hreflang en/hi/x-default via the hindi.ts registry for both new pages; Article/FAQ
+  JSON-LD now carries inLanguage. Homepage Hindi list picks the new pages up
+  automatically.
+- Optional cleanup: the nine legacy Hindi names in `GST_ITEM_NAMES_HI_CURRENT_MAIN`
+  that PR #1 renamed can now be removed.
+- After deploy: request indexing for the two new Hindi URLs plus the 5 Hindi tool
+  pages that were "Discovered – currently not indexed" on 13 Dec; watch Hinglish
+  queries in the 2 Jan re-export.
+
 ## Update 2026-12-13 (AdSense readiness)
 - /ads.txt is now served from NEXT_PUBLIC_ADSENSE_CLIENT (404 until set; format google.com, pub-XXXX, DIRECT, f08c47fec0942fa0). New ad position 'content-bottom' (env NEXT_PUBLIC_AD_SLOT_CONTENT_BOTTOM) on every exam page and guide, after the FAQs. Ads stay off (render nothing) until NEXT_PUBLIC_ADS_ENABLED=true and the client ID is set.
 - To apply for AdSense: set NEXT_PUBLIC_ADSENSE_CLIENT and NEXT_PUBLIC_ADS_ENABLED=true in Vercel, redeploy, then submit the site. In AdSense > Privacy & messaging, enable the EEA/UK consent message.

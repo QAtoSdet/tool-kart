@@ -113,7 +113,11 @@ export default function HindiCompressImageToKbPage() {
               बस सीमा चुनें। टूल सबसे अच्छी दिखने वाली फ़ाइल बनाता है जो उस सीमा में आए।
             </p>
             <p>
-              अपनी परीक्षा का सही साइज़ जानना है? हमारे{" "}
+              SSC के लिए हस्ताक्षर 10–20 KB करना है?{" "}
+              <Link href="/hi/exams/ssc-chsl-photo-signature-size" className={link}>
+                SSC हस्ताक्षर साइज़ हिंदी में
+              </Link>{" "}
+              देखें। अपनी परीक्षा का सही साइज़ जानना है? हमारे{" "}
               <Link href="/exams" className={link}>
                 परीक्षा फ़ोटो और हस्ताक्षर साइज़ पेज
               </Link>{" "}

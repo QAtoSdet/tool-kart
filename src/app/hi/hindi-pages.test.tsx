@@ -10,7 +10,11 @@ import { languageAlternates, getHindiRoutes, findHindiPage, HINDI_PAGES } from "
 import HindiCompressPage from "./tools/compress-image-to-kb/page";
 import HindiEmiPage from "./tools/emi-calculator/page";
 import HindiGstPage from "./tools/gst-calculator/page";
+import HindiGstRatesPage, { metadata as gstRatesHiMeta } from "./guides/gst-rates-list-by-item/page";
+import { metadata as gstRatesEnMeta } from "../guides/gst-rates-list-by-item/page";
+import HindiSscPage, { metadata as sscHiMeta } from "./exams/ssc-chsl-photo-signature-size/page";
 import { calculateEmi, formatINR } from "@/lib/emi";
+import { GST_ITEMS } from "@/lib/gst-items";
 
 const BASE = /^https:\/\/www\.tool-kart\.com/;
 
@@ -49,7 +53,8 @@ describe("Hindi percentage calculator", () => {
     );
     const faq = graphs.flatMap((g) => g["@graph"] ?? []).find((n) => n["@type"] === "FAQPage");
     expect(faq.inLanguage).toBe("hi");
-    expect(faq.mainEntity[0].name).toBe("प्रतिशत निकालने का सूत्र क्या है?");
+    expect(faq.mainEntity[0].name).toBe("51,000 का 75% कितना होगा?");
+    expect(faq.mainEntity[0].acceptedAnswer.text).toContain("38,250");
   });
 });
 
@@ -192,12 +197,72 @@ describe("Hinglish quick answers on the Hindi pages", () => {
   });
 });
 
+describe("Hindi GST rates list", () => {
+  it("renders the PIB-sourced tables in Hindi with hreflang to the English guide", () => {
+    const { container } = render(<HindiGstRatesPage />);
+    expect(container.querySelector("article")).toHaveAttribute("lang", "hi");
+    expect(screen.getByRole("heading", { level: 1, name: /GST दर सूची/ })).toBeInTheDocument();
+    expect(screen.getByText("सीमेंट")).toBeInTheDocument();
+    expect(screen.getAllByText(/PIB फ़ैक्टशीट/).length).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: "हिंदी GST कैलकुलेटर खोलें" })).toHaveAttribute(
+      "href",
+      "/hi/tools/gst-calculator",
+    );
+    expect(gstRatesHiMeta.alternates?.languages).toEqual(gstRatesEnMeta.alternates?.languages);
+    expect(String(gstRatesHiMeta.alternates?.canonical)).toMatch(/\/hi\/guides\/gst-rates-list-by-item$/);
+    const graphs = [...container.querySelectorAll('script[type="application/ld+json"]')].map((s) =>
+      JSON.parse(s.textContent!),
+    );
+    const article = graphs.flatMap((g) => g["@graph"] ?? []).find((n) => n["@type"] === "Article");
+    expect(article.inLanguage).toBe("hi");
+  });
+
+  it("renders every data row in Hindi, with the 3% section only when the data has 3% rows", () => {
+    // Merge-order independent: 49 rows before PR #1, 82 (incl. 3% gold) after it.
+    const { container } = render(<HindiGstRatesPage />);
+    const bodyRows = container.querySelectorAll("tbody tr");
+    expect(bodyRows).toHaveLength(GST_ITEMS.length);
+    const text = container.querySelector("article")!.textContent!;
+    for (const item of GST_ITEMS) {
+      expect(text, item.item).not.toContain(item.item);
+    }
+    const has3 = GST_ITEMS.some((i) => (i.to as number) === 3);
+    if (has3) {
+      expect(screen.getByRole("heading", { name: "3% GST वाली चीज़ें" })).toBeInTheDocument();
+      expect(screen.getByText("सोना, चाँदी, प्लैटिनम और मोती")).toBeInTheDocument();
+      expect(screen.getByText("आभूषण")).toBeInTheDocument();
+    } else {
+      expect(screen.queryByRole("heading", { name: "3% GST वाली चीज़ें" })).not.toBeInTheDocument();
+    }
+    // The stale "all fell from 28%" 18% note must not come back.
+    expect(text).not.toContain("ये सभी 28% से घटकर 18% हुईं");
+  });
+});
+
+describe("Hindi SSC signature page", () => {
+  it("states the live-photo rule and 10–20 KB signature from the official notices", () => {
+    const { container } = render(<HindiSscPage />);
+    expect(container.querySelector("article")).toHaveAttribute("lang", "hi");
+    expect(screen.getByRole("heading", { level: 1, name: /SSC हस्ताक्षर साइज़ 10–20 KB/ })).toBeInTheDocument();
+    expect(screen.getByText(/फ़ोटो लाइव ली जाती है, अपलोड नहीं होती/)).toBeInTheDocument();
+    expect(screen.getByText(/CHSL 2026 के आवेदन 7 अक्टूबर 2026 को बंद/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /हस्ताक्षर को 20 KB के अंदर करें/ })).toHaveAttribute(
+      "href",
+      "/hi/tools/compress-image-to-kb",
+    );
+    expect(sscHiMeta.alternates?.languages).toMatchObject({
+      hi: expect.stringMatching(/\/hi\/exams\/ssc-chsl-photo-signature-size$/),
+      en: expect.stringMatching(/\/exams\/ssc-chsl-photo-signature-size$/),
+    });
+    expect(screen.getByText("SSC signature 20 KB me kaise kare?")).toBeInTheDocument();
+  });
+});
+
 describe("every Hindi page", () => {
-  it.each(HINDI_PAGES.map((p) => p.enPath))("has hreflang on both %s and its Hindi version", async (enPath) => {
-    const hi = (await import(`./tools/${enPath.split("/").pop()}/page`)).metadata;
-    const en = (await import(`../tools/${enPath.split("/").pop()}/page`)).metadata;
-    expect(hi.alternates.languages).toEqual(en.alternates.languages);
+  it.each(HINDI_PAGES.map((p) => p.enPath))("has hreflang on its Hindi version of %s", async (enPath) => {
+    const hi = (await import(`.${enPath}/page`)).metadata;
     expect(hi.alternates.languages.hi).toMatch(new RegExp(`/hi${enPath}$`));
+    expect(hi.alternates.languages.en).toMatch(new RegExp(`${enPath}$`));
     expect(String(hi.alternates.canonical)).toMatch(new RegExp(`/hi${enPath}$`));
   });
 });

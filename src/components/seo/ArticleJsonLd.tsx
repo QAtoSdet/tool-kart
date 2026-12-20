@@ -17,6 +17,7 @@ export function ArticleJsonLd({
   datePublished,
   dateModified,
   faqs,
+  inLanguage = "en",
 }: {
   title: string;
   description: string;
@@ -24,6 +25,8 @@ export function ArticleJsonLd({
   datePublished: string;
   dateModified: string;
   faqs?: FaqItem[];
+  /** BCP 47 language of the article, e.g. "hi" for Hindi pages. */
+  inLanguage?: string;
 }) {
   const url = `${SITE.url.replace(/\/$/, "")}${path}`;
 
@@ -38,12 +41,14 @@ export function ArticleJsonLd({
       author: { "@type": "Organization", name: SITE.name },
       publisher: { "@type": "Organization", name: SITE.name },
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
+      inLanguage,
     },
   ];
 
   if (faqs && faqs.length > 0) {
     graph.push({
       "@type": "FAQPage",
+      inLanguage,
       mainEntity: faqs.map((f) => ({
         "@type": "Question",
         name: f.question,

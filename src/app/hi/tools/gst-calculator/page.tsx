@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { HindiToolPage } from "@/components/hi/HindiToolPage";
 import { HinglishQuickAnswers } from "@/components/hi/HinglishQuickAnswers";
 import { gstHinglish } from "@/lib/hinglish";
@@ -17,7 +18,7 @@ export const metadata: Metadata = buildMetadata({
   title: "GST कैलकुलेटर — GST कैसे निकाले (नई दरें)",
   description: metaDescription,
   path,
-  keywords: ["gst कैलकुलेटर", "gst कैसे निकाले", "gst जोड़ें", "gst घटाएँ", "gst calculator in hindi"],
+  keywords: ["gst कैलकुलेटर", "gst कैसे निकाले", "gst जोड़ें", "gst घटाएँ", "gst calculator in hindi", "gst kaise nikale", "5100 ka 18 gst kitna hoga"],
 });
 
 const labels: GstLabels = {
@@ -103,6 +104,11 @@ export default function HindiGstCalculatorPage() {
             </ul>
             <p>
               किसी ख़ास चीज़ की दर के लिए उसका HSN कोड और सरकारी अधिसूचना देखें। ऊपर दी गई सूची सिर्फ़ आम उदाहरण है।
+              आम चीज़ों की दरें{" "}
+              <Link href="/hi/guides/gst-rates-list-by-item" className="text-blue-600 underline dark:text-blue-400">
+                GST दर सूची (हिंदी में)
+              </Link>{" "}
+              में दी गई हैं।
             </p>
 
             <h2 className={h2}>GST जोड़ना</h2>
