@@ -4,7 +4,8 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import type { FaqItem } from "@/components/tools/ToolPage";
 import { getToolBySlug } from "@/lib/tools";
-import { getAvailableGuides, type Guide } from "@/lib/guides";
+import { getAvailableGuides, getGuideBySlug, type Guide } from "@/lib/guides";
+import { AffiliatePlacement } from "@/components/affiliate/AffiliatePlacement";
 
 export interface TocItem {
   /** Section title shown in the contents list. */
@@ -112,6 +113,12 @@ export function ContentPage({
         <section className="mb-10 space-y-4 text-slate-700 [&_a]:text-blue-600 [&_a]:underline [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-slate-900 dark:[&_h2]:text-white [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-medium [&_h3]:text-slate-900 dark:[&_h3]:text-white [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-6 dark:text-slate-300">
           {children}
         </section>
+
+        {/* Affiliate scaffold (finance guides only): renders nothing until
+            enabled with approved links. After the article, before FAQs. */}
+        {getGuideBySlug(slug)?.category === "Finance" ? (
+          <AffiliatePlacement cluster="finance" pageSlug={slug} />
+        ) : null}
 
         {faqs && faqs.length > 0 ? (
           <section aria-labelledby="faq-heading" className="mb-10">

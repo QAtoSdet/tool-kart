@@ -12,7 +12,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Use" updated="October 2026">
+    <LegalPage title="Terms of Use" updated="December 2026">
       <p>
         By using {SITE.name} (the &quot;Service&quot;), you agree to these terms. If you do not
         agree, please do not use the Service.
@@ -49,7 +49,8 @@ export default function TermsPage() {
 
       <h2>Third-party services</h2>
       <p>
-        The site displays advertising and uses analytics provided by third parties. Their use of
+        The site may display advertising and use analytics provided by third parties (such as
+        Google AdSense and Google Analytics 4) when those services are enabled. Their use of
         your data is governed by their own policies; see our{" "}
         <Link href="/privacy">Privacy Policy</Link> for details.
       </p>

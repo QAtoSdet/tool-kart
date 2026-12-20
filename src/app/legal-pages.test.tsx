@@ -13,6 +13,10 @@ describe("Legal/info pages", () => {
     expect(screen.getByRole("heading", { level: 1, name: /privacy policy/i })).toBeInTheDocument();
     expect(screen.getByText(/never uploaded to or stored on our/i)).toBeInTheDocument();
     expect(screen.getByText(/AdSense/i)).toBeInTheDocument();
+    // Analytics is named accurately (GA4, env-gated), not an unnamed tool.
+    expect(screen.getAllByText(/Google Analytics 4/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/no analytics script loads/i)).toBeInTheDocument();
+    expect(screen.queryByText(/privacy-conscious analytics tool/i)).toBeNull();
   });
 
   it("Terms page renders", () => {

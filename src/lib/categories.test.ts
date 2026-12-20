@@ -30,6 +30,16 @@ describe("category hubs registry", () => {
     }
   });
 
+  it("every hub has substantive, unique guidance copy (not a thin card list)", () => {
+    const whoFors = CATEGORY_HUBS.map((h) => h.whoFor);
+    expect(new Set(whoFors).size).toBe(whoFors.length);
+    for (const hub of CATEGORY_HUBS) {
+      expect(hub.whoFor.length, hub.slug).toBeGreaterThan(80);
+      expect(hub.choosing.length, hub.slug).toBeGreaterThanOrEqual(3);
+      for (const tip of hub.choosing) expect(tip.length, hub.slug).toBeGreaterThan(40);
+    }
+  });
+
   it("looks up hubs by slug and exposes site-relative routes", () => {
     expect(getHubBySlug("finance-calculators")?.category).toBe("Finance");
     expect(getHubBySlug("nope")).toBeUndefined();
