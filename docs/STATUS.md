@@ -214,3 +214,11 @@ Your checklist:
 
 ## Update 2026-12-13 (Search Console automation)
 - npm run gsc-index (scripts/gsc-index.mjs, URLs in scripts/gsc-index.json): drives Search Console URL Inspection in Chrome via playwright-core, reports whether each URL is on Google, and clicks Request indexing for those that are not (max 10 per run, remembers requests in .gsc-index-state.json for 30 days). Sign-in is manual once (profile in .gsc-profile/); no password is stored. Flags: --status, --force, --limit N, --dry-run. Selectors were checked against the live UI for inspection and the success dialog; the quota message was not seen, so it is matched on the word 'quota'.
+
+## Update 2026-12-20 (Hindi/Hinglish pages — PR pending, not deployed)
+- Strengthened the Hindi percentage page around the evidenced Hinglish query "51000 ka 75 percent kitna hoga" (~pos 12): Hinglish block moved to the top of the explainer, evidenced question first, Hindi FAQ with the direct answer (38,250), Hinglish keywords.
+- New Hindi GST rates list (/hi/guides/gst-rates-list-by-item): Hindi item names (src/lib/gst-items-hi.ts) over the same PIB-sourced data as the English guide, so rates cannot drift; source/caveat in Hindi; linked from the Hindi GST calculator.
+- New Hindi SSC signature page (/hi/exams/ssc-chsl-photo-signature-size): live-photo rule and 10–20 KB JPG signature from the official SSC CHSL/CGL 2026 notices already cited on the English pages, CHSL cycle-closed note, steps linking the Hindi compress-to-KB tool, Hinglish block ("SSC signature 20 KB me kaise kare?").
+- hreflang en/hi/x-default via the hindi.ts registry for both new pages; Article/FAQ JSON-LD now carries inLanguage. Homepage Hindi list picks the new pages up automatically.
+- ⬜ Native Hindi speaker review needed before merge — the Hindi/Hinglish wording (including GST item names) is drafted, not native-reviewed.
+- After deploy: request indexing for the two new Hindi URLs plus the 5 Hindi tool pages that were "Discovered – currently not indexed" on 13 Dec; watch Hinglish queries in the 2 Jan re-export.

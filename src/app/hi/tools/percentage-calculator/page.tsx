@@ -24,6 +24,8 @@ export const metadata: Metadata = buildMetadata({
     "प्रतिशत निकालने का सूत्र",
     "अंकों का प्रतिशत कैसे निकाले",
     "percentage calculator in hindi",
+    "51000 ka 75 percent kitna hoga",
+    "percent kaise nikale",
   ],
 });
 
@@ -46,6 +48,11 @@ const labels: PercentageLabels = {
 };
 
 const faqs: FaqItem[] = [
+  {
+    question: "51,000 का 75% कितना होगा?",
+    answer:
+      "38,250। हिसाब: 51,000 × 75 ÷ 100 = 38,250। किसी भी संख्या का प्रतिशत इसी तरह निकलता है: संख्या × प्रतिशत ÷ 100। ऊपर के पहले बॉक्स में 75 और 51000 डालकर देखें।",
+  },
   {
     question: "प्रतिशत निकालने का सूत्र क्या है?",
     answer: "प्रतिशत = (भाग ÷ कुल) × 100। उदाहरण के लिए, 50 में से 40 = 40 ÷ 50 × 100 = 80%।",
@@ -89,6 +96,12 @@ export default function HindiPercentageCalculatorPage() {
         faqs={faqs}
         explainer={
           <>
+            <HinglishQuickAnswers
+              id="hinglish-percentage"
+              heading="Percent kaise nikale: Hinglish mein jawab"
+              intro="Roman script mein likhe aasaan jawab. Har jawab upar ke calculator se mel khaata hai."
+              items={percentageHinglish()}
+            />
             <h2 className={h2}>प्रतिशत कैसे निकाले</h2>
             <p>
               प्रतिशत का मतलब है &ldquo;सौ में से कितना&rdquo;। 25% यानी हर 100 में से 25। नीचे तीनों सवालों के
@@ -129,12 +142,6 @@ export default function HindiPercentageCalculatorPage() {
               (अंग्रेज़ी में) देखें।
             </p>
 
-            <HinglishQuickAnswers
-              id="hinglish-percentage"
-              heading="Percent kaise nikale: Hinglish mein jawab"
-              intro="Roman script mein likhe aasaan jawab. Har jawab upar ke calculator se mel khaata hai."
-              items={percentageHinglish()}
-            />
           </>
         }
       >

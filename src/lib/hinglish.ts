@@ -29,12 +29,12 @@ export function percentageHinglish(): HinglishItem[] {
   const change = { from: 200, to: 250 };
   return [
     {
-      question: `${a.value} ka ${a.percent} percent kitna hoga?`,
-      answer: `${a.value} ka ${a.percent}% = ${a.value} × ${a.percent} ÷ 100 = ${num(percentOf(a.percent, a.value))}. Koi bhi sankhya ka percent nikalne ke liye: sankhya × percent ÷ 100.`,
+      question: `${b.value} ka ${b.percent} percent kitna hoga?`,
+      answer: `${b.value} ka ${b.percent}% = ${b.value} × ${b.percent} ÷ 100 = ${num(percentOf(b.percent, b.value))}. Yahi tareeka har sankhya par lagta hai: sankhya × percent ÷ 100. Upar ke calculator mein percent aur sankhya daalkar seedha jawab dekh sakte hain.`,
     },
     {
-      question: `${b.value} ka ${b.percent} percent kitna hoga?`,
-      answer: `${b.value} ka ${b.percent}% = ${b.value} × ${b.percent} ÷ 100 = ${num(percentOf(b.percent, b.value))}. Upar ke calculator mein percent aur sankhya daalkar seedha jawab dekh sakte hain.`,
+      question: `${a.value} ka ${a.percent} percent kitna hoga?`,
+      answer: `${a.value} ka ${a.percent}% = ${a.value} × ${a.percent} ÷ 100 = ${num(percentOf(a.percent, a.value))}. Koi bhi sankhya ka percent nikalne ke liye: sankhya × percent ÷ 100.`,
     },
     {
       question: "Marks ka percentage kaise nikale?",
