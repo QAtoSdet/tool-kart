@@ -28,6 +28,55 @@ export interface CleanOptions {
    * 0 = no change, 1 = pure black. Default: 0.6.
    */
   fgBoost?: number;
+  /** Crop to the ink bounding box (plus a small margin) after cleaning. Default false. */
+  trimMargins?: boolean;
+}
+
+export interface InkBounds {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Bounding box of ink pixels (luminance below `bgThreshold`), expanded by
+ * `marginRatio` of the box size on each side and clamped to the image.
+ * Returns null when no ink is found (blank page) so callers keep the full frame.
+ * Pure pixel math, testable without a canvas.
+ */
+export function findInkBounds(
+  data: Uint8ClampedArray,
+  width: number,
+  height: number,
+  bgThreshold: number = DEFAULT_BG_THRESHOLD,
+  marginRatio = 0.04,
+): InkBounds | null {
+  let minX = width, minY = height, maxX = -1, maxY = -1;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const o = (y * width + x) * 4;
+      if (luminance(data[o], data[o + 1], data[o + 2]) < bgThreshold) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < 0) return null;
+  const bw = maxX - minX + 1;
+  const bh = maxY - minY + 1;
+  const mx = Math.max(2, Math.round(bw * marginRatio));
+  const my = Math.max(2, Math.round(bh * marginRatio));
+  const x = Math.max(0, minX - mx);
+  const y = Math.max(0, minY - my);
+  return {
+    x,
+    y,
+    width: Math.min(width - x, bw + mx * 2),
+    height: Math.min(height - y, bh + my * 2),
+  };
 }
 
 /**
@@ -102,7 +151,8 @@ export async function cleanSignature(
   const url = file instanceof File || file instanceof Blob ? URL.createObjectURL(file) : null;
   try {
     if (typeof createImageBitmap === "function") {
-      img = await createImageBitmap(file);
+      // Respect EXIF orientation so a sideways phone photo cleans upright.
+      img = await createImageBitmap(file, { imageOrientation: "from-image" });
     } else {
       const el = new Image();
       await new Promise<void>((resolve, reject) => {
@@ -138,9 +188,30 @@ export async function cleanSignature(
   cleanSignaturePixels(imageData.data, w, h, opts);
   ctx.putImageData(imageData, 0, 0);
 
+  // Optional trim: crop to the ink so the signature fills the frame portals expect.
+  let outCanvas = canvas;
+  if (opts.trimMargins) {
+    const bounds = findInkBounds(
+      imageData.data,
+      w,
+      h,
+      opts.bgThreshold ?? DEFAULT_BG_THRESHOLD,
+    );
+    if (bounds && (bounds.width < w || bounds.height < h)) {
+      outCanvas = document.createElement("canvas");
+      outCanvas.width = bounds.width;
+      outCanvas.height = bounds.height;
+      const octx = outCanvas.getContext("2d");
+      if (!octx) throw new Error("Could not get 2D canvas context");
+      octx.fillStyle = "#ffffff";
+      octx.fillRect(0, 0, bounds.width, bounds.height);
+      octx.drawImage(canvas, bounds.x, bounds.y, bounds.width, bounds.height, 0, 0, bounds.width, bounds.height);
+    }
+  }
+
   // Encode at high quality — the compress-to-KB step will reduce it.
   return new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(
+    outCanvas.toBlob(
       (blob) => {
         if (blob) resolve(blob);
         else reject(new Error("Canvas could not produce an image blob after cleaning"));

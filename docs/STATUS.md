@@ -1,5 +1,20 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Signature cleaner standalone tool — PR-pending, not merged)
+- New `/tools/signature-cleaner` + Hindi `/hi/tools/signature-cleaner`, closing
+  the last Batch 1 (§5.1) acceptance item. Upload/camera/paste a photographed
+  signature; background-whitening and ink-darkness sliders, margin trim
+  (ink bounding box), before/after preview; then the existing exact-KB
+  pipeline with signature-only presets, manual crop (strip guide), pass/fail
+  checklist and disclosed min-KB padding. Exam pages keep the embedded cleaner.
+- Signature presets completed from `src/lib/exams.ts` official specs: added
+  UPSC triple (20–100 KB), CTET (3–30 KB, 413×177), KEAM (1–100 KB, 150×100),
+  RRB Group D (30–50 KB, 140×60), NICL AO (10–20 KB, 140×60), TNPSC Group 4
+  (10–20 KB, 230×75) alongside SSC/RRB NTPC/IBPS/JEE/NEET. Drift test covers all.
+- Registry/hub/homepage Popular/sitemap/hreflang wired; links from exam pages
+  and compress-to-KB. Hindi copy drafted, needs native review before merge.
+  Ads/affiliates/GA untouched; client-side only, no uploads.
+
 ## Update 2026-12-20 (Manual crop UI — PR-pending, not merged)
 - Optional manual framing on compress-to-KB (EN + Hindi, incl. exam-page
   resizer) and the image compressor: drag, pinch/wheel/slider zoom (1–4×),

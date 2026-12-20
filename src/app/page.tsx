@@ -54,7 +54,7 @@ const POPULAR_LINKS = [
   { href: "/tools/compress-image-to-kb", label: "Compress Image to KB", blurb: "Get a photo under 20, 50 or 100 KB" },
   { href: "/tools/merge-pdf", label: "Merge PDF", blurb: "Combine PDF files without uploading them" },
   { href: "/tools/pdf-tools", label: "PDF Tools", blurb: "Merge, split and optimize PDFs in one place" },
-  { href: "/tools/income-tax-calculator", label: "Income Tax Calculator", blurb: "New vs old regime for FY 2026-27" },
+  { href: "/tools/signature-cleaner", label: "Signature Cleaner & Resizer", blurb: "Clean a paper signature to your exam's exact KB" },
 ] as const;
 
 const linkPill =

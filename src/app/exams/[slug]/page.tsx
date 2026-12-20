@@ -284,6 +284,10 @@ export default async function ExamPage({ params }: Props) {
               , or use{" "}
               <Link href="/tools/compress-image-to-kb" className="text-blue-600 underline dark:text-blue-400">
                 compress image to KB
+              </Link>
+              , clean a photographed signature with the{" "}
+              <Link href="/tools/signature-cleaner" className="text-blue-600 underline dark:text-blue-400">
+                signature cleaner
               </Link>{" "}
               with the size from your notice and read{" "}
               <Link href="/guides/compress-image-to-50kb-100kb" className="text-blue-600 underline dark:text-blue-400">
