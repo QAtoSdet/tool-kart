@@ -73,9 +73,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "gst-rates-list-by-item",
     title: "GST Rates List by Item: 0%, 5%, 18% and 40% (After 22 Sep 2025)",
-    metaTitle: "GST Rate List by Item: 0%, 5%, 18%, 40%",
+    metaTitle: "GST Rates List by Item: 0%, 5%, 18%, 40%",
     description:
-      "GST rate of common items, with the earlier rate and the rate from 22 September 2025: food, stationery, medicines, cement, bikes and cars. Sourced from PIB.",
+      "Search GST rates by item and HSN/SAC code: nil, 5%, 18%, 40% and 3% gold, with earlier rates and official sources. Checked 20 December 2026.",
     category: "Finance",
     relatedToolSlug: "gst-calculator",
     keywords: [
@@ -84,10 +84,15 @@ export const GUIDES: Guide[] = [
       "gst rate chart india",
       "items under 5% gst",
       "items under 18% gst",
+      "18 percent gst items list",
+      "5 percent gst items",
+      "40 percent gst items",
+      "gst rate finder",
+      "hsn code gst rate",
       "nil gst items",
     ],
     datePublished: "2026-12-13",
-    lastModified: "2026-12-13",
+    lastModified: "2026-12-20",
   },
   {
     slug: "sip-vs-lump-sum",
