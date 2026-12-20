@@ -19,7 +19,8 @@ import {
   type PhysicalUnit,
 } from "@/lib/image-compression";
 import { useImagePaste } from "./useImagePaste";
-import { ImageCropper } from "./ImageCropper";
+import { ImageCropper, ENGLISH_CROP_LABELS, type CropLabels } from "./ImageCropper";
+import { HINDI_COMPRESSOR_LABELS } from "@/lib/image-labels-hi";
 import type { CropSelection } from "@/lib/image-compression";
 
 interface ResultState {
@@ -35,15 +36,82 @@ const FORMATS: OutputFormat[] = ["image/jpeg", "image/webp", "image/png"];
 type ResizeMode = "max-width" | "exact" | "percent" | "physical";
 
 /** Centre-crop shapes for the exact/physical modes ("none" = keep the whole photo). */
-const CROP_SHAPES: { value: string; label: string; aspect?: number }[] = [
-  { value: "none", label: "No crop — keep the whole photo" },
-  { value: "passport", label: "Passport photo (3.5 × 4.5 cm shape)", aspect: 3.5 / 4.5 },
-  { value: "square", label: "Square (1:1)", aspect: 1 },
-  { value: "wide", label: "Wide (16:9)", aspect: 16 / 9 },
-  { value: "signature", label: "Signature strip (wide and short)", aspect: 140 / 60 },
+const CROP_SHAPES: { value: string; aspect?: number }[] = [
+  { value: "none" },
+  { value: "passport", aspect: 3.5 / 4.5 },
+  { value: "square", aspect: 1 },
+  { value: "wide", aspect: 16 / 9 },
+  { value: "signature", aspect: 140 / 60 },
 ];
 
-export function ImageCompressor() {
+/** Widget labels; Hindi copy lives in src/lib/image-labels-hi.ts (drafted, not native-reviewed). */
+export interface CompressorLabels {
+  dropPrompt: string; choose: string; pasteHint: string;
+  errHeic: string; errTooLarge: (mb: number) => string; errEmpty: string; errNotImage: string; errOpen: string;
+  outputFormat: string; quality: (pct: number) => string; pngLossless: string;
+  resizeBy: string; resizeModes: Record<ResizeMode, string>;
+  maxWidth: string; maxWidthHint: string; maxWidthPlaceholder: string;
+  widthPx: string; heightPx: string; keepAspect: string; exactNote: string;
+  percentLabel: string; percentHint: (w: number, h: number) => string;
+  width: string; height: string; unit: string; inches: string; dpi: string;
+  physicalHint: (w: number, h: number) => string; physicalPrompt: string; dpiNote: string;
+  cropShape: string; cropShapeHint: string; cropShapes: Record<string, string>;
+  invalidSize: string; compressing: string; compress: string;
+  original: string; compressed: string;
+  reducedBefore: string; reducedAfter: (from: string, to: string) => string;
+  notSmaller: (size: string) => string; download: string; crop: CropLabels;
+}
+
+export const ENGLISH_COMPRESSOR_LABELS: CompressorLabels = {
+  dropPrompt: "Drag & drop an image here, or",
+  choose: "Choose image",
+  pasteHint: "You can also paste an image with Ctrl+V (Cmd+V on a Mac).",
+  errHeic: "HEIC/HEIF photos (the default on many iPhones) can't be opened here. Convert the photo to JPG first, or change your camera setting to \u201CMost Compatible\u201D.",
+  errTooLarge: (mb) => `That file is over ${mb} MB, which is too large to process safely on a phone. Shrink or re-export it first, then try again.`,
+  errEmpty: "That file is empty or damaged, so it can't be opened. Try a different copy of the image.",
+  errNotImage: "Please choose an image file (JPG, PNG or WebP).",
+  errOpen: "Couldn't open that image. It may be damaged — try a different copy.",
+  outputFormat: "Output format",
+  quality: (pct) => `Quality: ${pct}%`,
+  pngLossless: "PNG is lossless; quality is ignored.",
+  resizeBy: "Resize by",
+  resizeModes: { "max-width": "Max width (keep shape)", exact: "Exact pixels", percent: "Percentage", physical: "Centimetres / millimetres" },
+  maxWidth: "Max width (px)", maxWidthHint: "Leave blank to keep original.", maxWidthPlaceholder: "e.g. 1280",
+  widthPx: "Width (px)", heightPx: "Height (px)", keepAspect: "Keep aspect ratio",
+  exactNote: "If the exact shape differs from your photo, frame it below or the centre is used — never stretched either way.",
+  percentLabel: "New size (% of original)",
+  percentHint: (w, h) => `That makes it ${w} × ${h} px.`,
+  width: "Width", height: "Height", unit: "Unit", inches: "inches", dpi: "Resolution (DPI)",
+  physicalHint: (w, h) => `That is ${w} × ${h} pixels. Frame it below or the centre is used, never stretched.`,
+  physicalPrompt: "Enter a width, height and DPI to see the pixel size.",
+  dpiNote: "Most forms that ask for centimetres accept 200–300 DPI.",
+  cropShape: "Crop shape (optional)",
+  cropShapeHint: "Locks the framing shape below. Useful when a form wants a passport or square shape.",
+  cropShapes: {
+    none: "No crop — keep the whole photo",
+    passport: "Passport photo (3.5 × 4.5 cm shape)",
+    square: "Square (1:1)",
+    wide: "Wide (16:9)",
+    signature: "Signature strip (wide and short)",
+  },
+  invalidSize: "Enter a valid size above before compressing.",
+  compressing: "Compressing…", compress: "Compress image",
+  original: "Original", compressed: "Compressed",
+  reducedBefore: "Reduced by",
+  reducedAfter: (from, to) => ` — from ${from} to ${to}.`,
+  notSmaller: (size) => `The output (${size}) isn't smaller. Try lower quality, a smaller size, or a different format.`,
+  download: "Download",
+  crop: ENGLISH_CROP_LABELS,
+};
+
+export function ImageCompressor({
+  labels,
+  lang = "en",
+}: {
+  labels?: CompressorLabels;
+  lang?: "en" | "hi";
+}) {
+  const t = labels ?? (lang === "hi" ? HINDI_COMPRESSOR_LABELS : ENGLISH_COMPRESSOR_LABELS);
   const [file, setFile] = useState<File | null>(null);
   const [originalUrl, setOriginalUrl] = useState<string | null>(null);
   const [originalDims, setOriginalDims] = useState<Dimensions | null>(null);
@@ -96,12 +164,12 @@ export function ImageCompressor() {
       setOriginalDims(null);
       setError(
         problem === "heic"
-          ? "HEIC/HEIF photos (the default on many iPhones) can't be opened here. Convert the photo to JPG first, or change your camera setting to “Most Compatible”."
+          ? t.errHeic
           : problem === "too-large"
-            ? `That file is over ${Math.round(MAX_IMAGE_BYTES / (1024 * 1024))} MB, which is too large to process safely on a phone. Shrink or re-export it first, then try again.`
+            ? t.errTooLarge(Math.round(MAX_IMAGE_BYTES / (1024 * 1024)))
             : problem === "empty"
-              ? "That file is empty or damaged, so it can't be opened. Try a different copy of the image."
-              : "Please choose an image file (JPG, PNG or WebP).",
+              ? t.errEmpty
+              : t.errNotImage,
       );
       return;
     }
@@ -119,7 +187,7 @@ export function ImageCompressor() {
       setExactHeight(String(dims.height));
     };
     img.src = url;
-  }, []);
+  }, [t]);
 
   useImagePaste(onSelectFiles);
 
@@ -172,11 +240,11 @@ export function ImageCompressor() {
     } catch {
       if (runId !== runIdRef.current) return;
       // Browser decode errors are technical and English-only; show our own message instead.
-      setError("Couldn't open that image. It may be damaged — try a different copy.");
+      setError(t.errOpen);
     } finally {
       if (activeRunRef.current === runId) setBusy(false);
     }
-  }, [file, quality, format, maxWidth, mode, plannedDims, cropAspect, cropSelection]);
+  }, [file, quality, format, maxWidth, mode, plannedDims, cropAspect, cropSelection, t]);
 
   const onDrop = useCallback(
     (e: React.DragEvent) => {
@@ -228,7 +296,7 @@ export function ImageCompressor() {
         }
       >
         <p className="text-sm text-slate-600 dark:text-slate-300">
-          Drag &amp; drop an image here, or
+          {t.dropPrompt}
         </p>
         <Button
           type="button"
@@ -236,18 +304,18 @@ export function ImageCompressor() {
           className="mt-3"
           onClick={() => inputRef.current?.click()}
         >
-          Choose image
+          {t.choose}
         </Button>
         <input
           ref={inputRef}
           type="file"
           accept="image/*"
           className="hidden"
-          aria-label="Choose image"
+          aria-label={t.choose}
           onChange={(e) => onSelectFiles(Array.from(e.target.files ?? []))}
         />
         <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-          You can also paste an image with Ctrl+V (Cmd+V on a Mac).
+          {t.pasteHint}
         </p>
         {file ? (
           <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
@@ -266,7 +334,7 @@ export function ImageCompressor() {
       {file ? (
         <div className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-3">
-            <Field label="Output format" htmlFor="format">
+            <Field label={t.outputFormat} htmlFor="format">
               <Select
                 id="format"
                 value={format}
@@ -281,9 +349,9 @@ export function ImageCompressor() {
             </Field>
 
             <Field
-              label={`Quality: ${Math.round(quality * 100)}%`}
+              label={t.quality(Math.round(quality * 100))}
               htmlFor="quality"
-              hint={isLossy ? undefined : "PNG is lossless; quality is ignored."}
+              hint={isLossy ? undefined : t.pngLossless}
             >
               <input
                 id="quality"
@@ -298,28 +366,28 @@ export function ImageCompressor() {
               />
             </Field>
 
-            <Field label="Resize by" htmlFor="resize-mode">
+            <Field label={t.resizeBy} htmlFor="resize-mode">
               <Select
                 id="resize-mode"
                 value={mode}
                 onChange={(e) => setMode(e.target.value as ResizeMode)}
               >
-                <option value="max-width">Max width (keep shape)</option>
-                <option value="exact">Exact pixels</option>
-                <option value="percent">Percentage</option>
-                <option value="physical">Centimetres / millimetres</option>
+                <option value="max-width">{t.resizeModes["max-width"]}</option>
+                <option value="exact">{t.resizeModes.exact}</option>
+                <option value="percent">{t.resizeModes.percent}</option>
+                <option value="physical">{t.resizeModes.physical}</option>
               </Select>
             </Field>
           </div>
 
           {mode === "max-width" ? (
-            <Field label="Max width (px)" htmlFor="maxWidth" hint="Leave blank to keep original.">
+            <Field label={t.maxWidth} htmlFor="maxWidth" hint={t.maxWidthHint}>
               <Input
                 id="maxWidth"
                 type="number"
                 min={1}
                 inputMode="numeric"
-                placeholder="e.g. 1280"
+                placeholder={t.maxWidthPlaceholder}
                 className="sm:w-48"
                 value={maxWidth}
                 onChange={(e) => setMaxWidth(e.target.value)}
@@ -330,7 +398,7 @@ export function ImageCompressor() {
           {mode === "exact" ? (
             <div className="space-y-2">
               <div className="flex flex-wrap items-end gap-3">
-                <Field label="Width (px)" htmlFor="exact-width">
+                <Field label={t.widthPx} htmlFor="exact-width">
                   <Input
                     id="exact-width"
                     type="number"
@@ -341,7 +409,7 @@ export function ImageCompressor() {
                     onChange={(e) => onExactChange("width", e.target.value)}
                   />
                 </Field>
-                <Field label="Height (px)" htmlFor="exact-height">
+                <Field label={t.heightPx} htmlFor="exact-height">
                   <Input
                     id="exact-height"
                     type="number"
@@ -359,21 +427,20 @@ export function ImageCompressor() {
                     onChange={(e) => setAspectLock(e.target.checked)}
                     className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                   />
-                  Keep aspect ratio
+                  {t.keepAspect}
                 </label>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                If the exact shape differs from your photo, frame it below or the centre is used —
-                never stretched either way.
+                {t.exactNote}
               </p>
             </div>
           ) : null}
 
           {mode === "percent" ? (
             <Field
-              label="New size (% of original)"
+              label={t.percentLabel}
               htmlFor="resize-percent"
-              hint={planned ? `That makes it ${planned.width} × ${planned.height} px.` : undefined}
+              hint={planned ? t.percentHint(planned.width, planned.height) : undefined}
             >
               <Input
                 id="resize-percent"
@@ -391,7 +458,7 @@ export function ImageCompressor() {
           {mode === "physical" ? (
             <div className="space-y-2">
               <div className="flex flex-wrap items-end gap-3">
-                <Field label="Width" htmlFor="phys-width">
+                <Field label={t.width} htmlFor="phys-width">
                   <Input
                     id="phys-width"
                     type="number"
@@ -403,7 +470,7 @@ export function ImageCompressor() {
                     onChange={(e) => setPhysWidth(e.target.value)}
                   />
                 </Field>
-                <Field label="Height" htmlFor="phys-height">
+                <Field label={t.height} htmlFor="phys-height">
                   <Input
                     id="phys-height"
                     type="number"
@@ -415,7 +482,7 @@ export function ImageCompressor() {
                     onChange={(e) => setPhysHeight(e.target.value)}
                   />
                 </Field>
-                <Field label="Unit" htmlFor="phys-unit">
+                <Field label={t.unit} htmlFor="phys-unit">
                   <Select
                     id="phys-unit"
                     value={physUnit}
@@ -423,10 +490,10 @@ export function ImageCompressor() {
                   >
                     <option value="cm">cm</option>
                     <option value="mm">mm</option>
-                    <option value="in">inches</option>
+                    <option value="in">{t.inches}</option>
                   </Select>
                 </Field>
-                <Field label="Resolution (DPI)" htmlFor="phys-dpi">
+                <Field label={t.dpi} htmlFor="phys-dpi">
                   <Input
                     id="phys-dpi"
                     type="number"
@@ -439,18 +506,16 @@ export function ImageCompressor() {
                 </Field>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                {planned
-                  ? `That is ${planned.width} × ${planned.height} pixels. Frame it below or the centre is used, never stretched.`
-                  : "Enter a width, height and DPI to see the pixel size."}{" "}
-                Most forms that ask for centimetres accept 200–300 DPI.
+                {planned ? t.physicalHint(planned.width, planned.height) : t.physicalPrompt}{" "}
+                {t.dpiNote}
               </p>
             </div>
           ) : null}
 
           <Field
-            label="Crop shape (optional)"
+            label={t.cropShape}
             htmlFor="crop-shape"
-            hint="Locks the framing shape below. Useful when a form wants a passport or square shape."
+            hint={t.cropShapeHint}
           >
             <Select
               id="crop-shape"
@@ -460,7 +525,7 @@ export function ImageCompressor() {
             >
               {CROP_SHAPES.map((s) => (
                 <option key={s.value} value={s.value}>
-                  {s.label}
+                  {t.cropShapes[s.value]}
                 </option>
               ))}
             </Select>
@@ -476,12 +541,13 @@ export function ImageCompressor() {
                 : null)
             }
             kind={cropShape === "signature" ? "signature" : cropShape === "passport" ? "photo" : "free"}
+            labels={t.crop}
             onChange={setCropSelection}
           />
 
           {exactInvalid ? (
             <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-              Enter a valid size above before compressing.
+              {t.invalidSize}
             </p>
           ) : null}
         </div>
@@ -489,7 +555,7 @@ export function ImageCompressor() {
 
       {file ? (
         <Button type="button" onClick={runCompression} disabled={busy || exactInvalid}>
-          {busy ? "Compressing…" : "Compress image"}
+          {busy ? t.compressing : t.compress}
         </Button>
       ) : null}
 
@@ -498,17 +564,17 @@ export function ImageCompressor() {
         <div className="grid gap-4 sm:grid-cols-2">
           <figure className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={originalUrl} alt="Original" className="mx-auto max-h-64 w-auto" />
+            <img src={originalUrl} alt={t.original} className="mx-auto max-h-64 w-auto" />
             <figcaption className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
-              Original — {file ? formatBytes(file.size) : ""}
+              {t.original} — {file ? formatBytes(file.size) : ""}
               {originalDims ? ` (${originalDims.width}×${originalDims.height} px)` : ""}
             </figcaption>
           </figure>
           <figure className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={result.url} alt="Compressed" className="mx-auto max-h-64 w-auto" />
+            <img src={result.url} alt={t.compressed} className="mx-auto max-h-64 w-auto" />
             <figcaption className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
-              Compressed — {formatBytes(result.blob.size)} ({result.width}×{result.height} px)
+              {t.compressed} — {formatBytes(result.blob.size)} ({result.width}×{result.height} px)
             </figcaption>
           </figure>
         </div>
@@ -519,21 +585,20 @@ export function ImageCompressor() {
           <p role="status" className="text-sm text-slate-700 dark:text-slate-200">
             {result.blob.size < file.size ? (
               <>
-                Reduced by{" "}
+                {t.reducedBefore}{" "}
                 <span className="font-semibold text-green-600 dark:text-green-400">
                   {reductionPercent(file.size, result.blob.size)}%
                 </span>{" "}
-                — from {formatBytes(file.size)} to {formatBytes(result.blob.size)}.
+                {t.reducedAfter(formatBytes(file.size), formatBytes(result.blob.size))}
               </>
             ) : (
               <>
-                The output ({formatBytes(result.blob.size)}) isn&apos;t smaller. Try lower quality,
-                a smaller size, or a different format.
+                {t.notSmaller(formatBytes(result.blob.size))}
               </>
             )}
           </p>
           <Button type="button" onClick={download}>
-            Download
+            {t.download}
           </Button>
         </div>
       ) : null}

@@ -107,7 +107,7 @@ describe("hreflang between English and Hindi", () => {
   });
 
   it("gives pages without a Hindi version no alternates", () => {
-    expect(languageAlternates("/tools/image-compressor")).toBeUndefined();
+    expect(languageAlternates("/guides/how-to-calculate-emi")).toBeUndefined();
   });
 
   it("Batch 6 Hindi CGPA and unit pages are registered with alternates", () => {
@@ -277,5 +277,95 @@ describe("Batch 7 Hindi generator/text pages", () => {
     expect(languageAlternates("/tools/qr-code-generator")?.hi).toBe("/hi/tools/qr-code-generator");
     expect(languageAlternates("/tools/password-generator")?.hi).toBe("/hi/tools/password-generator");
     expect(languageAlternates("/tools/word-counter")?.hi).toBe("/hi/tools/word-counter");
+  });
+});
+
+import HindiImageCompressorPage from "./tools/image-compressor/page";
+import HindiFormatConverterPage from "./tools/image-format-converter/page";
+import HindiPdfToolsPage from "./tools/pdf-tools/page";
+import { getAvailableTools } from "@/lib/tools";
+import { EXAMS, getExamBySlug } from "@/lib/exams";
+import { HINDI_EXAMS } from "@/lib/hindi-exams";
+import { parsePageRanges, PdfToolError } from "@/lib/pdf-pages";
+import { hindiPdfMessage } from "@/lib/pdf-labels";
+import { dimensionsFromPhysical } from "@/lib/image-compression";
+
+describe("Batch 8 Hindi parity", () => {
+  it("every registered tool now has a Hindi version (21/21)", () => {
+    const tools = getAvailableTools();
+    expect(tools.length).toBe(21);
+    for (const tool of tools) {
+      expect(languageAlternates(`/tools/${tool.slug}`)?.hi, tool.slug).toBe(`/hi/tools/${tool.slug}`);
+    }
+  });
+
+  it("renders the image compressor and format converter widgets in Hindi", () => {
+    const { container, unmount } = render(<HindiImageCompressorPage />);
+    expect(container.querySelector("article")).toHaveAttribute("lang", "hi");
+    expect(screen.getByRole("button", { name: "इमेज चुनें" })).toBeInTheDocument();
+    expect(screen.getAllByText(/Photo ka size kaise kam kare/).length).toBeGreaterThan(0);
+    const passport = dimensionsFromPhysical(3.5, 4.5, "cm", 300);
+    expect(container.textContent).toContain(`${passport.width} × ${passport.height} pixel`);
+    unmount();
+    render(<HindiFormatConverterPage />);
+    expect(screen.getByRole("button", { name: "इमेज चुनें" })).toBeInTheDocument();
+    expect(screen.getByText("PNG ko JPG me kaise badle?")).toBeInTheDocument();
+  });
+
+  it("shows Hindi validation errors in the format converter (HEIC)", () => {
+    render(<HindiFormatConverterPage />);
+    const input = screen.getByLabelText("इमेज चुनें");
+    const heic = new File(["x"], "photo.heic", { type: "image/heic" });
+    fireEvent.change(input, { target: { files: [heic] } });
+    expect(screen.getByRole("alert")).toHaveTextContent(/HEIC\/HEIF फ़ाइलें समर्थित नहीं हैं/);
+  });
+
+  it("renders the Hindi PDF tools hub with Hindi modes and Hinglish", () => {
+    const { container } = render(<HindiPdfToolsPage />);
+    expect(container.querySelector("article")).toHaveAttribute("lang", "hi");
+    expect(screen.getByRole("button", { name: /PDF जोड़ें \(Merge\)/ })).toBeInTheDocument();
+    expect(screen.getByText("PDF ko jode (merge) kaise kare?")).toBeInTheDocument();
+    expect(container.textContent).toContain("4 page (1, 2, 3, 5)");
+  });
+
+  it("PDF lib errors carry codes that render in Hindi", () => {
+    let caught: unknown;
+    try {
+      parsePageRanges("9", 3);
+    } catch (e) {
+      caught = e;
+    }
+    expect(caught).toBeInstanceOf(PdfToolError);
+    const err = caught as PdfToolError;
+    expect(err.code).toBe("page-missing");
+    expect(hindiPdfMessage(err.code, err.params)).toBe("इस PDF में 3 पेज हैं, इसलिए पेज 9 है ही नहीं।");
+    expect(hindiPdfMessage("signed", { name: "a.pdf" })).toContain("डिजिटल हस्ताक्षर");
+    expect(hindiPdfMessage("no-such-code")).toBeUndefined();
+  });
+
+  it.each(HINDI_EXAMS.map((e) => e.slug))(
+    "Hindi exam page %s shows exactly the sourced exams.ts figures",
+    async (slug) => {
+      const exam = getExamBySlug(slug)!;
+      const Page = (await import(`./exams/${slug}/page`)).default;
+      const { container } = render(<Page />);
+      expect(container.querySelector("article")).toHaveAttribute("lang", "hi");
+      const text = container.querySelector("article")!.textContent!;
+      for (const u of exam.uploads) {
+        if (u.uploadable) expect(text, `${slug}/${u.id}`).toContain(`${u.minKb}–${u.maxKb} KB`);
+      }
+      expect(text).toContain(exam.lastChecked);
+      for (const source of exam.sources) {
+        const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+        expect(hrefs).toContain(source.url);
+      }
+      expect(languageAlternates(`/exams/${slug}`)?.hi).toBe(`/hi/exams/${slug}`);
+    },
+  );
+
+  it("Hindi exam coverage is 7 of 12 after Batch 8", () => {
+    const withHindi = EXAMS.filter((e) => languageAlternates(`/exams/${e.slug}`));
+    expect(EXAMS.length).toBe(12);
+    expect(withHindi.length).toBe(7);
   });
 });

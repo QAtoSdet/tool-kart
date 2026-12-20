@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/Button";
 import { Field, Input } from "@/components/ui/Input";
 import { formatBytes, reductionPercent } from "@/lib/image-compression";
 import { formatPageSelection } from "@/lib/pdf-pages";
-import { ENGLISH_PDF_LABELS, HINDI_PDF_LABELS } from "@/lib/pdf-labels";
+import { ENGLISH_PDF_LABELS, HINDI_PDF_LABELS, hindiPdfMessage } from "@/lib/pdf-labels";
 // Type-only import: pdf-lib (≈170 kB) is loaded on demand when files are added / run.
-import type { ImageOrientation, ImagePageSize, PdfFileInfo, PdfMode, PdfResult } from "@/lib/pdf-tools";
+import type { ImageOrientation, ImagePageSize, PdfFileInfo, PdfMode, PdfResult, PdfToolError } from "@/lib/pdf-tools";
 
 const MODE_ORDER: PdfMode[] = ["merge", "split", "compress", "images", "optimize"];
 const TARGET_PRESETS = [100, 200, 500, 1024];
@@ -32,6 +32,14 @@ let nextId = 1;
 
 export function PdfTools({ fixedMode, lang = "en" }: { fixedMode?: PdfMode; lang?: "en" | "hi" }) {
   const labels = lang === "hi" ? HINDI_PDF_LABELS : ENGLISH_PDF_LABELS;
+  // Lib errors/warnings carry codes; render them in Hindi on Hindi pages.
+  const localiseError = useCallback((e: unknown): string => {
+    if (e instanceof Error && e.name === "PdfToolError") {
+      const coded = e as PdfToolError;
+      return (lang === "hi" ? hindiPdfMessage(coded.code, coded.params) : undefined) ?? e.message;
+    }
+    return labels.genericError;
+  }, [lang, labels.genericError]);
   const [mode, setMode] = useState<PdfMode>(fixedMode ?? "merge");
   const [items, setItems] = useState<Item[]>([]);
   const [splitMethod, setSplitMethod] = useState<"select" | "ranges" | "every">("select");
@@ -93,13 +101,13 @@ export function PdfTools({ fixedMode, lang = "en" }: { fixedMode?: PdfMode; lang
               setItems((prev) => prev.map((p) => (p.id === item.id ? { ...p, info } : p)));
             } catch (e) {
               setItems((prev) => prev.filter((p) => p.id !== item.id));
-              setError(e instanceof Error && e.name === "PdfToolError" ? e.message : labels.genericError);
+              setError(localiseError(e));
             }
           }
         } catch { /* inspection is best-effort; run() re-validates */ }
       }
     },
-    [labels, mode, multi, reset],
+    [labels, mode, multi, reset, localiseError],
   );
 
   const move = useCallback((id: number, dir: -1 | 1) => {
@@ -179,11 +187,11 @@ export function PdfTools({ fixedMode, lang = "en" }: { fixedMode?: PdfMode; lang
       setResult({ ...r, mode, inputBytes: items.reduce((s, i) => s + i.file.size, 0), fileCount: items.length });
     } catch (e) {
       if (runId !== runIdRef.current) return;
-      setError(e instanceof Error && e.name === "PdfToolError" ? e.message : labels.genericError);
+      setError(localiseError(e));
     } finally {
       if (runId === runIdRef.current) setBusy(false);
     }
-  }, [effectiveTargetKb, everyN, items, labels, marginMm, mode, orientation, pageSize, splitGroups, splitMethod, splitRange, together]);
+  }, [effectiveTargetKb, everyN, items, marginMm, mode, orientation, pageSize, splitGroups, splitMethod, splitRange, together, localiseError]);
 
   const download = useCallback((blob: Blob, fileName: string) => {
     const url = URL.createObjectURL(blob);
@@ -472,7 +480,11 @@ export function PdfTools({ fixedMode, lang = "en" }: { fixedMode?: PdfMode; lang
           </p>
           {result.warnings.length > 0 ? (
             <ul className="space-y-1 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
-              {result.warnings.map((w) => <li key={w}>⚠ {w}</li>)}
+              {result.warnings.map((w, i) => {
+                const detail = result.warningDetails?.[i];
+                const text = lang === "hi" && detail ? (hindiPdfMessage(detail.code, detail.params) ?? w) : w;
+                return <li key={w}>⚠ {text}</li>;
+              })}
             </ul>
           ) : null}
           <ul className="max-h-80 space-y-2 overflow-auto">

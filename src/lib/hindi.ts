@@ -38,6 +38,17 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/qr-code-generator", name: "QR कोड बनाएँ — UPI, Wi-Fi", lastModified: "2026-12-20" },
   { enPath: "/tools/password-generator", name: "पासवर्ड बनाएँ (Password Generator)", lastModified: "2026-12-20" },
   { enPath: "/tools/word-counter", name: "शब्द और अक्षर गिनें (Word Counter)", lastModified: "2026-12-20" },
+  // Batch 8 (20 Dec 2026): remaining tools + highest Hindi-demand exams.
+  // Drafted Hindi, not native-reviewed — flagged for Vikas's review on return.
+  { enPath: "/tools/image-compressor", name: "इमेज छोटी करें और साइज़ बदलें", lastModified: "2026-12-20" },
+  { enPath: "/tools/image-format-converter", name: "PNG, JPG, WebP फ़ॉर्मेट बदलें", lastModified: "2026-12-20" },
+  { enPath: "/tools/pdf-tools", name: "PDF टूल — जोड़ें, अलग करें, Compress करें", lastModified: "2026-12-20" },
+  { enPath: "/exams/ssc-cgl-photo-signature-size", name: "SSC CGL फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/exams/rrb-ntpc-photo-signature-size", name: "RRB NTPC फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/exams/rrb-group-d-photo-signature-size", name: "RRB Group D फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/exams/ibps-sbi-photo-signature-size", name: "IBPS/SBI बैंक फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/exams/upsc-photo-signature-size", name: "UPSC फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/exams/ctet-photo-signature-size", name: "CTET फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
 ];
 
 export const hindiPath = (enPath: string) => `/hi${enPath}`;

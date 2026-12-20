@@ -9,8 +9,8 @@
  * - Any rewrite of a PDF invalidates a digital signature.
  * - Optimizing re-saves the structure; it does not recompress images, so scans barely shrink.
  */
-import { formatPageSelection } from "./pdf-pages";
-export { formatPageSelection };
+import { formatPageSelection, parsePageRanges, PdfToolError } from "./pdf-pages";
+export { formatPageSelection, parsePageRanges, PdfToolError };
 import { degrees, PDFArray, PDFDict, PDFDocument, PDFName, PDFNumber, PDFRawStream } from "pdf-lib";
 
 export type PdfMode = "merge" | "split" | "optimize" | "compress" | "images";
@@ -21,10 +21,20 @@ export interface PdfOutput {
   pageCount: number;
 }
 
+/** A user-facing PDF message with a stable code, so the Hindi UI can show it in Hindi. */
+export interface PdfMessage {
+  code: string;
+  params: Record<string, string | number>;
+  /** The English text (also what `warnings` carries). */
+  text: string;
+}
+
 export interface PdfResult {
   outputs: PdfOutput[];
   /** Plain-language notes about things the output can't keep (forms, signatures). */
   warnings: string[];
+  /** The same warnings with codes/params for localisation; parallel to `warnings`. */
+  warningDetails?: PdfMessage[];
   /** Compress mode only: whether the output is at or under the requested limit. */
   metTarget?: boolean;
   /** Compress mode only: the requested limit in bytes (1 KB = 1000 bytes, portal-safe). */
@@ -46,61 +56,39 @@ export interface PdfFileInfo {
   isSigned: boolean;
 }
 
-/** Errors with messages written for users. Anything else is an unexpected bug. */
-export class PdfToolError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = "PdfToolError";
-  }
+
+/** Collect warnings as English text plus coded details for localisation. */
+function warningCollector() {
+  const texts: string[] = [];
+  const details: PdfMessage[] = [];
+  return {
+    texts,
+    details,
+    push(text: string, code: string, params: Record<string, string | number> = {}) {
+      texts.push(text);
+      details.push({ code, params, text });
+    },
+  };
 }
+type Warnings = ReturnType<typeof warningCollector>;
+const resultWarnings = (w: Warnings) => ({ warnings: w.texts, warningDetails: w.details });
 
 export function toPdfFileName(inputName: string, suffix: string): string {
   const base = inputName.replace(/\.pdf$/i, "") || "document";
   return `${base}-${suffix}.pdf`;
 }
 
-/**
- * Parse "1-3, 5, 8-10" (or "all") into sorted, unique 1-based page numbers, validated against the
- * document's page count *before* expanding ranges — so a typo like "1-1000000000" fails instantly
- * instead of freezing the tab.
- */
-export function parsePageRanges(input: string, totalPages: number): number[] {
-  const raw = input.trim().toLowerCase();
-  if (!raw) throw new PdfToolError("Enter the pages you want, such as 1-3, 5 — or type all.");
-  if (raw === "all") return Array.from({ length: totalPages }, (_, i) => i + 1);
-
-  const pages = new Set<number>();
-  for (const segment of raw.split(",")) {
-    const part = segment.trim();
-    if (!part) continue;
-    const match = /^(\d+)(?:\s*-\s*(\d+))?$/.exec(part);
-    if (!match) {
-      throw new PdfToolError(`"${part}" isn't a page or range. Use whole numbers like 1-3, 5 or 8-10.`);
-    }
-    const a = Number(match[1]);
-    const b = match[2] === undefined ? a : Number(match[2]);
-    if (a < 1 || b < 1) throw new PdfToolError("Page numbers start at 1.");
-    const lo = Math.min(a, b);
-    const hi = Math.max(a, b);
-    if (hi > totalPages) {
-      throw new PdfToolError(
-        `This PDF has ${totalPages} page${totalPages === 1 ? "" : "s"}, so page ${hi} doesn't exist.`,
-      );
-    }
-    for (let p = lo; p <= hi; p++) pages.add(p);
-  }
-  if (pages.size === 0) throw new PdfToolError("Enter the pages you want, such as 1-3, 5 — or type all.");
-  return [...pages].sort((x, y) => x - y);
-}
 
 /** Read and parse a PDF, turning pdf-lib's developer-facing errors into user-facing ones. */
 export const MAX_PDF_BYTES = 100 * 1000 * 1000;
 
 async function loadPdf(file: File): Promise<PDFDocument> {
-  if (file.size === 0) throw new PdfToolError(`"${file.name}" is empty (0 bytes), so there is nothing to process.`);
+  if (file.size === 0) throw new PdfToolError(`"${file.name}" is empty (0 bytes), so there is nothing to process.`, "file-empty", { name: file.name });
   if (file.size > MAX_PDF_BYTES) {
     throw new PdfToolError(
       `"${file.name}" is larger than 100 MB. Processing happens in your browser, so a file that big can crash the tab on a phone. Split it or scan at a lower resolution first.`,
+      "file-too-large",
+      { name: file.name },
     );
   }
   const bytes = new Uint8Array(await file.arrayBuffer());
@@ -110,6 +98,8 @@ async function loadPdf(file: File): Promise<PDFDocument> {
   if (!head.includes("%PDF-")) {
     throw new PdfToolError(
       `"${file.name}" isn't a real PDF. It may be a different kind of file that was renamed. Open it and save or export it as PDF, then try again.`,
+      "not-pdf",
+      { name: file.name },
     );
   }
   let doc: PDFDocument;
@@ -118,11 +108,13 @@ async function loadPdf(file: File): Promise<PDFDocument> {
     // EncryptedPDFError doesn't work: its ES5-compiled error classes fail `instanceof`.
     doc = await PDFDocument.load(bytes, { updateMetadata: false, ignoreEncryption: true });
   } catch {
-    throw new PdfToolError(`"${file.name}" couldn't be read. The file may be damaged or incomplete.`);
+    throw new PdfToolError(`"${file.name}" couldn't be read. The file may be damaged or incomplete.`, "file-unreadable", { name: file.name });
   }
   if (doc.isEncrypted) {
     throw new PdfToolError(
       `"${file.name}" is password-protected. Open it in your PDF reader, remove the password (or "Print to PDF"), then try again.`,
+      "password-protected",
+      { name: file.name },
     );
   }
   return doc;
@@ -155,21 +147,23 @@ async function toOutput(doc: PDFDocument, fileName: string): Promise<PdfOutput> 
 }
 
 export async function mergePdfFiles(files: File[]): Promise<PdfResult> {
-  if (files.length < 2) throw new PdfToolError("Choose at least two PDF files to merge.");
+  if (files.length < 2) throw new PdfToolError("Choose at least two PDF files to merge.", "need-two-pdfs");
   const merged = await PDFDocument.create();
-  const warnings: string[] = [];
+  const warnings = warningCollector();
   for (const file of files) {
     const source = await loadPdf(file);
     if (hasFormFields(source)) {
       warnings.push(
         `"${file.name}" has fillable form fields. They won't stay fillable in the merged PDF, so fill the form in first and save it with your PDF reader's "Print to PDF".`,
+        "form-fields-merge",
+        { name: file.name },
       );
     }
-    if (isSigned(source)) warnings.push(signatureWarning(file.name));
+    if (isSigned(source)) warnings.push(signatureWarning(file.name), "signed", { name: file.name });
     const pages = await merged.copyPages(source, source.getPageIndices());
     pages.forEach((page) => merged.addPage(page));
   }
-  return { outputs: [await toOutput(merged, "merged.pdf")], warnings };
+  return { outputs: [await toOutput(merged, "merged.pdf")], ...resultWarnings(warnings) };
 }
 
 /**
@@ -179,11 +173,11 @@ export async function mergePdfFiles(files: File[]): Promise<PdfResult> {
 export async function splitPdfFile(file: File, range: string, together = false): Promise<PdfResult> {
   const source = await loadPdf(file);
   const pages = parsePageRanges(range, source.getPageCount());
-  const warnings: string[] = [];
+  const warnings = warningCollector();
   if (hasFormFields(source)) {
-    warnings.push(`"${file.name}" has fillable form fields. They won't stay fillable in the extracted pages.`);
+    warnings.push(`"${file.name}" has fillable form fields. They won't stay fillable in the extracted pages.`, "form-fields-extract", { name: file.name });
   }
-  if (isSigned(source)) warnings.push(signatureWarning(file.name));
+  if (isSigned(source)) warnings.push(signatureWarning(file.name), "signed", { name: file.name });
 
   if (together) {
     const doc = await PDFDocument.create();
@@ -192,7 +186,7 @@ export async function splitPdfFile(file: File, range: string, together = false):
       pages.map((n) => n - 1),
     );
     copied.forEach((page) => doc.addPage(page));
-    return { outputs: [await toOutput(doc, toPdfFileName(file.name, "extracted"))], warnings };
+    return { outputs: [await toOutput(doc, toPdfFileName(file.name, "extracted"))], ...resultWarnings(warnings) };
   }
 
   const outputs: PdfOutput[] = [];
@@ -202,7 +196,7 @@ export async function splitPdfFile(file: File, range: string, together = false):
     doc.addPage(page);
     outputs.push(await toOutput(doc, toPdfFileName(file.name, `page-${pageNumber}`)));
   }
-  return { outputs, warnings };
+  return { outputs, ...resultWarnings(warnings) };
 }
 
 /**
@@ -211,8 +205,9 @@ export async function splitPdfFile(file: File, range: string, together = false):
  */
 export async function optimizePdfFile(file: File): Promise<PdfResult> {
   const doc = await loadPdf(file);
-  const warnings = isSigned(doc) ? [signatureWarning(file.name)] : [];
-  return { outputs: [await toOutput(doc, toPdfFileName(file.name, "optimized"))], warnings };
+  const warnings = warningCollector();
+  if (isSigned(doc)) warnings.push(signatureWarning(file.name), "signed", { name: file.name });
+  return { outputs: [await toOutput(doc, toPdfFileName(file.name, "optimized"))], ...resultWarnings(warnings) };
 }
 
 // ---------- inspection (page counts / sizes for the page-chip grid) ----------
@@ -248,22 +243,24 @@ export interface MergeItem {
  * "organise" path: removing/rotating pages of the inputs before they are joined.
  */
 export async function mergePdfItems(items: MergeItem[]): Promise<PdfResult> {
-  if (items.length < 2) throw new PdfToolError("Choose at least two PDF files to merge.");
+  if (items.length < 2) throw new PdfToolError("Choose at least two PDF files to merge.", "need-two-pdfs");
   const merged = await PDFDocument.create();
-  const warnings: string[] = [];
+  const warnings = warningCollector();
   let kept = 0;
   for (const item of items) {
     const source = await loadPdf(item.file);
     if (hasFormFields(source)) {
       warnings.push(
         `"${item.file.name}" has fillable form fields. They won't stay fillable in the merged PDF, so fill the form in first and save it with your PDF reader's "Print to PDF".`,
+        "form-fields-merge",
+        { name: item.file.name },
       );
     }
-    if (isSigned(source)) warnings.push(signatureWarning(item.file.name));
+    if (isSigned(source)) warnings.push(signatureWarning(item.file.name), "signed", { name: item.file.name });
     const removed = new Set(item.removedPages ?? []);
     const indices = source.getPageIndices().filter((i) => !removed.has(i + 1));
     if (indices.length === 0) {
-      warnings.push(`Every page of "${item.file.name}" was removed, so it adds nothing to the merged PDF.`);
+      warnings.push(`Every page of "${item.file.name}" was removed, so it adds nothing to the merged PDF.`, "file-all-removed", { name: item.file.name });
       continue;
     }
     const pages = await merged.copyPages(source, indices);
@@ -276,15 +273,15 @@ export async function mergePdfItems(items: MergeItem[]): Promise<PdfResult> {
       kept++;
     });
   }
-  if (kept === 0) throw new PdfToolError("Every page was removed, so there is nothing to merge. Keep at least one page.");
-  return { outputs: [await toOutput(merged, "merged.pdf")], warnings };
+  if (kept === 0) throw new PdfToolError("Every page was removed, so there is nothing to merge. Keep at least one page.", "all-pages-removed");
+  return { outputs: [await toOutput(merged, "merged.pdf")], ...resultWarnings(warnings) };
 }
 
 // ---------- split: tap-select, range groups, every-N ----------
 
 /** Groups for "split every N pages": [[1,2],[3,4],...] */
 export function chunkPages(totalPages: number, every: number): number[][] {
-  if (!Number.isInteger(every) || every < 1) throw new PdfToolError("Split every how many pages? Enter a whole number of 1 or more.");
+  if (!Number.isInteger(every) || every < 1) throw new PdfToolError("Split every how many pages? Enter a whole number of 1 or more.", "split-every-invalid");
   const groups: number[][] = [];
   for (let start = 1; start <= totalPages; start += every) {
     groups.push(Array.from({ length: Math.min(every, totalPages - start + 1) }, (_, i) => start + i));
@@ -296,16 +293,16 @@ export function chunkPages(totalPages: number, every: number): number[][] {
 export function parseSplitGroups(input: string, totalPages: number): number[][] {
   const segments = input.split(/[;\n]/).map((s) => s.trim()).filter(Boolean);
   if (segments.length === 0) {
-    throw new PdfToolError("Enter one range per file, separated by semicolons — for example 1-3; 4-6; 8.");
+    throw new PdfToolError("Enter one range per file, separated by semicolons — for example 1-3; 4-6; 8.", "ranges-empty");
   }
   return segments.map((segment) => parsePageRanges(segment, totalPages));
 }
 
 async function extractGroups(file: File, groups: number[][], suffix: (g: number[], i: number) => string): Promise<PdfResult> {
   const source = await loadPdf(file);
-  const warnings: string[] = [];
-  if (hasFormFields(source)) warnings.push(`"${file.name}" has fillable form fields. They won't stay fillable in the extracted pages.`);
-  if (isSigned(source)) warnings.push(signatureWarning(file.name));
+  const warnings = warningCollector();
+  if (hasFormFields(source)) warnings.push(`"${file.name}" has fillable form fields. They won't stay fillable in the extracted pages.`, "form-fields-extract", { name: file.name });
+  if (isSigned(source)) warnings.push(signatureWarning(file.name), "signed", { name: file.name });
   const outputs: PdfOutput[] = [];
   for (let i = 0; i < groups.length; i++) {
     const doc = await PDFDocument.create();
@@ -313,7 +310,7 @@ async function extractGroups(file: File, groups: number[][], suffix: (g: number[
     copied.forEach((page) => doc.addPage(page));
     outputs.push(await toOutput(doc, toPdfFileName(file.name, suffix(groups[i], i))));
   }
-  return { outputs, warnings };
+  return { outputs, ...resultWarnings(warnings) };
 }
 
 /** Split into one PDF per range group, e.g. "1-3; 4-6". */
@@ -418,22 +415,24 @@ function imageKind(bytes: Uint8Array): "jpeg" | "png" | null {
 
 /** Build one PDF from JPG/PNG photos or scans, one image per page, in list order. */
 export async function imagesToPdf(items: ImageItem[], options: ImageToPdfOptions): Promise<PdfResult> {
-  if (items.length === 0) throw new PdfToolError("Choose at least one JPG or PNG image.");
+  if (items.length === 0) throw new PdfToolError("Choose at least one JPG or PNG image.", "need-image");
   const doc = await PDFDocument.create();
   for (const item of items) {
-    if (item.file.size === 0) throw new PdfToolError(`"${item.file.name}" is empty (0 bytes).`);
+    if (item.file.size === 0) throw new PdfToolError(`"${item.file.name}" is empty (0 bytes).`, "image-empty", { name: item.file.name });
     const bytes = new Uint8Array(await item.file.arrayBuffer());
     const kind = imageKind(bytes);
     if (!kind) {
       throw new PdfToolError(
         `"${item.file.name}" isn't a JPG or PNG. HEIC, WebP and other formats need converting first — use the image format converter, then add the JPG here.`,
+        "not-jpg-png",
+        { name: item.file.name },
       );
     }
     let embedded;
     try {
       embedded = kind === "jpeg" ? await doc.embedJpg(bytes) : await doc.embedPng(bytes);
     } catch {
-      throw new PdfToolError(`"${item.file.name}" couldn't be read. The image may be damaged — try saving it again as JPG.`);
+      throw new PdfToolError(`"${item.file.name}" couldn't be read. The image may be damaged — try saving it again as JPG.`, "image-unreadable", { name: item.file.name });
     }
     const layout = layoutImageOnPage(embedded.width, embedded.height, options, item.rotation ?? 0);
     const page = doc.addPage([layout.pageWidth, layout.pageHeight]);
@@ -534,17 +533,17 @@ export async function compressPdfToKb(
   recompress: JpegRecompressor = browserRecompressJpeg,
 ): Promise<PdfResult> {
   if (!Number.isFinite(targetKb) || targetKb < 10 || targetKb > 10240) {
-    throw new PdfToolError("Enter a size limit between 10 KB and 10240 KB (10 MB).");
+    throw new PdfToolError("Enter a size limit between 10 KB and 10240 KB (10 MB).", "target-range");
   }
   const targetBytes = Math.floor(targetKb * 1000);
-  const warnings: string[] = [];
+  const warnings = warningCollector();
 
   const base = await loadPdf(file);
-  if (isSigned(base)) warnings.push(signatureWarning(file.name));
+  if (isSigned(base)) warnings.push(signatureWarning(file.name), "signed", { name: file.name });
   const optimized = await toOutput(base, toPdfFileName(file.name, "compressed"));
   let best = optimized;
   if (optimized.blob.size <= targetBytes) {
-    return { outputs: [optimized], warnings, metTarget: true, targetBytes };
+    return { outputs: [optimized], ...resultWarnings(warnings), metTarget: true, targetBytes };
   }
 
   const probe = await loadPdf(file);
@@ -552,8 +551,9 @@ export async function compressPdfToKb(
   if (images.length === 0) {
     warnings.push(
       "This PDF has no JPEG scan images to recompress (it is mostly text, or its scans use another format), so compact re-saving is all that can be done here. Scanned PDFs like this usually need re-scanning at a lower resolution, or saving pages as JPG and rebuilding with Image to PDF.",
+      "no-jpeg-scans",
     );
-    return { outputs: [best], warnings, metTarget: false, targetBytes };
+    return { outputs: [best], ...resultWarnings(warnings), metTarget: false, targetBytes };
   }
 
   let recompressed = false;
@@ -585,13 +585,16 @@ export async function compressPdfToKb(
   if (recompressed) {
     warnings.push(
       "Scan images inside the PDF were re-encoded at lower quality to reach the size limit, so pages may look softer. Text stays selectable. Check names, numbers and stamps are still readable before uploading.",
+      "recompressed",
     );
   }
   const metTarget = best.blob.size <= targetBytes;
   if (!metTarget) {
     warnings.push(
       `Even after recompressing, this PDF is ${Math.ceil(best.blob.size / 1000)} KB — still above your ${targetKb} KB limit. Re-scan at a lower resolution, remove pages you don't need with Split PDF, or rebuild from JPGs with Image to PDF.`,
+      "still-above-limit",
+      { kb: Math.ceil(best.blob.size / 1000), targetKb },
     );
   }
-  return { outputs: [best], warnings, metTarget, targetBytes };
+  return { outputs: [best], ...resultWarnings(warnings), metTarget, targetBytes };
 }
