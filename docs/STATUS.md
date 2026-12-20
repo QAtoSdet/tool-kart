@@ -720,3 +720,19 @@ Your checklist:
 - Still owner-only: create GA4 property + set `NEXT_PUBLIC_GA_ID`, verify contact inbox,
   merge/deploy PRs, AdSense application itself. Note: this entry may conflict with
   PRs #1–#4 on this file — trivial append conflict, resolve on merge.
+
+## Update 2026-12-20 (overnight Batch 1 — passport-size photo maker)
+- New 22nd tool `/tools/passport-size-photo` + Hindi `/hi/tools/passport-size-photo`
+  (drafted Hindi, not native-reviewed — flagged for Vikas) with a Hinglish block.
+  Upload/camera/paste/drag-drop, face-guide crop with aspect lock, print-size
+  presets honestly labelled (35 × 45 mm passport-size print — not a Passport Seva
+  upload spec, PSK captures live; PAN 25 × 35 mm from the sourced Protean preset;
+  stamp 20 × 25 mm and 2 × 2 inch as common print sizes; custom mm), single JPG at
+  exact pixels with 300 DPI written into the JFIF header, print sheet for
+  4 × 6 inch (8 copies landscape) and A4 with copies/orientation/cut lines,
+  JPG/PNG at 300 DPI (PNG pHYs), near-white threshold background flattening
+  (explicitly not AI removal), brightness/contrast, optional KB ceiling at exact
+  pixels via the existing target-size pipeline, dimensions/DPI/format/KB
+  checklist, shareable size/sheet settings link (never the photo).
+- Registry/related-tools/image-hub/homepage Popular/sitemap/hreflang wired;
+  sitemap 104 → 106 URLs. Indexing queue gains both URLs.
