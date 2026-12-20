@@ -120,7 +120,8 @@ describe("hreflang between English and Hindi", () => {
   });
 
   it("gives pages without a Hindi version no alternates", () => {
-    expect(languageAlternates("/guides/how-to-calculate-emi")).toBeUndefined();
+    expect(languageAlternates("/tools/no-such-tool")).toBeUndefined();
+    expect(languageAlternates("/guides/how-to-calculate-emi")?.hi).toBe("/hi/guides/how-to-calculate-emi");
   });
 
   it("Batch 6 Hindi CGPA and unit pages are registered with alternates", () => {
@@ -376,9 +377,9 @@ describe("Batch 8 Hindi parity", () => {
     },
   );
 
-  it("Hindi exam coverage is 7 of 12 after Batch 8", () => {
+  it("Hindi exam coverage is 12 of 12 after the final batch", () => {
     const withHindi = EXAMS.filter((e) => languageAlternates(`/exams/${e.slug}`));
     expect(EXAMS.length).toBe(12);
-    expect(withHindi.length).toBe(7);
+    expect(withHindi.length).toBe(12);
   });
 });

@@ -80,7 +80,7 @@ describe("visible Hindi links on English pages", () => {
     );
   });
 
-  it("guides without a Hindi version show no Hindi link", () => {
+  it("every guide now links to its Hindi version (11/11)", () => {
     render(
       <ContentPage
         slug="how-to-calculate-emi"
@@ -91,10 +91,13 @@ describe("visible Hindi links on English pages", () => {
         <p>body</p>
       </ContentPage>,
     );
-    expect(screen.queryByRole("link", { name: /हिंदी में देखें/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /हिंदी में देखें/ })).toHaveAttribute(
+      "href",
+      "/hi/guides/how-to-calculate-emi",
+    );
   });
 
-  it("SSC CHSL exam page links to its Hindi version; other exams do not", async () => {
+  it("exam pages link to their Hindi versions (12/12)", async () => {
     const { unmount } = render(
       await ExamPage({ params: Promise.resolve({ slug: "ssc-chsl-photo-signature-size" }) }),
     );
@@ -104,6 +107,9 @@ describe("visible Hindi links on English pages", () => {
     );
     unmount();
     render(await ExamPage({ params: Promise.resolve({ slug: "nicl-ao-photo-signature-size" }) }));
-    expect(screen.queryByRole("link", { name: /हिंदी में देखें/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /हिंदी में देखें/ })).toHaveAttribute(
+      "href",
+      "/hi/exams/nicl-ao-photo-signature-size",
+    );
   });
 });

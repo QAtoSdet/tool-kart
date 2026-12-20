@@ -49,6 +49,22 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/exams/ibps-sbi-photo-signature-size", name: "IBPS/SBI बैंक फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
   { enPath: "/exams/upsc-photo-signature-size", name: "UPSC फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
   { enPath: "/exams/ctet-photo-signature-size", name: "CTET फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
+  // Final batch (20 Dec 2026): remaining exams (12/12) + all guides (11/11).
+  // Drafted Hindi, not native-reviewed — flagged for Vikas's review on return.
+  { enPath: "/exams/jee-main-photo-signature-size", name: "JEE Main फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/exams/neet-ug-photo-signature-size", name: "NEET UG फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/exams/keam-photo-signature-size", name: "KEAM फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/exams/nicl-ao-photo-signature-size", name: "NICL AO फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/exams/tnpsc-group-4-photo-signature-size", name: "TNPSC Group 4 फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/guides/gst-rates-in-india-explained", name: "भारत में GST दरें हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/guides/how-to-calculate-emi", name: "EMI कैसे निकालें हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/guides/old-vs-new-tax-regime", name: "पुरानी बनाम नई कर व्यवस्था हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/guides/how-to-convert-cgpa-to-percentage", name: "CGPA से प्रतिशत फ़ॉर्मूला हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/guides/sip-vs-lump-sum", name: "SIP बनाम एकमुश्त निवेश हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/guides/simple-vs-compound-interest", name: "साधारण बनाम चक्रवृद्धि ब्याज हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/guides/merge-and-split-pdf-for-online-forms", name: "PDF जोड़ें और अलग करें हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/guides/compress-image-to-50kb-100kb", name: "फ़ोटो 50 KB / 100 KB कैसे करें हिंदी में", lastModified: "2026-12-20" },
+  { enPath: "/guides/jpg-vs-png-vs-webp", name: "JPG बनाम PNG बनाम WebP हिंदी में", lastModified: "2026-12-20" },
 ];
 
 export const hindiPath = (enPath: string) => `/hi${enPath}`;
