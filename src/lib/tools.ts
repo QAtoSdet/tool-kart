@@ -242,7 +242,7 @@ export const TOOLS: Tool[] = [
     slug: "emi-calculator",
     name: "EMI Calculator",
     description:
-      "Calculate loan EMI, total interest and amortization for home, car and personal loans.",
+      "EMI calculator with prepayment modelling (reduce tenure or EMI), tenure in years or months, processing-fee effective cost and a monthly schedule.",
     category: "Finance",
     icon: "🏦",
     keywords: [
@@ -250,9 +250,11 @@ export const TOOLS: Tool[] = [
       "loan emi calculator",
       "home loan emi calculator india",
       "car loan emi",
+      "emi prepayment calculator",
+      "loan prepayment calculator",
     ],
     available: true,
-    lastModified: "2026-09-15",
+    lastModified: "2026-12-20",
   },
   {
     slug: "unit-converter",
@@ -275,7 +277,7 @@ export const TOOLS: Tool[] = [
     slug: "gst-calculator",
     name: "GST Calculator",
     description:
-      "Add or remove GST at the current 5%, 18% or 40% rates and see the CGST/SGST split instantly.",
+      "Add or remove GST at current or custom rates with CGST/SGST or IGST split, invoice breakdown and amount in words.",
     category: "Finance",
     icon: "🧾",
     keywords: [
@@ -285,9 +287,11 @@ export const TOOLS: Tool[] = [
       "remove gst",
       "cgst sgst calculator",
       "new gst rates calculator",
+      "igst calculator",
+      "gst invoice calculator",
     ],
     available: true,
-    lastModified: "2026-11-14",
+    lastModified: "2026-12-20",
   },
   {
     slug: "sip-calculator",

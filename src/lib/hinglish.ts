@@ -10,7 +10,7 @@
  * Input numbers are written the way people type them (no commas); results use Indian grouping.
  * A native Hindi speaker should read the wording before it is relied on (see docs/PLAN.md).
  */
-import { calculateEmi, formatINR } from "@/lib/emi";
+import { calculateEmi, formatINR, loanSchedule } from "@/lib/emi";
 import { calculateGst } from "@/lib/gst";
 import { percentChange, percentOf, trim, whatPercent } from "@/lib/percentage";
 import { calculateAge, checkEligibility } from "@/lib/date-math";
@@ -68,6 +68,10 @@ export function gstHinglish(): HinglishItem[] {
       answer: `Kul price ko (1 + rate ÷ 100) se bhaag dein. 1180 mein 18% GST shamil ho to asli price = 1180 ÷ 1.18 = ₹${num(removed.base)} aur GST = ₹${num(removed.gst)}. Kul price ka seedha 18% ghatana galat hai.`,
     },
     {
+      question: "IGST kab lagta hai, CGST SGST kab?",
+      answer: `Usi state mein sale par GST aadha CGST aur aadha SGST banta hai: ${simple.amount} par ${simple.rate}% GST = ₹${num(s.gst)}, yaani ₹${num(s.cgst)} CGST + ₹${num(s.sgst)} SGST. Dusre state mein sale par pura ₹${num(s.gst)} IGST lagta hai. Kul GST dono mein barabar rehta hai, sirf invoice ki line badalti hai. Upar "dusre state" wala option chunein.`,
+    },
+    {
       question: "Abhi GST ke rate kya hain?",
       answer:
         "22 September 2025 se zyadatar cheezon par 5% ya 18% GST hai, tambaku, pan masala, meethe aur gas waale pey jaisi cheezon aur luxury saamaan par 40%, zaruri cheezon par 0%, aur sone par 3%. Purane 12% aur 28% slab khatam ho gaye.",
@@ -79,6 +83,12 @@ export function emiHinglish(): HinglishItem[] {
   const loan = { principal: 1000000, rate: 8.5 };
   const ten = calculateEmi({ principal: loan.principal, annualRatePercent: loan.rate, months: 120 });
   const twenty = calculateEmi({ principal: loan.principal, annualRatePercent: loan.rate, months: 240 });
+  const prepaid = loanSchedule({
+    principal: loan.principal,
+    annualRatePercent: loan.rate,
+    months: 120,
+    prepayment: { lumpSum: 100000, lumpSumMonth: 12 },
+  });
   return [
     {
       question: "10 lakh ke loan ki EMI kitni hogi?",
@@ -92,7 +102,11 @@ export function emiHinglish(): HinglishItem[] {
     {
       question: "Home loan, car loan aur personal loan ki EMI alag kaise nikalti hai?",
       answer:
-        "Sab loan mein EMI ka formula ek hi hai. Farq sirf rakam, byaj dar aur avadhi ka hota hai. Processing fees aur insurance isme shamil nahi hain, wo apne bank se pakke karein.",
+        "Sab loan mein EMI ka formula ek hi hai. Farq sirf rakam, byaj dar aur avadhi ka hota hai. Processing fee upar alag se daal sakte hain; insurance isme shamil nahi hai, wo apne bank se pakka karein.",
+    },
+    {
+      question: "Loan prepayment karne se kitna byaj bachega?",
+      answer: `Example: 10 lakh ka loan, ${loan.rate}% byaj, 10 saal. 12ve mahine mein 1 lakh prepayment karke EMI wahi rakhein to loan ${prepaid.monthsSaved} mahine pehle khatam hoga aur lagbhag ${formatINR(prepaid.interestSaved)} byaj bachega. Upar prepayment wale hisse mein apni rakam daalkar dekhein; pehle bank ke prepayment charges zaroor check karein.`,
     },
   ];
 }

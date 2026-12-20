@@ -1,10 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { Field, Input, Select } from "@/components/ui/Input";
 import { CopyButton } from "@/components/ui/CopyButton";
-import { calculateGst, GST_RATES, OLD_GST_RATES, type GstMode } from "@/lib/gst";
-import { formatINR } from "@/lib/sip";
+import {
+  calculateGst,
+  amountInWords,
+  GST_RATES,
+  OLD_GST_RATES,
+  type GstMode,
+  type GstSupplyType,
+} from "@/lib/gst";
 
 /** Every visible string, so the Hindi page can reuse the widget. */
 export interface GstLabels {
@@ -12,14 +19,26 @@ export interface GstLabels {
   rate: string;
   currentRates: string;
   oldRates: string;
+  customRate: string;
+  customRateLabel: string;
   mode: string;
   add: string;
   remove: string;
+  supply: string;
+  intra: string;
+  inter: string;
   base: string;
   totalGst: string;
   total: string;
+  amountWords: string;
+  invoiceHeading: string;
   copyTotal: string;
+  copyInvoice: string;
   copied: string;
+  finderLink: string;
+  errorAmount: string;
+  errorRate: string;
+  notAdvice: string;
 }
 
 export const ENGLISH_GST_LABELS: GstLabels = {
@@ -27,19 +46,42 @@ export const ENGLISH_GST_LABELS: GstLabels = {
   rate: "GST rate",
   currentRates: "Current rates (from 22 Sep 2025)",
   oldRates: "Old rates (bills before 22 Sep 2025)",
+  customRate: "Custom rate…",
+  customRateLabel: "Custom GST rate (%)",
   mode: "Mode",
   add: "Add GST (exclusive)",
   remove: "Remove GST (inclusive)",
+  supply: "Supply type",
+  intra: "Within same state (CGST + SGST)",
+  inter: "To another state (IGST)",
   base: "Base amount",
   totalGst: "Total GST",
   total: "Total amount",
+  amountWords: "Amount in words",
+  invoiceHeading: "Invoice breakdown",
   copyTotal: "Copy total",
+  copyInvoice: "Copy invoice breakdown",
   copied: "Copied!",
+  finderLink: "Not sure of the rate? Check the GST rates list by item",
+  errorAmount: "Enter an amount greater than 0.",
+  errorRate: "Enter a GST rate between 0 and 100.",
+  notAdvice:
+    "Calculation aid only, not tax advice. Confirm the rate and place-of-supply rules for your item before invoicing.",
 };
+
+/** Rupees with paise, Indian grouping — invoice lines must reconcile to the paisa. */
+export function formatPaise(amount: number): string {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
 
 function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
-    <div className="flex items-center justify-between py-2">
+    <div className="flex items-center justify-between gap-4 py-2">
       <span className="text-sm text-slate-600 dark:text-slate-400">{label}</span>
       <span
         className={
@@ -54,15 +96,54 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
   );
 }
 
-export function GstCalculator({ labels = ENGLISH_GST_LABELS }: { labels?: GstLabels }) {
+export function GstCalculator({
+  labels = ENGLISH_GST_LABELS,
+  finderHref = "/guides/gst-rates-list-by-item",
+}: {
+  labels?: GstLabels;
+  finderHref?: string;
+}) {
   const [amount, setAmount] = useState("1000");
-  const [rate, setRate] = useState("18");
+  const [rateChoice, setRateChoice] = useState("18");
+  const [customRate, setCustomRate] = useState("");
   const [mode, setMode] = useState<GstMode>("add");
+  const [supplyType, setSupplyType] = useState<GstSupplyType>("intra");
 
-  const result = useMemo(
-    () => calculateGst({ amount: Number(amount) || 0, ratePercent: Number(rate) || 0, mode }),
-    [amount, rate, mode],
-  );
+  const rate = rateChoice === "custom" ? Number(customRate) : Number(rateChoice);
+
+  const { result, error } = useMemo(() => {
+    if (!amount || (rateChoice === "custom" && !customRate)) return { result: null, error: null };
+    const a = Number(amount);
+    if (!(a > 0)) return { result: null, error: labels.errorAmount };
+    if (!(rate >= 0) || rate > 100) return { result: null, error: labels.errorRate };
+    return { result: calculateGst({ amount: a, ratePercent: rate, mode, supplyType }), error: null };
+  }, [amount, rate, rateChoice, customRate, mode, supplyType, labels]);
+
+  const halfRate = rate / 2;
+  const taxLines = result
+    ? supplyType === "inter"
+      ? [{ label: `IGST (${rate}%)`, value: result.igst }]
+      : [
+          { label: `CGST (${halfRate}%)`, value: result.cgst },
+          { label: `SGST (${halfRate}%)`, value: result.sgst },
+        ]
+    : [];
+
+  const invoiceText = result
+    ? [
+        `${labels.base}: ${formatPaise(result.base)}`,
+        ...taxLines.map((l) => `${l.label}: ${formatPaise(l.value)}`),
+        `${labels.totalGst}: ${formatPaise(result.gst)}`,
+        `${labels.total}: ${formatPaise(result.total)}`,
+        `${labels.amountWords}: ${amountInWords(result.total)}`,
+      ].join("\n")
+    : "";
+
+  const toggleBtn = (active: boolean) =>
+    "rounded-full px-3 py-1.5 text-sm font-medium " +
+    (active
+      ? "bg-blue-600 text-white dark:bg-blue-500"
+      : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200");
 
   return (
     <div className="space-y-6">
@@ -78,7 +159,7 @@ export function GstCalculator({ labels = ENGLISH_GST_LABELS }: { labels?: GstLab
           />
         </Field>
         <Field label={labels.rate} htmlFor="rate">
-          <Select id="rate" value={rate} onChange={(e) => setRate(e.target.value)}>
+          <Select id="rate" value={rateChoice} onChange={(e) => setRateChoice(e.target.value)}>
             <optgroup label={labels.currentRates}>
               {GST_RATES.map((r) => (
                 <option key={r} value={r}>
@@ -93,6 +174,7 @@ export function GstCalculator({ labels = ENGLISH_GST_LABELS }: { labels?: GstLab
                 </option>
               ))}
             </optgroup>
+            <option value="custom">{labels.customRate}</option>
           </Select>
         </Field>
         <Field label={labels.mode} htmlFor="mode">
@@ -103,17 +185,79 @@ export function GstCalculator({ labels = ENGLISH_GST_LABELS }: { labels?: GstLab
         </Field>
       </div>
 
-      <div className="divide-y divide-slate-100 rounded-lg bg-slate-50 px-4 dark:divide-slate-700 dark:bg-slate-800/60">
-        <Row label={labels.base} value={formatINR(result.base)} />
-        <Row label={`CGST (${Number(rate) / 2}%)`} value={formatINR(result.cgst)} />
-        <Row label={`SGST (${Number(rate) / 2}%)`} value={formatINR(result.sgst)} />
-        <Row label={labels.totalGst} value={formatINR(result.gst)} />
-        <Row label={labels.total} value={formatINR(result.total)} strong />
+      {rateChoice === "custom" ? (
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Field label={labels.customRateLabel} htmlFor="custom-rate">
+            <Input
+              id="custom-rate"
+              type="number"
+              min={0}
+              max={100}
+              step="0.01"
+              inputMode="decimal"
+              value={customRate}
+              onChange={(e) => setCustomRate(e.target.value)}
+            />
+          </Field>
+        </div>
+      ) : null}
+
+      <div>
+        <p className="mb-2 text-sm font-medium text-slate-700 dark:text-slate-200">{labels.supply}</p>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            aria-pressed={supplyType === "intra"}
+            className={toggleBtn(supplyType === "intra")}
+            onClick={() => setSupplyType("intra")}
+          >
+            {labels.intra}
+          </button>
+          <button
+            type="button"
+            aria-pressed={supplyType === "inter"}
+            className={toggleBtn(supplyType === "inter")}
+            onClick={() => setSupplyType("inter")}
+          >
+            {labels.inter}
+          </button>
+        </div>
       </div>
 
-      <div className="flex justify-end">
-        <CopyButton value={formatINR(result.total)} label={labels.copyTotal} copiedLabel={labels.copied} />
-      </div>
+      {error ? (
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+          {error}
+        </p>
+      ) : null}
+
+      {result ? (
+        <div aria-live="polite" className="space-y-4">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{labels.invoiceHeading}</h2>
+          <div className="divide-y divide-slate-100 rounded-lg bg-slate-50 px-4 dark:divide-slate-700 dark:bg-slate-800/60">
+            <Row label={labels.base} value={formatPaise(result.base)} />
+            {taxLines.map((l) => (
+              <Row key={l.label} label={l.label} value={formatPaise(l.value)} />
+            ))}
+            <Row label={labels.totalGst} value={formatPaise(result.gst)} />
+            <Row label={labels.total} value={formatPaise(result.total)} strong />
+            <div className="py-2">
+              <span className="text-sm text-slate-600 dark:text-slate-400">{labels.amountWords}: </span>
+              <span className="font-medium text-slate-900 dark:text-white">{amountInWords(result.total)}</span>
+            </div>
+          </div>
+          <div className="flex flex-wrap justify-end gap-2">
+            <CopyButton value={formatPaise(result.total)} label={labels.copyTotal} copiedLabel={labels.copied} />
+            <CopyButton value={invoiceText} label={labels.copyInvoice} copiedLabel={labels.copied} />
+          </div>
+        </div>
+      ) : null}
+
+      <p className="text-sm">
+        <Link href={finderHref} className="text-blue-600 underline dark:text-blue-400">
+          {labels.finderLink}
+        </Link>
+      </p>
+      <p className="text-xs text-slate-500 dark:text-slate-400">{labels.notAdvice}</p>
     </div>
   );
 }

@@ -12,7 +12,7 @@ const path = `/tools/${tool.slug}`;
 export const metadata: Metadata = buildMetadata({
   title: "EMI Calculator for Home, Car & Personal Loans",
   description:
-    "Calculate your loan EMI, total interest and amortization for home, car and personal loans in India. Free, instant and private — nothing is stored.",
+    "EMI calculator with prepayment modelling, tenure in years or months, processing-fee cost, monthly schedule and shareable result. Free and private.",
   path,
   keywords: tool.keywords,
 });
@@ -34,9 +34,19 @@ const faqs: FaqItem[] = [
       "A longer tenure lowers the monthly EMI but increases the total interest you pay. A shorter tenure means a higher EMI but less total interest. Use the yearly breakdown to compare.",
   },
   {
-    question: "Does this account for processing fees or prepayment?",
+    question: "How does prepayment change my loan?",
     answer:
-      "This is a standard EMI estimate and does not include processing fees, insurance or prepayment. Treat the result as a close estimate for planning, then confirm exact figures with your lender.",
+      "Enter a one-time prepayment (and the month you pay it) and/or an extra amount every month. 'Reduce tenure' keeps the EMI and finishes the loan sooner, which usually saves more interest; 'reduce EMI' keeps the original end date and recomputes a lower EMI after each prepayment. Example: on a ₹10 lakh loan at 8.5% for 10 years, prepaying ₹1 lakh in month 12 saves about ₹1,02,886 of interest and ends the loan 16 months early under reduce-tenure, or drops the EMI to about ₹11,071 under reduce-EMI. Check your lender's prepayment charges before paying.",
+  },
+  {
+    question: "Does this account for processing fees?",
+    answer:
+      "Yes — enter the one-time processing fee and the headline becomes the effective cost: all EMI payments plus the fee. The fee is treated as paid upfront, so it does not change the EMI itself. Insurance and other charges are not included; confirm exact figures with your lender.",
+  },
+  {
+    question: "Can I enter tenure in months?",
+    answer:
+      "Yes. Switch the tenure unit between years and months (for example 18 months for a short personal loan), or drag the tenure slider. The monthly schedule shows every instalment's principal, interest and balance.",
   },
   {
     question: "Are my loan details saved?",
@@ -46,9 +56,9 @@ const faqs: FaqItem[] = [
 ];
 
 const howToSteps: string[] = [
-  "Enter the loan amount (principal).",
-  "Enter the annual interest rate and tenure.",
-  "See your EMI, total interest and total payable instantly.",
+  "Enter the loan amount, annual interest rate and tenure in years or months (or drag the sliders).",
+  "Optionally add a processing fee and a prepayment — one-time, extra monthly, or both.",
+  "See your EMI, total interest, effective cost and yearly/monthly schedule; copy or share the result link.",
 ];
 
 export default function EmiCalculatorPage() {
@@ -58,7 +68,7 @@ export default function EmiCalculatorPage() {
       <ToolPage
         slug={tool.slug}
         title="EMI Calculator"
-        description="Estimate your monthly loan EMI, total interest and payoff for any loan."
+        description="Estimate your monthly loan EMI, total interest and payoff — with prepayment, fees and a full monthly schedule."
         howToSteps={howToSteps}
         explainer={
           <>
@@ -84,6 +94,34 @@ export default function EmiCalculatorPage() {
               Tip: a small change in the interest rate or tenure can change your total interest
               significantly. Try a few combinations to find an EMI that fits your monthly budget
               without paying too much interest overall.
+            </p>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+              Prepaying: reduce tenure or reduce EMI?
+            </h3>
+            <p>
+              A prepayment goes straight to principal, so every rupee prepaid stops earning interest
+              for the lender. On a ₹10 lakh loan at 8.5% over 10 years (EMI about ₹12,399, total
+              interest about ₹4,87,828), prepaying ₹1 lakh in month 12 and keeping the EMI ends the
+              loan 16 months early and saves about ₹1,02,886 of interest. Keeping the end date
+              instead drops the EMI to about ₹11,071 and saves about ₹43,417. Reducing tenure
+              usually wins on interest; reducing EMI wins on monthly cash flow. Model both above —
+              and check your lender&apos;s prepayment charges first, as some loans charge a fee or
+              restrict prepayment in the early years.
+            </p>
+            <p>
+              New to the maths? Read{" "}
+              <Link href="/guides/how-to-calculate-emi" className="text-blue-600 underline">
+                how to calculate EMI
+              </Link>{" "}
+              and{" "}
+              <Link href="/guides/simple-vs-compound-interest" className="text-blue-600 underline">
+                simple vs compound interest
+              </Link>
+              , or compare with the{" "}
+              <Link href="/tools/interest-calculator" className="text-blue-600 underline">
+                interest calculator
+              </Link>{" "}
+              for deposits. This page is an estimate for planning, not financial advice.
             </p>
             <p lang="hi">
               यह कैलकुलेटर{" "}

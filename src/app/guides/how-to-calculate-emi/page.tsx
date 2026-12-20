@@ -41,7 +41,7 @@ const faqs: FaqItem[] = [
   {
     question: "Does prepayment reduce the EMI?",
     answer:
-      "Prepayment reduces the outstanding principal. You can then choose to lower your EMI or shorten your tenure; shortening the tenure saves more interest overall.",
+      "Prepayment reduces the outstanding principal. You can then choose to lower your EMI or shorten your tenure; shortening the tenure saves more interest overall. The EMI calculator models both options with your own figures — this is an estimate, not financial advice, and your lender\u2019s prepayment charges apply.",
   },
 ];
 
@@ -110,7 +110,7 @@ export default function EmiGuidePage() {
         </p>
         <p>
           Use the <a href="/tools/emi-calculator">EMI calculator</a> to try your own loan amount,
-          rate and tenure and see the yearly breakdown instantly.
+          rate and tenure, model a prepayment (reduce tenure vs reduce EMI), add the processing fee to see the effective cost, and read the yearly or monthly breakdown instantly. For how interest itself grows, see <a href="/guides/simple-vs-compound-interest">simple vs compound interest</a>.
         </p>
 
         <h2 id="what-changes-emi">What changes your EMI</h2>

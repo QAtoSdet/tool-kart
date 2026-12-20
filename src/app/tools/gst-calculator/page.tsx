@@ -12,7 +12,7 @@ const path = `/tools/${tool.slug}`;
 export const metadata: Metadata = buildMetadata({
   title: "GST Calculator: Add or Remove GST (5%, 18%, 40%)",
   description:
-    "Free GST calculator for India with rates since 22 September 2025: add or remove 5%, 18% or 40% GST and see the CGST/SGST split. Runs in your browser.",
+    "Free GST calculator for India: add or remove GST, custom rate, CGST/SGST or IGST split, invoice breakdown with amount in words. Private, in-browser.",
   path,
   keywords: tool.keywords,
 });
@@ -29,9 +29,19 @@ const faqs: FaqItem[] = [
       "Choose 'Remove GST' and enter the total price that already includes GST. The tool works backwards to show the base amount and the GST component.",
   },
   {
-    question: "What are CGST and SGST?",
+    question: "What are CGST, SGST and IGST?",
     answer:
-      "For an intra-state sale, GST is split equally into CGST (central) and SGST (state). For 18% GST, that is 9% CGST + 9% SGST. The tool shows this split automatically.",
+      "For a sale within the same state (intra-state), GST splits equally into CGST (central) and SGST (state): 18% GST is 9% CGST + 9% SGST. For a sale to another state (inter-state), the whole tax is charged as IGST: 18% IGST, with no CGST/SGST lines. Switch the supply type above to see the right invoice lines; the total GST is the same either way.",
+  },
+  {
+    question: "Can I use a custom GST rate?",
+    answer:
+      "Yes — choose 'Custom rate…' and type any rate, for example a cess-inclusive or composition figure you need to check. The current slabs (0%, 5%, 18%, 40% and 3% on gold) and the old 12%/28% rates stay in the list; a custom rate does not mean that rate legally applies to your item.",
+  },
+  {
+    question: "How do I write the amount in words on an invoice?",
+    answer:
+      "The invoice breakdown shows the total in Indian numbering (lakh/crore), for example ₹1,23,456.78 as 'One Lakh Twenty-Three Thousand Four Hundred Fifty-Six Rupees and Seventy-Eight Paise Only'. Copy the whole breakdown with one tap.",
   },
   {
     question: "Which GST rates does it support?",
@@ -42,8 +52,9 @@ const faqs: FaqItem[] = [
 
 const howToSteps: string[] = [
   "Enter the amount.",
-  "Pick the GST rate (5%, 18% or 40% for most items since 22 September 2025).",
-  "Choose whether to add GST (exclusive) or remove it (inclusive).",
+  "Pick the GST rate (5%, 18% or 40% for most items since 22 September 2025) or a custom rate.",
+  "Choose add or remove GST, and same-state (CGST + SGST) or another state (IGST).",
+  "Copy the invoice breakdown, including the amount in words.",
 ];
 
 export default function GstCalculatorPage() {
@@ -53,7 +64,7 @@ export default function GstCalculatorPage() {
       <ToolPage
         slug={tool.slug}
         title="GST Calculator"
-        description="Add or remove GST and see the CGST/SGST split, instantly and privately."
+        description="Add or remove GST with CGST/SGST or IGST split, custom rates and an invoice-ready breakdown."
         howToSteps={howToSteps}
         explainer={
           <>
@@ -78,6 +89,16 @@ export default function GstCalculatorPage() {
                 GST rates list by item
               </Link>{" "}
               first, then calculate here.
+            </p>
+            <p>
+              Same state or another state decides the tax lines, not the total: ₹1,000 at 18% is
+              ₹180 of GST either way — as ₹90 CGST + ₹90 SGST within your state, or ₹180 IGST to
+              another state. Lines are rounded to paise so the invoice always adds up exactly.
+              For the background, read{" "}
+              <Link href="/guides/gst-rates-in-india-explained" className="text-blue-600 underline">
+                GST rates in India explained
+              </Link>
+              . This is a calculation aid, not tax advice.
             </p>
             <p lang="hi">
               यह कैलकुलेटर{" "}

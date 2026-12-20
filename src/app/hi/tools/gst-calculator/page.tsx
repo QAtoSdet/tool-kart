@@ -26,14 +26,27 @@ const labels: GstLabels = {
   rate: "GST दर",
   currentRates: "मौजूदा दरें (22 सितंबर 2025 से)",
   oldRates: "पुरानी दरें (22 सितंबर 2025 से पहले के बिल)",
+  customRate: "अपनी दर डालें…",
+  customRateLabel: "अपनी GST दर (%)",
   mode: "क्या करना है",
   add: "GST जोड़ें (रकम में GST नहीं है)",
   remove: "GST घटाएँ (रकम में GST शामिल है)",
+  supply: "बिक्री कहाँ है",
+  intra: "उसी राज्य में (CGST + SGST)",
+  inter: "दूसरे राज्य में (IGST)",
   base: "मूल रकम",
   totalGst: "कुल GST",
   total: "कुल रकम",
+  amountWords: "रकम शब्दों में (English)",
+  invoiceHeading: "इनवॉइस का हिसाब",
   copyTotal: "कुल रकम कॉपी करें",
+  copyInvoice: "इनवॉइस हिसाब कॉपी करें",
   copied: "कॉपी हो गया!",
+  finderLink: "दर पता नहीं है? चीज़ के हिसाब से GST दर सूची देखें",
+  errorAmount: "रकम 0 से ज़्यादा डालें।",
+  errorRate: "GST दर 0 से 100 के बीच डालें।",
+  notAdvice:
+    "यह सिर्फ़ गणना में मदद है, टैक्स सलाह नहीं। इनवॉइस बनाने से पहले अपनी चीज़ की दर और सप्लाई के नियम पक्के करें।",
 };
 
 const faqs: FaqItem[] = [
@@ -52,9 +65,14 @@ const faqs: FaqItem[] = [
       "कुल कीमत को (1 + दर ÷ 100) से भाग दें। ₹1,180 में 18% GST शामिल हो, तो मूल रकम = 1,180 ÷ 1.18 = ₹1,000 और GST = ₹180। कुल रकम का सीधा 18% (₹212.40) घटाना ग़लत है।",
   },
   {
-    question: "CGST और SGST क्या हैं?",
+    question: "CGST, SGST और IGST क्या हैं?",
     answer:
-      "राज्य के अंदर बिक्री पर GST दो बराबर हिस्सों में बँटता है: CGST (केंद्र का) और SGST (राज्य का)। 18% GST में 9% CGST और 9% SGST होता है। दूसरे राज्य में बिक्री पर पूरा GST IGST के रूप में लगता है।",
+      "उसी राज्य में बिक्री पर GST दो बराबर हिस्सों में बँटता है: CGST (केंद्र का) और SGST (राज्य का)। 18% GST में 9% CGST और 9% SGST होता है। दूसरे राज्य में बिक्री पर पूरा GST IGST के रूप में लगता है — 18% IGST, CGST/SGST की लाइन नहीं बनती। ऊपर बिक्री का प्रकार बदलकर सही इनवॉइस लाइन देखें; कुल GST दोनों में बराबर रहता है।",
+  },
+  {
+    question: "क्या अपनी GST दर डाल सकते हैं?",
+    answer:
+      "हाँ — दर वाली सूची में “अपनी दर डालें…” चुनकर कोई भी दर लिखें। मौजूदा दरें (0%, 5%, 18%, 40% और सोने पर 3%) और पुरानी 12%/28% दरें सूची में बनी रहती हैं। अपनी दर डालने का मतलब यह नहीं कि वह दर आपकी चीज़ पर कानूनी रूप से लागू है।",
   },
   {
     question: "पुराने बिल के लिए 12% या 28% कैसे निकालें?",
@@ -72,7 +90,7 @@ export default function HindiGstCalculatorPage() {
       <ToolJsonLd name={title} description={metaDescription} path={path} faqs={faqs} inLanguage="hi" />
       <HindiToolPage
         title={title}
-        description="किसी भी रकम में GST जोड़ें या घटाएँ, और CGST/SGST का हिसाब तुरंत देखें।"
+        description="किसी भी रकम में GST जोड़ें या घटाएँ — CGST/SGST या IGST, अपनी दर और इनवॉइस हिसाब के साथ।"
         path={path}
         englishPath={englishPath}
         hub={{ name: "फ़ाइनेंस कैलकुलेटर", href: "/finance-calculators" }}
@@ -122,6 +140,14 @@ export default function HindiGstCalculatorPage() {
               रकम का सीधा 18% घटाने से (₹1,180 − ₹212.40 = ₹967.60) ग़लत जवाब आता है।
             </p>
 
+            <h2 className={h2}>IGST कब लगता है?</h2>
+            <p>
+              बिक्री उसी राज्य में है या दूसरे राज्य में, इससे टैक्स की लाइन बदलती है, कुल नहीं। ₹1,000 पर 18% GST
+              दोनों हालत में ₹180 है — उसी राज्य में ₹90 CGST + ₹90 SGST, और दूसरे राज्य में ₹180 IGST। इनवॉइस का
+              हिसाब पैसे तक गोल किया जाता है ताकि जोड़ हमेशा सही बैठे, और कुल रकम शब्दों में भी दिखती है। यह गणना
+              में मदद है, टैक्स सलाह नहीं।
+            </p>
+
             <HinglishQuickAnswers
               id="hinglish-gst"
               heading="GST kaise nikale: Hinglish mein jawab"
@@ -131,7 +157,7 @@ export default function HindiGstCalculatorPage() {
           </>
         }
       >
-        <GstCalculator labels={labels} />
+        <GstCalculator labels={labels} finderHref="/hi/guides/gst-rates-list-by-item" />
       </HindiToolPage>
     </>
   );

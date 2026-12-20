@@ -62,3 +62,50 @@ describe("emiChartSummary", () => {
     );
   });
 });
+
+describe("EmiCalculator depth", () => {
+  it("tenure toggle converts years to months and back", () => {
+    render(<EmiCalculator />);
+    fireEvent.click(screen.getByRole("button", { name: "Months" }));
+    expect(screen.getByLabelText("Tenure (months)")).toHaveValue(120);
+    fireEvent.change(screen.getByLabelText("Tenure (months)"), { target: { value: "18" } });
+    fireEvent.click(screen.getByRole("button", { name: "Years" }));
+    expect(screen.getByLabelText("Tenure (years)")).toHaveValue(1.5);
+  });
+
+  it("prepayment shows interest saved and early finish", () => {
+    render(<EmiCalculator />);
+    fireEvent.change(screen.getByLabelText("One-time prepayment (₹)"), { target: { value: "100000" } });
+    // Default ₹10L @8.5%/10y, ₹1L in month 12, reduce-tenure: saves ~₹1,02,886, 16 months early.
+    expect(screen.getByText(/Interest saved by prepaying: ₹1,02,886/)).toBeInTheDocument();
+    expect(screen.getByText("Loan finishes 16 months early")).toBeInTheDocument();
+  });
+
+  it("reduce-EMI keeps end date and shows the lower EMI", () => {
+    render(<EmiCalculator />);
+    fireEvent.change(screen.getByLabelText("One-time prepayment (₹)"), { target: { value: "100000" } });
+    fireEvent.click(screen.getByRole("button", { name: /Reduce EMI/ }));
+    expect(screen.getByText(/EMI after prepayment: ₹11,071/)).toBeInTheDocument();
+    expect(screen.getByText("Loan cleared in 120 months")).toBeInTheDocument();
+  });
+
+  it("processing fee switches the headline to effective cost", () => {
+    render(<EmiCalculator />);
+    fireEvent.change(screen.getByLabelText("Processing fee (₹, optional)"), { target: { value: "10000" } });
+    expect(screen.getByText("Effective cost incl. fee")).toBeInTheDocument();
+    expect(screen.getByText("₹14,97,828")).toBeInTheDocument();
+  });
+
+  it("monthly schedule expands", () => {
+    render(<EmiCalculator />);
+    fireEvent.click(screen.getByRole("button", { name: "Show monthly schedule" }));
+    expect(screen.getByRole("button", { name: "Hide monthly schedule" })).toBeInTheDocument();
+  });
+
+  it("validates prepayment month against tenure", () => {
+    render(<EmiCalculator />);
+    fireEvent.change(screen.getByLabelText("One-time prepayment (₹)"), { target: { value: "1000" } });
+    fireEvent.change(screen.getByLabelText("Paid in month"), { target: { value: "999" } });
+    expect(screen.getByRole("alert")).toHaveTextContent(/within the loan tenure/i);
+  });
+});
