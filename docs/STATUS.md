@@ -1,5 +1,17 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (GST rates list finder — merged, Batch B)
+- Upgraded /guides/gst-rates-list-by-item into a searchable finder: 82 rows (was ~50),
+  fuller 18%/40% coverage, HSN/SAC headings where the official source states them, search +
+  slab filter with the full table server-rendered, snippet-friendly slab summaries, and the
+  special 3% gold/jewellery rate. Sources: PIB factsheet (20 Sep 2025), PIB 56th Council
+  release + annexures (3 Sep 2025), CBIC Notification 19/2025-Central Tax (Rate) for pan
+  masala/tobacco at 40% and biris at 18% from 1 Feb 2026, and PIB 57th Council release
+  (8 Oct 2026) / Notifications 02/2026-10/2026-Central Tax (Rate) for 1 Nov 2026 changes.
+  Checked 20 Dec 2026; guide lastModified bumped. Owner approved the tax-fact sign-off and
+  merged PR #1 on 20 Dec 2026 (Batch B); request indexing for the updated URL after deploy.
+
+
 > **What to do next?** See [`docs/PLAN.md`](./PLAN.md) — the living execution checklist
 > (Phase 0–4 with checkboxes, patterns, and current verified state). The newest priorities are in
 > its **"Click-maximisation plan (2026-12-13)"** section, based on the Search Console export
@@ -15,6 +27,16 @@ content work that actually earns the money.
 Health check: **533 automated tests passing (51 files)**, production build clean (56 pages in the sitemap), dev
 server serves every route. Stack pinned to **Next.js 15.5.x + React 19.0** (the newer Next 16
 line caused a runtime crash and must not be used until stable).
+
+
+## Update 2026-12-20 (affiliate scaffold, PR-pending)
+- Disclosure-ready affiliate scaffold for finance tools/guides and exam pages:
+  typed config in `src/lib/affiliates.ts` ships **empty**, gated by
+  `NEXT_PUBLIC_AFFILIATES_ENABLED`; templates render nothing until Vikas is
+  approved for a programme and adds links via PR. Built-in EN/HI disclosure,
+  finance not-advice disclaimer, `rel="sponsored nofollow noopener"`, privacy
+  policy affiliate section. See `docs/AFFILIATES.md`. Not merged/deployed yet;
+  no programme joined and no tracking links exist.
 
 ---
 
@@ -154,9 +176,10 @@ Your checklist:
 - [ ] Request indexing, Day 3: `/tools/merge-pdf`, `/tools/split-pdf`,
       `/guides/merge-and-split-pdf-for-online-forms`.
 - [ ] Around 20 Dec: check the Page indexing report for the Day 1 URLs.
-- [ ] (Optional) Create a GA4 property; set `NEXT_PUBLIC_GA_ID`.
-- [ ] After a few weeks of traffic: apply to AdSense, then set `NEXT_PUBLIC_ADS_ENABLED=true` +
-  `NEXT_PUBLIC_ADSENSE_CLIENT` to turn on ads.
+- [ ] Create a GA4 property; set `NEXT_PUBLIC_GA_ID` (before AdSense; run ≥2 weeks).
+- [ ] AdSense once readiness triggers hold (mid-to-late Jan 2027 target, else February):
+  create account/add site, set `NEXT_PUBLIC_ADS_ENABLED=true` + `NEXT_PUBLIC_ADSENSE_CLIENT`
+  in Vercel, redeploy, verify `/ads.txt`, enable European consent message, then request review.
 
 ---
 
@@ -193,6 +216,23 @@ Your checklist:
 - **Earnings reality:** ₹0 until AdSense approval + traffic; ₹5,000–10,000/month is a 6–12 month
   effort driven by Task 11, not the build. See the top of `docs/ROADMAP.md`.
 
+## Update 2026-12-20 (exam cluster SEO — merged, Batch B)
+- Exam cluster improvements merged in PR #2 on 20 Dec 2026 (owner approved after phone
+  preview and wording checks): /exams hub regrouped (SSC & Railways, Banking & insurance,
+  Entrance, Civil services & teaching, State) with guidance copy, per-card official-notice
+  check dates and a "Before you upload" checklist; every exam page gains a quick-answer
+  block, an upload checklist, a visible cycle-status note where the cited notice shows the
+  cycle has closed (NEET 2026, CTET Sep 2026, KEAM 2026, RRB Group D CEN 08/2024, NICL AO,
+  TNPSC, SSC CHSL, RRB NTPC; JEE Main Session 2 opens 5 Jan 2027), and curated related-exam
+  links (3 siblings + hub) instead of links to all 11 other exams. The affiliate placement
+  mount from PR #6 is retained after the FAQs (renders nothing until enabled).
+- New FAQs reuse figures already sourced from the notices: SSC CHSL passport-photo wording
+  and signature-resize steps, IBPS declaration/thumb split out, NEET thumb-impression range.
+  No figure changed; `lastChecked` untouched, new `lastModified` (2026-12-20) drives sitemap
+  lastmod and Article dateModified so freshness signals stay honest.
+- After deploy: request indexing in Search Console for the exam pages, priority ctet,
+  ibps-sbi, jee-main, neet-ug, ssc-chsl (discovered-not-indexed on 13 Dec), then the rest.
+
 ## Update 2026-12-13 (late)
 - Built GST rate-by-item guide (/guides/gst-rates-list-by-item, 57 pages); linked from the GST slabs guide. Not deployed yet.
 - Fixed CgpaChart crash when a single board is shown without a custom intro; CgpaChart caption names only displayed boards.
@@ -215,11 +255,47 @@ Your checklist:
 ## Update 2026-12-13 (Search Console automation)
 - npm run gsc-index (scripts/gsc-index.mjs, URLs in scripts/gsc-index.json): drives Search Console URL Inspection in Chrome via playwright-core, reports whether each URL is on Google, and clicks Request indexing for those that are not (max 10 per run, remembers requests in .gsc-index-state.json for 30 days). Sign-in is manual once (profile in .gsc-profile/); no password is stored. Flags: --status, --force, --limit N, --dry-run. Selectors were checked against the live UI for inspection and the success dialog; the quota message was not seen, so it is matched on the word 'quota'.
 
-## Update 2026-12-20 (Hindi/Hinglish pages — PR pending, not deployed)
-- Strengthened the Hindi percentage page around the evidenced Hinglish query "51000 ka 75 percent kitna hoga" (~pos 12): Hinglish block moved to the top of the explainer, evidenced question first, Hindi FAQ with the direct answer (38,250), Hinglish keywords.
-- New Hindi GST rates list (/hi/guides/gst-rates-list-by-item): Hindi item names (src/lib/gst-items-hi.ts) over the same PIB-sourced data as the English guide, so rates cannot drift; source/caveat in Hindi; linked from the Hindi GST calculator.
-- New Hindi SSC signature page (/hi/exams/ssc-chsl-photo-signature-size): live-photo rule and 10–20 KB JPG signature from the official SSC CHSL/CGL 2026 notices already cited on the English pages, CHSL cycle-closed note, steps linking the Hindi compress-to-KB tool, Hinglish block ("SSC signature 20 KB me kaise kare?").
-- hreflang en/hi/x-default via the hindi.ts registry for both new pages; Article/FAQ JSON-LD now carries inLanguage. Homepage Hindi list picks the new pages up automatically.
-- Hindi GST names reconciled with PR #1 (GST finder): the name map now covers both the current-main 49-row dataset and PR #1's expanded/renamed 82-row dataset (42 drafted names in `GST_ITEM_NAMES_HI_PR1_DRAFT`, test-pinned against a fixture of PR #1's row keys), the 3% gold/jewellery section renders only when the data contains 3% rows, and the stale "all fell from 28%" 18% note is replaced with wording accurate in both datasets — so PR #4 merges cleanly before or after PR #1. Verified both ways 2026-12-20: standalone 557 tests + build/lint clean (49 Hindi rows, no 3% section); with PR #1 merged locally 562 tests + build/lint/type-check clean (82 Hindi rows incl. 3%, no English fallbacks).
-- ⬜ Native Hindi speaker review needed before merge — the Hindi/Hinglish wording (including GST item names, and the 42 drafted PR #1 names above) is drafted, not native-reviewed.
-- After deploy: request indexing for the two new Hindi URLs plus the 5 Hindi tool pages that were "Discovered – currently not indexed" on 13 Dec; watch Hinglish queries in the 2 Jan re-export.
+## Update 2026-12-20 (AdSense readiness fixes — PR pending, not deployed)
+- Active `AdSlot`s now reserve height (250px mobile / 90px desktop) in server-rendered markup
+  so switching ads on does not shift the tool/content below (CLS). Ads-off production still
+  renders nothing.
+- Consent Mode defaults (`ConsentDefaults`, before Analytics/AdSense): storage denied by
+  default in EEA/UK/CH until consent via Google's Privacy & messaging European message
+  (to enable in AdSense at application time); granted elsewhere. Renders nothing until GA4
+  or ads are configured.
+- Privacy/About/Terms copy aligned: Google Analytics 4 named as env-gated/production-only,
+  conditional ad/analytics tense, refreshed tool scope, December 2026 date.
+- All 6 category hubs gained "who this is for" + choosing guidance; guides index verified
+  healthy (all categories linked, regression test added). `.env.example` added (names only).
+- Docs aligned on application sequence and timing: mid-to-late Jan 2027 if readiness
+  triggers hold, otherwise February; set client ID + ads enabled, redeploy, verify
+  `/ads.txt`, enable European consent message, then request review.
+- Still owner-only: create GA4 property + set `NEXT_PUBLIC_GA_ID`, verify contact inbox,
+  merge/deploy PRs, AdSense application itself. Note: this entry may conflict with
+  PRs #1–#4 on this file — trivial append conflict, resolve on merge.
+
+## Update 2026-12-20 (Hindi/Hinglish pages — merged)
+- Hindi/Hinglish pages merged in PR #4 on 20 Dec 2026 after native Hindi review by
+  Vikas (completed 2026-12-20; wording approved as drafted). This completes the
+  six-PR SEO/monetisation set (#1–#6) alongside Batches A and B.
+- Strengthened the Hindi percentage page around the evidenced Hinglish query
+  "51000 ka 75 percent kitna hoga" (~pos 12): Hinglish block moved to the top of the
+  explainer, evidenced question first, Hindi FAQ with the direct answer (38,250),
+  Hinglish keywords.
+- New Hindi GST rates list (/hi/guides/gst-rates-list-by-item): Hindi item names
+  (src/lib/gst-items-hi.ts) over the same data as the English guide, so rates cannot
+  drift; source/caveat in Hindi; linked from the Hindi GST calculator. The name map
+  covers PR #1's expanded 82-row dataset (incl. 3% gold/jewellery), so the Hindi page
+  shows all 82 rows in Hindi with no English fallbacks.
+- New Hindi SSC signature page (/hi/exams/ssc-chsl-photo-signature-size): live-photo
+  rule and 10–20 KB JPG signature from the official SSC CHSL/CGL 2026 notices already
+  cited on the English pages, CHSL cycle-closed note, steps linking the Hindi
+  compress-to-KB tool, Hinglish block ("SSC signature 20 KB me kaise kare?").
+- hreflang en/hi/x-default via the hindi.ts registry for both new pages; Article/FAQ
+  JSON-LD now carries inLanguage. Homepage Hindi list picks the new pages up
+  automatically.
+- Optional cleanup: the nine legacy Hindi names in `GST_ITEM_NAMES_HI_CURRENT_MAIN`
+  that PR #1 renamed can now be removed.
+- After deploy: request indexing for the two new Hindi URLs plus the 5 Hindi tool
+  pages that were "Discovered – currently not indexed" on 13 Dec; watch Hinglish
+  queries in the 2 Jan re-export.
