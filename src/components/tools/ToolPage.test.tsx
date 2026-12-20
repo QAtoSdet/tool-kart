@@ -53,7 +53,7 @@ describe("ToolPage shell", () => {
     unmount();
 
     render(
-      <ToolPage slug="unit-converter" title="Unit" description="d" explainer={<p>x</p>}>
+      <ToolPage slug="word-counter" title="Unit" description="d" explainer={<p>x</p>}>
         <div />
       </ToolPage>,
     );

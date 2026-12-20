@@ -45,6 +45,24 @@ const labels: PercentageLabels = {
   copy: "कॉपी करें",
   copied: "कॉपी हो गया!",
   copyResult: "नतीजा कॉपी करें",
+  marksHeading: "अंकों का प्रतिशत (विषय के हिसाब से)",
+  marksHelp: "हर विषय के प्राप्त और कुल अंक डालें। कुल प्रतिशत सभी अंकों को जोड़कर निकलता है — विषयों के कुल अंक अलग हों तो प्रतिशत का औसत ग़लत आता है।",
+  subject: "विषय", obtained: "प्राप्त अंक", total: "कुल अंक",
+  addSubject: "विषय जोड़ें", remove: "हटाएँ", overall: "कुल",
+  divisionNote: "डिवीज़न की सीमाएँ भारत में आम चलन हैं; आपके बोर्ड/विश्वविद्यालय के पास अंक और डिवीज़न नियम ही मान्य हैं।",
+  neededHeading: "कितने अंक चाहिए?",
+  targetPercent: "टार्गेट प्रतिशत", marksNeededText: "अंक चाहिए, कुल",
+  discountHeading: "छूट: MRP से बिक्री कीमत", mrp: "MRP (₹)",
+  percentOff: "छूट %", sellingPrice: "बिक्री कीमत (₹)",
+  discountAmount: "छूट", youPay: "आप देंगे",
+  gstNote: "MRP में आमतौर पर GST शामिल होता है। कीमत के अंदर का GST देखने के लिए",
+  gstLinkText: "GST कैलकुलेटर हिंदी में", gstHref: "/hi/tools/gst-calculator",
+  adjustHeading: "किसी मान को प्रतिशत से बढ़ाएँ / घटाएँ",
+  increase: "बढ़ाएँ", decrease: "घटाएँ", result: "नतीजा",
+  differenceHeading: "दो मानों का प्रतिशत अंतर",
+  differenceHelp: "अंतर ÷ दोनों मानों का औसत × 100। जब कोई मान 'पुराना' न हो तब यह लगाएँ; एक मान पहले का हो तो ऊपर बढ़ोतरी/कमी लगाएँ।",
+  firstValue: "पहला मान", secondValue: "दूसरा मान",
+  invalid: "संख्याएँ जाँचें — कुल अंक 0 से ऊपर हों और प्राप्त अंक कुल से ज़्यादा न हों।",
 };
 
 const faqs: FaqItem[] = [
@@ -73,6 +91,11 @@ const faqs: FaqItem[] = [
       "नए और पुराने मान का अंतर निकालें, उसे पुराने मान से भाग दें और 100 से गुणा करें। 200 से 250 = 50 ÷ 200 × 100 = 25% बढ़ोतरी। जवाब माइनस में आए तो वह कमी है।",
   },
   {
+    question: "MRP पर छूट के बाद कितने रुपये देने होंगे?",
+    answer:
+      "MRP में से छूट घटाएँ: ₹1,999 पर 40% छूट = ₹799.60 की छूट, यानी ₹1,199.40 देने होंगे। ऊपर छूट वाले हिस्से में MRP और छूट % डालें, या बिक्री कीमत डालकर छूट % जानें।",
+  },
+  {
     question: "क्या 20% बढ़ाने के बाद 20% घटाने से पुराना मान वापस आ जाता है?",
     answer:
       "नहीं। 100 में 20% जोड़ने पर 120 होता है। फिर 120 का 20% (यानी 24) घटाने पर 96 बचता है, 100 नहीं, क्योंकि दूसरी बार प्रतिशत बड़े मान पर लगता है।",
@@ -89,7 +112,7 @@ export default function HindiPercentageCalculatorPage() {
       <ToolJsonLd name={title} description={metaDescription} path={path} faqs={faqs} inLanguage="hi" />
       <HindiToolPage
         title={title}
-        description="प्रतिशत के तीन सबसे आम सवाल, एक ही जगह। नंबर बदलते ही जवाब तुरंत दिखता है।"
+        description="प्रतिशत के आम सवाल एक ही जगह: अंकों का प्रतिशत, छूट, बढ़ोतरी/कमी और प्रतिशत अंतर। नंबर बदलते ही जवाब तुरंत दिखता है।"
         path={path}
         englishPath={englishPath}
         hub={{ name: "कैलकुलेटर", href: "/calculators" }}
@@ -136,10 +159,10 @@ export default function HindiPercentageCalculatorPage() {
 
             <p>
               CGPA को प्रतिशत में बदलना है?{" "}
-              <Link href="/tools/cgpa-to-percentage" className="text-blue-600 underline dark:text-blue-400">
-                CGPA से प्रतिशत कैलकुलेटर
+              <Link href="/hi/tools/cgpa-to-percentage" className="text-blue-600 underline dark:text-blue-400">
+                CGPA से प्रतिशत कैलकुलेटर हिंदी में
               </Link>{" "}
-              (अंग्रेज़ी में) देखें।
+              देखें।
             </p>
 
           </>

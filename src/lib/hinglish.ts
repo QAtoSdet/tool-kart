@@ -12,7 +12,9 @@
  */
 import { calculateEmi, formatINR, loanSchedule } from "@/lib/emi";
 import { calculateGst } from "@/lib/gst";
-import { percentChange, percentOf, trim, whatPercent } from "@/lib/percentage";
+import { discountFromPercent, marksNeeded, percentChange, percentOf, trim, whatPercent } from "@/lib/percentage";
+import { cgpaToPercentage, getFormula, neededSgpa } from "@/lib/cgpa";
+import { convert } from "@/lib/unit-convert";
 import { calculateAge, checkEligibility } from "@/lib/date-math";
 import { calculateReverseSip, calculateSip, estimateEquityTax } from "@/lib/sip";
 import { compareRegimes, hraExemption } from "@/lib/income-tax";
@@ -47,6 +49,58 @@ export function percentageHinglish(): HinglishItem[] {
     {
       question: "Percent badhat ya kami kaise nikale?",
       answer: `(naya − purana) ÷ purana × 100. ${change.from} se ${change.to} hone par badhat = ${trim(percentChange(change.from, change.to)!)}%. Jawab minus mein aaye to wo kami hai.`,
+    },
+    {
+      question: "Discount ke baad price kaise nikale?",
+      answer: (() => { const d = discountFromPercent(1999, 40); return d.ok ? `MRP 1999 par 40% discount = ${num(d.discountAmount)} ki chhoot, yaani aapko ${num(d.sellingPrice)} dene honge. Formula: MRP − (MRP × percent ÷ 100). Upar discount wale hisse mein MRP aur percent daalein.` : ""; })(),
+    },
+    {
+      question: "500 mein se 90 percent ke liye kitne marks chahiye?",
+      answer: `500 ka 90% = ${num(marksNeeded(500, 90)!)} marks. Formula: kul marks × target percent ÷ 100. Upar marks wale hisse mein apna kul aur target daalkar dekhein.`,
+    },
+  ];
+}
+
+export function cgpaHinglish(): HinglishItem[] {
+  const cbse = getFormula("cbse")!;
+  const vtu = getFormula("vtu-2022")!;
+  const pct = (f: typeof cbse, cgpa: number) => {
+    const r = cgpaToPercentage(cgpa, f.offset, f.multiplier);
+    return r.ok ? trim(r.percentage) : "";
+  };
+  const need = neededSgpa({ currentCgpa: 8, creditsDone: 60, targetCgpa: 8.2, nextCredits: 20 });
+  return [
+    {
+      question: "8.5 CGPA ka percentage kitna hoga?",
+      answer: `Board par nirbhar hai: CBSE mein 8.5 × 9.5 = ${pct(cbse, 8.5)}%, VTU 2022 scheme mein 8.5 × 10 = ${pct(vtu, 8.5)}%. Upar apna board chunein — galat formula se form mein galat percentage ja sakta hai.`,
+    },
+    {
+      question: "CGPA ko percentage mein kaise badle?",
+      answer: "Apne board ya university ka official formula lagayein: CBSE mein CGPA × 9.5, GTU mein (CGPA − 0.5) × 10, VTU 2022 mein CGPA × 10. Ek hi formula sab par nahi lagta.",
+    },
+    {
+      question: "Target CGPA ke liye agle semester mein kitna SGPA chahiye?",
+      answer: `Example: abhi CGPA 8.0, 60 credits poore, target 8.2 aur agle semester 20 credits — to SGPA ${need.ok ? trim(need.needed) : ""} chahiye. Upar target wale hisse mein apne number daalein.`,
+    },
+  ];
+}
+
+export function unitHinglish(): HinglishItem[] {
+  const guntha = convert("area", "guntha", "sqft", 5)!;
+  const bighaWb = convert("area", "bigha-wb", "sqft", 1)!;
+  const bighaRj = convert("area", "bigha-rj-shahjahani", "sqft", 1)!;
+  return [
+    {
+      question: "1 guntha mein kitne square feet hote hain?",
+      answer: `Maharashtra/Karnataka mein 1 guntha = 1,089 square feet (40 guntha = 1 acre). Isliye 5 guntha = ${num(guntha)} square feet. Upar Area category mein Guntha chunein.`,
+    },
+    {
+      question: "1 bigha mein kitne square feet hote hain?",
+      answer: `Bigha ka ek size poore India mein nahi hota: West Bengal mein 1 bigha = ${num(bighaWb)} square feet, Rajasthan ke Shahjahani jarib mein ${num(bighaRj)} square feet. Apne rajya wala option chunein aur zameen ke kagaz se pakka karein.`,
+    },
+    {
+      question: "Square feet ko square metre mein kaise badle?",
+      answer: "Square feet ko 0.092903 se guna karein, ya upar Area category mein square foot se square metre chunein — jawab turant milega.",
     },
   ];
 }

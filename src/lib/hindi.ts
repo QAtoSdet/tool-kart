@@ -33,6 +33,8 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/sip-calculator", name: "SIP कैलकुलेटर", lastModified: "2026-12-20" },
   { enPath: "/tools/income-tax-calculator", name: "आयकर कैलकुलेटर", lastModified: "2026-12-20" },
   { enPath: "/tools/interest-calculator", name: "FD, RD और ब्याज कैलकुलेटर", lastModified: "2026-12-20" },
+  { enPath: "/tools/cgpa-to-percentage", name: "CGPA से प्रतिशत कैलकुलेटर", lastModified: "2026-12-20" },
+  { enPath: "/tools/unit-converter", name: "यूनिट कन्वर्टर — बीघा, कट्ठा, गुंठा", lastModified: "2026-12-20" },
 ];
 
 export const hindiPath = (enPath: string) => `/hi${enPath}`;

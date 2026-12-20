@@ -100,7 +100,9 @@ export default async function CgpaBoardPage({ params }: Props) {
             </ul>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
               Enter your own CGPA in the calculator below — it already uses the {board.name}{" "}
-              formula.
+              formula. The same calculator also builds semester CGPA from subject credits and
+              grade points, converts percentage back to CGPA, and works out the SGPA you need
+              next semester for a target CGPA.
             </p>
           </section>
 

@@ -119,3 +119,63 @@ describe("CGPA chart (lib)", () => {
     expect(formatPercentage(38.95)).toBe("38.95");
   });
 });
+import { percentageToCgpa, semesterSgpa, cumulativeCgpa, neededSgpa } from "./cgpa";
+
+describe("percentageToCgpa (reverse)", () => {
+  it("inverts CBSE x9.5", () => {
+    expect(percentageToCgpa(85.5, 0, 9.5)).toEqual({ ok: true, cgpa: 9 });
+  });
+  it("inverts GTU (CGPA-0.5)x10", () => {
+    expect(percentageToCgpa(77, 0.5, 10)).toEqual({ ok: true, cgpa: 8.2 });
+  });
+  it("rejects a percentage above the formula maximum instead of CGPA > 10", () => {
+    const r = percentageToCgpa(98, 0, 9.5);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.error).toMatch(/95%/);
+  });
+  it("round-trips with cgpaToPercentage", () => {
+    const fwd = cgpaToPercentage(8.2, 0.75, 10);
+    expect(fwd.ok && percentageToCgpa(fwd.percentage, 0.75, 10)).toEqual({ ok: true, cgpa: 8.2 });
+  });
+});
+
+describe("credit-weighted builder", () => {
+  it("weights subjects by credits for SGPA", () => {
+    // (4*9 + 4*8 + 3*10 + 2*7) / 13 = 112/13 = 8.62
+    expect(semesterSgpa([
+      { credits: 4, gradePoint: 9 }, { credits: 4, gradePoint: 8 },
+      { credits: 3, gradePoint: 10 }, { credits: 2, gradePoint: 7 },
+    ])).toEqual({ ok: true, value: 8.62, totalCredits: 13 });
+  });
+  it("weights semesters by credits for CGPA (not a plain average)", () => {
+    // (20*9 + 10*6)/30 = 8, plain average would be 7.5
+    expect(cumulativeCgpa([{ credits: 20, sgpa: 9 }, { credits: 10, sgpa: 6 }]))
+      .toEqual({ ok: true, value: 8, totalCredits: 30 });
+  });
+  it("validates credits and grade points", () => {
+    expect(semesterSgpa([{ credits: 0, gradePoint: 9 }]).ok).toBe(false);
+    expect(semesterSgpa([{ credits: 4, gradePoint: 11 }]).ok).toBe(false);
+    expect(semesterSgpa([]).ok).toBe(false);
+  });
+});
+
+describe("neededSgpa (target planning)", () => {
+  it("computes the SGPA needed next semester", () => {
+    // (8.5*80 - 8*60)/20 = 10
+    expect(neededSgpa({ currentCgpa: 8, creditsDone: 60, targetCgpa: 8.5, nextCredits: 20 }))
+      .toEqual({ ok: true, needed: 10, status: "achievable" });
+    // (8.2*80 - 8*60)/20 = 8.8
+    expect(neededSgpa({ currentCgpa: 8, creditsDone: 60, targetCgpa: 8.2, nextCredits: 20 }))
+      .toEqual({ ok: true, needed: 8.8, status: "achievable" });
+  });
+  it("flags impossible and already-met targets", () => {
+    expect(neededSgpa({ currentCgpa: 7, creditsDone: 100, targetCgpa: 9, nextCredits: 20 }))
+      .toMatchObject({ ok: true, status: "impossible" });
+    expect(neededSgpa({ currentCgpa: 9, creditsDone: 100, targetCgpa: 7, nextCredits: 20 }))
+      .toMatchObject({ ok: true, status: "already-met" });
+  });
+  it("validates inputs", () => {
+    expect(neededSgpa({ currentCgpa: 11, creditsDone: 60, targetCgpa: 8.5, nextCredits: 20 }).ok).toBe(false);
+    expect(neededSgpa({ currentCgpa: 8, creditsDone: 60, targetCgpa: 8.5, nextCredits: 0 }).ok).toBe(false);
+  });
+});
