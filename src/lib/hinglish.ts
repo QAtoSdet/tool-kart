@@ -375,3 +375,27 @@ export function pdfToolsHinglish(): HinglishItem[] {
     },
   ];
 }
+
+export function passportPhotoHinglish(): HinglishItem[] {
+  const passport = dimensionsFromPhysical(3.5, 4.5, "cm", 300);
+  return [
+    {
+      question: "Passport size photo kaise banaye?",
+      answer: `Upar apni photo chunein ya camera se lein, chehra oval guide ke andar frame karein, phir "Make photo + print sheet" dabayein. Ek photo ${passport.width} × ${passport.height} pixel (300 DPI) ki JPG milegi aur saath mein print sheet bhi. Photo upload nahi hoti — sab browser mein hota hai.`,
+    },
+    {
+      question: "Passport size photo ka size kitna hota hai?",
+      answer: `India mein aam passport-size print 3.5 × 4.5 cm (35 × 45 mm) hota hai, jo 300 DPI par ${passport.width} × ${passport.height} pixel banta hai. Dhyaan dein: ye print size hai, passport upload ka size nahi — Passport Seva Kendra par photo live li jaati hai, online upload nahi hoti.`,
+    },
+    {
+      question: "Ek 4x6 sheet par kitni passport photo aayegi?",
+      answer:
+        "4 × 6 inch photo paper par 35 × 45 mm ki 8 photo aati hain (sheet aadi rakhi jaati hai). A4 sheet par isse zyada copies aati hain. Upar sheet chunein, copies ki sankhya khud dikh jaayegi, aur cut line ke saath download karke 100% size par print karein.",
+    },
+    {
+      question: "Photo ka background safed kaise kare?",
+      answer:
+        "Sabse achha tareeka hai saadi halki deewar ke saamne photo lena. Agar background pehle se halka hai to upar \"Whiten a near-white background\" wala option use safed ki taraf kar deta hai. Ye AI background removal nahi hai — rangeen ya bhara hua background isse nahi hatega.",
+    },
+  ];
+}

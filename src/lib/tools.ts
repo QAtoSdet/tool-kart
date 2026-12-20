@@ -118,6 +118,25 @@ export const TOOLS: Tool[] = [
     lastModified: "2026-12-20",
   },
   {
+    slug: "passport-size-photo",
+    name: "Passport-Size Photo Maker & Print Sheet",
+    description:
+      "Make a 35 × 45 mm passport-size photo at 300 DPI and a print sheet of copies for 4 × 6 inch paper or A4. Free, private, no upload.",
+    category: "Image",
+    icon: "🪪",
+    keywords: [
+      "passport size photo maker",
+      "passport photo maker online",
+      "passport size photo",
+      "passport photo print sheet",
+      "passport photo 35x45 mm",
+      "stamp size photo maker",
+      "photo print sheet 4x6",
+    ],
+    available: true,
+    lastModified: "2026-12-20",
+  },
+  {
     slug: "pdf-tools",
     name: "PDF Tools",
     description:

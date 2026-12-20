@@ -21,6 +21,8 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/age-calculator", name: "उम्र कैलकुलेटर", lastModified: "2026-12-20" },
   { enPath: "/tools/compress-image-to-kb", name: "फ़ोटो का साइज़ KB में कम करें", lastModified: "2026-12-20" },
   { enPath: "/tools/signature-cleaner", name: "हस्ताक्षर साफ़ करें और साइज़ बदलें", lastModified: "2026-12-20" },
+  // Overnight Batch 1 (20 Dec 2026): drafted Hindi, not native-reviewed.
+  { enPath: "/tools/passport-size-photo", name: "पासपोर्ट साइज़ फ़ोटो बनाएँ और प्रिंट शीट", lastModified: "2026-12-20" },
   { enPath: "/tools/emi-calculator", name: "EMI कैलकुलेटर", lastModified: "2026-12-20" },
   { enPath: "/tools/gst-calculator", name: "GST कैलकुलेटर", lastModified: "2026-12-20" },
   { enPath: "/guides/gst-rates-list-by-item", name: "GST दर सूची हिंदी में", lastModified: "2026-12-20" },

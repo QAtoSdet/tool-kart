@@ -1,7 +1,7 @@
 /**
  * Curated related-tools sets (Batch 9, platform).
  *
- * Before this, every tool page linked to all 20 other tools ("MoreTools"
+ * Before this, every tool page linked to all other tools ("MoreTools"
  * boilerplate): weak relevance for readers and diluted internal-link equity.
  * Each tool now links to six hand-picked neighbours — same job cluster first,
  * then the natural next step (e.g. compress-to-KB -> signature cleaner ->
@@ -19,10 +19,11 @@ export const RELATED_COUNT = 6;
 
 export const RELATED_TOOLS: Record<string, string[]> = {
   // Image / form-photo cluster
-  "image-compressor": ["compress-image-to-kb", "image-format-converter", "signature-cleaner", "image-to-pdf", "pdf-tools", "age-calculator"],
-  "compress-image-to-kb": ["signature-cleaner", "image-compressor", "image-format-converter", "image-to-pdf", "compress-pdf", "age-calculator"],
-  "image-format-converter": ["compress-image-to-kb", "image-compressor", "image-to-pdf", "signature-cleaner", "pdf-tools", "password-generator"],
-  "signature-cleaner": ["compress-image-to-kb", "image-compressor", "image-format-converter", "image-to-pdf", "age-calculator", "pdf-tools"],
+  "image-compressor": ["compress-image-to-kb", "passport-size-photo", "image-format-converter", "signature-cleaner", "image-to-pdf", "age-calculator"],
+  "compress-image-to-kb": ["passport-size-photo", "signature-cleaner", "image-compressor", "image-format-converter", "image-to-pdf", "compress-pdf"],
+  "image-format-converter": ["compress-image-to-kb", "image-compressor", "passport-size-photo", "image-to-pdf", "signature-cleaner", "password-generator"],
+  "signature-cleaner": ["compress-image-to-kb", "passport-size-photo", "image-compressor", "image-format-converter", "image-to-pdf", "age-calculator"],
+  "passport-size-photo": ["compress-image-to-kb", "signature-cleaner", "image-compressor", "image-format-converter", "image-to-pdf", "age-calculator"],
   // Documents cluster
   "pdf-tools": ["merge-pdf", "split-pdf", "compress-pdf", "image-to-pdf", "compress-image-to-kb", "signature-cleaner"],
   "merge-pdf": ["split-pdf", "compress-pdf", "image-to-pdf", "pdf-tools", "compress-image-to-kb", "word-counter"],
@@ -56,6 +57,7 @@ export const HINDI_TOOL_DESCRIPTIONS: Record<string, string> = {
   "compress-image-to-kb": "फ़ोटो को 20, 50, 100 KB या किसी भी साइज़ से नीचे लाएँ।",
   "image-format-converter": "JPG, PNG, WebP फ़ॉर्मेट ब्राउज़र में बदलें।",
   "signature-cleaner": "हस्ताक्षर की पृष्ठभूमि सफ़ेद करें और साइज़ बदलें।",
+  "passport-size-photo": "35 × 45 mm पासपोर्ट साइज़ फ़ोटो और प्रिंट शीट बनाएँ।",
   "pdf-tools": "PDF जोड़ें, अलग करें, KB तक छोटा करें — बिना अपलोड।",
   "merge-pdf": "कई PDF को एक फ़ाइल में जोड़ें, पेज क्रम बदलें।",
   "split-pdf": "PDF से पेज निकालें या हिस्सों में बाँटें।",
