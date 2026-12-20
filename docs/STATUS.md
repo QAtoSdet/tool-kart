@@ -1,5 +1,17 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (GST rates list finder — merged, Batch B)
+- Upgraded /guides/gst-rates-list-by-item into a searchable finder: 82 rows (was ~50),
+  fuller 18%/40% coverage, HSN/SAC headings where the official source states them, search +
+  slab filter with the full table server-rendered, snippet-friendly slab summaries, and the
+  special 3% gold/jewellery rate. Sources: PIB factsheet (20 Sep 2025), PIB 56th Council
+  release + annexures (3 Sep 2025), CBIC Notification 19/2025-Central Tax (Rate) for pan
+  masala/tobacco at 40% and biris at 18% from 1 Feb 2026, and PIB 57th Council release
+  (8 Oct 2026) / Notifications 02/2026-10/2026-Central Tax (Rate) for 1 Nov 2026 changes.
+  Checked 20 Dec 2026; guide lastModified bumped. Owner approved the tax-fact sign-off and
+  merged PR #1 on 20 Dec 2026 (Batch B); request indexing for the updated URL after deploy.
+
+
 > **What to do next?** See [`docs/PLAN.md`](./PLAN.md) — the living execution checklist
 > (Phase 0–4 with checkboxes, patterns, and current verified state). The newest priorities are in
 > its **"Click-maximisation plan (2026-12-13)"** section, based on the Search Console export
@@ -244,13 +256,3 @@ Your checklist:
 - Still owner-only: create GA4 property + set `NEXT_PUBLIC_GA_ID`, verify contact inbox,
   merge/deploy PRs, AdSense application itself. Note: this entry may conflict with
   PRs #1–#4 on this file — trivial append conflict, resolve on merge.
-
-## Update 2026-12-20 (GST rates list finder — merged)
-- Upgraded /guides/gst-rates-list-by-item into a searchable finder: ~80 rows (was ~50),
-  fuller 18%/40% coverage, HSN/SAC headings where the official source states them, search +
-  slab filter with the full table server-rendered, snippet-friendly slab summaries, and the
-  special 3% gold/jewellery rate. Sources: PIB factsheet (20 Sep 2025), PIB 56th Council
-  release + annexures (3 Sep 2025), CBIC Notification 19/2025-Central Tax (Rate) for pan
-  masala/tobacco at 40% and biris at 18% from 1 Feb 2026, and PIB 57th Council release
-  (8 Oct 2026) / Notifications 02/2026–10/2026-Central Tax (Rate) for 1 Nov 2026 changes.
-  Checked 20 Dec 2026; guide lastModified bumped. Owner approved the tax-fact sign-off and merged PR #1 on 20 Dec 2026 (Batch B); request indexing for the updated URL after deploy.
