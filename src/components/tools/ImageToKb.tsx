@@ -2,15 +2,21 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { Field, Input } from "@/components/ui/Input";
+import { Field, Input, Select } from "@/components/ui/Input";
 import {
   BYTES_PER_KB,
+  MAX_BATCH_FILES,
+  MAX_IMAGE_BYTES,
   MIN_BYTES_PER_KB,
   compressToTargetSize,
   targetFileName,
+  validateImageFile,
+  type ImageFileProblem,
   type TargetSizeResult,
 } from "@/lib/image-compression";
+import { FORM_PRESETS, getFormPreset } from "@/lib/image-presets";
 import { fill } from "@/lib/i18n";
+import { useImagePaste } from "./useImagePaste";
 
 /** Common limits on Indian exam, job and government forms. */
 const PRESETS = [20, 50, 100, 200, 500];
@@ -28,11 +34,25 @@ const kb = formatKb;
 /** Every visible string, so the Hindi page can reuse the widget. Templates use {placeholders}. */
 export interface ImageToKbLabels {
   errNotImage: string;
+  errHeic: string;
+  /** {mb} */
+  errTooLarge: string;
+  errEmpty: string;
   /** {kb} */
   errTooBig: string;
   errGeneric: string;
   dropPrompt: string;
   choose: string;
+  pasteHint: string;
+  /** {max} — shown when several files can be processed at once. */
+  batchHint: string;
+  /** {max} */
+  errTooMany: string;
+  /** {n} */
+  filesSelected: string;
+  presetLabel: string;
+  presetNone: string;
+  presetRules: string;
   maxSize: string;
   customSize: string;
   errRange: string;
@@ -42,11 +62,16 @@ export interface ImageToKbLabels {
   working: string;
   /** {kb} */
   makeUnder: string;
+  /** {n}, {kb} */
+  makeUnderAll: string;
   resultAlt: string;
+  originalAlt: string;
   /** "⚠ This file is" + <strong>size</strong> + belowMinAfter */
   belowMinBefore: string;
   /** {min} */
   belowMinAfter: string;
+  /** {min} — short version for batch rows. */
+  belowMinShort: string;
   done: string;
   /** {min}, {max} */
   allowed: string;
@@ -63,10 +88,22 @@ export interface ImageToKbLabels {
 
 export const ENGLISH_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
   errNotImage: "Please choose an image file (JPG, PNG or WebP).",
+  errHeic:
+    "HEIC/HEIF photos (the default on many iPhones) can't be opened here. Convert the photo to JPG first, or change your camera setting to “Most Compatible”.",
+  errTooLarge:
+    "That file is over {mb} MB, which is too large to process safely on a phone. Shrink or re-export it first, then try again.",
+  errEmpty: "That file is empty or damaged, so it can't be opened. Try a different copy of the image.",
   errTooBig: "Couldn't get this image under {kb} KB without making it too small. Try a larger size limit.",
   errGeneric: "Something went wrong. Try a different image.",
   dropPrompt: "Drag & drop a photo here, or",
   choose: "Choose image",
+  pasteHint: "You can also paste an image with Ctrl+V (Cmd+V on a Mac).",
+  batchHint: "You can choose up to {max} images at once — they are processed one by one on your device.",
+  errTooMany: "Only the first {max} images were kept. Process the rest in a second batch.",
+  filesSelected: "{n} images selected",
+  presetLabel: "Form preset (optional)",
+  presetNone: "No preset — I'll set the size myself",
+  presetRules: "Official rules for this exam",
   maxSize: "Maximum file size",
   customSize: "Custom size in KB",
   errRange: "Enter a size between 5 and 5000 KB.",
@@ -75,10 +112,13 @@ export const ENGLISH_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
   maxWidthPlaceholder: "e.g. 600",
   working: "Working…",
   makeUnder: "Make it under {kb} KB",
+  makeUnderAll: "Make all {n} under {kb} KB",
   resultAlt: "Resized result",
+  originalAlt: "Your original image",
   belowMinBefore: "⚠ This file is",
   belowMinAfter:
     ", below the {min} KB minimum, so the portal may reject it. The image is too small to reach it: use a larger photo or scan at a higher resolution (at least 200 dpi), then try again.",
+  belowMinShort: "⚠ Below the {min} KB minimum — the portal may reject it. Start from a larger image.",
   done: "Done:",
   allowed: "(allowed {min}–{max} KB)",
   limit: "(limit {max} KB)",
@@ -90,12 +130,25 @@ export const ENGLISH_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
     "The result is always a JPG, the format almost every form accepts. Sizes use 1 KB = 1,000 bytes, so the file fits even portals that count 1 KB as 1,024 bytes.",
 };
 
+interface Item {
+  id: number;
+  file: File;
+  status: "ready" | "working" | "done" | "error";
+  result?: TargetSizeResult & { url: string; forKb: number; forMinKb: number };
+  error?: string;
+}
+
+let nextItemId = 1;
+
 export function ImageToKb({
   defaultKb = 50,
   minKb = 0,
   presets = PRESETS,
   labels: t = ENGLISH_IMAGE_TO_KB_LABELS,
   initialFile,
+  allowBatch = false,
+  showFormPresets = false,
+  locale = "en",
 }: {
   defaultKb?: number;
   /** Lower size limit some portals enforce (e.g. 10–20 KB). 0 = none. */
@@ -108,70 +161,186 @@ export function ImageToKb({
    * Used by the signature cleaner: the cleaned file is passed in directly.
    */
   initialFile?: File | null;
+  /** Allow several files at once, processed sequentially (main tool pages). */
+  allowBatch?: boolean;
+  /** Show the exam form-preset picker (main tool pages; exam pages are pre-preset). */
+  showFormPresets?: boolean;
+  /** Which language preset names/notes are shown in. */
+  locale?: "en" | "hi";
 }) {
-  const [file, setFile] = useState<File | null>(initialFile ?? null);
+  const [items, setItems] = useState<Item[]>(() =>
+    initialFile ? [{ id: nextItemId++, file: initialFile, status: "ready" }] : [],
+  );
   const [targetKb, setTargetKb] = useState(String(defaultKb));
   const [maxWidth, setMaxWidth] = useState("");
-  const [result, setResult] = useState<(TargetSizeResult & { url: string; forKb: number }) | null>(null);
+  const [presetId, setPresetId] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
+  const [originalDims, setOriginalDims] = useState<{ width: number; height: number } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  // Bumped on every new file so a slow run for the previous file can't show its result.
+  // Bumped on every new selection so a slow run for previous files can't show its results.
   const runIdRef = useRef(0);
 
-  useEffect(() => () => void (result && URL.revokeObjectURL(result.url)), [result]);
+  const preset = presetId ? getFormPreset(presetId) : undefined;
+  const effectiveMinKb = preset?.minKb ?? minKb;
+  const single = items.length === 1 ? items[0] : null;
 
-  const onSelectFile = useCallback((f: File | undefined) => {
-    runIdRef.current++;
-    setError(null);
-    setResult(null);
-    if (!f) return;
-    if (!f.type.startsWith("image/")) {
-      setError(t.errNotImage);
+  // Revoke result/preview object URLs when they are replaced or the widget unmounts.
+  const resultUrls = items.flatMap((i) => (i.result ? [i.result.url] : []));
+  const resultUrlsKey = resultUrls.join("|");
+  useEffect(() => {
+    const urls = resultUrlsKey ? resultUrlsKey.split("|") : [];
+    return () => urls.forEach((u) => URL.revokeObjectURL(u));
+  }, [resultUrlsKey]);
+
+  const [originalUrl, setOriginalUrl] = useState<string | null>(null);
+  useEffect(() => {
+    if (!single) {
+      setOriginalUrl(null);
+      setOriginalDims(null);
       return;
     }
-    setFile(f);
-  }, [t]);
+    const url = URL.createObjectURL(single.file);
+    setOriginalUrl(url);
+    setOriginalDims(null);
+    const img = new Image();
+    img.onload = () => setOriginalDims({ width: img.naturalWidth, height: img.naturalHeight });
+    img.src = url;
+    return () => URL.revokeObjectURL(url);
+    // Keyed on the file identity: a new selection is a new File object.
+  }, [single?.file]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const problemMessage = useCallback(
+    (problem: ImageFileProblem): string => {
+      switch (problem) {
+        case "heic":
+          return t.errHeic;
+        case "too-large":
+          return fill(t.errTooLarge, { mb: Math.round(MAX_IMAGE_BYTES / (1024 * 1024)) });
+        case "empty":
+          return t.errEmpty;
+        default:
+          return t.errNotImage;
+      }
+    },
+    [t],
+  );
+
+  const onSelectFiles = useCallback(
+    (files: File[]) => {
+      if (files.length === 0) return;
+      runIdRef.current++;
+      setBusy(false);
+      const cap = allowBatch ? MAX_BATCH_FILES : 1;
+      const messages: string[] = [];
+      const valid: File[] = [];
+      for (const f of files) {
+        const problem = validateImageFile(f);
+        if (problem) messages.push(`${f.name}: ${problemMessage(problem)}`);
+        else valid.push(f);
+      }
+      if (valid.length > cap) {
+        if (allowBatch) messages.push(fill(t.errTooMany, { max: cap }));
+        valid.length = cap;
+      }
+      setError(messages.length > 0 ? messages.join(" ") : null);
+      if (valid.length > 0) {
+        setItems(valid.map((file) => ({ id: nextItemId++, file, status: "ready" as const })));
+      } else if (!allowBatch) {
+        setItems([]);
+      }
+    },
+    [allowBatch, problemMessage, t],
+  );
+
+  useImagePaste(onSelectFiles);
 
   const target = Number(targetKb);
   const targetValid = Number.isFinite(target) && target >= 5 && target <= 5000;
 
+  const choosePreset = useCallback((id: string) => {
+    setPresetId(id);
+    const p = id ? getFormPreset(id) : undefined;
+    if (p) setTargetKb(String(p.maxKb));
+  }, []);
+
   const run = useCallback(async () => {
-    if (!file || !targetValid) return;
+    if (items.length === 0 || !targetValid) return;
     const runId = ++runIdRef.current;
+    // Snapshot the settings so changing them mid-batch doesn't mix results.
+    const snapshot = {
+      target,
+      minKb: effectiveMinKb,
+      maxWidth: (() => {
+        const mw = Number(maxWidth);
+        return !preset?.exactWidth && maxWidth.trim() && mw > 0 ? mw : undefined;
+      })(),
+      exact:
+        preset?.exactWidth && preset?.exactHeight
+          ? { exactWidth: preset.exactWidth, exactHeight: preset.exactHeight }
+          : undefined,
+    };
     setBusy(true);
     setError(null);
-    setResult(null);
-    try {
-      const mw = Number(maxWidth);
-      const res = await compressToTargetSize(file, target, maxWidth.trim() && mw > 0 ? mw : undefined, minKb);
-      if (runId !== runIdRef.current) return; // a different file was chosen meanwhile
-      if (!res) {
-        setError(fill(t.errTooBig, { kb: target }));
-        return;
-      }
-      setResult({ ...res, url: URL.createObjectURL(res.blob), forKb: target });
-    } catch {
+    setItems((prev) => prev.map((i) => ({ ...i, status: "ready" as const, result: undefined, error: undefined })));
+    // Sequential on purpose: decoding several phone photos at once can exhaust
+    // memory on low-end Android. One at a time keeps peak use to a single image.
+    for (const item of items) {
       if (runId !== runIdRef.current) return;
-      // Browser decode errors are technical and English-only; show our own message instead.
-      setError(t.errGeneric);
-    } finally {
-      setBusy(false);
+      setItems((prev) => prev.map((i) => (i.id === item.id ? { ...i, status: "working" } : i)));
+      try {
+        const res = await compressToTargetSize(
+          item.file,
+          snapshot.target,
+          snapshot.maxWidth,
+          snapshot.minKb,
+          snapshot.exact,
+        );
+        if (runId !== runIdRef.current) return;
+        if (!res) {
+          setItems((prev) =>
+            prev.map((i) =>
+              i.id === item.id
+                ? { ...i, status: "error", error: fill(t.errTooBig, { kb: snapshot.target }) }
+                : i,
+            ),
+          );
+        } else {
+          const result = { ...res, url: URL.createObjectURL(res.blob), forKb: snapshot.target, forMinKb: snapshot.minKb };
+          setItems((prev) => prev.map((i) => (i.id === item.id ? { ...i, status: "done", result } : i)));
+        }
+      } catch {
+        if (runId !== runIdRef.current) return;
+        // Browser decode errors are technical and English-only; show our own message instead.
+        setItems((prev) =>
+          prev.map((i) => (i.id === item.id ? { ...i, status: "error", error: t.errGeneric } : i)),
+        );
+      }
     }
-  }, [file, target, targetValid, maxWidth, minKb, t]);
+    if (runId === runIdRef.current) setBusy(false);
+  }, [items, target, targetValid, maxWidth, effectiveMinKb, preset, t]);
 
-  const belowMin = !!result && minKb > 0 && result.blob.size < minKb * MIN_BYTES_PER_KB;
+  const download = useCallback(
+    (item: Item) => {
+      if (!item.result) return;
+      const a = document.createElement("a");
+      a.href = item.result.url;
+      // Disambiguate duplicate filenames within a batch (photo.jpg, photo.jpg…).
+      const sameName = items.filter((i) => i.file.name === item.file.name);
+      const base = targetFileName(item.file.name, item.result.forKb);
+      a.download =
+        sameName.length > 1 ? base.replace(/\.jpg$/, `-${sameName.indexOf(item) + 1}.jpg`) : base;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    },
+    [items],
+  );
 
-  const download = useCallback(() => {
-    if (!result || !file) return;
-    const a = document.createElement("a");
-    a.href = result.url;
-    a.download = targetFileName(file.name, result.forKb);
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  }, [result, file]);
+  const result = single?.result;
+  const belowMin = !!result && result.forMinKb > 0 && result.blob.size < result.forMinKb * MIN_BYTES_PER_KB;
+  const doneCount = items.filter((i) => i.status === "done").length;
 
   return (
     <div className="space-y-6">
@@ -184,7 +353,7 @@ export function ImageToKb({
         onDrop={(e) => {
           e.preventDefault();
           setDragOver(false);
-          onSelectFile(e.dataTransfer.files?.[0]);
+          onSelectFiles(Array.from(e.dataTransfer.files ?? []));
         }}
         className={
           "flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-8 text-center transition-colors " +
@@ -199,16 +368,49 @@ export function ImageToKb({
           ref={inputRef}
           type="file"
           accept="image/*"
+          multiple={allowBatch}
           className="hidden"
           aria-label={t.choose}
-          onChange={(e) => onSelectFile(e.target.files?.[0])}
+          onChange={(e) => onSelectFiles(Array.from(e.target.files ?? []))}
         />
-        {file ? (
-          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-            {file.name} — {kb(file.size)}
+        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+          {t.pasteHint}
+          {allowBatch ? ` ${fill(t.batchHint, { max: MAX_BATCH_FILES })}` : ""}
+        </p>
+        {single ? (
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+            {single.file.name} — {kb(single.file.size)}
+            {originalDims ? ` (${originalDims.width} × ${originalDims.height} px)` : ""}
+          </p>
+        ) : items.length > 1 ? (
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+            {fill(t.filesSelected, { n: items.length })}
           </p>
         ) : null}
       </div>
+
+      {showFormPresets ? (
+        <div className="space-y-2">
+          <Field label={t.presetLabel} htmlFor="kb-form-preset">
+            <Select id="kb-form-preset" value={presetId} onChange={(e) => choosePreset(e.target.value)}>
+              <option value="">{t.presetNone}</option>
+              {FORM_PRESETS.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {locale === "hi" ? p.labelHi : p.label}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          {preset ? (
+            <p className="text-sm text-slate-600 dark:text-slate-300">
+              {locale === "hi" ? preset.noteHi : preset.note}{" "}
+              <a href={`/exams/${preset.examSlug}`} className="text-blue-600 underline dark:text-blue-400">
+                {t.presetRules}
+              </a>
+            </p>
+          ) : null}
+        </div>
+      ) : null}
 
       <fieldset>
         <legend className="mb-2 text-sm font-medium text-slate-700 dark:text-slate-200">
@@ -219,11 +421,14 @@ export function ImageToKb({
             <button
               key={p}
               type="button"
-              aria-pressed={String(p) === targetKb}
-              onClick={() => setTargetKb(String(p))}
+              aria-pressed={String(p) === targetKb && !preset}
+              onClick={() => {
+                setPresetId("");
+                setTargetKb(String(p));
+              }}
               className={
                 "rounded-full border px-3 py-1.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 " +
-                (String(p) === targetKb
+                (String(p) === targetKb && !preset
                   ? "border-blue-600 bg-blue-600 text-white"
                   : "border-slate-300 text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800")
               }
@@ -243,10 +448,20 @@ export function ImageToKb({
               inputMode="numeric"
               className="w-24"
               value={targetKb}
-              onChange={(e) => setTargetKb(e.target.value)}
+              onChange={(e) => {
+                // Editing the size by hand leaves the preset behind, so its
+                // minimum/exact-size rules no longer silently apply.
+                setPresetId("");
+                setTargetKb(e.target.value);
+              }}
             />
             <span className="text-sm text-slate-500 dark:text-slate-400">KB</span>
           </div>
+          {effectiveMinKb > 0 ? (
+            <span className="text-sm text-slate-500 dark:text-slate-400">
+              {fill(t.allowed, { min: effectiveMinKb, max: targetValid ? target : "…" })}
+            </span>
+          ) : null}
         </div>
         {!targetValid && targetKb !== "" ? (
           <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">
@@ -255,22 +470,28 @@ export function ImageToKb({
         ) : null}
       </fieldset>
 
-      <Field label={t.maxWidth} htmlFor="kb-max-width" hint={t.maxWidthHint}>
-        <Input
-          id="kb-max-width"
-          type="number"
-          min={1}
-          inputMode="numeric"
-          placeholder={t.maxWidthPlaceholder}
-          className="sm:w-48"
-          value={maxWidth}
-          onChange={(e) => setMaxWidth(e.target.value)}
-        />
-      </Field>
+      {!preset?.exactWidth ? (
+        <Field label={t.maxWidth} htmlFor="kb-max-width" hint={t.maxWidthHint}>
+          <Input
+            id="kb-max-width"
+            type="number"
+            min={1}
+            inputMode="numeric"
+            placeholder={t.maxWidthPlaceholder}
+            className="sm:w-48"
+            value={maxWidth}
+            onChange={(e) => setMaxWidth(e.target.value)}
+          />
+        </Field>
+      ) : null}
 
-      {file ? (
+      {items.length > 0 ? (
         <Button type="button" onClick={run} disabled={busy || !targetValid}>
-          {busy ? t.working : fill(t.makeUnder, { kb: targetValid ? target : "…" })}
+          {busy
+            ? t.working
+            : items.length > 1
+              ? fill(t.makeUnderAll, { n: items.length, kb: targetValid ? target : "…" })
+              : fill(t.makeUnder, { kb: targetValid ? target : "…" })}
         </Button>
       ) : null}
 
@@ -280,35 +501,111 @@ export function ImageToKb({
         </p>
       ) : null}
 
-      {result && file ? (
-        <div className="grid gap-4 rounded-lg bg-slate-50 p-4 sm:grid-cols-[auto_1fr] dark:bg-slate-800/60">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={result.url}
-            alt={t.resultAlt}
-            className="mx-auto max-h-56 w-auto rounded border border-slate-200 bg-white dark:border-slate-700"
-          />
+      {/* Single file: before/after preview with dimensions and sizes. */}
+      {single && result ? (
+        <div className="space-y-4 rounded-lg bg-slate-50 p-4 dark:bg-slate-800/60">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {originalUrl ? (
+              <figure className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={originalUrl} alt={t.originalAlt} className="mx-auto max-h-56 w-auto" />
+                <figcaption className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
+                  {fill(t.original, { size: kb(single.file.size) })}
+                  {originalDims ? ` · ${originalDims.width} × ${originalDims.height} px` : ""}
+                </figcaption>
+              </figure>
+            ) : null}
+            <figure className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={result.url} alt={t.resultAlt} className="mx-auto max-h-56 w-auto" />
+              <figcaption className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
+                {kb(result.blob.size)} · {result.width} × {result.height} px
+              </figcaption>
+            </figure>
+          </div>
           <div className="space-y-2 text-sm text-slate-700 dark:text-slate-200">
             {belowMin ? (
               <p role="status" className="rounded-md border border-amber-200 bg-amber-50 p-2 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
                 {t.belowMinBefore} <strong>{kb(result.blob.size)}</strong>
-                {fill(t.belowMinAfter, { min: minKb })}
+                {fill(t.belowMinAfter, { min: result.forMinKb })}
               </p>
             ) : (
               <p role="status" className="text-base">
                 {t.done} <strong className="text-green-700 dark:text-green-400">{kb(result.blob.size)}</strong>{" "}
-                {minKb > 0 ? fill(t.allowed, { min: minKb, max: result.forKb }) : fill(t.limit, { max: result.forKb })}
+                {result.forMinKb > 0
+                  ? fill(t.allowed, { min: result.forMinKb, max: result.forKb })
+                  : fill(t.limit, { max: result.forKb })}
               </p>
             )}
             <p>{fill(t.dims, { w: result.width, h: result.height, q: Math.round(result.quality * 100) })}</p>
             <p className="text-slate-500 dark:text-slate-400">
-              {fill(t.original, { size: kb(file.size) })}
-              {file.size <= result.forKb * BYTES_PER_KB ? t.alreadyUnder : ""}
+              {fill(t.original, { size: kb(single.file.size) })}
+              {single.file.size <= result.forKb * BYTES_PER_KB ? t.alreadyUnder : ""}
             </p>
-            <Button type="button" onClick={download}>
+            <Button type="button" onClick={() => download(single)}>
               {t.download}
             </Button>
           </div>
+        </div>
+      ) : null}
+
+      {single && single.status === "error" && single.error ? (
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+          {single.error}
+        </p>
+      ) : null}
+
+      {/* Batch: one row per file with its own status and download. */}
+      {items.length > 1 ? (
+        <div className="space-y-3">
+          <p aria-live="polite" className="text-sm text-slate-600 dark:text-slate-300">
+            {busy ? t.working : doneCount > 0 ? `${doneCount}/${items.length} — ${t.done}` : ""}
+          </p>
+          <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200 dark:divide-slate-700 dark:border-slate-700">
+            {items.map((item) => {
+              const itemBelowMin =
+                !!item.result &&
+                item.result.forMinKb > 0 &&
+                item.result.blob.size < item.result.forMinKb * MIN_BYTES_PER_KB;
+              return (
+                <li key={item.id} className="flex flex-wrap items-center gap-3 p-3 text-sm">
+                  {item.result ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={item.result.url}
+                      alt=""
+                      className="h-12 w-12 rounded border border-slate-200 object-cover dark:border-slate-700"
+                    />
+                  ) : null}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium text-slate-800 dark:text-slate-100">{item.file.name}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      {fill(t.original, { size: kb(item.file.size) })}
+                      {item.status === "working" ? ` · ${t.working}` : ""}
+                      {item.result
+                        ? ` → ${kb(item.result.blob.size)} · ${item.result.width} × ${item.result.height} px`
+                        : ""}
+                    </p>
+                    {itemBelowMin && item.result ? (
+                      <p className="text-xs text-amber-700 dark:text-amber-300">
+                        {fill(t.belowMinShort, { min: item.result.forMinKb })}
+                      </p>
+                    ) : null}
+                    {item.status === "error" && item.error ? (
+                      <p role="alert" className="text-xs text-red-600 dark:text-red-400">
+                        {item.error}
+                      </p>
+                    ) : null}
+                  </div>
+                  {item.result ? (
+                    <Button type="button" variant="secondary" onClick={() => download(item)}>
+                      {t.download}
+                    </Button>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       ) : null}
 

@@ -39,6 +39,26 @@ const faqs: FaqItem[] = [
       "Portals differ, so this tool uses the stricter 1,000 bytes per KB. A file it makes for 50 KB is at most 50,000 bytes, which also fits a portal that counts 1 KB as 1,024 bytes.",
   },
   {
+    question: "Can I resize a passport photo for a form?",
+    answer:
+      "Yes. Pick a passport-photo preset above — for example IBPS/SBI photo (20–50 KB at 200 × 230 pixels) or CTET photo (10–100 KB at 3.5 × 4.5 cm). Your photo is centre-cropped to that shape, never stretched, so keep your face in the middle of the frame. For any other form, choose its KB limit and, if it states a pixel size, set the max width.",
+  },
+  {
+    question: "My form gives a range, like 10–20 KB. What should I pick?",
+    answer:
+      "Use the form preset for your exam, or set the limit to the top of the range: the tool aims just under the maximum while staying above the minimum, and warns you if your image is too small to reach the minimum. Below-minimum files are rejected by portals such as SSC (10–20 KB signature) and RRB (30–49 KB signature) just as surely as oversized ones.",
+  },
+  {
+    question: "Can I compress several photos at once?",
+    answer:
+      "Yes — choose or drop up to 10 images and they are processed one by one on your device, each with its own result and download button. Processing them sequentially keeps memory use low on budget Android phones. Nothing is uploaded.",
+  },
+  {
+    question: "What size photo do I need to update my Aadhaar card photo?",
+    answer:
+      "None — there is no Aadhaar photo upload. UIDAI treats the photograph as biometric data, captured by an operator at an Aadhaar enrolment or update centre; online services cover address and document updates, not the photo. You don't need to prepare a file of any KB or pixel size, and you should not pay any website that claims to upload an Aadhaar photo for you. See UIDAI's own updating-data page for the official process.",
+  },
+  {
     question: "Is my photo uploaded anywhere?",
     answer:
       "No. The resizing happens entirely in your browser, so your photo, signature or ID never leaves your device.",
@@ -46,10 +66,10 @@ const faqs: FaqItem[] = [
 ];
 
 const howToSteps: string[] = [
-  "Choose your photo or signature, or drag it onto the box.",
-  "Pick the size limit your form asks for, or type your own.",
+  "Choose your photo or signature, drag it onto the box, or paste it with Ctrl+V. You can add up to 10 images at once.",
+  "Pick your exam's form preset, the size limit your form asks for, or type your own.",
   "Optionally set a max width if the form also limits pixel size.",
-  "Press the button, then download the JPG.",
+  "Press the button, check the before/after size, then download the JPG.",
 ];
 
 export default function CompressImageToKbPage() {
@@ -73,7 +93,10 @@ export default function CompressImageToKbPage() {
               best-looking version that fits.
             </p>
             <p>
-              Applying for SSC, RRB, UPSC, IBPS, SBI, JEE Main, NEET or CTET? Each{" "}
+              The form presets above cover the common ones — SSC and RRB signatures, IBPS/SBI
+              photo and signature at their exact pixel sizes, UPSC, JEE Main, NEET and CTET
+              photos — including the minimum size some portals enforce. Applying for one of
+              these exams? Each{" "}
               <Link href="/exams" className="text-blue-600 underline">
                 exam page
               </Link>{" "}
@@ -94,6 +117,19 @@ export default function CompressImageToKbPage() {
               </a>
               .
             </p>
+            <p>
+              Updating your Aadhaar card photo? There is no file to resize: UIDAI captures the
+              photograph as a biometric at an enrolment centre, and online updates cover address
+              and documents only — see{" "}
+              <a
+                href="https://uidai.gov.in/en/updating-data-on-aadhaar"
+                className="text-blue-600 underline"
+                rel="noopener"
+              >
+                UIDAI&apos;s updating-data page
+              </a>
+              . Be wary of any site offering to upload an Aadhaar photo for a fee.
+            </p>
             <p lang="hi">
               यह टूल{" "}
               <Link href="/hi/tools/compress-image-to-kb" hrefLang="hi" className="text-blue-600 underline">
@@ -105,7 +141,7 @@ export default function CompressImageToKbPage() {
         }
         faqs={faqs}
       >
-        <ImageToKb />
+        <ImageToKb allowBatch showFormPresets />
       </ToolPage>
     </>
   );

@@ -2,19 +2,21 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { Select } from "@/components/ui/Input";
+import { Field, Select } from "@/components/ui/Input";
 import {
+  MAX_IMAGE_BYTES,
   compressImage,
   convertedFileName,
   CONVERT_QUALITY,
   defaultConversionTarget,
   detectImageFormat,
   formatBytes,
-  isHeicFile,
+  validateImageFile,
   OUTPUT_FORMAT_LABELS,
   reductionPercent,
   type OutputFormat,
 } from "@/lib/image-compression";
+import { useImagePaste } from "./useImagePaste";
 
 interface ConversionResult {
   url: string;
@@ -23,6 +25,8 @@ interface ConversionResult {
   height: number;
   /** Format the result was encoded in (the selector may have changed since). */
   format: OutputFormat;
+  /** Quality the result was encoded at, 0..1 (lossy formats only). */
+  quality: number;
 }
 
 const FORMATS: OutputFormat[] = ["image/jpeg", "image/png", "image/webp"];
@@ -32,6 +36,8 @@ export function ImageFormatConverter() {
   const [inputFormat, setInputFormat] = useState<OutputFormat | null>(null);
   const [originalUrl, setOriginalUrl] = useState<string | null>(null);
   const [format, setFormat] = useState<OutputFormat>("image/jpeg");
+  const [quality, setQuality] = useState(CONVERT_QUALITY);
+  const [originalDims, setOriginalDims] = useState<{ width: number; height: number } | null>(null);
   const [result, setResult] = useState<ConversionResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +46,9 @@ export function ImageFormatConverter() {
   // Bumped whenever the file or target format changes, so a conversion that finishes late
   // for an earlier file/format is discarded instead of shown under the new one.
   const runIdRef = useRef(0);
+  // Which run currently owns the busy state, so a stale run finishing late
+  // doesn't clear a newer run's spinner (or leave its own stuck on).
+  const activeRunRef = useRef(0);
 
   useEffect(() => {
     return () => {
@@ -53,20 +62,27 @@ export function ImageFormatConverter() {
     };
   }, [result]);
 
-  const onSelectFile = useCallback((selected: File | undefined) => {
+  const onSelectFiles = useCallback((files: File[]) => {
+    const selected = files[0];
+    if (!selected) return;
     runIdRef.current++;
     setError(null);
     setResult(null);
-    if (!selected) return;
+    const problem = validateImageFile(selected);
     const detected = detectImageFormat(selected);
-    if (!detected) {
+    if (problem || !detected) {
       setFile(null);
       setInputFormat(null);
       setOriginalUrl(null);
+      setOriginalDims(null);
       setError(
-        isHeicFile(selected)
+        problem === "heic"
           ? "HEIC/HEIF files are not supported. Please convert the image to JPG, PNG or WebP first."
-          : "Please choose a JPG, PNG or WebP image.",
+          : problem === "too-large"
+            ? `That file is over ${Math.round(MAX_IMAGE_BYTES / (1024 * 1024))} MB, which is too large to process safely on a phone. Shrink or re-export it first, then try again.`
+            : problem === "empty"
+              ? "That file is empty or damaged, so it can't be opened. Try a different copy of the image."
+              : "Please choose a JPG, PNG or WebP image.",
       );
       return;
     }
@@ -75,16 +91,24 @@ export function ImageFormatConverter() {
     setInputFormat(detected);
     // Don't default to re-saving in the same format; keep the user's choice otherwise.
     setFormat((current) => (current === detected ? defaultConversionTarget(detected) : current));
-    setOriginalUrl(URL.createObjectURL(selected));
+    const url = URL.createObjectURL(selected);
+    setOriginalUrl(url);
+    setOriginalDims(null);
+    const img = new Image();
+    img.onload = () => setOriginalDims({ width: img.naturalWidth, height: img.naturalHeight });
+    img.src = url;
   }, []);
+
+  useImagePaste(onSelectFiles);
 
   const convert = useCallback(async () => {
     if (!file) return;
     const runId = ++runIdRef.current;
+    activeRunRef.current = runId;
     setBusy(true);
     setError(null);
     try {
-      const converted = await compressImage(file, { format, quality: CONVERT_QUALITY });
+      const converted = await compressImage(file, { format, quality });
       if (runId !== runIdRef.current) return; // file or format changed meanwhile
       setResult({
         url: URL.createObjectURL(converted.blob),
@@ -92,22 +116,24 @@ export function ImageFormatConverter() {
         width: converted.width,
         height: converted.height,
         format,
+        quality,
       });
-    } catch (e) {
+    } catch {
       if (runId !== runIdRef.current) return;
-      setError(e instanceof Error ? e.message : "Conversion failed. Try a different image.");
+      // Browser decode errors are technical and English-only; show our own message instead.
+      setError("Couldn't open that image. It may be damaged — try a different copy.");
     } finally {
-      setBusy(false);
+      if (activeRunRef.current === runId) setBusy(false);
     }
-  }, [file, format]);
+  }, [file, format, quality]);
 
   const onDrop = useCallback(
     (event: React.DragEvent) => {
       event.preventDefault();
       setDragOver(false);
-      onSelectFile(event.dataTransfer.files?.[0]);
+      onSelectFiles(Array.from(event.dataTransfer.files ?? []));
     },
-    [onSelectFile],
+    [onSelectFiles],
   );
 
   const download = useCallback(() => {
@@ -153,11 +179,15 @@ export function ImageFormatConverter() {
           accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
           className="hidden"
           aria-label="Choose image"
-          onChange={(event) => onSelectFile(event.target.files?.[0])}
+          onChange={(event) => onSelectFiles(Array.from(event.target.files ?? []))}
         />
+        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+          You can also paste an image with Ctrl+V (Cmd+V on a Mac).
+        </p>
         {file ? (
-          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
             {file.name} — {formatBytes(file.size)}
+            {originalDims ? ` (${originalDims.width}×${originalDims.height} px)` : ""}
           </p>
         ) : null}
       </div>
@@ -194,6 +224,27 @@ export function ImageFormatConverter() {
               ))}
             </Select>
           </label>
+          <Field
+            label={`Quality: ${Math.round(quality * 100)}%`}
+            htmlFor="convert-quality"
+            hint={
+              format === "image/png"
+                ? "PNG is lossless; quality is ignored."
+                : "Lower quality makes a smaller file. 85–92% usually looks identical."
+            }
+          >
+            <input
+              id="convert-quality"
+              type="range"
+              min={0.1}
+              max={1}
+              step={0.01}
+              value={quality}
+              disabled={format === "image/png"}
+              onChange={(event) => setQuality(Number(event.target.value))}
+              className="w-48 accent-blue-600 disabled:opacity-40"
+            />
+          </Field>
           <Button type="button" onClick={convert} disabled={busy}>
             {busy ? "Converting…" : "Convert image"}
           </Button>
@@ -207,6 +258,7 @@ export function ImageFormatConverter() {
             <img src={originalUrl} alt="Original" className="mx-auto max-h-64 w-auto" />
             <figcaption className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
               Original — {formatBytes(file?.size ?? 0)}
+              {originalDims ? ` (${originalDims.width}×${originalDims.height} px)` : ""}
             </figcaption>
           </figure>
           <figure className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
@@ -223,7 +275,9 @@ export function ImageFormatConverter() {
       {result && file ? (
         <div className="flex flex-col items-start gap-3 rounded-lg bg-slate-50 p-4 dark:bg-slate-800/60">
           <p className="text-sm text-slate-700 dark:text-slate-200">
-            Converted to {OUTPUT_FORMAT_LABELS[result.format]} without changing the image dimensions.
+            Converted to {OUTPUT_FORMAT_LABELS[result.format]}
+            {result.format !== "image/png" ? ` at ${Math.round(result.quality * 100)}% quality` : ""} without
+            changing the image dimensions.
           </p>
           <p role="status" className="text-sm text-slate-700 dark:text-slate-200">
             {Math.abs(result.blob.size - file.size) <= file.size * 0.01 ? (

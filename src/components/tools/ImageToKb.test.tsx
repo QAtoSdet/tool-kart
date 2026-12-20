@@ -48,7 +48,7 @@ describe("ImageToKb", () => {
     });
     const user = await upload();
     await user.click(screen.getByRole("button", { name: /under 50 KB/ }));
-    await waitFor(() => expect(mocked).toHaveBeenCalledWith(expect.any(File), 50, undefined, 0));
+    await waitFor(() => expect(mocked).toHaveBeenCalledWith(expect.any(File), 50, undefined, 0, undefined));
     expect(await screen.findByRole("status")).toHaveTextContent("48.2 KB");
     expect(screen.getByText(/800 × 600 px · JPG quality 71%/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /download jpg/i })).toBeInTheDocument();
@@ -59,7 +59,7 @@ describe("ImageToKb", () => {
     const user = await upload();
     await user.type(screen.getByLabelText(/max width/i), "600");
     await user.click(screen.getByRole("button", { name: /under 50 KB/ }));
-    await waitFor(() => expect(mocked).toHaveBeenCalledWith(expect.any(File), 50, 600, 0));
+    await waitFor(() => expect(mocked).toHaveBeenCalledWith(expect.any(File), 50, 600, 0, undefined));
   });
 
   it("explains when the target can't be met", async () => {
@@ -115,7 +115,7 @@ describe("ImageToKb — minimum size (exam presets)", () => {
     const user = await uploadWith({ defaultKb: 20, minKb: 10, presets: [] });
     expect(screen.queryByRole("button", { name: "50 KB" })).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /under 20 KB/ }));
-    await waitFor(() => expect(mocked).toHaveBeenCalledWith(expect.any(File), 20, undefined, 10));
+    await waitFor(() => expect(mocked).toHaveBeenCalledWith(expect.any(File), 20, undefined, 10, undefined));
     expect(await screen.findByRole("status")).toHaveTextContent("allowed 10–20 KB");
   });
 
@@ -126,5 +126,95 @@ describe("ImageToKb — minimum size (exam presets)", () => {
     await user.click(screen.getByRole("button", { name: /under 20 KB/ }));
     expect(await screen.findByRole("status")).toHaveTextContent(/below the 10 KB minimum/);
     expect(screen.queryByText(/^Done:/)).not.toBeInTheDocument();
+  });
+});
+
+describe("ImageToKb — form presets, batch, paste, validation", () => {
+  it("a form preset sets the range and exact pixel size", async () => {
+    mocked.mockResolvedValue({ blob: new Blob([new Uint8Array(30_000)]), width: 200, height: 230, quality: 0.8 });
+    const user = userEvent.setup();
+    render(<ImageToKb allowBatch showFormPresets />);
+    await user.upload(screen.getByLabelText("Choose image") as HTMLInputElement, photo());
+    await user.selectOptions(screen.getByLabelText(/form preset/i), "ibps-photo");
+    expect(screen.getByText(/centre-cropped/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /official rules/i })).toHaveAttribute(
+      "href",
+      "/exams/ibps-sbi-photo-signature-size",
+    );
+    await user.click(screen.getByRole("button", { name: /under 50 KB/ }));
+    await waitFor(() =>
+      expect(mocked).toHaveBeenCalledWith(expect.any(File), 50, undefined, 20, {
+        exactWidth: 200,
+        exactHeight: 230,
+      }),
+    );
+    expect(await screen.findByRole("status")).toHaveTextContent("allowed 20–50 KB");
+  });
+
+  it("editing the KB size by hand leaves the preset behind", async () => {
+    const user = userEvent.setup();
+    render(<ImageToKb allowBatch showFormPresets />);
+    await user.upload(screen.getByLabelText("Choose image") as HTMLInputElement, photo());
+    await user.selectOptions(screen.getByLabelText(/form preset/i), "ssc-signature");
+    expect(screen.getByRole("button", { name: /under 20 KB/ })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Custom size in KB"), { target: { value: "100" } });
+    expect(screen.getByLabelText(/form preset/i)).toHaveValue("");
+    expect(screen.getByRole("button", { name: /under 100 KB/ })).toBeInTheDocument();
+  });
+
+  it("processes a batch sequentially with per-file results and downloads", async () => {
+    const order: string[] = [];
+    mocked.mockImplementation(async (f: File) => {
+      order.push(f.name);
+      return { blob: new Blob([new Uint8Array(19_000)]), width: 400, height: 300, quality: 0.8 };
+    });
+    const user = userEvent.setup();
+    render(<ImageToKb allowBatch showFormPresets />);
+    await user.upload(screen.getByLabelText("Choose image") as HTMLInputElement, [
+      new File([new Uint8Array(1000)], "photo.jpg", { type: "image/jpeg" }),
+      new File([new Uint8Array(1000)], "signature.jpg", { type: "image/jpeg" }),
+    ]);
+    expect(await screen.findByText(/2 images selected/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /make all 2 under 50 KB/i }));
+    await waitFor(() => expect(screen.getAllByRole("button", { name: /download jpg/i })).toHaveLength(2));
+    expect(order).toEqual(["photo.jpg", "signature.jpg"]);
+    expect(screen.getByText(/2\/2/)).toBeInTheDocument();
+  });
+
+  it("keeps going when one batch file fails, and says why", async () => {
+    mocked
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce({ blob: new Blob([new Uint8Array(10)]), width: 10, height: 10, quality: 0.9 });
+    const user = userEvent.setup();
+    render(<ImageToKb allowBatch />);
+    await user.upload(screen.getByLabelText("Choose image") as HTMLInputElement, [
+      new File([new Uint8Array(1000)], "a.jpg", { type: "image/jpeg" }),
+      new File([new Uint8Array(1000)], "b.jpg", { type: "image/jpeg" }),
+    ]);
+    await user.click(screen.getByRole("button", { name: /make all 2/i }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/couldn't get this image under 50 KB/i);
+    expect(screen.getAllByRole("button", { name: /download jpg/i })).toHaveLength(1);
+  });
+
+  it("accepts a pasted image", async () => {
+    render(<ImageToKb allowBatch showFormPresets />);
+    const pasted = new File([new Uint8Array(1000)], "pasted.png", { type: "image/png" });
+    fireEvent.paste(window, { clipboardData: { files: [pasted] } });
+    expect(await screen.findByText(/pasted\.png/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /under 50 KB/ })).toBeInTheDocument();
+  });
+
+  it("explains HEIC and oversized files instead of failing generically", async () => {
+    render(<ImageToKb allowBatch />);
+    const dropZone = screen.getByText(/drag & drop/i).closest("div")!;
+    fireEvent.drop(dropZone, {
+      dataTransfer: { files: [new File([new Uint8Array(10)], "IMG_1.heic", { type: "image/heic" })] },
+    });
+    expect(await screen.findByRole("alert")).toHaveTextContent(/HEIC\/HEIF photos/i);
+
+    const huge = new File([new Uint8Array(10)], "scan.jpg", { type: "image/jpeg" });
+    Object.defineProperty(huge, "size", { value: 26 * 1024 * 1024 });
+    fireEvent.drop(dropZone, { dataTransfer: { files: [huge] } });
+    expect(await screen.findByRole("alert")).toHaveTextContent(/over 25 MB/i);
   });
 });

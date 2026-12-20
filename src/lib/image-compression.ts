@@ -118,6 +118,132 @@ export function isHeicFile(file: { name: string; type: string }): boolean {
   return type === "image/heic" || type === "image/heif" || ext === "heic" || ext === "heif";
 }
 
+/**
+ * Largest input we accept. A phone photo is 2–5 MB and a high-DPI scan rarely passes
+ * 15 MB; beyond 25 MB decoding on a low-end Android risks running the tab out of
+ * memory, so we refuse with a clear message instead of crashing mid-compression.
+ */
+export const MAX_IMAGE_BYTES = 25 * 1024 * 1024;
+
+/** Most files processed in one batch (sequentially, to bound memory on phones). */
+export const MAX_BATCH_FILES = 10;
+
+export type ImageFileProblem = "empty" | "too-large" | "heic" | "unsupported";
+
+// Raster types browsers can decode into a canvas even though we never output them.
+// SVG is deliberately excluded: it is a vector document, not a photo, and its
+// intrinsic size is unreliable for form uploads.
+const DECODABLE_MIME = new Set([
+  "image/gif",
+  "image/bmp",
+  "image/x-ms-bmp",
+  "image/avif",
+]);
+const DECODABLE_EXTENSIONS = new Set(["gif", "bmp", "avif"]);
+
+/**
+ * Validate a picked/dropped/pasted file before decoding. Returns null when the file
+ * is a raster image we can work with, or the specific problem so the UI can explain
+ * it (HEIC needs converting first, a huge scan needs shrinking, and so on) instead
+ * of failing later with a generic decode error.
+ */
+export function validateImageFile(file: {
+  name: string;
+  type: string;
+  size: number;
+}): ImageFileProblem | null {
+  if (file.size <= 0) return "empty";
+  if (file.size > MAX_IMAGE_BYTES) return "too-large";
+  if (isHeicFile(file)) return "heic";
+  if (detectImageFormat(file)) return null;
+  const type = file.type.toLowerCase();
+  if (DECODABLE_MIME.has(type)) return null;
+  if (GENERIC_MIME.has(type)) {
+    const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+    if (file.name.includes(".") && DECODABLE_EXTENSIONS.has(ext)) return null;
+  }
+  return "unsupported";
+}
+
+// ---------------------------------------------------------------------------
+// Resize maths: exact pixels, percentage, physical units, centre crop.
+// ---------------------------------------------------------------------------
+
+/** Scale dimensions by a percentage (50 = half size). Never returns 0. */
+export function scaleDimensions(original: Dimensions, percent: number): Dimensions {
+  if (original.width <= 0 || original.height <= 0 || !(percent > 0)) {
+    return { width: 0, height: 0 };
+  }
+  return {
+    width: Math.max(1, Math.round((original.width * percent) / 100)),
+    height: Math.max(1, Math.round((original.height * percent) / 100)),
+  };
+}
+
+export type PhysicalUnit = "mm" | "cm" | "in";
+
+const MM_PER_UNIT: Record<PhysicalUnit, number> = { mm: 1, cm: 10, in: 25.4 };
+
+/** Convert a physical length to pixels at a print resolution, e.g. 3.5 cm @300dpi = 413. */
+export function physicalToPixels(value: number, unit: PhysicalUnit, dpi: number): number {
+  if (!(value > 0) || !(dpi > 0)) return 0;
+  return Math.max(1, Math.round(((value * MM_PER_UNIT[unit]) / 25.4) * dpi));
+}
+
+/** Pixel dimensions for a physical size, e.g. a 3.5 × 4.5 cm photo at 300 DPI. */
+export function dimensionsFromPhysical(
+  width: number,
+  height: number,
+  unit: PhysicalUnit,
+  dpi: number,
+): Dimensions {
+  return {
+    width: physicalToPixels(width, unit, dpi),
+    height: physicalToPixels(height, unit, dpi),
+  };
+}
+
+/**
+ * The other side's length when one side is set and the aspect ratio is locked.
+ * `known` names the side the user typed; returns the linked side in pixels.
+ */
+export function linkedDimension(
+  original: Dimensions,
+  known: "width" | "height",
+  value: number,
+): number {
+  if (original.width <= 0 || original.height <= 0 || !(value > 0)) return 0;
+  const ratio = known === "width" ? original.height / original.width : original.width / original.height;
+  return Math.max(1, Math.round(value * ratio));
+}
+
+export interface CropRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Largest centred rectangle of `original` with the target aspect ratio (width/height).
+ * Used to fill an exact form size (e.g. 200 × 230) without stretching the photo:
+ * the sides that don't fit are cropped away evenly. Callers must tell the user.
+ */
+export function centerCropRect(original: Dimensions, targetAspect: number): CropRect {
+  const { width, height } = original;
+  if (width <= 0 || height <= 0 || !(targetAspect > 0)) {
+    return { x: 0, y: 0, width: Math.max(0, width), height: Math.max(0, height) };
+  }
+  const aspect = width / height;
+  if (Math.abs(aspect - targetAspect) < 1e-9) return { x: 0, y: 0, width, height };
+  if (aspect > targetAspect) {
+    const w = Math.max(1, Math.round(height * targetAspect));
+    return { x: Math.round((width - w) / 2), y: 0, width: w, height };
+  }
+  const h = Math.max(1, Math.round(width / targetAspect));
+  return { x: 0, y: Math.round((height - h) / 2), width, height: h };
+}
+
 /** A sensible output for an input, so the default isn't a pointless same-format re-save. */
 export function defaultConversionTarget(input: OutputFormat): OutputFormat {
   return input === "image/jpeg" ? "image/png" : "image/jpeg";
@@ -126,6 +252,15 @@ export function defaultConversionTarget(input: OutputFormat): OutputFormat {
 export interface CompressOptions {
   maxWidth?: number;
   maxHeight?: number;
+  /**
+   * Exact output size in pixels. When both are given they win over maxWidth/maxHeight
+   * and the image is centre-cropped to that aspect ratio first, so it is never
+   * stretched. Unlike fitWithin this can upscale a small image to the exact size.
+   */
+  exactWidth?: number;
+  exactHeight?: number;
+  /** Centre-crop to this aspect ratio (width/height) before resizing, e.g. 3.5/4.5. */
+  cropToAspect?: number;
   /** 0..1 quality for lossy formats (jpeg/webp). Ignored for png. */
   quality: number;
   format: OutputFormat;
@@ -150,11 +285,17 @@ export async function compressImage(
   }
 
   const bitmap = await loadBitmap(file);
-  const target = fitWithin(
-    { width: bitmap.width, height: bitmap.height },
-    options.maxWidth,
-    options.maxHeight,
-  );
+  const exact =
+    options.exactWidth && options.exactWidth > 0 && options.exactHeight && options.exactHeight > 0
+      ? { width: Math.round(options.exactWidth), height: Math.round(options.exactHeight) }
+      : null;
+  // Exact sizes are filled by centre-cropping to their aspect ratio, never stretching.
+  const cropAspect = options.cropToAspect ?? (exact ? exact.width / exact.height : undefined);
+  const source = cropAspect
+    ? centerCropRect({ width: bitmap.width, height: bitmap.height }, cropAspect)
+    : { x: 0, y: 0, width: bitmap.width, height: bitmap.height };
+  const target =
+    exact ?? fitWithin({ width: source.width, height: source.height }, options.maxWidth, options.maxHeight);
 
   const canvas = document.createElement("canvas");
   canvas.width = target.width;
@@ -167,7 +308,17 @@ export async function compressImage(
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, target.width, target.height);
   }
-  ctx.drawImage(bitmap as CanvasImageSource, 0, 0, target.width, target.height);
+  ctx.drawImage(
+    bitmap as CanvasImageSource,
+    source.x,
+    source.y,
+    source.width,
+    source.height,
+    0,
+    0,
+    target.width,
+    target.height,
+  );
 
   if (typeof (bitmap as ImageBitmap).close === "function") {
     (bitmap as ImageBitmap).close();
@@ -269,6 +420,14 @@ export async function searchTargetSize(
    * still falls short the result is returned anyway and the caller warns the user.
    */
   minBytes = 0,
+  options?: {
+    /**
+     * The dimensions are a form requirement (e.g. exactly 200 × 230 px), so only
+     * quality may change. Returns null if even MIN_QUALITY exceeds the target,
+     * rather than silently shrinking below the required pixel size.
+     */
+    fixedDimensions?: boolean;
+  },
 ): Promise<TargetSizeResult | null> {
   if (targetBytes <= 0 || original.width <= 0 || original.height <= 0) return null;
   let dims = { ...original };
@@ -301,6 +460,8 @@ export async function searchTargetSize(
       return best;
     }
 
+    if (options?.fixedDimensions) return null;
+
     // Too big even at minimum quality: shrink, with a 5% safety margin, by at least 10%.
     const factor = Math.min(0.9, Math.sqrt(targetBytes / low.size) * 0.95);
     const next = {
@@ -317,19 +478,39 @@ export async function searchTargetSize(
  * Browser wrapper: compress `file` to a JPEG of at most `targetKb` KB, optionally capping the
  * width first. Runs entirely on the device via Canvas.
  */
+export interface TargetSizeOptions {
+  maxHeight?: number;
+  /**
+   * Exact output size in pixels (a form requirement such as 200 × 230). The image is
+   * centre-cropped to that aspect ratio and only quality is searched; returns null if
+   * the KB limit can't be met at that size.
+   */
+  exactWidth?: number;
+  exactHeight?: number;
+}
+
 export async function compressToTargetSize(
   file: File | Blob,
   targetKb: number,
   maxWidth?: number,
   /** Optional minimum in KB, measured with the stricter 1 KB = 1,024 bytes. */
   minKb = 0,
+  options?: TargetSizeOptions,
 ): Promise<TargetSizeResult | null> {
   if (typeof document === "undefined") {
     throw new Error("compressToTargetSize can only run in the browser");
   }
   const bitmap = await loadBitmap(file);
   try {
-    const start = fitWithin({ width: bitmap.width, height: bitmap.height }, maxWidth);
+    const exact =
+      options?.exactWidth && options.exactWidth > 0 && options?.exactHeight && options.exactHeight > 0
+        ? { width: Math.round(options.exactWidth), height: Math.round(options.exactHeight) }
+        : null;
+    const source = exact
+      ? centerCropRect({ width: bitmap.width, height: bitmap.height }, exact.width / exact.height)
+      : { x: 0, y: 0, width: bitmap.width, height: bitmap.height };
+    const start =
+      exact ?? fitWithin({ width: source.width, height: source.height }, maxWidth, options?.maxHeight);
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("Could not get 2D canvas context");
@@ -340,11 +521,23 @@ export async function compressToTargetSize(
       // White background so transparent PNGs don't turn black in JPEG.
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, dims.width, dims.height);
-      ctx.drawImage(bitmap as CanvasImageSource, 0, 0, dims.width, dims.height);
+      ctx.drawImage(
+        bitmap as CanvasImageSource,
+        source.x,
+        source.y,
+        source.width,
+        source.height,
+        0,
+        0,
+        dims.width,
+        dims.height,
+      );
       return canvasToBlob(canvas, "image/jpeg", quality);
     };
 
-    return await searchTargetSize(start, targetKb * BYTES_PER_KB, encode, minKb * MIN_BYTES_PER_KB);
+    return await searchTargetSize(start, targetKb * BYTES_PER_KB, encode, minKb * MIN_BYTES_PER_KB, {
+      fixedDimensions: exact !== null,
+    });
   } finally {
     if (typeof (bitmap as ImageBitmap).close === "function") (bitmap as ImageBitmap).close();
   }

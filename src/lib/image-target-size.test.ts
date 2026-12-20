@@ -122,3 +122,30 @@ describe("targetFileName", () => {
     expect(targetFileName("noext", 20)).toBe("noext-20kb.jpg");
   });
 });
+
+describe("searchTargetSize with fixed dimensions (exact form pixel size)", () => {
+  it("keeps the exact dimensions and only searches quality", async () => {
+    const dims = { width: 200, height: 230 };
+    const r = (await searchTargetSize(dims, 50 * BYTES_PER_KB, fakeEncoder(), 20 * 1024, {
+      fixedDimensions: true,
+    }))!;
+    expect([r.width, r.height]).toEqual([200, 230]);
+    expect(r.blob.size).toBeLessThanOrEqual(50_000);
+    expect(r.blob.size).toBeGreaterThanOrEqual(20 * 1024);
+  });
+
+  it("returns null instead of shrinking when the KB limit can't be met at that size", async () => {
+    // 200×230 at minimum quality is ~3.2 KB with the fake encoder; 2 KB is impossible
+    // without changing the pixel size, which a form requirement forbids.
+    const r = await searchTargetSize({ width: 200, height: 230 }, 2 * BYTES_PER_KB, fakeEncoder(), 0, {
+      fixedDimensions: true,
+    });
+    expect(r).toBeNull();
+  });
+
+  it("without fixedDimensions the same target is met by shrinking", async () => {
+    const r = await searchTargetSize({ width: 200, height: 230 }, 2 * BYTES_PER_KB, fakeEncoder());
+    expect(r).not.toBeNull();
+    expect(r!.blob.size).toBeLessThanOrEqual(2_000);
+  });
+});

@@ -208,9 +208,10 @@ export const GUIDES: Guide[] = [
       "compress image to 100kb",
       "reduce image size for online form",
       "passport photo size in kb",
+      "photo resize in kb",
     ],
     datePublished: "2026-11-09",
-    lastModified: "2026-11-09",
+    lastModified: "2026-12-20",
   },
 ];
 
