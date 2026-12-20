@@ -2,13 +2,16 @@
  * One-tap form presets for the compress-to-KB tool: the size range (and, where the
  * notice states one, the exact pixel size) for common Indian exam uploads.
  *
- * EVERY figure here is copied from `src/lib/exams.ts`, where each exam's rules are
- * sourced from the conducting body's own notice with the date checked. Do not add a
- * preset from memory or from coaching sites, and do not add Aadhaar/PAN/passport-seva
- * presets until an official upload spec is sourced the same way (Aadhaar has none:
- * UIDAI captures the photo as a biometric at an enrolment centre).
- * `image-presets.test.ts` asserts each preset still matches its exams.ts entry, so
- * the two cannot silently drift apart.
+ * Exam figures are copied from `src/lib/exams.ts`, where each exam's rules are
+ * sourced from the conducting body's own notice with the date checked;
+ * `image-presets.test.ts` asserts they cannot drift apart. The PAN presets are
+ * sourced the same way from Protean's official guidelines (checked
+ * 20 December 2026, sourceUrl on each preset). Do not add a preset from memory
+ * or coaching sites. No Aadhaar preset (UIDAI captures the photo as a biometric
+ * at a centre; no upload exists) and no passport-seva preset (Passport Seva
+ * captures the photo live at the PSK/POPSK; passportindia.gov.in publishes no
+ * online photo-upload KB/pixel spec — only a 4.5 × 3.5 cm printed photo for
+ * minors below 4 and manual/other-centre applications).
  *
  * `labelHi`/`noteHi` are drafted Hindi for the /hi page and need native review
  * before merge, like any new Hindi copy.
@@ -28,7 +31,9 @@ export interface FormPreset {
   exactWidth?: number;
   exactHeight?: number;
   /** Exam page that documents the rule, for the "official rules" link. */
-  examSlug: string;
+  examSlug?: string;
+  /** Official source page for non-exam presets (e.g. Protean PAN guidelines). */
+  sourceUrl?: string;
   /** Upload id within that exam in exams.ts (used by the drift test). */
   uploadId: string;
   note: string;
@@ -228,6 +233,34 @@ export const FORM_PRESETS: FormPreset[] = [
     uploadId: "signature",
     note: "Draw a 6.0 × 2.0 cm box on white paper, sign inside it with blue or black ink, scan at 200 DPI and crop to the box.",
     noteHi: "सफ़ेद कागज़ पर 6.0 × 2.0 cm का बॉक्स बनाएँ, उसके अंदर नीली या काली स्याही से हस्ताक्षर करें, 200 DPI पर स्कैन करके बॉक्स तक क्रॉप करें।",
+  },
+  {
+    id: "pan-protean-photo",
+    label: "PAN card (Protean/NSDL) photo — up to 20 KB, 197 × 276 px",
+    labelHi: "PAN कार्ड (Protean/NSDL) फ़ोटो — 20 KB तक, 197 × 276 पिक्सल",
+    minKb: 0,
+    maxKb: 20,
+    // Protean spec is 2.5 cm wide × 3.5 cm high at 200 DPI = 197 × 276 px.
+    exactWidth: 197,
+    exactHeight: 276,
+    uploadId: "photo",
+    sourceUrl: "https://tin.tin.proteantech.in/pan/form49Adsc.html",
+    note: "Protean's scanned-upload spec: colour JPEG, 2.5 × 3.5 cm at 200 DPI, max 20 KB (its e-Sign guide allows 50 KB, so 20 KB passes both). The Aadhaar e-KYC route needs no photo upload. UTIITSL limits differ — check its upload screen.",
+    noteHi: "Protean का स्कैन-अपलोड नियम: रंगीन JPEG, 200 DPI पर 2.5 × 3.5 cm, ज़्यादा से ज़्यादा 20 KB (e-Sign गाइड में 50 KB तक है, इसलिए 20 KB दोनों में चलेगा)। Aadhaar e-KYC तरीके में फ़ोटो अपलोड नहीं होती। UTIITSL की सीमा अलग है — उसकी अपलोड स्क्रीन देखें।",
+  },
+  {
+    id: "pan-protean-signature",
+    label: "PAN card (Protean/NSDL) signature — up to 10 KB, 354 × 157 px",
+    labelHi: "PAN कार्ड (Protean/NSDL) हस्ताक्षर — 10 KB तक, 354 × 157 पिक्सल",
+    minKb: 0,
+    maxKb: 10,
+    // Protean spec is 4.5 cm wide × 2 cm high at 200 DPI = 354 × 157 px.
+    exactWidth: 354,
+    exactHeight: 157,
+    uploadId: "signature",
+    sourceUrl: "https://tin.tin.proteantech.in/pan/form49Adsc.html",
+    note: "Protean's scanned-upload spec: colour JPEG, 4.5 × 2 cm at 200 DPI, max 10 KB (its e-Sign guide allows 50 KB, so 10 KB passes both). Sign on white paper; the Aadhaar e-KYC route needs no signature upload. UTIITSL limits differ — check its upload screen.",
+    noteHi: "Protean का स्कैन-अपलोड नियम: रंगीन JPEG, 200 DPI पर 4.5 × 2 cm, ज़्यादा से ज़्यादा 10 KB (e-Sign गाइड में 50 KB तक है, इसलिए 10 KB दोनों में चलेगा)। सफ़ेद कागज़ पर हस्ताक्षर करें; Aadhaar e-KYC तरीके में हस्ताक्षर अपलोड नहीं होता। UTIITSL की सीमा अलग है — उसकी अपलोड स्क्रीन देखें।",
   },
 ];
 

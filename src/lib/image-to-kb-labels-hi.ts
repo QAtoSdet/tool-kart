@@ -9,8 +9,7 @@ import type { ImageToKbLabels } from "@/components/tools/ImageToKb";
 // camera) are drafted Hindi and need native review before merge.
 export const HINDI_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
   errNotImage: "कृपया कोई इमेज फ़ाइल चुनें (JPG, PNG या WebP)।",
-  errHeic:
-    "HEIC/HEIF फ़ोटो (कई iPhone में यही डिफ़ॉल्ट होता है) यहाँ नहीं खुल सकती। पहले फ़ोटो को JPG में बदलें, या कैमरा सेटिंग में “Most Compatible” चुनें।",
+  errHeic: "यह HEIC/HEIF फ़ोटो इस डिवाइस पर नहीं खुल सकी। पहले इसे JPG में बदलकर देखें, या iPhone कैमरा सेटिंग में “Most Compatible” चुनकर दोबारा फ़ोटो लें।",
   errTooLarge:
     "यह फ़ाइल {mb} MB से बड़ी है, जो फ़ोन पर सुरक्षित रूप से प्रोसेस करने के लिए बहुत ज़्यादा है। पहले इसे छोटा करें या दोबारा एक्सपोर्ट करें, फिर कोशिश करें।",
   errEmpty: "यह फ़ाइल खाली या खराब है, इसलिए नहीं खुल सकती। इमेज की कोई दूसरी कॉपी चुनकर देखें।",
@@ -24,7 +23,7 @@ export const HINDI_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
   filesSelected: "{n} इमेज चुनी गईं",
   presetLabel: "फ़ॉर्म प्रीसेट (ज़रूरी नहीं)",
   presetNone: "कोई प्रीसेट नहीं — साइज़ मैं खुद तय करूँगा/करूँगी",
-  presetRules: "इस परीक्षा के आधिकारिक नियम",
+  presetRules: "आधिकारिक नियम",
   maxSize: "ज़्यादा से ज़्यादा फ़ाइल साइज़",
   customSize: "अपना साइज़ KB में",
   errRange: "5 से 5000 KB के बीच का साइज़ डालें।",
@@ -47,6 +46,7 @@ export const HINDI_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
   original: "मूल फ़ाइल: {size}",
   alreadyUnder: " — यह पहले से ही सीमा के अंदर थी।",
   download: "JPG डाउनलोड करें",
+  downloadZip: "सभी {n} ZIP में डाउनलोड करें",
   footnote:
     "नतीजा हमेशा JPG फ़ाइल होता है, जिसे लगभग हर फ़ॉर्म स्वीकार करता है। साइज़ में 1 KB = 1,000 बाइट गिना जाता है, ताकि फ़ाइल उन पोर्टल पर भी सीमा के अंदर रहे जो 1 KB = 1,024 बाइट मानते हैं। ब्राउज़र में दोबारा बनने से EXIF और लोकेशन जानकारी भी हट जाती है।",
   // Batch 1b labels below are drafted Hindi — native review needed before merge.

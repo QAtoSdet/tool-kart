@@ -17,7 +17,7 @@ describe("FORM_PRESETS", () => {
     }
   });
 
-  it.each(FORM_PRESETS.map((p) => [p.id, p] as const))(
+  it.each(FORM_PRESETS.filter((p) => p.examSlug).map((p) => [p.id, p] as const))(
     "%s matches its sourced exams.ts upload",
     (_id, preset) => {
       const exam = EXAMS.find((e) => e.slug === preset.examSlug);
@@ -46,9 +46,32 @@ describe("FORM_PRESETS", () => {
     );
   });
 
-  it("does not invent Aadhaar/PAN/passport-seva presets (no sourced upload spec)", () => {
+  it("does not invent Aadhaar/passport-seva presets (no sourced upload spec)", () => {
+    // Aadhaar: biometric capture at a centre, no upload. Passport Seva: photo
+    // captured live at the PSK/POPSK; passportindia.gov.in publishes no online
+    // photo-upload KB/pixel spec (checked 20 Dec 2026), so no preset.
     for (const p of FORM_PRESETS) {
-      expect(p.id).not.toMatch(/aadhaar|aadhar|pan-|passport-seva/);
+      expect(p.id).not.toMatch(/aadhaar|aadhar|passport/);
+    }
+  });
+
+  it("PAN presets match Protean's official scanned-upload spec (checked 2026-12-20)", () => {
+    // tin.tin.proteantech.in/pan/form49Adsc.html: photo colour JPEG 200 DPI
+    // 3.5x2.5 cm max 20 KB; signature 2x4.5 cm max 10 KB. Pixels are the
+    // cm-at-200-DPI conversion, like the CTET preset.
+    const photo = getFormPreset("pan-protean-photo")!;
+    expect(photo).toMatchObject({ minKb: 0, maxKb: 20 });
+    expect({ width: photo.exactWidth, height: photo.exactHeight }).toEqual(
+      dimensionsFromPhysical(2.5, 3.5, "cm", 200),
+    );
+    const sig = getFormPreset("pan-protean-signature")!;
+    expect(sig).toMatchObject({ minKb: 0, maxKb: 10 });
+    expect({ width: sig.exactWidth, height: sig.exactHeight }).toEqual(
+      dimensionsFromPhysical(4.5, 2, "cm", 200),
+    );
+    for (const p of [photo, sig]) {
+      expect(p.sourceUrl).toContain("proteantech.in");
+      expect(p.examSlug).toBeUndefined();
     }
   });
 });

@@ -5,6 +5,7 @@ import { ImageToKb } from "@/components/tools/ImageToKb";
 import type { ExamUpload } from "@/lib/exams";
 import { cleanSignature, blobToFile } from "@/lib/signature-clean";
 import { MAX_IMAGE_BYTES, validateImageFile } from "@/lib/image-compression";
+import { prepareImageFile } from "@/lib/heic";
 
 /**
  * Lets the user pick which document they're preparing (photo, signature…) and presets the
@@ -41,13 +42,11 @@ export function ExamResizer({ uploads, examSlug }: { uploads: ExamUpload[]; exam
       const problem = validateImageFile(file);
       if (problem) {
         setCleanError(
-          problem === "heic"
-            ? "HEIC/HEIF photos (the default on many iPhones) can't be opened here. Convert the photo to JPG first, or change your camera setting to “Most Compatible”."
-            : problem === "too-large"
-              ? `That file is over ${Math.round(MAX_IMAGE_BYTES / (1024 * 1024))} MB, which is too large to process safely on a phone. Shrink or re-export it first.`
-              : problem === "empty"
-                ? "That file is empty or damaged, so it can't be opened. Try a different copy."
-                : "Please choose an image file (JPG, PNG or WebP).",
+          problem === "too-large"
+            ? `That file is over ${Math.round(MAX_IMAGE_BYTES / (1024 * 1024))} MB, which is too large to process safely on a phone. Shrink or re-export it first.`
+            : problem === "empty"
+              ? "That file is empty or damaged, so it can't be opened. Try a different copy."
+              : "Please choose an image file (JPG, PNG or WebP).",
         );
         return;
       }
@@ -56,12 +55,18 @@ export function ExamResizer({ uploads, examSlug }: { uploads: ExamUpload[]; exam
       setCleanError(null);
       setCleanedFile(null);
       try {
-        const blob = await cleanSignature(file);
+        // HEIC signatures are decoded on-device first (lazy decoder chunk).
+        const prepared = await prepareImageFile(file);
+        const blob = await cleanSignature(prepared);
         if (runId !== cleanRunRef.current) return;
         setCleanedFile(blobToFile(blob, file.name.replace(/\.[^.]+$/, "") + "-cleaned.jpg"));
-      } catch {
+      } catch (e) {
         if (runId !== cleanRunRef.current) return;
-        setCleanError("Could not clean the image. Try without cleaning.");
+        setCleanError(
+          e instanceof Error && e.name === "HeicDecodeError"
+            ? "This HEIC/HEIF photo couldn't be opened on this device. Try converting it to JPG first, or change your iPhone camera setting to “Most Compatible” and retake it."
+            : "Could not clean the image. Try without cleaning.",
+        );
       } finally {
         if (runId === cleanRunRef.current) setCleaning(false);
       }

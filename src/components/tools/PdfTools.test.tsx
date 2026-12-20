@@ -227,6 +227,17 @@ describe("PdfTools — Batch 3 modes", () => {
     await user.click(actionButton("Split PDF"));
     await waitFor(() => expect(splitPdfEveryN).toHaveBeenCalledWith(expect.any(File), 2));
     expect(await screen.findByRole("status")).toHaveTextContent("Split into 2 PDF files.");
+
+    // One ZIP for all split outputs.
+    const blobs: Blob[] = [];
+    globalThis.URL.createObjectURL = vi.fn((b: Blob) => { blobs.push(b); return "blob:zip"; });
+    globalThis.URL.revokeObjectURL = vi.fn();
+    await user.click(screen.getByRole("button", { name: /download all 2 as zip/i }));
+    await waitFor(() => expect(blobs).toHaveLength(1));
+    expect(blobs[0].type).toBe("application/zip");
+    const text = new TextDecoder().decode(new Uint8Array(await blobs[0].arrayBuffer()));
+    expect(text).toContain("x-pages-1-2.pdf");
+    expect(text).toContain("x-page-3.pdf");
   });
 
   it("compresses to a preset KB limit with before/after readout", async () => {

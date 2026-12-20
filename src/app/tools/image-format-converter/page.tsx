@@ -11,7 +11,7 @@ const path = `/tools/${tool.slug}`;
 export const metadata: Metadata = buildMetadata({
   title: "Image Format Converter — PNG, JPG & WebP",
   description:
-    "Convert images between PNG, JPG and WebP for free. Files stay in your browser and are never uploaded. HEIC is not supported.",
+    "Convert HEIC, PNG, JPG and WebP images for free — iPhone HEIC photos decode on your device. Files stay in your browser and are never uploaded.",
   path,
   keywords: tool.keywords,
 });
@@ -20,7 +20,7 @@ const faqs: FaqItem[] = [
   {
     question: "Which image formats can I convert?",
     answer:
-      "You can convert JPG, PNG and WebP images to any of those three formats. HEIC and HEIF files are not supported.",
+      "You can convert JPG, PNG, WebP and HEIC/HEIF (iPhone) images to JPG, PNG or WebP. HEIC photos are decoded on your device — the decoder loads only when you pick one, and the photo is never uploaded.",
   },
   {
     question: "Will converting resize my image?",
@@ -45,7 +45,7 @@ const faqs: FaqItem[] = [
 ];
 
 const howToSteps: string[] = [
-  "Choose a JPG, PNG or WebP image, drag it onto the drop zone, or paste it with Ctrl+V.",
+  "Choose a JPG, PNG, WebP or HEIC image, drag it onto the drop zone, or paste it with Ctrl+V.",
   "Select the output format and, for JPG/WebP, the quality.",
   "Convert the image, check the new size, and download the file.",
 ];
@@ -57,7 +57,7 @@ export default function ImageFormatConverterPage() {
       <ToolPage
         slug={tool.slug}
         title="Image Format Converter"
-        description="Convert between JPG, PNG and WebP without uploading or resizing your image."
+        description="Convert between HEIC, JPG, PNG and WebP without uploading or resizing your image."
         howToSteps={howToSteps}
         explainer={
           <>
@@ -66,8 +66,9 @@ export default function ImageFormatConverterPage() {
             </h2>
             <p>
               Change an image to the format a website, form or app needs. The converter supports
-              JPG, PNG and WebP, keeps the original pixel dimensions, and processes everything in
-              your browser. HEIC and HEIF photos are not supported.
+              HEIC/HEIF (iPhone photos), JPG, PNG and WebP, keeps the original pixel dimensions,
+              and processes everything in your browser. A HEIC photo is decoded on your device;
+              if a particular file can&apos;t be opened, the tool says so and suggests the fix.
             </p>
             <p>
               To reduce file size or dimensions as well, use the{" "}

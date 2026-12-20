@@ -36,7 +36,7 @@ const faqs: FaqItem[] = [
   {
     question: "Can I use HEIC or WebP photos?",
     answer:
-      "Not directly. Convert them to JPG first with the image format converter, then add the JPGs here. The tool tells you exactly which file it skipped and why.",
+      "HEIC (iPhone) photos work directly — they are decoded to JPG on your device when you add them. WebP still needs converting to JPG first with the image format converter. The tool tells you exactly which file it skipped and why.",
   },
   {
     question: "Are my document photos uploaded?",

@@ -10,6 +10,19 @@ vi.mock("@/lib/image-compression", async () => {
   return { ...actual, compressToTargetSize: vi.fn() };
 });
 
+
+// HEIC decode is mocked: by default it fails, exercising the fallback message.
+vi.mock("@/lib/heic", async () => {
+  const actual = await vi.importActual<typeof import("@/lib/heic")>("@/lib/heic");
+  return {
+    ...actual,
+    prepareImageFile: vi.fn(async (f: File) => {
+      if (actual.isHeicFile(f)) throw new actual.HeicDecodeError("mock decode failure");
+      return f;
+    }),
+  };
+});
+
 import { ImageToKb, formatKb } from "./ImageToKb";
 import { compressToTargetSize } from "@/lib/image-compression";
 
@@ -190,6 +203,17 @@ describe("ImageToKb — form presets, batch, paste, validation", () => {
     await waitFor(() => expect(screen.getAllByRole("button", { name: /download jpg/i })).toHaveLength(2));
     expect(order).toEqual(["photo.jpg", "signature.jpg"]);
     expect(screen.getByText(/2\/2/)).toBeInTheDocument();
+
+    // One ZIP for the whole batch, containing both results.
+    const blobs: Blob[] = [];
+    globalThis.URL.createObjectURL = vi.fn((b: Blob) => { blobs.push(b); return "blob:zip"; });
+    await user.click(screen.getByRole("button", { name: /download all 2 as zip/i }));
+    await waitFor(() => expect(blobs).toHaveLength(1));
+    expect(blobs[0].type).toBe("application/zip");
+    const bytes = new Uint8Array(await blobs[0].arrayBuffer());
+    expect(String.fromCharCode(bytes[0], bytes[1])).toBe("PK");
+    expect(new TextDecoder().decode(bytes)).toContain("photo-50kb.jpg");
+    expect(new TextDecoder().decode(bytes)).toContain("signature-50kb.jpg");
   });
 
   it("keeps going when one batch file fails, and says why", async () => {
@@ -215,13 +239,13 @@ describe("ImageToKb — form presets, batch, paste, validation", () => {
     expect(screen.getByRole("button", { name: /under 50 KB/ })).toBeInTheDocument();
   });
 
-  it("explains HEIC and oversized files instead of failing generically", async () => {
+  it("explains HEIC decode failure and oversized files instead of failing generically", async () => {
     render(<ImageToKb allowBatch />);
     const dropZone = screen.getByText(/drag & drop/i).closest("div")!;
     fireEvent.drop(dropZone, {
       dataTransfer: { files: [new File([new Uint8Array(10)], "IMG_1.heic", { type: "image/heic" })] },
     });
-    expect(await screen.findByRole("alert")).toHaveTextContent(/HEIC\/HEIF photos/i);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/couldn't be opened on this device/i);
 
     const huge = new File([new Uint8Array(10)], "scan.jpg", { type: "image/jpeg" });
     Object.defineProperty(huge, "size", { value: 26 * 1024 * 1024 });

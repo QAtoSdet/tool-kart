@@ -21,7 +21,7 @@ export const metadata: Metadata = buildMetadata({
 const faqs: FaqItem[] = [
   { question: "दस्तावेज़ों की फ़ोटो को एक PDF कैसे बनाऊँ?", answer: "JPG या PNG फ़ोटो जोड़ें, खींचकर या ↑ ↓ से फ़ॉर्म के क्रम में रखें, टेढ़े पेज घुमाएँ और PDF बनाएँ दबाएँ। हर तस्वीर एक पेज बनेगी।" },
   { question: "A4, Letter या तस्वीर के अनुसार — क्या चुनूँ?", answer: "भारतीय फ़ॉर्म और प्रिंट के लिए A4 ठीक है। Letter अमेरिकी साइज़ है। 'तस्वीर के अनुसार' में पेज ठीक तस्वीर के आकार का होता है।" },
-  { question: "HEIC या WebP फ़ोटो चलेंगी?", answer: "सीधे नहीं। पहले image format converter से JPG में बदलें, फिर यहाँ जोड़ें।" },
+  { question: "HEIC या WebP फ़ोटो चलेंगी?", answer: "HEIC (iPhone) फ़ोटो सीधे चलती है — जोड़ते समय वह आपके डिवाइस पर JPG में बदल जाती है। WebP को पहले image format converter से JPG में बदलना होगा।" },
   { question: "क्या मेरी फ़ोटो अपलोड होती हैं?", answer: "नहीं। PDF पूरी तरह आपके ब्राउज़र में बनता है।" },
 ];
 

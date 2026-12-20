@@ -5,6 +5,10 @@
  * browser Canvas API and runs only on the client — images are never uploaded.
  */
 
+import { isHeicFile, decodeHeicToJpeg } from "./heic";
+
+export { isHeicFile };
+
 export interface Dimensions {
   width: number;
   height: number;
@@ -112,12 +116,6 @@ export function detectImageFormat(file: { name: string; type: string }): OutputF
   return file.name.includes(".") ? (EXTENSION_FORMATS[ext] ?? null) : null;
 }
 
-export function isHeicFile(file: { name: string; type: string }): boolean {
-  const type = file.type.toLowerCase();
-  const ext = file.name.split(".").pop()?.toLowerCase();
-  return type === "image/heic" || type === "image/heif" || ext === "heic" || ext === "heif";
-}
-
 /**
  * Largest input we accept. A phone photo is 2–5 MB and a high-DPI scan rarely passes
  * 15 MB; beyond 25 MB decoding on a low-end Android risks running the tab out of
@@ -128,7 +126,7 @@ export const MAX_IMAGE_BYTES = 25 * 1024 * 1024;
 /** Most files processed in one batch (sequentially, to bound memory on phones). */
 export const MAX_BATCH_FILES = 10;
 
-export type ImageFileProblem = "empty" | "too-large" | "heic" | "unsupported";
+export type ImageFileProblem = "empty" | "too-large" | "unsupported";
 
 // Raster types browsers can decode into a canvas even though we never output them.
 // SVG is deliberately excluded: it is a vector document, not a photo, and its
@@ -144,7 +142,7 @@ const DECODABLE_EXTENSIONS = new Set(["gif", "bmp", "avif"]);
 /**
  * Validate a picked/dropped/pasted file before decoding. Returns null when the file
  * is a raster image we can work with, or the specific problem so the UI can explain
- * it (HEIC needs converting first, a huge scan needs shrinking, and so on) instead
+ * it (a huge scan needs shrinking, and so on) instead
  * of failing later with a generic decode error.
  */
 export function validateImageFile(file: {
@@ -154,7 +152,9 @@ export function validateImageFile(file: {
 }): ImageFileProblem | null {
   if (file.size <= 0) return "empty";
   if (file.size > MAX_IMAGE_BYTES) return "too-large";
-  if (isHeicFile(file)) return "heic";
+  // HEIC/HEIF is accepted: prepareImageFile (src/lib/heic.ts) decodes it on
+  // the device at selection time, with a specific fallback error if that fails.
+  if (isHeicFile(file)) return null;
   if (detectImageFormat(file)) return null;
   const type = file.type.toLowerCase();
   if (DECODABLE_MIME.has(type)) return null;
@@ -364,7 +364,10 @@ export async function compressImage(
   return { blob, width: target.width, height: target.height };
 }
 
-async function loadBitmap(file: File | Blob): Promise<ImageBitmap | HTMLImageElement> {
+async function loadBitmap(
+  file: File | Blob,
+  heicDecoded = false,
+): Promise<ImageBitmap | HTMLImageElement> {
   if (typeof createImageBitmap === "function") {
     try {
       // EXIF orientation applied at decode, so a portrait phone photo is
@@ -383,6 +386,14 @@ async function loadBitmap(file: File | Blob): Promise<ImageBitmap | HTMLImageEle
       img.src = url;
     });
     return img;
+  } catch (e) {
+    // A HEIC file that reached here without prepareImageFile (or on a browser
+    // whose native decode failed): lazy-decode it once and retry. A decode
+    // failure surfaces as HeicDecodeError for the fallback message.
+    if (!heicDecoded && isHeicFile({ name: (file as File).name ?? "", type: file.type })) {
+      return loadBitmap(await decodeHeicToJpeg(file), true);
+    }
+    throw e;
   } finally {
     URL.revokeObjectURL(url);
   }

@@ -13,8 +13,9 @@ export interface PdfLabels {
   pageSize: string; orientation: string; margin: string;
   sizeA4: string; sizeLetter: string; sizeFit: string;
   orientAuto: string; orientPortrait: string; orientLandscape: string; noMargin: string;
-  processing: string; download: string; genericError: string; notPdf: (name: string) => string;
-  notImage: (name: string) => string; emptyFile: (name: string) => string;
+  processing: string; download: string; downloadZip: (n: number) => string;
+  genericError: string; notPdf: (name: string) => string;
+  notImage: (name: string) => string; heicError: (name: string) => string; emptyFile: (name: string) => string;
   mergedResult: (files: number, pages: number) => string;
   extractedTogether: (pages: number) => string;
   extractedEach: (n: number) => string;
@@ -52,9 +53,11 @@ export const ENGLISH_PDF_LABELS: PdfLabels = {
   sizeA4: "A4", sizeLetter: "Letter", sizeFit: "Fit to image",
   orientAuto: "Auto", orientPortrait: "Portrait", orientLandscape: "Landscape", noMargin: "None",
   processing: "Processing…", download: "Download",
+  downloadZip: (n) => `Download all ${n} as ZIP`,
   genericError: "Something went wrong while processing this PDF. Please try a different file.",
   notPdf: (n) => `"${n}" is not a PDF, so it was not added. Add PDF files here; photos go in Image to PDF.`,
-  notImage: (n) => `"${n}" is not a JPG or PNG, so it was not added. Convert HEIC/WebP first with the image format converter.`,
+  notImage: (n) => `"${n}" is not a JPG, PNG or HEIC photo, so it was not added. Convert WebP first with the image format converter.`,
+  heicError: (n) => `"${n}" is a HEIC photo that couldn't be opened on this device, so it was not added. Try converting it to JPG first.`,
   emptyFile: (n) => `"${n}" is empty (0 bytes), so it was not added.`,
   mergedResult: (f, p) => `Merged ${f} files into one ${p}-page PDF.`,
   extractedTogether: (p) => `Extracted ${p} pages into one PDF.`,
@@ -94,9 +97,11 @@ export const HINDI_PDF_LABELS: PdfLabels = {
   sizeA4: "A4", sizeLetter: "Letter", sizeFit: "तस्वीर के अनुसार",
   orientAuto: "Auto", orientPortrait: "Portrait (खड़ा)", orientLandscape: "Landscape (आड़ा)", noMargin: "कोई नहीं",
   processing: "प्रोसेस हो रहा है…", download: "डाउनलोड करें",
+  downloadZip: (n) => `सभी ${n} ZIP में डाउनलोड करें`,
   genericError: "इस PDF को प्रोसेस करते समय कुछ गड़बड़ हुई। कृपया दूसरी फ़ाइल आज़माएँ।",
   notPdf: (n) => `"${n}" PDF नहीं है, इसलिए नहीं जोड़ी गई। यहाँ PDF फ़ाइलें जोड़ें; फ़ोटो के लिए Image से PDF इस्तेमाल करें।`,
-  notImage: (n) => `"${n}" JPG या PNG नहीं है, इसलिए नहीं जोड़ी गई। HEIC/WebP को पहले image format converter से बदलें।`,
+  notImage: (n) => `"${n}" JPG, PNG या HEIC फ़ोटो नहीं है, इसलिए नहीं जोड़ी गई। WebP को पहले image format converter से बदलें।`,
+  heicError: (n) => `"${n}" HEIC फ़ोटो है जो इस डिवाइस पर नहीं खुल सकी, इसलिए नहीं जोड़ी गई। पहले इसे JPG में बदलकर देखें।`,
   emptyFile: (n) => `"${n}" खाली है (0 बाइट), इसलिए नहीं जोड़ी गई।`,
   mergedResult: (f, p) => `${f} फ़ाइलें जोड़कर एक ${p}-पेज PDF बनाया।`,
   extractedTogether: (p) => `${p} पेज निकालकर एक PDF बनाया।`,
@@ -136,7 +141,7 @@ export function hindiPdfMessage(
     case "ranges-empty": return "हर फ़ाइल के लिए एक रेंज लिखें, सेमीकोलन से अलग करके — उदाहरण 1-3; 4-6; 8।";
     case "need-image": return "कम से कम एक JPG या PNG तस्वीर चुनें।";
     case "image-empty": return `"${name}" खाली है (0 बाइट)।`;
-    case "not-jpg-png": return `"${name}" JPG या PNG नहीं है। HEIC, WebP और अन्य फ़ॉर्मेट पहले बदलने होंगे — image format converter इस्तेमाल करें, फिर JPG यहाँ जोड़ें।`;
+    case "not-jpg-png": return `"${name}" JPG या PNG नहीं है। WebP और अन्य फ़ॉर्मेट पहले बदलने होंगे — image format converter इस्तेमाल करें, फिर JPG यहाँ जोड़ें।`;
     case "image-unreadable": return `"${name}" पढ़ी नहीं जा सकी। तस्वीर खराब हो सकती है — इसे फिर से JPG के रूप में सेव करके देखें।`;
     case "target-range": return "10 KB से 10240 KB (10 MB) के बीच की साइज़ सीमा डालें।";
     case "signed": return `"${name}" पर डिजिटल हस्ताक्षर है। नई फ़ाइल में हस्ताक्षर मान्य नहीं रहेगा, इसलिए जहाँ हस्ताक्षर वाली कॉपी चाहिए वहाँ मूल फ़ाइल रखें।`;

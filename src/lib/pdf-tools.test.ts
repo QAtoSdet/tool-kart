@@ -334,7 +334,7 @@ describe("imagesToPdf", () => {
     expect(Math.round(doc.getPages()[0].getWidth())).toBe(612);
   });
 
-  it("rejects HEIC/WebP with a specific message", async () => {
+  it("rejects unprepared HEIC/WebP at the lib layer with a specific message", async () => {
     const e = await message(() =>
       imagesToPdf([{ file: new File(["x"], "photo.heic") }], { pageSize: "a4", orientation: "auto", marginMm: 10 }),
     );

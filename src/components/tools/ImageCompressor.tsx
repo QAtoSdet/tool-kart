@@ -19,6 +19,7 @@ import {
   type PhysicalUnit,
 } from "@/lib/image-compression";
 import { useImagePaste } from "./useImagePaste";
+import { prepareImageFile } from "@/lib/heic";
 import { ImageCropper, ENGLISH_CROP_LABELS, type CropLabels } from "./ImageCropper";
 import { HINDI_COMPRESSOR_LABELS } from "@/lib/image-labels-hi";
 import type { CropSelection } from "@/lib/image-compression";
@@ -66,7 +67,7 @@ export const ENGLISH_COMPRESSOR_LABELS: CompressorLabels = {
   dropPrompt: "Drag & drop an image here, or",
   choose: "Choose image",
   pasteHint: "You can also paste an image with Ctrl+V (Cmd+V on a Mac).",
-  errHeic: "HEIC/HEIF photos (the default on many iPhones) can't be opened here. Convert the photo to JPG first, or change your camera setting to \u201CMost Compatible\u201D.",
+  errHeic: "This HEIC/HEIF photo couldn't be opened on this device. Try converting it to JPG first, or change your iPhone camera setting to \u201CMost Compatible\u201D and retake it.",
   errTooLarge: (mb) => `That file is over ${mb} MB, which is too large to process safely on a phone. Shrink or re-export it first, then try again.`,
   errEmpty: "That file is empty or damaged, so it can't be opened. Try a different copy of the image.",
   errNotImage: "Please choose an image file (JPG, PNG or WebP).",
@@ -151,28 +152,35 @@ export function ImageCompressor({
     };
   }, [result]);
 
-  const onSelectFiles = useCallback((files: File[]) => {
-    const f = files[0];
-    if (!f) return;
-    runIdRef.current++;
+  const onSelectFiles = useCallback(async (files: File[]) => {
+    const selected = files[0];
+    if (!selected) return;
+    const myRun = ++runIdRef.current;
     setError(null);
     setResult(null);
-    const problem = validateImageFile(f);
+    const problem = validateImageFile(selected);
     if (problem) {
       setFile(null);
       setOriginalUrl(null);
       setOriginalDims(null);
       setError(
-        problem === "heic"
-          ? t.errHeic
-          : problem === "too-large"
-            ? t.errTooLarge(Math.round(MAX_IMAGE_BYTES / (1024 * 1024)))
-            : problem === "empty"
-              ? t.errEmpty
-              : t.errNotImage,
+        problem === "too-large"
+          ? t.errTooLarge(Math.round(MAX_IMAGE_BYTES / (1024 * 1024)))
+          : problem === "empty"
+            ? t.errEmpty
+            : t.errNotImage,
       );
       return;
     }
+    // HEIC photos are decoded to JPG on the device (lazy decoder chunk).
+    let f: File;
+    try {
+      f = await prepareImageFile(selected);
+    } catch {
+      if (myRun === runIdRef.current) setError(t.errHeic);
+      return;
+    }
+    if (myRun !== runIdRef.current) return;
     setCropSelection(null);
     setFile(f);
     const url = URL.createObjectURL(f);

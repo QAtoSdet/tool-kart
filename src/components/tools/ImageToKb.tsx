@@ -18,6 +18,8 @@ import { FORM_PRESETS, getFormPreset } from "@/lib/image-presets";
 import { buildChecklist } from "@/lib/image-checklist";
 import { padJpegBlobToMin } from "@/lib/jpeg-padding";
 import { fill } from "@/lib/i18n";
+import { prepareImageFile, HeicDecodeError } from "@/lib/heic";
+import { createZipBlob, dedupeFileNames } from "@/lib/zip";
 import { useImagePaste } from "./useImagePaste";
 import { ImageCropper, ENGLISH_CROP_LABELS, type CropLabels } from "./ImageCropper";
 import type { CropSelection } from "@/lib/image-compression";
@@ -87,6 +89,8 @@ export interface ImageToKbLabels {
   original: string;
   alreadyUnder: string;
   download: string;
+  /** {n} — batch ZIP download button. */
+  downloadZip: string;
   footnote: string;
   takePhoto: string;
   checklistTitle: string;
@@ -111,8 +115,7 @@ export interface ImageToKbLabels {
 
 export const ENGLISH_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
   errNotImage: "Please choose an image file (JPG, PNG or WebP).",
-  errHeic:
-    "HEIC/HEIF photos (the default on many iPhones) can't be opened here. Convert the photo to JPG first, or change your camera setting to “Most Compatible”.",
+  errHeic: "This HEIC/HEIF photo couldn't be opened on this device. Try converting it to JPG first, or change your iPhone camera setting to \u201CMost Compatible\u201D and retake it.",
   errTooLarge:
     "That file is over {mb} MB, which is too large to process safely on a phone. Shrink or re-export it first, then try again.",
   errEmpty: "That file is empty or damaged, so it can't be opened. Try a different copy of the image.",
@@ -126,7 +129,7 @@ export const ENGLISH_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
   filesSelected: "{n} images selected",
   presetLabel: "Form preset (optional)",
   presetNone: "No preset — I'll set the size myself",
-  presetRules: "Official rules for this exam",
+  presetRules: "Official rules",
   maxSize: "Maximum file size",
   customSize: "Custom size in KB",
   errRange: "Enter a size between 5 and 5000 KB.",
@@ -149,6 +152,7 @@ export const ENGLISH_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
   original: "Original: {size}",
   alreadyUnder: " — it was already under the limit.",
   download: "Download JPG",
+  downloadZip: "Download all {n} as ZIP",
   footnote:
     "The result is always a JPG, the format almost every form accepts. Sizes use 1 KB = 1,000 bytes, so the file fits even portals that count 1 KB as 1,024 bytes. Re-encoding in your browser also removes EXIF and location metadata from the result.",
   takePhoto: "Take photo",
@@ -363,8 +367,6 @@ export function ImageToKb({
   const problemMessage = useCallback(
     (problem: ImageFileProblem): string => {
       switch (problem) {
-        case "heic":
-          return t.errHeic;
         case "too-large":
           return fill(t.errTooLarge, { mb: Math.round(MAX_IMAGE_BYTES / (1024 * 1024)) });
         case "empty":
@@ -377,10 +379,9 @@ export function ImageToKb({
   );
 
   const onSelectFiles = useCallback(
-    (files: File[]) => {
+    async (files: File[]) => {
       if (files.length === 0) return;
-      runIdRef.current++;
-      setBusy(false);
+      const myRun = ++runIdRef.current;
       const cap = allowBatch ? MAX_BATCH_FILES : 1;
       const messages: string[] = [];
       const valid: File[] = [];
@@ -393,10 +394,24 @@ export function ImageToKb({
         if (allowBatch) messages.push(fill(t.errTooMany, { max: cap }));
         valid.length = cap;
       }
+      // HEIC photos are decoded to JPG on the device here (decoder chunk is
+      // lazy-loaded only for them); a decode failure keeps the specific
+      // fallback message instead of rejecting the whole batch.
+      setBusy(true);
+      const prepared: File[] = [];
+      for (const f of valid) {
+        try {
+          prepared.push(await prepareImageFile(f));
+        } catch {
+          messages.push(`${f.name}: ${t.errHeic}`);
+        }
+      }
+      if (myRun !== runIdRef.current) return;
+      setBusy(false);
       setError(messages.length > 0 ? messages.join(" ") : null);
       setCropSelection(null);
-      if (valid.length > 0) {
-        setItems(valid.map((file) => ({ id: nextItemId++, file, status: "ready" as const })));
+      if (prepared.length > 0) {
+        setItems(prepared.map((file) => ({ id: nextItemId++, file, status: "ready" as const })));
       } else if (!allowBatch) {
         setItems([]);
       }
@@ -470,43 +485,64 @@ export function ImageToKb({
           };
           setItems((prev) => prev.map((i) => (i.id === item.id ? { ...i, status: "done", result } : i)));
         }
-      } catch {
+      } catch (e) {
         if (runId !== runIdRef.current) return;
-        // Browser decode errors are technical and English-only; show our own message instead.
+        // Browser decode errors are technical and English-only; show our own
+        // message instead (the HEIC fallback when decoding itself failed).
+        const message = e instanceof HeicDecodeError ? t.errHeic : t.errGeneric;
         setItems((prev) =>
-          prev.map((i) => (i.id === item.id ? { ...i, status: "error", error: t.errGeneric } : i)),
+          prev.map((i) => (i.id === item.id ? { ...i, status: "error", error: message } : i)),
         );
       }
     }
     if (runId === runIdRef.current) setBusy(false);
   }, [items, target, targetValid, maxWidth, effectiveMinKb, effectiveExact, preset, cropSelection, t]);
 
+  /** Candidate download name for a finished item (before deduping). */
+  const candidateName = useCallback(
+    (i: Item) => {
+      if (!i.result) return "";
+      const kb = Math.max(1, Math.round(i.result.blob.size / BYTES_PER_KB));
+      const nb = i.result.presetId ?? downloadBaseName;
+      return nb ? `${nb}-${kb}kb.jpg` : targetFileName(i.file.name, i.result.forKb);
+    },
+    [downloadBaseName],
+  );
+
   const download = useCallback(
     (item: Item) => {
       if (!item.result) return;
       const a = document.createElement("a");
       a.href = item.result.url;
-      // Preset/exam-aware name with the actual size, e.g. "ssc-signature-15kb.jpg",
-      // so the right file is obvious when uploading to the portal.
-      const candidate = (i: Item) => {
-        if (!i.result) return "";
-        const kb = Math.max(1, Math.round(i.result.blob.size / BYTES_PER_KB));
-        const nb = i.result.presetId ?? downloadBaseName;
-        return nb ? `${nb}-${kb}kb.jpg` : targetFileName(i.file.name, i.result.forKb);
-      };
-      const base = candidate(item);
-      // Batch downloads must not overwrite each other: when several results
-      // would share one filename (same preset, or photo.png + photo.jpg),
-      // suffix -2, -3, ... in batch order. First file keeps the clean name.
-      const duplicates = items.filter((i) => i.result && candidate(i) === base);
-      const index = duplicates.indexOf(item);
-      a.download = index > 0 ? base.replace(/\.jpg$/, `-${index + 1}.jpg`) : base;
+      // Batch downloads must not overwrite each other: names are deduped in
+      // batch order (same preset, or photo.png + photo.jpg), first file keeps
+      // the clean name.
+      const done = items.filter((i) => i.result);
+      const names = dedupeFileNames(done.map(candidateName));
+      a.download = names[done.indexOf(item)] ?? candidateName(item);
       document.body.appendChild(a);
       a.click();
       a.remove();
     },
-    [items, downloadBaseName],
+    [items, candidateName],
   );
+
+  /** All finished batch results in one ZIP (store-only; JPGs don't deflate). */
+  const downloadZip = useCallback(async () => {
+    const done = items.filter((i) => i.result);
+    if (done.length < 2) return;
+    const blob = await createZipBlob(
+      done.map((i) => ({ name: candidateName(i), blob: i.result!.blob })),
+    );
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "compressed-images.zip";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  }, [items, candidateName]);
 
   /**
    * Opt-in disclosed padding: only ever runs from the explicit button shown
@@ -612,9 +648,20 @@ export function ImageToKb({
           {preset ? (
             <p className="text-sm text-slate-600 dark:text-slate-300">
               {locale === "hi" ? preset.noteHi : preset.note}{" "}
-              <a href={`/exams/${preset.examSlug}`} className="text-blue-600 underline dark:text-blue-400">
-                {t.presetRules}
-              </a>
+              {preset.examSlug ? (
+                <a href={`/exams/${preset.examSlug}`} className="text-blue-600 underline dark:text-blue-400">
+                  {t.presetRules}
+                </a>
+              ) : preset.sourceUrl ? (
+                <a
+                  href={preset.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 underline dark:text-blue-400"
+                >
+                  {t.presetRules}
+                </a>
+              ) : null}
             </p>
           ) : null}
         </div>
@@ -801,6 +848,11 @@ export function ImageToKb({
           <p aria-live="polite" className="text-sm text-slate-600 dark:text-slate-300">
             {busy ? t.working : doneCount > 0 ? `${doneCount}/${items.length} — ${t.done}` : ""}
           </p>
+          {doneCount > 1 ? (
+            <Button type="button" onClick={downloadZip}>
+              {fill(t.downloadZip, { n: doneCount })}
+            </Button>
+          ) : null}
           <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200 dark:divide-slate-700 dark:border-slate-700">
             {items.map((item) => {
               const itemBelowMin =

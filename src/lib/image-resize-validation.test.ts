@@ -27,10 +27,12 @@ describe("validateImageFile", () => {
     expect(validateImageFile(file("a.avif", "image/avif"))).toBeNull();
   });
 
-  it("flags HEIC/HEIF specifically, by type or extension", () => {
-    expect(validateImageFile(file("IMG_1.heic", "image/heic"))).toBe("heic");
-    expect(validateImageFile(file("IMG_1.HEIF", ""))).toBe("heic");
-    expect(validateImageFile(file("photo.heic", "application/octet-stream"))).toBe("heic");
+  it("accepts HEIC/HEIF (decoded on-device at selection time)", () => {
+    expect(validateImageFile(file("IMG_1.heic", "image/heic"))).toBeNull();
+    expect(validateImageFile(file("IMG_1.HEIF", ""))).toBeNull();
+    expect(validateImageFile(file("photo.heic", "application/octet-stream"))).toBeNull();
+    // Size guards still apply to HEIC files.
+    expect(validateImageFile(file("IMG_1.heic", "image/heic", MAX_IMAGE_BYTES + 1))).toBe("too-large");
   });
 
   it("flags empty, oversized and non-image files", () => {
