@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ToolPage, type FaqItem } from "@/components/tools/ToolPage";
 import { WordCounter } from "@/components/tools/WordCounter";
 import { ToolJsonLd } from "@/components/seo/JsonLd";
@@ -9,54 +10,89 @@ const tool = getToolBySlug("word-counter")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Word & Character Counter — Count Words Online",
+  title: "Word Counter — Density, Readability, Hindi",
   description:
-    "Free word and character counter. Count words, characters, sentences, paragraphs and reading time as you type. Runs in your browser, nothing stored.",
+    "Free word counter: keyword density, readability estimate, reading/speaking time, platform limits. Counts Hindi correctly. Private.",
   path,
   keywords: tool.keywords,
 });
 
 const faqs: FaqItem[] = [
   {
-    question: "Does it count characters with and without spaces?",
-    answer: "Yes. It shows both the total character count and the count excluding spaces.",
+    question: "Does it count Hindi / Devanagari text correctly?",
+    answer:
+      "Yes. Words split on spaces, the Hindi danda (।) ends a sentence, and the “visible chars” count is grapheme-aware — a conjunct like क्ष counts as one visible character, not three code units. Keyword density also works on Hindi text. Only the readability score is English-only, because the Flesch formulas were built for English.",
   },
   {
-    question: "How is reading time estimated?",
+    question: "What is keyword density?",
     answer:
-      "Reading time is based on an average reading speed of about 200 words per minute, rounded up to the nearest minute.",
+      "How often a word or two-word phrase appears as a share of all words. The table shows your most repeated words and phrases with their density, optionally excluding English stop words (the, and, of…). It helps check a blog post or product page actually uses its target phrase — without stuffing it.",
   },
   {
-    question: "Is my text sent anywhere?",
+    question: "How are reading and speaking time estimated?",
     answer:
-      "No. The counting happens entirely in your browser, so your text never leaves your device.",
+      "Reading time assumes about 200 words per minute; speaking time about 130 words per minute, a typical presentation pace. Both are estimates — your audience and material will vary.",
+  },
+  {
+    question: "Which character limits are shown?",
+    answer:
+      "Stable, widely published ones: one SMS segment (160 characters, or 70 for Hindi/Unicode text), an X post (280), a meta description (~160 display guideline, not a hard limit) and an Instagram caption (2,200). Counts update live as you type.",
+  },
+  {
+    question: "Is my text sent anywhere? Can I open a file?",
+    answer:
+      "No — counting happens entirely in your browser, including when you open a .txt file, which is read locally and never uploaded. There is also a case converter and find-and-replace for quick clean-ups.",
   },
 ];
+
+const howToSteps: string[] = [
+  "Type, paste, or open a .txt file.",
+  "Read the live counts: words, characters, sentences, unique words, reading/speaking time.",
+  "Check keyword density and readability, and stay inside platform character limits.",
+];
+
+const h2 = "text-xl font-semibold text-slate-900 dark:text-white";
+const link = "text-blue-600 underline dark:text-blue-400";
 
 export default function WordCounterPage() {
   return (
     <>
-      <ToolJsonLd name={tool.name} description={tool.description} path={path} faqs={faqs} />
+      <ToolJsonLd name={tool.name} description={tool.description} path={path} faqs={faqs} howToSteps={howToSteps} />
       <ToolPage
         slug={tool.slug}
         title="Word & Character Counter"
-        description="Count words, characters, sentences and more as you type."
+        description="Words, characters, keyword density, readability and limits — English and Hindi, counted privately."
+        howToSteps={howToSteps}
         explainer={
           <>
-            <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
-              Count words and characters instantly
-            </h2>
+            <h2 className={h2}>More than a word count</h2>
             <p>
-              Paste or type your text and see live counts for words, characters (with and without
-              spaces), sentences and paragraphs, plus an estimated reading time. Useful for essays,
-              assignments, social-media posts, meta descriptions and anything with a length limit.
+              Essays and assignments need a word count; blogs need keyword density and readability;
+              speeches need speaking time; posts and meta descriptions need character limits. This
+              counter does all of it live as you type, plus unique words, average sentence and word
+              length, a case converter and find-and-replace — without your text leaving the device.
             </p>
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Common uses</h3>
-            <ul className="list-disc space-y-1 pl-5">
-              <li>Staying within an essay or assignment word limit.</li>
-              <li>Checking a tweet, caption or bio character count.</li>
-              <li>Writing meta titles and descriptions for SEO.</li>
-            </ul>
+            <h2 className={h2}>Hindi text, counted properly</h2>
+            <p>
+              Devanagari breaks naive counters: vowel signs and conjuncts are multiple code units
+              but one visible character, and sentences end with a danda (।), not a full stop. Here
+              the visible-character count uses grapheme clusters (क्ष = 1), danda ends sentences,
+              and density works on Hindi words as written. The Flesch readability estimate is
+              labelled English-only and is not shown for Hindi text, rather than printing a
+              meaningless score.
+            </p>
+            <h2 className={h2}>Readability is an estimate</h2>
+            <p>
+              Flesch Reading Ease and Flesch–Kincaid grade come from sentence length and syllables
+              per word. They are a useful rough signal for English prose — shorter sentences and
+              simpler words score easier — not a judgement of quality.
+            </p>
+            <p>
+              Writing a post to share? Make its link into a{" "}
+              <Link href="/tools/qr-code-generator" className={link}>QR code</Link>, and protect the
+              account with a{" "}
+              <Link href="/tools/password-generator" className={link}>strong password</Link>.
+            </p>
           </>
         }
         faqs={faqs}

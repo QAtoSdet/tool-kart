@@ -1,5 +1,39 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Batch 7 Generators/text: QR + password + word counter — autonomous merge)
+- Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
+  untouched; no Search Console action taken. **New Hindi copy is drafted, NOT
+  native-reviewed — flagged for Vikas's review on return** (QR/password/word
+  widget labels, three new Hindi tool pages, Hinglish QR/password/word answers).
+  Lib validation errors remain English on Hindi pages.
+- QR: typed builders — UPI payment (VPA format validation, payee name,
+  optional amount/note; standard `upi://pay` URI only, no payment processing,
+  verify-payee-in-app warning + ₹1 test advice), URL, Wi-Fi (SSID/password/
+  security/hidden; password never leaves device, share warning, masked in
+  payload preview), contact vCard, email/SMS/phone, plain text. Exact encoded
+  payload shown; size + error-correction, PNG/SVG download, copy image,
+  colour options with WCAG contrast-ratio warning below ~3:1.
+- Password: passphrase mode (bundled 256-word list = exactly 8 bits/word,
+  separator/capitalise/number/symbol options), exact entropy bits + strength
+  from bits (capitalise/separator add nothing, stated), length/character
+  toggles, exclude look-alikes, bulk generate up to 50 with copy-all.
+  crypto.getRandomValues only with rejection sampling — Math.random fallback
+  and modulo bias removed; no storage/transmission.
+- Word counter: keyword density (1–2 word phrases, English stop-word toggle),
+  Flesch/Flesch–Kincaid readability labelled English-only estimate (hidden for
+  Hindi text), reading + speaking time, sentence/paragraph/unique/average
+  stats, stable platform limits (SMS 160/70 Unicode, X 280, meta ~160
+  guideline, Instagram 2200), .txt file input (local only), clear/copy, case
+  converter, find/replace. Devanagari-correct: grapheme-aware visible-char
+  count (क्ष = 1), danda sentence endings, Hindi density.
+- Hindi parity: new /hi/tools/qr-code-generator, /hi/tools/password-generator,
+  /hi/tools/word-counter (full widget labels, FAQ/schema, Hinglish answers
+  computed by the same lib functions), hreflang/sitemap via hindi.ts,
+  generator/text-cluster internal links EN+Hindi.
+- Verification: full test suite, lint, tsc and production build clean
+  (counts in the PR). Indexing queue additions: the three new Hindi URLs;
+  re-request the three English tools after deploy.
+
 ## Update 2026-12-20 (Batch 6 CGPA / percentage / unit India depth — autonomous merge)
 - Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
   untouched; no Search Console action taken. **New Hindi copy is drafted, NOT

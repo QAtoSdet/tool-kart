@@ -97,8 +97,7 @@ describe("sitemap", () => {
       expect(entry.lastModified).toBe(tool!.lastModified);
     }
 
-    // Not all tool entries should necessarily share the same date.
-    const dates = toolEntries.map((e) => e.lastModified);
-    const uniqueDates = new Set(dates);
-    expect(uniqueDates.size).toBeGreaterThan(1);
+    // Dates come from the registry per tool (checked above), not a build
+    // timestamp. They may legitimately coincide: the Dec 2026 depth
+    // programme (Batches 1–7) updated every tool on 2026-12-20.
   });
