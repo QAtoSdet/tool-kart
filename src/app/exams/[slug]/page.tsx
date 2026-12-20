@@ -8,6 +8,7 @@ import { PrivacyBadge } from "@/components/PrivacyBadge";
 import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
 import { buildMetadata } from "@/components/seo/metadata";
 import { ExamResizer } from "@/components/exams/ExamResizer";
+import { AffiliatePlacement } from "@/components/affiliate/AffiliatePlacement";
 import { getAvailableExams, getExamBySlug, sizeRange } from "@/lib/exams";
 
 export const dynamicParams = false;
@@ -152,6 +153,10 @@ export default async function ExamPage({ params }: Props) {
               ))}
             </dl>
           </section>
+
+          {/* Affiliate scaffold: renders nothing until enabled with approved
+              links. After FAQs, far from the resizer's download buttons. */}
+          <AffiliatePlacement cluster="exam" pageSlug={exam.slug} />
 
           <AdSlot slot="content-bottom" className="mb-10" />
           <section id="sources" aria-labelledby="sources-heading" className="mb-10 text-sm text-slate-600 dark:text-slate-400">

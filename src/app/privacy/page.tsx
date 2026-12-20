@@ -61,6 +61,20 @@ export default function PrivacyPage() {
         </li>
       </ul>
 
+      <h2>Affiliate links</h2>
+      <p>
+        Some pages may in future contain clearly labelled affiliate links to
+        related services (for example, study material for an exam or software
+        for a business). If you buy or sign up through such a link,{" "}
+        {SITE.name} may earn a commission at no extra cost to you. Affiliate
+        links are marked as affiliate links where they appear, open the
+        provider&apos;s site in a new tab, and the provider may use cookies to
+        attribute the referral under its own privacy policy. No affiliate
+        links are live until they are configured and labelled this way, and
+        affiliate relationships never change our tools, calculations or exam
+        information.
+      </p>
+
       <h2>Cookies</h2>
       <p>
         We do not set our own tracking cookies for the tools. If enabled, the third-party

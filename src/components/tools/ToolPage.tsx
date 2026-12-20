@@ -4,6 +4,7 @@ import { PrivacyBadge } from "@/components/PrivacyBadge";
 import { MoreTools } from "@/components/tools/MoreTools";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { ShareButtons } from "@/components/tools/ShareButtons";
+import { AffiliatePlacement } from "@/components/affiliate/AffiliatePlacement";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import Link from "next/link";
 import { getToolBySlug } from "@/lib/tools";
@@ -127,6 +128,12 @@ export function ToolPage({
           ) : null}
           {explainer}
         </section>
+
+        {/* Affiliate scaffold (finance only): renders nothing until enabled
+            with approved links. After the explainer, far from tool buttons. */}
+        {tool?.category === "Finance" ? (
+          <AffiliatePlacement cluster="finance" pageSlug={slug} />
+        ) : null}
 
         {faqs && faqs.length > 0 ? (
           <section aria-labelledby="faq-heading" className="mb-10">
