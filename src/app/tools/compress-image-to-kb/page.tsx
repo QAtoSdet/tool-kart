@@ -129,7 +129,11 @@ export default function CompressImageToKbPage() {
             <p>
               Updating your Aadhaar card photo? There is no file to resize: UIDAI captures the
               photograph as a biometric at an enrolment centre, and online updates cover address
-              and documents only — see{" "}
+              and documents only — read{" "}
+              <Link href="/guides/aadhaar-photo-update" className="text-blue-600 underline">
+                how Aadhaar photo update actually works
+              </Link>{" "}
+              or see{" "}
               <a
                 href="https://uidai.gov.in/en/updating-data-on-aadhaar"
                 className="text-blue-600 underline"

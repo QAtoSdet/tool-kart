@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emiHinglish, gstHinglish, percentageHinglish } from "./hinglish";
+import { ageHinglish, emiHinglish, gstHinglish, percentageHinglish } from "./hinglish";
 
 const answerFor = (items: { question: string; answer: string }[], startsWith: string) => {
   const item = items.find((i) => i.question.startsWith(startsWith));
@@ -78,13 +78,13 @@ describe("emiHinglish", () => {
 
 describe("all Hinglish answers", () => {
   it("are written in Roman script only (no Devanagari), so lang=hi-Latn is accurate", () => {
-    for (const item of [...percentageHinglish(), ...gstHinglish(), ...emiHinglish()]) {
+    for (const item of [...percentageHinglish(), ...gstHinglish(), ...emiHinglish(), ...ageHinglish()]) {
       expect(`${item.question} ${item.answer}`).not.toMatch(/[\u0900-\u097F]/);
     }
   });
 
   it("have unique questions within a page", () => {
-    for (const items of [percentageHinglish(), gstHinglish(), emiHinglish()]) {
+    for (const items of [percentageHinglish(), gstHinglish(), emiHinglish(), ageHinglish()]) {
       expect(new Set(items.map((i) => i.question)).size).toBe(items.length);
     }
   });

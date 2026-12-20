@@ -1,5 +1,36 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Batch 2 age/date depth + Aadhaar-truth page — autonomous merge)
+- Merged under Vikas's standing approval while travelling (implement, audit and
+  merge depth batches without per-PR approval). Ads/affiliates/GA untouched;
+  no Search Console action taken. **New Hindi copy is drafted, NOT
+  native-reviewed — flagged for Vikas's review on return** (age widget strings,
+  Hindi Aadhaar guide, Hinglish blocks).
+- Age calculator (EN + Hindi): typed DD/MM/YYYY entry synced with the calendar
+  picker, exact age with completed years / total months / total weeks / total
+  days / next-birthday date + countdown / born weekday, copy result and
+  shareable link (`?dob=&asof=&cutoff=&min=&max=`). New eligibility mode: age
+  on a user-entered cut-off date against user-entered min/max limits in
+  completed years, boundaries defined on-page (minimum met when turned on or
+  before cut-off; maximum met while completed years ≤ max). No exam's limits
+  are built in. New add/subtract years/months/weeks/days mode (month-end
+  clamping documented) and richer days-between (Y/M/D, weeks, inclusive count,
+  Mon–Fri weekdays, no holiday claim). Date maths in `src/lib/date-math.ts`,
+  edge cases unit-tested (leap years, month-end, cut-off boundaries).
+- New guide `/guides/aadhaar-photo-update` + Hindi `/hi/guides/aadhaar-photo-update`
+  targeting "aadhar card photo update": no online photo upload exists, UIDAI
+  captures the photo live as a biometric at a centre, no KB/pixel size is
+  published (none invented), centre steps, official charges (biometric ₹125,
+  demographic ₹75 / free with biometric, document update free on myAadhaar
+  till 14 Jun 2027), what can update online, warning against paid upload
+  sites, links to compress/signature/exam tools for other forms. All UIDAI
+  claims checked on uidai.gov.in 20 Dec 2026 and cited on-page; FAQ + HowTo
+  schema; registry/sitemap/hreflang/internal links wired. Truth-guard test
+  fails if a photo size or upload route is ever added.
+- Indexing queue additions (for Vikas, needs his Search Console sign-in):
+  `/guides/aadhaar-photo-update`, `/hi/guides/aadhaar-photo-update`, and
+  re-request `/tools/age-calculator` + `/hi/tools/age-calculator` after deploy.
+
 ## Update 2026-12-20 (Signature cleaner standalone tool — PR-pending, not merged)
 - New `/tools/signature-cleaner` + Hindi `/hi/tools/signature-cleaner`, closing
   the last Batch 1 (§5.1) acceptance item. Upload/camera/paste a photographed

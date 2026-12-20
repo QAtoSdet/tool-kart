@@ -188,17 +188,19 @@ export const TOOLS: Tool[] = [
     slug: "age-calculator",
     name: "Age Calculator",
     description:
-      "Find your exact age in years, months and days, plus days until your next birthday.",
+      "Exact age from date of birth, age on an exam cut-off date with eligibility check, add/subtract dates and days between dates.",
     category: "Calculators",
     icon: "🎂",
     keywords: [
       "age calculator",
+      "age calculator online",
       "age calculator by date of birth",
+      "age on cut off date calculator",
       "date difference calculator",
       "how old am i",
     ],
     available: true,
-    lastModified: "2026-09-15",
+    lastModified: "2026-12-20",
   },
   {
     slug: "emi-calculator",

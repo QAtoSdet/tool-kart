@@ -13,6 +13,7 @@
 import { calculateEmi, formatINR } from "@/lib/emi";
 import { calculateGst } from "@/lib/gst";
 import { percentChange, percentOf, trim, whatPercent } from "@/lib/percentage";
+import { calculateAge, checkEligibility } from "@/lib/date-math";
 
 export interface HinglishItem {
   question: string;
@@ -92,6 +93,29 @@ export function emiHinglish(): HinglishItem[] {
       question: "Home loan, car loan aur personal loan ki EMI alag kaise nikalti hai?",
       answer:
         "Sab loan mein EMI ka formula ek hi hai. Farq sirf rakam, byaj dar aur avadhi ka hota hai. Processing fees aur insurance isme shamil nahi hain, wo apne bank se pakke karein.",
+    },
+  ];
+}
+
+
+export function ageHinglish(): HinglishItem[] {
+  const birth = { year: 2001, month: 8, day: 15 };
+  const cutoff = { year: 2027, month: 1, day: 1 };
+  const age = calculateAge(birth, cutoff);
+  const elig = checkEligibility(birth, cutoff, { minYears: 18, maxYears: 27 });
+  return [
+    {
+      question: "Meri umar kitni hai, date of birth se kaise nikale?",
+      answer: `Upar janm tithi DD/MM/YYYY mein daalein, jaise 15/08/2001. Agar aaj ki jagah kisi tay tareekh ki umar chahiye to "is tareekh ko umar" badal dein. Example: 15/08/2001 ko janme vyakti ki umar 1 January 2027 ko ${age.years} saal, ${age.months} mahine aur ${age.days} din hogi.`,
+    },
+    {
+      question: "Sarkari form mein age cut-off date par kaise ginni jaati hai?",
+      answer: `Notice mein likhi "age as on" tareekh par poore hue saal (completed years) ginne jaate hain. Upar eligibility wale hisse mein wahi tareekh aur notice ki umar seema daalein. Example: 15/08/2001 janm, 1 January 2027 cut-off, seema 18–27 saal — poore hue saal ${elig.completedYears} hain, isliye seema ke andar ${elig.eligible ? "hai" : "nahi hai"}.`,
+    },
+    {
+      question: "18 saal kab poore honge, ye kaise pata kare?",
+      answer:
+        "Janm tithi mein 18 saal jodein — neeche wale add/subtract hisse mein janm tithi daalkar saal mein 18 likhein. Agar janm 29 February ko hua hai aur us saal 29 February nahi aati, to ye calculator 28 February ko saal poora maanta hai; apne notice ka niyam bhi dekh lein.",
     },
   ];
 }

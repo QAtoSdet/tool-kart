@@ -213,6 +213,24 @@ export const GUIDES: Guide[] = [
     datePublished: "2026-11-09",
     lastModified: "2026-12-20",
   },
+  {
+    slug: "aadhaar-photo-update",
+    title: "Aadhaar Card Photo Update: Why There Is No Online Upload",
+    metaTitle: "Aadhaar Photo Update: No Online Upload",
+    description:
+      "No online Aadhaar photo upload exists — UIDAI captures it live at a centre. Official process, ₹125 fee, what can update online. Checked 20 Dec 2026.",
+    category: "Documents",
+    relatedToolSlug: "compress-image-to-kb",
+    keywords: [
+      "aadhar card photo update",
+      "aadhaar photo update online",
+      "how to change photo in aadhaar card",
+      "aadhaar photo change",
+      "update photo in aadhaar",
+    ],
+    datePublished: "2026-12-20",
+    lastModified: "2026-12-20",
+  },
 ];
 
 /** All published guides. */
