@@ -19,6 +19,8 @@ import {
   type PhysicalUnit,
 } from "@/lib/image-compression";
 import { useImagePaste } from "./useImagePaste";
+import { ImageCropper } from "./ImageCropper";
+import type { CropSelection } from "@/lib/image-compression";
 
 interface ResultState {
   url: string;
@@ -58,6 +60,7 @@ export function ImageCompressor() {
   const [physUnit, setPhysUnit] = useState<PhysicalUnit>("cm");
   const [dpi, setDpi] = useState<string>("300");
   const [cropShape, setCropShape] = useState<string>("none");
+  const [cropSelection, setCropSelection] = useState<CropSelection | null>(null);
   const [result, setResult] = useState<ResultState | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -102,6 +105,7 @@ export function ImageCompressor() {
       );
       return;
     }
+    setCropSelection(null);
     setFile(f);
     const url = URL.createObjectURL(f);
     setOriginalUrl(url);
@@ -155,6 +159,7 @@ export function ImageCompressor() {
       const res = await compressImage(file, {
         quality,
         format,
+        crop: cropSelection ?? undefined,
         ...(mode === "max-width"
           ? { maxWidth: parsedMax && parsedMax > 0 ? parsedMax : undefined, cropToAspect: cropAspect }
           : dims
@@ -171,7 +176,7 @@ export function ImageCompressor() {
     } finally {
       if (activeRunRef.current === runId) setBusy(false);
     }
-  }, [file, quality, format, maxWidth, mode, plannedDims, cropAspect]);
+  }, [file, quality, format, maxWidth, mode, plannedDims, cropAspect, cropSelection]);
 
   const onDrop = useCallback(
     (e: React.DragEvent) => {
@@ -358,8 +363,8 @@ export function ImageCompressor() {
                 </label>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                If the exact shape differs from your photo, the photo is centre-cropped to fill it —
-                never stretched. Keep your face or signature in the middle.
+                If the exact shape differs from your photo, frame it below or the centre is used —
+                never stretched either way.
               </p>
             </div>
           ) : null}
@@ -435,7 +440,7 @@ export function ImageCompressor() {
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {planned
-                  ? `That is ${planned.width} × ${planned.height} pixels. The photo is centre-cropped to this shape, never stretched.`
+                  ? `That is ${planned.width} × ${planned.height} pixels. Frame it below or the centre is used, never stretched.`
                   : "Enter a width, height and DPI to see the pixel size."}{" "}
                 Most forms that ask for centimetres accept 200–300 DPI.
               </p>
@@ -445,7 +450,7 @@ export function ImageCompressor() {
           <Field
             label="Crop shape (optional)"
             htmlFor="crop-shape"
-            hint="Centre-crops before resizing. Useful when a form wants a passport or square shape."
+            hint="Locks the framing shape below. Useful when a form wants a passport or square shape."
           >
             <Select
               id="crop-shape"
@@ -460,6 +465,19 @@ export function ImageCompressor() {
               ))}
             </Select>
           </Field>
+
+          <ImageCropper
+            key={`${file.name}-${file.size}`}
+            file={file}
+            aspect={
+              cropAspect ??
+              ((mode === "exact" || mode === "physical") && planned
+                ? planned.width / planned.height
+                : null)
+            }
+            kind={cropShape === "signature" ? "signature" : cropShape === "passport" ? "photo" : "free"}
+            onChange={setCropSelection}
+          />
 
           {exactInvalid ? (
             <p role="alert" className="text-sm text-red-600 dark:text-red-400">

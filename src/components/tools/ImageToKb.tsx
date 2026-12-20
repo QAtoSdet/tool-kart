@@ -19,6 +19,8 @@ import { buildChecklist } from "@/lib/image-checklist";
 import { padJpegBlobToMin } from "@/lib/jpeg-padding";
 import { fill } from "@/lib/i18n";
 import { useImagePaste } from "./useImagePaste";
+import { ImageCropper, ENGLISH_CROP_LABELS, type CropLabels } from "./ImageCropper";
+import type { CropSelection } from "@/lib/image-compression";
 
 /** Common limits on Indian exam, job and government forms. */
 const PRESETS = [20, 50, 100, 200, 500];
@@ -101,6 +103,8 @@ export interface ImageToKbLabels {
   paddedNote: string;
   /** {w}, {h} */
   exactNote: string;
+  /** Manual crop framing strings. */
+  crop: CropLabels;
 }
 
 export const ENGLISH_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
@@ -157,7 +161,8 @@ export const ENGLISH_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
     "Padding adds harmless filler data inside the JPG so the portal accepts its size. The image itself — pixels, dimensions and quality — is unchanged. This is optional and only happens if you tap the button.",
   paddedNote: "Padding added at your request; the image is unchanged.",
   exactNote:
-    "This form needs exactly {w} × {h} px. Your image is centre-cropped to that shape (never stretched), so keep the face or signature in the middle.",
+    "This form needs exactly {w} × {h} px. Frame it below, or skip framing and the centre is used — never stretched either way.",
+  crop: ENGLISH_CROP_LABELS,
 };
 
 interface Item {
@@ -296,6 +301,7 @@ export function ImageToKb({
   const [error, setError] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [originalDims, setOriginalDims] = useState<{ width: number; height: number } | null>(null);
+  const [cropSelection, setCropSelection] = useState<CropSelection | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
   // Bumped on every new selection so a slow run for previous files can't show its results.
@@ -373,6 +379,7 @@ export function ImageToKb({
         valid.length = cap;
       }
       setError(messages.length > 0 ? messages.join(" ") : null);
+      setCropSelection(null);
       if (valid.length > 0) {
         setItems(valid.map((file) => ({ id: nextItemId++, file, status: "ready" as const })));
       } else if (!allowBatch) {
@@ -406,6 +413,8 @@ export function ImageToKb({
       })(),
       exact: effectiveExact,
       presetId: preset?.id,
+      // Manual framing applies to the single-file flow; batches centre-crop.
+      crop: items.length === 1 ? cropSelection : null,
     };
     setBusy(true);
     setError(null);
@@ -421,7 +430,9 @@ export function ImageToKb({
           snapshot.target,
           snapshot.maxWidth,
           snapshot.minKb,
-          snapshot.exact,
+          snapshot.exact || snapshot.crop
+            ? { ...snapshot.exact, crop: snapshot.crop ?? undefined }
+            : undefined,
         );
         if (runId !== runIdRef.current) return;
         if (!res) {
@@ -453,7 +464,7 @@ export function ImageToKb({
       }
     }
     if (runId === runIdRef.current) setBusy(false);
-  }, [items, target, targetValid, maxWidth, effectiveMinKb, effectiveExact, preset, t]);
+  }, [items, target, targetValid, maxWidth, effectiveMinKb, effectiveExact, preset, cropSelection, t]);
 
   const download = useCallback(
     (item: Item) => {
@@ -664,6 +675,27 @@ export function ImageToKb({
             onChange={(e) => setMaxWidth(e.target.value)}
           />
         </Field>
+      ) : null}
+
+      {single ? (
+        <ImageCropper
+          // Remount (reset framing) when the file or the locked aspect changes,
+          // e.g. picking a different form preset.
+          key={`${single.id}-${effectiveExact ? `${effectiveExact.exactWidth}x${effectiveExact.exactHeight}` : "free"}`}
+          file={single.file}
+          aspect={
+            effectiveExact ? effectiveExact.exactWidth / effectiveExact.exactHeight : null
+          }
+          kind={
+            preset?.uploadId === "signature" || downloadBaseName?.endsWith("signature")
+              ? "signature"
+              : preset || downloadBaseName
+                ? "photo"
+                : "free"
+          }
+          labels={t.crop}
+          onChange={setCropSelection}
+        />
       ) : null}
 
       {items.length > 0 ? (
