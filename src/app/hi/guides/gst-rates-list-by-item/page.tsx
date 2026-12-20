@@ -5,8 +5,8 @@ import { HinglishQuickAnswers } from "@/components/hi/HinglishQuickAnswers";
 import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
 import { buildMetadata } from "@/components/seo/metadata";
 import type { FaqItem } from "@/components/tools/ToolPage";
-import { GST_ITEM_SOURCE, type GstItemRate } from "@/lib/gst-items";
-import { gstItemsHiAtRate } from "@/lib/gst-items-hi";
+import { GST_ITEM_SOURCE } from "@/lib/gst-items";
+import { gstItemsHiAtRate, type GstItemRateHi } from "@/lib/gst-items-hi";
 import { getGuideBySlug } from "@/lib/guides";
 
 const englishPath = "/guides/gst-rates-list-by-item";
@@ -49,31 +49,45 @@ const faqs: FaqItem[] = [
   {
     question: "40% GST किन चीज़ों पर है?",
     answer:
-      "PIB फ़ैक्टशीट में तंबाकू उत्पाद (28% से बढ़कर) और बड़ी कारें दर्ज हैं। GST काउंसिल ने पान मसाला, गैस वाले पेय और अन्य लग्ज़री सामान भी इसी स्लैब में रखे हैं; सही सूची के लिए सरकारी अधिसूचना देखें।",
+      "तंबाकू उत्पाद (28% से बढ़कर) और बड़ी कारें इस स्लैब में हैं। GST काउंसिल ने पान मसाला, गैस वाले पेय और अन्य लग्ज़री सामान भी इसी स्लैब में रखे हैं; सही सूची के लिए सरकारी अधिसूचना देखें।",
   },
   {
     question: "क्या यह सूची पूरी है?",
     answer:
-      "नहीं। इसमें सिर्फ़ वे चीज़ें हैं जिनकी दर आधिकारिक PIB फ़ैक्टशीट में नाम के साथ दी गई है। किसी उत्पाद की GST दर उसके HSN वर्गीकरण पर निर्भर करती है, इसलिए जो चीज़ यहाँ न मिले, उसकी दर सरकारी अधिसूचना या अपने बिल में देखें।",
+      "नहीं। इसमें सिर्फ़ वे चीज़ें हैं जिनकी दर आधिकारिक स्रोतों में नाम के साथ दी गई है। किसी उत्पाद की GST दर उसके HSN वर्गीकरण पर निर्भर करती है, इसलिए जो चीज़ यहाँ न मिले, उसकी दर सरकारी अधिसूचना या अपने बिल में देखें।",
   },
 ];
 
-const SECTIONS: { rate: GstItemRate; id: string; heading: string; note: string }[] = [
+// The 3% section renders only when the data contains 3% rows (PR #1's expanded
+// dataset), so this page is correct whether PR #4 merges before or after PR #1.
+const SECTIONS: { rate: GstItemRateHi; id: string; heading: string; note: string }[] = [
   { rate: 0, id: "nil-gst-items", heading: "0% (शून्य) GST वाली चीज़ें", note: "इन पर कोई GST नहीं लगता।" },
+  {
+    rate: 3,
+    id: "gst-3-percent-items",
+    heading: "3% GST वाली चीज़ें",
+    note: "सोने-चाँदी और आभूषणों पर विशेष दर।",
+  },
   {
     rate: 5,
     id: "gst-5-percent-items",
     heading: "5% GST वाली चीज़ें",
     note: "12% वाली ज़्यादातर चीज़ें यहीं आईं, साथ में 18% से घटी कई खाने की चीज़ें भी।",
   },
-  { rate: 18, id: "gst-18-percent-items", heading: "18% GST वाली चीज़ें", note: "ये सभी 28% से घटकर 18% हुईं।" },
+  {
+    rate: 18,
+    id: "gst-18-percent-items",
+    heading: "18% GST वाली चीज़ें",
+    // Neutral wording, accurate in both datasets (not every 18% row fell from 28%).
+    note: "मानक दर — सीमेंट और छोटी कारों समेत कई चीज़ों पर यही दर है।",
+  },
   { rate: 40, id: "gst-40-percent-items", heading: "40% GST वाली चीज़ें", note: "तंबाकू और लग्ज़री सामान का नया स्लैब।" },
 ];
 
 const h2 = "text-xl font-semibold text-slate-900 dark:text-white";
 const link = "text-blue-600 underline dark:text-blue-400";
 
-function RateTable({ rate }: { rate: GstItemRate }) {
+function RateTable({ rate }: { rate: GstItemRateHi }) {
   const rows = gstItemsHiAtRate(rate);
   return (
     <div className="my-4 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
@@ -125,7 +139,7 @@ export default function HindiGstRatesListPage() {
       />
       <HindiToolPage
         title={title}
-        description="22 सितंबर 2025 से किस आम चीज़ पर कितना GST है, पहले की दर के साथ। हर पंक्ति भारत सरकार की PIB फ़ैक्टशीट से ली गई है।"
+        description="22 सितंबर 2025 से किस आम चीज़ पर कितना GST है, पहले की दर के साथ। दरें अंग्रेज़ी सूची के आधिकारिक स्रोतों से ली गई हैं।"
         path={path}
         englishPath={englishPath}
         hub={{ name: "गाइड", href: "/guides" }}
@@ -134,7 +148,7 @@ export default function HindiGstRatesListPage() {
         explainer={
           <>
             <p>
-              जहाँ &ldquo;—&rdquo; लिखा है, वहाँ फ़ैक्टशीट में पहले की दर नहीं दी गई है। स्लैब और CGST/SGST के
+              जहाँ &ldquo;—&rdquo; लिखा है, वहाँ स्रोत में पहले की दर नहीं दी गई है। स्लैब और CGST/SGST के
               बँटवारे को समझने के लिए{" "}
               <Link href="/guides/gst-rates-in-india-explained" className={link}>
                 GST दरें समझें
@@ -146,7 +160,7 @@ export default function HindiGstRatesListPage() {
               इस्तेमाल करें।
             </p>
 
-            {SECTIONS.map((s) => (
+            {SECTIONS.filter((s) => gstItemsHiAtRate(s.rate).length > 0).map((s) => (
               <section key={s.id}>
                 <h2 id={s.id} className={h2}>
                   {s.heading}
@@ -166,13 +180,13 @@ export default function HindiGstRatesListPage() {
 
             <h2 className={h2}>स्रोत और यह जानकारी कितनी ताज़ा है</h2>
             <p>
-              स्रोत:{" "}
+              मुख्य स्रोत:{" "}
               <a href={GST_ITEM_SOURCE.url} rel="noopener noreferrer" target="_blank" className={link}>
                 PIB फ़ैक्टशीट: GST Reforms for a New Generation (20 सितंबर 2025)
               </a>
-              । अंग्रेज़ी पेज पर 13 दिसंबर 2026 को जाँचा गया (गाइड की तारीख़: {guide.lastModified})। इसके बाद GST
-              काउंसिल की और अधिसूचनाएँ आई हैं, इसलिए किसी ख़ास उत्पाद की दर पर भरोसा करने से पहले सरकारी अधिसूचना
-              या अपने बिल में पुष्टि कर लें।
+              । अंग्रेज़ी सूची के आधिकारिक स्रोत वहाँ दिए गए हैं (गाइड की तारीख़: {guide.lastModified})। GST
+              काउंसिल की बाद की अधिसूचनाएँ भी आ सकती हैं, इसलिए किसी ख़ास उत्पाद की दर पर भरोसा करने से पहले
+              सरकारी अधिसूचना या अपने बिल में पुष्टि कर लें।
             </p>
 
             <HinglishQuickAnswers

@@ -14,6 +14,7 @@ import HindiGstRatesPage, { metadata as gstRatesHiMeta } from "./guides/gst-rate
 import { metadata as gstRatesEnMeta } from "../guides/gst-rates-list-by-item/page";
 import HindiSscPage, { metadata as sscHiMeta } from "./exams/ssc-chsl-photo-signature-size/page";
 import { calculateEmi, formatINR } from "@/lib/emi";
+import { GST_ITEMS } from "@/lib/gst-items";
 
 const BASE = /^https:\/\/www\.tool-kart\.com/;
 
@@ -214,6 +215,27 @@ describe("Hindi GST rates list", () => {
     );
     const article = graphs.flatMap((g) => g["@graph"] ?? []).find((n) => n["@type"] === "Article");
     expect(article.inLanguage).toBe("hi");
+  });
+
+  it("renders every data row in Hindi, with the 3% section only when the data has 3% rows", () => {
+    // Merge-order independent: 49 rows before PR #1, 82 (incl. 3% gold) after it.
+    const { container } = render(<HindiGstRatesPage />);
+    const bodyRows = container.querySelectorAll("tbody tr");
+    expect(bodyRows).toHaveLength(GST_ITEMS.length);
+    const text = container.querySelector("article")!.textContent!;
+    for (const item of GST_ITEMS) {
+      expect(text, item.item).not.toContain(item.item);
+    }
+    const has3 = GST_ITEMS.some((i) => (i.to as number) === 3);
+    if (has3) {
+      expect(screen.getByRole("heading", { name: "3% GST वाली चीज़ें" })).toBeInTheDocument();
+      expect(screen.getByText("सोना, चाँदी, प्लैटिनम और मोती")).toBeInTheDocument();
+      expect(screen.getByText("आभूषण")).toBeInTheDocument();
+    } else {
+      expect(screen.queryByRole("heading", { name: "3% GST वाली चीज़ें" })).not.toBeInTheDocument();
+    }
+    // The stale "all fell from 28%" 18% note must not come back.
+    expect(text).not.toContain("ये सभी 28% से घटकर 18% हुईं");
   });
 });
 
