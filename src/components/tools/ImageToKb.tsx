@@ -92,6 +92,8 @@ export interface ImageToKbLabels {
   checklistTitle: string;
   /** {size}, {min}, {max} — min may be empty when no minimum. */
   checkSize: string;
+  /** Checklist size row when there is no minimum (never display "0–max"). */
+  checkSizeNoMin: string;
   /** {w}, {h}, {ew}, {eh} */
   checkDimensions: string;
   checkFormat: string;
@@ -152,6 +154,7 @@ export const ENGLISH_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
   takePhoto: "Take photo",
   checklistTitle: "Check against the form rules",
   checkSize: "File size {size} (allowed {min}–{max} KB)",
+  checkSizeNoMin: "File size {size} (up to {max} KB)",
   checkDimensions: "Dimensions {w} × {h} px (required {ew} × {eh} px)",
   checkFormat: "Format JPG",
   pass: "Pass",
@@ -207,11 +210,9 @@ function ResultChecklist({
   );
   const text = (id: string) =>
     id === "size"
-      ? fill(t.checkSize, {
-          size: kb(result.blob.size),
-          min: result.forMinKb > 0 ? result.forMinKb : 0,
-          max: result.forKb,
-        })
+      ? result.forMinKb > 0
+        ? fill(t.checkSize, { size: kb(result.blob.size), min: result.forMinKb, max: result.forKb })
+        : fill(t.checkSizeNoMin, { size: kb(result.blob.size), max: result.forKb })
       : id === "dimensions"
         ? fill(t.checkDimensions, {
             w: result.width,
@@ -487,14 +488,19 @@ export function ImageToKb({
       a.href = item.result.url;
       // Preset/exam-aware name with the actual size, e.g. "ssc-signature-15kb.jpg",
       // so the right file is obvious when uploading to the portal.
-      const actualKb = Math.max(1, Math.round(item.result.blob.size / BYTES_PER_KB));
-      const namedBase = item.result.presetId ?? downloadBaseName;
-      const sameName = items.filter((i) => i.file.name === item.file.name);
-      const base = namedBase ? `${namedBase}-${actualKb}kb.jpg` : targetFileName(item.file.name, item.result.forKb);
-      a.download =
-        sameName.length > 1 && !namedBase
-          ? base.replace(/\.jpg$/, `-${sameName.indexOf(item) + 1}.jpg`)
-          : base;
+      const candidate = (i: Item) => {
+        if (!i.result) return "";
+        const kb = Math.max(1, Math.round(i.result.blob.size / BYTES_PER_KB));
+        const nb = i.result.presetId ?? downloadBaseName;
+        return nb ? `${nb}-${kb}kb.jpg` : targetFileName(i.file.name, i.result.forKb);
+      };
+      const base = candidate(item);
+      // Batch downloads must not overwrite each other: when several results
+      // would share one filename (same preset, or photo.png + photo.jpg),
+      // suffix -2, -3, ... in batch order. First file keeps the clean name.
+      const duplicates = items.filter((i) => i.result && candidate(i) === base);
+      const index = duplicates.indexOf(item);
+      a.download = index > 0 ? base.replace(/\.jpg$/, `-${index + 1}.jpg`) : base;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -661,7 +667,9 @@ export function ImageToKb({
           </div>
           {effectiveMinKb > 0 ? (
             <span className="text-sm text-slate-500 dark:text-slate-400">
-              {fill(t.allowed, { min: effectiveMinKb, max: targetValid ? target : "…" })}
+              {effectiveMinKb > 0
+                  ? fill(t.allowed, { min: effectiveMinKb, max: targetValid ? target : "…" })
+                  : fill(t.limit, { max: targetValid ? target : "…" })}
             </span>
           ) : null}
         </div>

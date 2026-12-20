@@ -261,3 +261,17 @@ export function getGuidesByCategory(): { category: GuideCategory; guides: Guide[
   }
   return order.map((category) => ({ category, guides: map.get(category)! }));
 }
+
+/**
+ * Curated related guides for a guide page (Batch 9): same-category guides
+ * first (registry order), then guides clustered with related tools, capped
+ * at four — replacing the old list of every other guide.
+ */
+export function getRelatedGuides(slug: string, limit = 4): Guide[] {
+  const current = getGuideBySlug(slug);
+  const others = getAvailableGuides().filter((g) => g.slug !== slug);
+  if (!current) return others.slice(0, limit);
+  const sameCategory = others.filter((g) => g.category === current.category);
+  const rest = others.filter((g) => g.category !== current.category);
+  return [...sameCategory, ...rest].slice(0, limit);
+}

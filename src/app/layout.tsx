@@ -6,6 +6,7 @@ import { SiteJsonLd } from "@/components/seo/SiteJsonLd";
 import { AdSenseScript } from "@/components/ads/AdSenseScript";
 import { Analytics } from "@/components/Analytics";
 import { ConsentDefaults } from "@/components/ConsentDefaults";
+import { ServiceWorker } from "@/components/ServiceWorker";
 import { SITE } from "@/lib/site";
 
 const inter = Inter({
@@ -52,6 +53,7 @@ export default function RootLayout({
         <AdSenseScript />
         <Analytics />
         <SiteShell>{children}</SiteShell>
+        <ServiceWorker />
       </body>
     </html>
   );

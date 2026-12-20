@@ -60,15 +60,15 @@ describe("ToolPage shell", () => {
     expect(screen.queryByRole("link", { name: /हिंदी में देखें/ })).not.toBeInTheDocument();
   });
 
-  it("shows a 'more tools' strip excluding the current tool", () => {
+  it("shows a curated related-tools strip excluding the current tool", () => {
     renderShell();
     expect(
-      screen.getByRole("heading", { name: /try another free tool/i }),
+      screen.getByRole("heading", { name: /related free tools/i }),
     ).toBeInTheDocument();
     // The current tool (emi-calculator) should not link to itself here.
     const links = screen.getAllByRole("link");
     expect(links.some((l) => l.getAttribute("href") === "/tools/emi-calculator")).toBe(false);
     // Another tool should be linked.
-    expect(links.some((l) => l.getAttribute("href") === "/tools/qr-code-generator")).toBe(true);
+    expect(links.some((l) => l.getAttribute("href") === "/tools/interest-calculator")).toBe(true);
   });
 });

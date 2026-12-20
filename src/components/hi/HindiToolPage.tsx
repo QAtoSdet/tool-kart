@@ -3,6 +3,8 @@ import { Container } from "@/components/ui/Container";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { ShareButtons } from "@/components/tools/ShareButtons";
+import { MoreTools } from "@/components/tools/MoreTools";
+import { getToolBySlug } from "@/lib/tools";
 import type { FaqItem } from "@/components/tools/ToolPage";
 
 /**
@@ -47,6 +49,15 @@ export function HindiToolPage({
               This page in English
             </Link>
           </p>
+          {(() => {
+            const tool = getToolBySlug(path.replace("/hi/tools/", ""));
+            return tool ? (
+              <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                Tool Kart टीम द्वारा · अंतिम अपडेट:{" "}
+                <time dateTime={tool.lastModified}>{tool.lastModified}</time>
+              </p>
+            ) : null;
+          })()}
         </header>
 
         <div className="mb-6 flex items-start gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-900 dark:border-green-900/50 dark:bg-green-950/40 dark:text-green-200">
@@ -91,6 +102,9 @@ export function HindiToolPage({
           path={path}
           labels={{ heading: "इस टूल को शेयर करें", copyLink: "लिंक कॉपी करें", copied: "कॉपी हो गया!" }}
         />
+
+        {/* Curated related tools, Hindi names/links (Batch 9). */}
+        <MoreTools currentSlug={path.replace("/hi/tools/", "")} lang="hi" />
 
         <AdSlot slot="tool-bottom" className="mt-10" />
       </article>

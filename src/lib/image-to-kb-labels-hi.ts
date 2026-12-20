@@ -53,6 +53,7 @@ export const HINDI_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
   takePhoto: "फ़ोटो लें",
   checklistTitle: "फ़ॉर्म के नियमों से जाँच",
   checkSize: "फ़ाइल साइज़ {size} (सीमा {min}–{max} KB)",
+  checkSizeNoMin: "फ़ाइल साइज़ {size} ({max} KB तक)",
   checkDimensions: "साइज़ {w} × {h} पिक्सल (ज़रूरी {ew} × {eh} पिक्सल)",
   checkFormat: "फ़ॉर्मेट JPG",
   pass: "सही",

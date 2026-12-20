@@ -1,5 +1,42 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Batch 9 Platform — autonomous merge)
+- Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
+  untouched; no Search Console action. **New Hindi copy drafted, NOT
+  native-reviewed** (related-tool names/descriptions, GST/percentage share
+  labels, offline fallback, update prompt, Hindi percentage HowTo steps).
+- Curated related links: MoreTools boilerplate (all 20 other tools) replaced
+  by six hand-picked neighbours per tool (src/lib/related-tools.ts, tests pin
+  coverage/no-self/inbound>=3); Hindi pages now get the strip too, with Hindi
+  names/descriptions and /hi/ links. Guide pages: related guides capped at 4,
+  same category first.
+- Shareable state completed for calculators: GST + percentage gained URL
+  params + opt-in copy-link (src/lib/share-state.ts documents the audit).
+  Already had it: age, EMI, SIP, income tax, interest, CGPA, unit. Deliberately
+  none for QR (UPI/Wi-Fi/vCard), password (secret output), word counter (user
+  text) and file tools (files/preset choice stay on-device).
+- Offline service worker (public/sw.js): precaches home, /offline fallback,
+  manifest and icons only; visited pages cached network-first by pathname
+  (query strings/typed inputs never stored), hashed /_next/static cache-first,
+  RSC/cross-origin/non-GET untouched. New worker waits for the update prompt
+  (SKIP_WAITING on tap); /sw.js served no-cache. Honest copy: visited pages
+  reopen offline, never-visited tools need a first connection. Manifest:
+  id/scope/lang/categories + generated 192/512/maskable PNG icons
+  (src/app/icons/[size]). SW logic unit-tested with mocked caches/fetch;
+  real-device offline/install still needs a phone check.
+- Schema/E-E-A-T: WebApplication/FAQ/HowTo inLanguage consistent (en default),
+  author/publisher Organization, dateModified from the tool registry,
+  isAccessibleForFree; Article author/publisher URLs; WebSite/Organization
+  @id + logo + contactPoint; percentage HowTo added (EN+Hindi, was the only
+  tool without). Visible byline + last-updated on tool/guide pages; About
+  gained "How we check facts" + offline sections. No ratings/reviews claimed.
+  Stale guide dates (2026-11-14) left honest — content unchanged.
+- Minor reaudit fixes: checklist size row says "up to max KB" instead of
+  "0-max" when no minimum (EN+Hindi); batch download filename collisions
+  deduped by candidate name incl. preset names (-2, -3, ...).
+- Remaining platform items: hub decision tables, guide mini-checkers,
+  Lighthouse/CWV lab pass, real-device offline + install prompt check.
+
 ## Update 2026-12-20 (Batch 8 Hindi/Hinglish parity — autonomous merge)
 - Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
   untouched; no Search Console action taken. **All Hindi copy below is drafted,

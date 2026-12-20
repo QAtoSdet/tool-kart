@@ -1,5 +1,6 @@
 import type { FaqItem } from "@/components/tools/ToolPage";
 import { SITE } from "@/lib/site";
+import { getToolBySlug } from "@/lib/tools";
 
 /**
  * Injects JSON-LD structured data for a tool page: a WebApplication entity and,
@@ -7,6 +8,7 @@ import { SITE } from "@/lib/site";
  * when step-by-step instructions are provided — this can earn rich "how-to"
  * results in Google search.
  *
+ * No aggregateRating/review is ever emitted — we have no ratings to claim.
  * Note: BreadcrumbList JSON-LD is emitted separately by the Breadcrumbs
  * component, which is rendered inside ToolPage.
  */
@@ -16,9 +18,9 @@ export function ToolJsonLd({
   path,
   faqs,
   howToSteps,
-  inLanguage,
+  inLanguage = "en",
 }: {
-  /** BCP 47 language of the page, e.g. "hi" for Hindi pages. Omitted for English. */
+  /** BCP 47 language of the page, e.g. "hi" for Hindi pages. Defaults to English. */
   inLanguage?: string;
   name: string;
   description: string;
@@ -27,7 +29,13 @@ export function ToolJsonLd({
   /** Optional numbered steps; when provided a HowTo entity is added to the graph. */
   howToSteps?: string[];
 }) {
-  const url = `${SITE.url.replace(/\/$/, "")}${path}`;
+  const base = SITE.url.replace(/\/$/, "");
+  const url = `${base}${path}`;
+  // dateModified from the tool registry (single source of truth for sitemap
+  // lastmod too), so schema can never claim a fresher date than the sitemap.
+  const slug = path.replace(/^\/hi/, "").match(/^\/tools\/([^/]+)$/)?.[1];
+  const tool = slug ? getToolBySlug(slug) : undefined;
+  const publisher = { "@type": "Organization", name: SITE.name, url: base };
 
   const graph: Record<string, unknown>[] = [
     {
@@ -38,14 +46,18 @@ export function ToolJsonLd({
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Any (web browser)",
       offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-      ...(inLanguage ? { inLanguage } : {}),
+      isAccessibleForFree: true,
+      inLanguage,
+      author: publisher,
+      publisher,
+      ...(tool ? { dateModified: tool.lastModified } : {}),
     },
   ];
 
   if (faqs && faqs.length > 0) {
     graph.push({
       "@type": "FAQPage",
-      ...(inLanguage ? { inLanguage } : {}),
+      inLanguage,
       mainEntity: faqs.map((f) => ({
         "@type": "Question",
         name: f.question,
@@ -58,6 +70,7 @@ export function ToolJsonLd({
     graph.push({
       "@type": "HowTo",
       name: `How to use ${name}`,
+      inLanguage,
       step: howToSteps.map((step, i) => ({
         "@type": "HowToStep",
         position: i + 1,

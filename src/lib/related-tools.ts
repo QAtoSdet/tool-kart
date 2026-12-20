@@ -1,0 +1,116 @@
+/**
+ * Curated related-tools sets (Batch 9, platform).
+ *
+ * Before this, every tool page linked to all 20 other tools ("MoreTools"
+ * boilerplate): weak relevance for readers and diluted internal-link equity.
+ * Each tool now links to six hand-picked neighbours — same job cluster first,
+ * then the natural next step (e.g. compress-to-KB -> signature cleaner ->
+ * image-to-PDF for a form upload), with priority pages (compress-to-KB, EMI,
+ * GST, SIP, age, percentage) receiving links from many clusters.
+ *
+ * Invariants are pinned by related-tools.test.ts: every available tool has a
+ * set of exactly RELATED_COUNT, no self-links, no duplicates, every slug
+ * exists, and every tool receives at least three inbound related links.
+ */
+import { getAvailableTools, getToolBySlug, type Tool } from "./tools";
+import { findHindiPage, hindiPath } from "./hindi";
+
+export const RELATED_COUNT = 6;
+
+export const RELATED_TOOLS: Record<string, string[]> = {
+  // Image / form-photo cluster
+  "image-compressor": ["compress-image-to-kb", "image-format-converter", "signature-cleaner", "image-to-pdf", "pdf-tools", "age-calculator"],
+  "compress-image-to-kb": ["signature-cleaner", "image-compressor", "image-format-converter", "image-to-pdf", "compress-pdf", "age-calculator"],
+  "image-format-converter": ["compress-image-to-kb", "image-compressor", "image-to-pdf", "signature-cleaner", "pdf-tools", "password-generator"],
+  "signature-cleaner": ["compress-image-to-kb", "image-compressor", "image-format-converter", "image-to-pdf", "age-calculator", "pdf-tools"],
+  // Documents cluster
+  "pdf-tools": ["merge-pdf", "split-pdf", "compress-pdf", "image-to-pdf", "compress-image-to-kb", "signature-cleaner"],
+  "merge-pdf": ["split-pdf", "compress-pdf", "image-to-pdf", "pdf-tools", "compress-image-to-kb", "word-counter"],
+  "split-pdf": ["merge-pdf", "compress-pdf", "pdf-tools", "image-to-pdf", "compress-image-to-kb", "word-counter"],
+  "image-to-pdf": ["compress-pdf", "merge-pdf", "compress-image-to-kb", "signature-cleaner", "pdf-tools", "split-pdf"],
+  "compress-pdf": ["merge-pdf", "split-pdf", "image-to-pdf", "compress-image-to-kb", "pdf-tools", "signature-cleaner"],
+  // Generators / text
+  "qr-code-generator": ["password-generator", "word-counter", "unit-converter", "percentage-calculator", "gst-calculator", "image-format-converter"],
+  "password-generator": ["qr-code-generator", "word-counter", "unit-converter", "age-calculator", "percentage-calculator", "emi-calculator"],
+  "word-counter": ["percentage-calculator", "password-generator", "qr-code-generator", "cgpa-to-percentage", "unit-converter", "age-calculator"],
+  // Calculators / students
+  "age-calculator": ["percentage-calculator", "cgpa-to-percentage", "compress-image-to-kb", "signature-cleaner", "unit-converter", "emi-calculator"],
+  "percentage-calculator": ["cgpa-to-percentage", "age-calculator", "gst-calculator", "unit-converter", "emi-calculator", "sip-calculator"],
+  "cgpa-to-percentage": ["percentage-calculator", "age-calculator", "unit-converter", "word-counter", "compress-image-to-kb", "sip-calculator"],
+  "unit-converter": ["percentage-calculator", "age-calculator", "cgpa-to-percentage", "gst-calculator", "emi-calculator", "qr-code-generator"],
+  // Finance cluster
+  "emi-calculator": ["interest-calculator", "sip-calculator", "income-tax-calculator", "gst-calculator", "percentage-calculator", "age-calculator"],
+  "gst-calculator": ["percentage-calculator", "income-tax-calculator", "emi-calculator", "unit-converter", "sip-calculator", "interest-calculator"],
+  "sip-calculator": ["interest-calculator", "income-tax-calculator", "emi-calculator", "percentage-calculator", "gst-calculator", "age-calculator"],
+  "income-tax-calculator": ["sip-calculator", "interest-calculator", "emi-calculator", "gst-calculator", "percentage-calculator", "age-calculator"],
+  "interest-calculator": ["sip-calculator", "emi-calculator", "income-tax-calculator", "gst-calculator", "percentage-calculator", "unit-converter"],
+};
+
+/**
+ * Short Hindi descriptions for related-tool cards on Hindi pages.
+ * Drafted Hindi, not native-reviewed — flagged for Vikas's review (Batch 9).
+ * Names come from HINDI_PAGES in hindi.ts (single source of truth).
+ */
+export const HINDI_TOOL_DESCRIPTIONS: Record<string, string> = {
+  "image-compressor": "JPG, PNG, WebP इमेज ब्राउज़र में छोटी करें — अपलोड नहीं।",
+  "compress-image-to-kb": "फ़ोटो को 20, 50, 100 KB या किसी भी साइज़ से नीचे लाएँ।",
+  "image-format-converter": "JPG, PNG, WebP फ़ॉर्मेट ब्राउज़र में बदलें।",
+  "signature-cleaner": "हस्ताक्षर का बैकग्राउंड सफ़ेद करें और साइज़ ठीक करें।",
+  "pdf-tools": "PDF जोड़ें, अलग करें, KB तक compress करें — बिना अपलोड।",
+  "merge-pdf": "कई PDF को एक फ़ाइल में जोड़ें, पेज क्रम बदलें।",
+  "split-pdf": "PDF से पेज निकालें या हिस्सों में बाँटें।",
+  "image-to-pdf": "फ़ोटो और स्कैन को एक PDF में बदलें।",
+  "compress-pdf": "PDF को 100, 200 या 500 KB सीमा से नीचे लाएँ।",
+  "qr-code-generator": "UPI, Wi-Fi, संपर्क और लिंक के QR कोड बनाएँ।",
+  "age-calculator": "जन्मतिथि से सही उम्र और कट-ऑफ़ तारीख़ पर उम्र जानें।",
+  "emi-calculator": "लोन EMI, प्रीपेमेंट और ब्याज की गणना करें।",
+  "unit-converter": "बीघा, कट्ठा, गुंठा, एकड़ समेत यूनिट बदलें।",
+  "gst-calculator": "GST जोड़ें या हटाएँ, CGST/SGST या IGST के साथ।",
+  "sip-calculator": "SIP, स्टेप-अप और लक्ष्य की गणना करें।",
+  "income-tax-calculator": "नई और पुरानी टैक्स व्यवस्था की तुलना करें।",
+  "interest-calculator": "FD, RD और साधारण/चक्रवृद्धि ब्याज जानें।",
+  "percentage-calculator": "मार्क्स, डिस्काउंट और प्रतिशत बदलाव निकालें।",
+  "cgpa-to-percentage": "CBSE, VTU, GTU, Anna फ़ॉर्मूले से प्रतिशत निकालें।",
+  "word-counter": "शब्द, अक्षर और पढ़ने का समय गिनें — हिंदी सही गिनती।",
+  "password-generator": "मज़बूत पासवर्ड और पासफ़्रेज़ ब्राउज़र में बनाएँ।",
+};
+
+export interface RelatedToolLink {
+  slug: string;
+  href: string;
+  name: string;
+  description: string;
+  icon: string;
+}
+
+/** Curated related tools for a slug, resolved for English or Hindi pages. */
+export function getRelatedTools(currentSlug: string, lang: "en" | "hi" = "en"): RelatedToolLink[] {
+  const slugs = RELATED_TOOLS[currentSlug] ?? [];
+  const links: RelatedToolLink[] = [];
+  for (const slug of slugs) {
+    const tool: Tool | undefined = getToolBySlug(slug);
+    if (!tool || !tool.available || slug === currentSlug) continue;
+    if (lang === "hi") {
+      const hindi = findHindiPage(`/tools/${slug}`);
+      links.push({
+        slug,
+        href: hindi ? hindiPath(hindi.enPath) : `/tools/${slug}`,
+        name: hindi?.name ?? tool.name,
+        description: HINDI_TOOL_DESCRIPTIONS[slug] ?? tool.description,
+        icon: tool.icon,
+      });
+    } else {
+      links.push({ slug, href: `/tools/${slug}`, name: tool.name, description: tool.description, icon: tool.icon });
+    }
+  }
+  return links;
+}
+
+/** Inbound related-link count per tool (used by tests to guard equity spread). */
+export function relatedInboundCounts(): Map<string, number> {
+  const counts = new Map<string, number>(getAvailableTools().map((t) => [t.slug, 0]));
+  for (const targets of Object.values(RELATED_TOOLS)) {
+    for (const slug of targets) counts.set(slug, (counts.get(slug) ?? 0) + 1);
+  }
+  return counts;
+}
