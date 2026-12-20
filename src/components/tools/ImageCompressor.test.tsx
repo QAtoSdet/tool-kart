@@ -67,3 +67,67 @@ describe("ImageCompressor", () => {
     expect(screen.getByRole("button", { name: /download/i })).toBeInTheDocument();
   });
 });
+
+describe("ImageCompressor — resize modes, paste, validation", () => {
+  const mockedCompress = vi.mocked(compressImage);
+
+  async function upload() {
+    const user = userEvent.setup();
+    render(<ImageCompressor />);
+    await user.upload(screen.getByLabelText("Choose image") as HTMLInputElement, makeImageFile());
+    return user;
+  }
+
+  it("exact-pixel mode passes the exact size (centre-crop handled in the lib)", async () => {
+    const user = await upload();
+    await user.selectOptions(screen.getByLabelText("Resize by"), "exact");
+    fireEvent.change(screen.getByLabelText("Width (px)"), { target: { value: "200" } });
+    fireEvent.change(screen.getByLabelText("Height (px)"), { target: { value: "230" } });
+    await user.click(screen.getByRole("button", { name: /compress image/i }));
+    await waitFor(() =>
+      expect(mockedCompress).toHaveBeenCalledWith(
+        expect.any(File),
+        expect.objectContaining({ exactWidth: 200, exactHeight: 230 }),
+      ),
+    );
+  });
+
+  it("physical mode converts 3.5 × 4.5 cm at 300 DPI to 413 × 531 px", async () => {
+    const user = await upload();
+    await user.selectOptions(screen.getByLabelText("Resize by"), "physical");
+    expect(screen.getByText(/413 × 531 pixels/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /compress image/i }));
+    await waitFor(() =>
+      expect(mockedCompress).toHaveBeenCalledWith(
+        expect.any(File),
+        expect.objectContaining({ exactWidth: 413, exactHeight: 531 }),
+      ),
+    );
+  });
+
+  it("crop shape passes the passport aspect ratio", async () => {
+    const user = await upload();
+    await user.selectOptions(screen.getByLabelText(/crop shape/i), "passport");
+    await user.click(screen.getByRole("button", { name: /compress image/i }));
+    await waitFor(() =>
+      expect(mockedCompress).toHaveBeenCalledWith(
+        expect.any(File),
+        expect.objectContaining({ cropToAspect: 3.5 / 4.5 }),
+      ),
+    );
+  });
+
+  it("accepts a pasted image and explains HEIC files", async () => {
+    render(<ImageCompressor />);
+    fireEvent.paste(window, {
+      clipboardData: { files: [new File([new Uint8Array(10)], "shot.png", { type: "image/png" })] },
+    });
+    expect(await screen.findByText(/shot\.png/)).toBeInTheDocument();
+
+    const dropZone = screen.getByText(/drag & drop/i).closest("div")!;
+    fireEvent.drop(dropZone, {
+      dataTransfer: { files: [new File([new Uint8Array(10)], "IMG_1.heic", { type: "image/heic" })] },
+    });
+    expect(await screen.findByRole("alert")).toHaveTextContent(/HEIC\/HEIF photos/i);
+  });
+});

@@ -102,9 +102,13 @@ export default function ImageCompressGuidePage() {
         <ol>
           <li>
             Open the <a href="/tools/compress-image-to-kb">compress image to KB</a> tool and choose
-            your photo.
+            your photo (or paste it with Ctrl+V; up to 10 images at once).
           </li>
-          <li>Tap the size your form asks for (20, 50, 100 KB…) or type your own.</li>
+          <li>
+            Pick your exam&apos;s form preset if there is one — it sets both the minimum and
+            maximum KB, and the exact pixel size where the notice states one — or tap the size
+            your form asks for (20, 50, 100 KB…) or type your own.
+          </li>
           <li>
             If the form also limits the pixel size, enter the max width; otherwise leave it blank.
           </li>
@@ -129,8 +133,10 @@ export default function ImageCompressGuidePage() {
         <h2 id="tips">Tips for accepted photos</h2>
         <ul>
           <li>
-            Crop to the required aspect ratio first (passport is 4.5 × 3.5 cm; many forms want
-            square). Cropping removes background and shrinks the file.
+            Crop to the required aspect ratio first (a passport photo is 3.5 cm wide × 4.5 cm
+            tall; many forms want square). Cropping removes background and shrinks the file. The
+            tool&apos;s form presets do this centre-crop for you at the exact pixel size, and you
+            can add up to 10 images at once or paste one with Ctrl+V.
           </li>
           <li>Avoid PNG for photos — it is far larger than JPG at the same quality.</li>
           <li>

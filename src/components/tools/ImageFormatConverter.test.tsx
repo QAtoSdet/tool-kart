@@ -135,3 +135,37 @@ describe("ImageFormatConverter — review fixes", () => {
     expect(screen.getByText(/second\.png/)).toBeInTheDocument();
   });
 });
+
+describe("ImageFormatConverter — quality, paste, validation", () => {
+  const mocked = vi.mocked(compressImage);
+
+  it("passes the chosen quality for lossy output", async () => {
+    const user = userEvent.setup();
+    render(<ImageFormatConverter />);
+    await user.upload(
+      screen.getByLabelText("Choose image"),
+      new File([new Uint8Array(500)], "photo.png", { type: "image/png" }),
+    );
+    const slider = screen.getByLabelText(/quality:/i);
+    fireEvent.change(slider, { target: { value: "0.6" } });
+    await user.click(screen.getByRole("button", { name: "Convert image" }));
+    await waitFor(() =>
+      expect(mocked).toHaveBeenCalledWith(expect.any(File), { format: "image/jpeg", quality: 0.6 }),
+    );
+    expect(await screen.findByText(/at 60% quality/)).toBeInTheDocument();
+  });
+
+  it("disables quality for PNG and accepts a pasted image", async () => {
+    const user = userEvent.setup();
+    render(<ImageFormatConverter />);
+    fireEvent.paste(window, {
+      clipboardData: { files: [new File([new Uint8Array(10)], "shot.jpg", { type: "image/jpeg" })] },
+    });
+    expect(await screen.findByText(/shot\.jpg/)).toBeInTheDocument();
+    // JPG input defaults to PNG output, where quality is meaningless.
+    expect(screen.getByLabelText("Convert to")).toHaveValue("image/png");
+    expect(screen.getByLabelText(/quality:/i)).toBeDisabled();
+    await user.selectOptions(screen.getByLabelText("Convert to"), "image/webp");
+    expect(screen.getByLabelText(/quality:/i)).toBeEnabled();
+  });
+});

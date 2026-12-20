@@ -33,6 +33,11 @@ const faqs: FaqItem[] = [
       "JPG does not support transparency, so transparent areas are filled with white in the converted image.",
   },
   {
+    question: "Can I control the quality and file size when converting?",
+    answer:
+      "Yes. For JPG and WebP output, the quality slider trades file size against sharpness: 85–92% usually looks identical to the original at a much smaller size, while lower values shrink the file further. PNG is lossless, so quality does not apply. The result shows the new size before you download, and your original dimensions never change.",
+  },
+  {
     question: "Are my images uploaded?",
     answer:
       "No. Conversion uses your browser's Canvas API. Your images stay on your device and are not sent to a server.",
@@ -40,9 +45,9 @@ const faqs: FaqItem[] = [
 ];
 
 const howToSteps: string[] = [
-  "Choose a JPG, PNG or WebP image, or drag it onto the drop zone.",
-  "Select the output format.",
-  "Convert the image and download the new file.",
+  "Choose a JPG, PNG or WebP image, drag it onto the drop zone, or paste it with Ctrl+V.",
+  "Select the output format and, for JPG/WebP, the quality.",
+  "Convert the image, check the new size, and download the file.",
 ];
 
 export default function ImageFormatConverterPage() {

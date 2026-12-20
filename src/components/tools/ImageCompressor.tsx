@@ -4,35 +4,69 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Field, Input, Select } from "@/components/ui/Input";
 import {
+  MAX_IMAGE_BYTES,
   compressImage,
+  dimensionsFromPhysical,
   formatBytes,
+  linkedDimension,
   outputFileName,
   reductionPercent,
+  scaleDimensions,
+  validateImageFile,
   OUTPUT_FORMAT_LABELS,
+  type Dimensions,
   type OutputFormat,
+  type PhysicalUnit,
 } from "@/lib/image-compression";
+import { useImagePaste } from "./useImagePaste";
 
 interface ResultState {
   url: string;
   blob: Blob;
   width: number;
   height: number;
+  format: OutputFormat;
 }
 
 const FORMATS: OutputFormat[] = ["image/jpeg", "image/webp", "image/png"];
 
+type ResizeMode = "max-width" | "exact" | "percent" | "physical";
+
+/** Centre-crop shapes for the exact/physical modes ("none" = keep the whole photo). */
+const CROP_SHAPES: { value: string; label: string; aspect?: number }[] = [
+  { value: "none", label: "No crop — keep the whole photo" },
+  { value: "passport", label: "Passport photo (3.5 × 4.5 cm shape)", aspect: 3.5 / 4.5 },
+  { value: "square", label: "Square (1:1)", aspect: 1 },
+  { value: "wide", label: "Wide (16:9)", aspect: 16 / 9 },
+  { value: "signature", label: "Signature strip (wide and short)", aspect: 140 / 60 },
+];
+
 export function ImageCompressor() {
   const [file, setFile] = useState<File | null>(null);
   const [originalUrl, setOriginalUrl] = useState<string | null>(null);
-  const [originalDims, setOriginalDims] = useState<{ width: number; height: number } | null>(null);
+  const [originalDims, setOriginalDims] = useState<Dimensions | null>(null);
   const [format, setFormat] = useState<OutputFormat>("image/jpeg");
   const [quality, setQuality] = useState(0.7);
+  const [mode, setMode] = useState<ResizeMode>("max-width");
   const [maxWidth, setMaxWidth] = useState<string>("");
+  const [exactWidth, setExactWidth] = useState<string>("");
+  const [exactHeight, setExactHeight] = useState<string>("");
+  const [aspectLock, setAspectLock] = useState(true);
+  const [percent, setPercent] = useState<string>("50");
+  const [physWidth, setPhysWidth] = useState<string>("3.5");
+  const [physHeight, setPhysHeight] = useState<string>("4.5");
+  const [physUnit, setPhysUnit] = useState<PhysicalUnit>("cm");
+  const [dpi, setDpi] = useState<string>("300");
+  const [cropShape, setCropShape] = useState<string>("none");
   const [result, setResult] = useState<ResultState | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const runIdRef = useRef(0);
+  // Which run currently owns the busy state, so a stale run finishing late
+  // doesn't clear a newer run's spinner (or leave its own stuck on).
+  const activeRunRef = useRef(0);
 
   // Revoke object URLs when they change/unmount to avoid memory leaks.
   useEffect(() => {
@@ -46,62 +80,130 @@ export function ImageCompressor() {
     };
   }, [result]);
 
-  const onSelectFile = useCallback((f: File | undefined) => {
+  const onSelectFiles = useCallback((files: File[]) => {
+    const f = files[0];
+    if (!f) return;
+    runIdRef.current++;
     setError(null);
     setResult(null);
-    if (!f) return;
-    if (!f.type.startsWith("image/")) {
-      setError("Please choose an image file (JPG, PNG or WebP).");
+    const problem = validateImageFile(f);
+    if (problem) {
+      setFile(null);
+      setOriginalUrl(null);
+      setOriginalDims(null);
+      setError(
+        problem === "heic"
+          ? "HEIC/HEIF photos (the default on many iPhones) can't be opened here. Convert the photo to JPG first, or change your camera setting to “Most Compatible”."
+          : problem === "too-large"
+            ? `That file is over ${Math.round(MAX_IMAGE_BYTES / (1024 * 1024))} MB, which is too large to process safely on a phone. Shrink or re-export it first, then try again.`
+            : problem === "empty"
+              ? "That file is empty or damaged, so it can't be opened. Try a different copy of the image."
+              : "Please choose an image file (JPG, PNG or WebP).",
+      );
       return;
     }
     setFile(f);
     const url = URL.createObjectURL(f);
     setOriginalUrl(url);
+    setOriginalDims(null);
     const img = new Image();
-    img.onload = () => setOriginalDims({ width: img.naturalWidth, height: img.naturalHeight });
+    img.onload = () => {
+      const dims = { width: img.naturalWidth, height: img.naturalHeight };
+      setOriginalDims(dims);
+      // Prefill the exact-size boxes with the current size as a starting point.
+      setExactWidth(String(dims.width));
+      setExactHeight(String(dims.height));
+    };
     img.src = url;
   }, []);
 
+  useImagePaste(onSelectFiles);
+
+  /** Output pixel size for the current mode, or null when the inputs aren't usable yet. */
+  const plannedDims = useCallback((): Dimensions | null => {
+    switch (mode) {
+      case "exact": {
+        const w = Number(exactWidth);
+        const h = Number(exactHeight);
+        return w > 0 && h > 0 ? { width: Math.round(w), height: Math.round(h) } : null;
+      }
+      case "percent": {
+        const p = Number(percent);
+        return p > 0 && originalDims ? scaleDimensions(originalDims, p) : null;
+      }
+      case "physical": {
+        const dims = dimensionsFromPhysical(Number(physWidth), Number(physHeight), physUnit, Number(dpi));
+        return dims.width > 0 && dims.height > 0 ? dims : null;
+      }
+      default:
+        return null; // max-width keeps the aspect ratio; handled by fitWithin in the lib.
+    }
+  }, [originalDims, mode, exactWidth, exactHeight, percent, physWidth, physHeight, physUnit, dpi]);
+
+  const planned = plannedDims();
+  const cropAspect = CROP_SHAPES.find((s) => s.value === cropShape)?.aspect;
+
   const runCompression = useCallback(async () => {
     if (!file) return;
+    const runId = ++runIdRef.current;
+    activeRunRef.current = runId;
     setBusy(true);
     setError(null);
     try {
+      const dims = plannedDims();
       const parsedMax = maxWidth.trim() ? Number(maxWidth) : undefined;
       const res = await compressImage(file, {
         quality,
         format,
-        maxWidth: parsedMax && parsedMax > 0 ? parsedMax : undefined,
+        ...(mode === "max-width"
+          ? { maxWidth: parsedMax && parsedMax > 0 ? parsedMax : undefined, cropToAspect: cropAspect }
+          : dims
+            ? { exactWidth: dims.width, exactHeight: dims.height, cropToAspect: cropAspect }
+            : {}),
       });
+      if (runId !== runIdRef.current) return;
       const url = URL.createObjectURL(res.blob);
-      setResult({ url, blob: res.blob, width: res.width, height: res.height });
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Compression failed. Try a different image.");
+      setResult({ url, blob: res.blob, width: res.width, height: res.height, format });
+    } catch {
+      if (runId !== runIdRef.current) return;
+      // Browser decode errors are technical and English-only; show our own message instead.
+      setError("Couldn't open that image. It may be damaged — try a different copy.");
     } finally {
-      setBusy(false);
+      if (activeRunRef.current === runId) setBusy(false);
     }
-  }, [file, quality, format, maxWidth]);
+  }, [file, quality, format, maxWidth, mode, plannedDims, cropAspect]);
 
   const onDrop = useCallback(
     (e: React.DragEvent) => {
       e.preventDefault();
       setDragOver(false);
-      onSelectFile(e.dataTransfer.files?.[0]);
+      onSelectFiles(Array.from(e.dataTransfer.files ?? []));
     },
-    [onSelectFile],
+    [onSelectFiles],
   );
 
   const download = useCallback(() => {
     if (!result || !file) return;
     const a = document.createElement("a");
     a.href = result.url;
-    a.download = outputFileName(file.name, format);
+    a.download = outputFileName(file.name, result.format);
     document.body.appendChild(a);
     a.click();
     a.remove();
-  }, [result, file, format]);
+  }, [result, file]);
 
   const isLossy = format !== "image/png";
+  const exactInvalid = mode !== "max-width" && !!file && !planned;
+
+  const onExactChange = (side: "width" | "height", value: string) => {
+    if (side === "width") setExactWidth(value);
+    else setExactHeight(value);
+    if (aspectLock && originalDims && Number(value) > 0) {
+      const linked = linkedDimension(originalDims, side, Number(value));
+      if (side === "width") setExactHeight(String(linked));
+      else setExactWidth(String(linked));
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -137,12 +239,15 @@ export function ImageCompressor() {
           accept="image/*"
           className="hidden"
           aria-label="Choose image"
-          onChange={(e) => onSelectFile(e.target.files?.[0])}
+          onChange={(e) => onSelectFiles(Array.from(e.target.files ?? []))}
         />
+        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+          You can also paste an image with Ctrl+V (Cmd+V on a Mac).
+        </p>
         {file ? (
-          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
             {file.name} — {formatBytes(file.size)}
-            {originalDims ? ` (${originalDims.width}×${originalDims.height})` : ""}
+            {originalDims ? ` (${originalDims.width}×${originalDims.height} px)` : ""}
           </p>
         ) : null}
       </div>
@@ -154,55 +259,218 @@ export function ImageCompressor() {
       ) : null}
 
       {file ? (
-        <div className="grid gap-4 sm:grid-cols-3">
-          <Field label="Output format" htmlFor="format">
-            <Select
-              id="format"
-              value={format}
-              onChange={(e) => setFormat(e.target.value as OutputFormat)}
+        <div className="space-y-4">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Field label="Output format" htmlFor="format">
+              <Select
+                id="format"
+                value={format}
+                onChange={(e) => setFormat(e.target.value as OutputFormat)}
+              >
+                {FORMATS.map((f) => (
+                  <option key={f} value={f}>
+                    {OUTPUT_FORMAT_LABELS[f]}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+
+            <Field
+              label={`Quality: ${Math.round(quality * 100)}%`}
+              htmlFor="quality"
+              hint={isLossy ? undefined : "PNG is lossless; quality is ignored."}
             >
-              {FORMATS.map((f) => (
-                <option key={f} value={f}>
-                  {OUTPUT_FORMAT_LABELS[f]}
+              <input
+                id="quality"
+                type="range"
+                min={0.1}
+                max={1}
+                step={0.05}
+                value={quality}
+                disabled={!isLossy}
+                onChange={(e) => setQuality(Number(e.target.value))}
+                className="w-full accent-blue-600 disabled:opacity-40"
+              />
+            </Field>
+
+            <Field label="Resize by" htmlFor="resize-mode">
+              <Select
+                id="resize-mode"
+                value={mode}
+                onChange={(e) => setMode(e.target.value as ResizeMode)}
+              >
+                <option value="max-width">Max width (keep shape)</option>
+                <option value="exact">Exact pixels</option>
+                <option value="percent">Percentage</option>
+                <option value="physical">Centimetres / millimetres</option>
+              </Select>
+            </Field>
+          </div>
+
+          {mode === "max-width" ? (
+            <Field label="Max width (px)" htmlFor="maxWidth" hint="Leave blank to keep original.">
+              <Input
+                id="maxWidth"
+                type="number"
+                min={1}
+                inputMode="numeric"
+                placeholder="e.g. 1280"
+                className="sm:w-48"
+                value={maxWidth}
+                onChange={(e) => setMaxWidth(e.target.value)}
+              />
+            </Field>
+          ) : null}
+
+          {mode === "exact" ? (
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-end gap-3">
+                <Field label="Width (px)" htmlFor="exact-width">
+                  <Input
+                    id="exact-width"
+                    type="number"
+                    min={1}
+                    inputMode="numeric"
+                    className="w-32"
+                    value={exactWidth}
+                    onChange={(e) => onExactChange("width", e.target.value)}
+                  />
+                </Field>
+                <Field label="Height (px)" htmlFor="exact-height">
+                  <Input
+                    id="exact-height"
+                    type="number"
+                    min={1}
+                    inputMode="numeric"
+                    className="w-32"
+                    value={exactHeight}
+                    onChange={(e) => onExactChange("height", e.target.value)}
+                  />
+                </Field>
+                <label className="flex cursor-pointer items-center gap-2 pb-2 text-sm text-slate-700 dark:text-slate-200">
+                  <input
+                    type="checkbox"
+                    checked={aspectLock}
+                    onChange={(e) => setAspectLock(e.target.checked)}
+                    className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                  />
+                  Keep aspect ratio
+                </label>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                If the exact shape differs from your photo, the photo is centre-cropped to fill it —
+                never stretched. Keep your face or signature in the middle.
+              </p>
+            </div>
+          ) : null}
+
+          {mode === "percent" ? (
+            <Field
+              label="New size (% of original)"
+              htmlFor="resize-percent"
+              hint={planned ? `That makes it ${planned.width} × ${planned.height} px.` : undefined}
+            >
+              <Input
+                id="resize-percent"
+                type="number"
+                min={1}
+                max={400}
+                inputMode="numeric"
+                className="sm:w-48"
+                value={percent}
+                onChange={(e) => setPercent(e.target.value)}
+              />
+            </Field>
+          ) : null}
+
+          {mode === "physical" ? (
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-end gap-3">
+                <Field label="Width" htmlFor="phys-width">
+                  <Input
+                    id="phys-width"
+                    type="number"
+                    min={0}
+                    step="0.1"
+                    inputMode="decimal"
+                    className="w-28"
+                    value={physWidth}
+                    onChange={(e) => setPhysWidth(e.target.value)}
+                  />
+                </Field>
+                <Field label="Height" htmlFor="phys-height">
+                  <Input
+                    id="phys-height"
+                    type="number"
+                    min={0}
+                    step="0.1"
+                    inputMode="decimal"
+                    className="w-28"
+                    value={physHeight}
+                    onChange={(e) => setPhysHeight(e.target.value)}
+                  />
+                </Field>
+                <Field label="Unit" htmlFor="phys-unit">
+                  <Select
+                    id="phys-unit"
+                    value={physUnit}
+                    onChange={(e) => setPhysUnit(e.target.value as PhysicalUnit)}
+                  >
+                    <option value="cm">cm</option>
+                    <option value="mm">mm</option>
+                    <option value="in">inches</option>
+                  </Select>
+                </Field>
+                <Field label="Resolution (DPI)" htmlFor="phys-dpi">
+                  <Input
+                    id="phys-dpi"
+                    type="number"
+                    min={1}
+                    inputMode="numeric"
+                    className="w-28"
+                    value={dpi}
+                    onChange={(e) => setDpi(e.target.value)}
+                  />
+                </Field>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {planned
+                  ? `That is ${planned.width} × ${planned.height} pixels. The photo is centre-cropped to this shape, never stretched.`
+                  : "Enter a width, height and DPI to see the pixel size."}{" "}
+                Most forms that ask for centimetres accept 200–300 DPI.
+              </p>
+            </div>
+          ) : null}
+
+          <Field
+            label="Crop shape (optional)"
+            htmlFor="crop-shape"
+            hint="Centre-crops before resizing. Useful when a form wants a passport or square shape."
+          >
+            <Select
+              id="crop-shape"
+              value={cropShape}
+              onChange={(e) => setCropShape(e.target.value)}
+              className="sm:w-80"
+            >
+              {CROP_SHAPES.map((s) => (
+                <option key={s.value} value={s.value}>
+                  {s.label}
                 </option>
               ))}
             </Select>
           </Field>
 
-          <Field
-            label={`Quality: ${Math.round(quality * 100)}%`}
-            htmlFor="quality"
-            hint={isLossy ? undefined : "PNG is lossless; quality is ignored."}
-          >
-            <input
-              id="quality"
-              type="range"
-              min={0.1}
-              max={1}
-              step={0.05}
-              value={quality}
-              disabled={!isLossy}
-              onChange={(e) => setQuality(Number(e.target.value))}
-              className="w-full accent-blue-600 disabled:opacity-40"
-            />
-          </Field>
-
-          <Field label="Max width (px)" htmlFor="maxWidth" hint="Leave blank to keep original.">
-            <Input
-              id="maxWidth"
-              type="number"
-              min={1}
-              inputMode="numeric"
-              placeholder="e.g. 1280"
-              value={maxWidth}
-              onChange={(e) => setMaxWidth(e.target.value)}
-            />
-          </Field>
+          {exactInvalid ? (
+            <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+              Enter a valid size above before compressing.
+            </p>
+          ) : null}
         </div>
       ) : null}
 
       {file ? (
-        <Button type="button" onClick={runCompression} disabled={busy}>
+        <Button type="button" onClick={runCompression} disabled={busy || exactInvalid}>
           {busy ? "Compressing…" : "Compress image"}
         </Button>
       ) : null}
@@ -215,13 +483,14 @@ export function ImageCompressor() {
             <img src={originalUrl} alt="Original" className="mx-auto max-h-64 w-auto" />
             <figcaption className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
               Original — {file ? formatBytes(file.size) : ""}
+              {originalDims ? ` (${originalDims.width}×${originalDims.height} px)` : ""}
             </figcaption>
           </figure>
           <figure className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={result.url} alt="Compressed" className="mx-auto max-h-64 w-auto" />
             <figcaption className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
-              Compressed — {formatBytes(result.blob.size)} ({result.width}×{result.height})
+              Compressed — {formatBytes(result.blob.size)} ({result.width}×{result.height} px)
             </figcaption>
           </figure>
         </div>
@@ -229,7 +498,7 @@ export function ImageCompressor() {
 
       {result && file ? (
         <div className="flex flex-col items-start gap-3 rounded-lg bg-slate-50 p-4 dark:bg-slate-800/60">
-          <p className="text-sm text-slate-700 dark:text-slate-200">
+          <p role="status" className="text-sm text-slate-700 dark:text-slate-200">
             {result.blob.size < file.size ? (
               <>
                 Reduced by{" "}
@@ -241,7 +510,7 @@ export function ImageCompressor() {
             ) : (
               <>
                 The output ({formatBytes(result.blob.size)}) isn&apos;t smaller. Try lower quality,
-                a smaller max width, or a different format.
+                a smaller size, or a different format.
               </>
             )}
           </p>

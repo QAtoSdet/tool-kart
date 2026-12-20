@@ -1,5 +1,22 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Batch 1 image/photo tools depth — PR-pending, not merged)
+- Compress-to-KB (EN + Hindi): exam form presets sourced from `src/lib/exams.ts`
+  (SSC/RRB signature, IBPS/SBI photo 200×230 + signature 140×60, UPSC/JEE/NEET/CTET
+  photo) with min–max KB and exact-pixel centre-crop where the notice states a size;
+  batch up to 10 images processed sequentially with per-file status/download; paste
+  (Ctrl+V); before/after preview with dimensions; specific HEIC / >25 MB / empty /
+  unsupported errors. Aadhaar FAQ: no photo upload exists (UIDAI biometric centre
+  capture) — no Aadhaar/PAN preset invented.
+- Image compressor: resize by max width, exact pixels (aspect lock), percentage, or
+  cm/mm/inches at a chosen DPI; centre-crop shapes (passport 3.5×4.5, square, 16:9,
+  signature strip); paste; same validation errors.
+- Format converter: JPG/WebP quality slider (PNG lossless), paste, validation,
+  original dimensions readout.
+- New Hindi copy for the above is drafted and needs native review before merge.
+  Ads/affiliates/GA untouched; everything still client-side, no uploads.
+
+
 ## Update 2026-12-20 (GST rates list finder — merged, Batch B)
 - Upgraded /guides/gst-rates-list-by-item into a searchable finder: 82 rows (was ~50),
   fuller 18%/40% coverage, HSN/SAC headings where the official source states them, search +

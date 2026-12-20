@@ -42,6 +42,11 @@ const faqs: FaqItem[] = [
       "Lossy formats (JPG and WebP) trade a little visual quality for a much smaller file. At 60–80% quality the difference is usually hard to notice. PNG stays lossless but compresses less.",
   },
   {
+    question: "Can I resize to exact pixels, a percentage, or centimetres?",
+    answer:
+      "Yes. Choose Exact pixels (with an aspect-ratio lock), Percentage, or Centimetres/millimetres at a DPI you set — for example a 3.5 × 4.5 cm passport photo at 300 DPI becomes 413 × 531 pixels. If the shape you ask for differs from your photo, it is centre-cropped to fill it rather than stretched, and the optional crop shapes (passport, square, 16:9, signature strip) do the same before resizing.",
+  },
+  {
     question: "Will this work on my phone?",
     answer:
       "Yes. It runs in any modern mobile or desktop browser with no app to install, which is handy for resizing a photo for a form while you are on your phone.",
@@ -49,9 +54,9 @@ const faqs: FaqItem[] = [
 ];
 
 const howToSteps: string[] = [
-  "Choose an image (JPG, PNG or WebP) or drag it onto the drop zone.",
-  "Pick a target quality or maximum width/height.",
-  "Preview the before/after size, then download the compressed image.",
+  "Choose an image (JPG, PNG or WebP), drag it onto the drop zone, or paste it with Ctrl+V.",
+  "Pick a quality and how to resize: max width, exact pixels, percentage, or centimetres at a DPI.",
+  "Preview the before/after size and dimensions, then download the compressed image.",
 ];
 
 export default function ImageCompressorPage() {
@@ -88,6 +93,15 @@ export default function ImageCompressorPage() {
               </li>
               <li>Shrink pictures before emailing or sharing them on WhatsApp.</li>
               <li>Reduce image weight to speed up a website or blog.</li>
+              <li>
+                Make a passport-shape photo (3.5 × 4.5 cm) or a signature strip with the crop
+                shapes, then set the exact pixel size your form states. To hit a KB limit
+                automatically instead, use the{" "}
+                <a href="/tools/compress-image-to-kb" className="text-blue-600 underline">
+                  compress image to KB
+                </a>{" "}
+                presets.
+              </li>
               <li>
                 Convert a PNG screenshot to a smaller JPG or WebP. To change format without
                 resizing, use the{" "}
