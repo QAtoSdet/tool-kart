@@ -59,6 +59,21 @@ describe("per-board CGPA pages", () => {
     expect(screen.getAllByText(/GTU Academic Council Notification 1\/2012/).length).toBeGreaterThan(0);
   });
 
+  it("shows a quick answer with hand-computed 8.5 and 9.8 figures (VTU, both schemes)", async () => {
+    await renderBoard("vtu");
+    const quick = screen.getByRole("region", { name: "VTU CGPA quick answer" });
+    // 2022: 8.5 × 10 = 85, 9.8 × 10 = 98. 2015–2021: (8.5 − 0.75) × 10 = 77.5, (9.8 − 0.75) × 10 = 90.5.
+    expect(quick).toHaveTextContent("8.5 CGPA is 85% and 9.8 CGPA is 98%");
+    expect(quick).toHaveTextContent("8.5 CGPA is 77.5% and 9.8 CGPA is 90.5%");
+    expect(
+      screen.getByRole("link", { name: /why every board's CGPA formula differs/ }),
+    ).toHaveAttribute("href", "/guides/how-to-convert-cgpa-to-percentage");
+    expect(screen.getByRole("link", { name: "percentage calculator" })).toHaveAttribute(
+      "href",
+      "/tools/percentage-calculator",
+    );
+  });
+
   it("links to the other boards and back to the main calculator", async () => {
     await renderBoard("cbse");
     expect(screen.getByRole("link", { name: "VTU CGPA to percentage" })).toHaveAttribute(

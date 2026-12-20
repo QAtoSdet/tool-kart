@@ -79,6 +79,32 @@ export default async function CgpaBoardPage({ params }: Props) {
           </div>
 
           <section
+            aria-label={`${board.name} CGPA quick answer`}
+            className="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-900/50 dark:bg-blue-950/30"
+          >
+            <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+              Quick answer
+            </h2>
+            <ul className="mt-2 space-y-1 text-sm text-slate-700 dark:text-slate-200">
+              {formulas.map((formula) => {
+                const at85 = cgpaToPercentage(8.5, formula.offset, formula.multiplier);
+                const at98 = cgpaToPercentage(9.8, formula.offset, formula.multiplier);
+                return (
+                  <li key={formula.id}>
+                    <strong>{formula.short}:</strong> percentage = {formula.formula}. So 8.5 CGPA
+                    is {at85.ok ? formatPercentage(at85.percentage) : ""}% and 9.8 CGPA is{" "}
+                    {at98.ok ? formatPercentage(at98.percentage) : ""}%.
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              Enter your own CGPA in the calculator below — it already uses the {board.name}{" "}
+              formula.
+            </p>
+          </section>
+
+          <section
             aria-label={`${board.name} CGPA to percentage calculator`}
             className="mb-10 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900"
           >
@@ -148,6 +174,23 @@ export default async function CgpaBoardPage({ params }: Props) {
                 </Link>
               </li>
             </ul>
+            <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">
+              Want to understand why boards use different formulas? Read{" "}
+              <Link
+                href="/guides/how-to-convert-cgpa-to-percentage"
+                className="text-blue-600 underline dark:text-blue-400"
+              >
+                why every board&apos;s CGPA formula differs
+              </Link>
+              . For marks out of a total or a percentage change, use the{" "}
+              <Link
+                href="/tools/percentage-calculator"
+                className="text-blue-600 underline dark:text-blue-400"
+              >
+                percentage calculator
+              </Link>
+              .
+            </p>
           </section>
 
           <ShareButtons title={board.title} path={path} />

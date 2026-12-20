@@ -17,6 +17,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const toc: TocItem[] = [
+  { text: "Just need the number? Use a calculator", href: "#calculators" },
   { text: "Why there's no single formula", href: "#no-single-formula" },
   { text: "The CBSE formula (and why 9.5)", href: "#cbse" },
   { text: "University formulas", href: "#universities" },
@@ -64,9 +65,19 @@ export default function CgpaGuidePage() {
         <p>
           Your marksheet shows a CGPA, but a job form, bank exam or admission portal asks for a
           percentage. Converting it looks simple, yet the answer changes depending on who awarded
-          your grades. Here is how to get the right number. If you just need the answer, use the{" "}
-          <Link href="/tools/cgpa-to-percentage">CGPA to percentage calculator</Link>, which also has a
-          chart for every CGPA from 4.0 to 10.0.
+          your grades. This guide explains why the formulas differ and which one applies to you.
+        </p>
+
+        <h2 id="calculators">Just need the number? Use a calculator</h2>
+        <p>
+          If you already know your board, skip the reading: the{" "}
+          <Link href="/tools/cgpa-to-percentage">CGPA to percentage calculator</Link> converts any
+          CGPA instantly and has a chart for every CGPA from 4.0 to 10.0. Board-specific pages open
+          with the right formula already selected:{" "}
+          <Link href="/tools/cgpa-to-percentage/cbse">CBSE CGPA calculator</Link>,{" "}
+          <Link href="/tools/cgpa-to-percentage/vtu">VTU CGPA calculator</Link> and{" "}
+          <Link href="/tools/cgpa-to-percentage/gtu">GTU CGPA calculator</Link>. Read on only if you
+          want to understand the conversion or check which formula a form expects.
         </p>
 
         <h2 id="no-single-formula">Why there&apos;s no single formula</h2>
@@ -81,7 +92,7 @@ export default function CgpaGuidePage() {
         <p>
           For CBSE, multiply your CGPA by 9.5. CBSE gave this as an <em>indicative</em> conversion
           in Circular No. 24 of 2010, when it introduced grading. An 8.4 CGPA becomes 8.4 × 9.5 =
-          79.8%. See the <Link href="/tools/cgpa-to-percentage/cbse">CBSE calculator</Link>.
+          79.8%. See the <Link href="/tools/cgpa-to-percentage/cbse">CBSE CGPA to percentage calculator</Link>.
         </p>
         <p>
           The 9.5 comes from CBSE&apos;s own results. Students in the top grade band (91–100 marks,
@@ -93,7 +104,7 @@ export default function CgpaGuidePage() {
         <ul>
           <li>
             <strong>VTU, 2022 scheme</strong> (subject codes starting with B, such as BCS301): CGPA
-            × 10. See the <Link href="/tools/cgpa-to-percentage/vtu">VTU calculator</Link>.
+            × 10. See the <Link href="/tools/cgpa-to-percentage/vtu">VTU CGPA to percentage calculator</Link>.
           </li>
           <li>
             <strong>VTU, 2015–2021 schemes</strong> (codes like 18CS32 or 21CS32): (CGPA − 0.75) ×
@@ -101,7 +112,7 @@ export default function CgpaGuidePage() {
           </li>
           <li>
             <strong>GTU</strong>: (CGPA − 0.5) × 10, from GTU&apos;s Academic Council Notification
-            1/2012. A 7.62 CPI is 71.2%. See the <Link href="/tools/cgpa-to-percentage/gtu">GTU calculator</Link>.
+            1/2012. A 7.62 CPI is 71.2%. See the <Link href="/tools/cgpa-to-percentage/gtu">GTU CGPA to percentage calculator</Link>.
           </li>
           <li>
             <strong>Anna University</strong>: CGPA × 10.

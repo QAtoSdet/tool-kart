@@ -124,20 +124,20 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-convert-cgpa-to-percentage",
-    title: "How to Convert CGPA to Percentage (CBSE, VTU, GTU, Anna University)",
-    metaTitle: "How to Convert CGPA to Percentage (CBSE, VTU)",
+    title: "CGPA to Percentage Formula Explained: Why Every Board Differs",
+    metaTitle: "CGPA to Percentage Formula, Explained",
     description:
-      "Why there's no single formula, the official conversion for CBSE and major universities, worked examples, and what to write on a job or admission form.",
+      "Why CGPA conversion has no single formula, how CBSE's × 9.5 and university rules work, worked examples, and what to write on job and admission forms.",
     category: "Calculators",
     relatedToolSlug: "cgpa-to-percentage",
     keywords: [
-      "how to convert cgpa to percentage",
       "cgpa to percentage formula",
       "why multiply cgpa by 9.5",
+      "cgpa conversion explained",
       "cgpa to percentage for job application",
     ],
     datePublished: "2026-11-10",
-    lastModified: "2026-12-13",
+    lastModified: "2026-12-20",
   },
   {
     slug: "simple-vs-compound-interest",

@@ -5,7 +5,7 @@ import { CgpaCalculator } from "@/components/tools/CgpaCalculator";
 import { CgpaChart } from "@/components/tools/CgpaChart";
 import { ToolJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/components/seo/metadata";
-import { CGPA_FORMULAS, cgpaToPercentage } from "@/lib/cgpa";
+import { CGPA_FORMULAS, cgpaToPercentage, formatPercentage } from "@/lib/cgpa";
 import { boardForFormula, cgpaBoardPath } from "@/lib/cgpa-boards";
 import { getToolBySlug } from "@/lib/tools";
 
@@ -28,6 +28,11 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const faqs: FaqItem[] = [
+  {
+    question: "How do I convert 9.8 CGPA into percentage?",
+    answer:
+      "It depends on your board: CBSE gives 9.8 × 9.5 = 93.1%, VTU's 2022 scheme and Anna University give 98%, VTU's 2015–2021 schemes give (9.8 − 0.75) × 10 = 90.5%, and GTU gives (9.8 − 0.5) × 10 = 93%. Enter 9.8 in the calculator above and choose your board for the figure that applies to you.",
+  },
   {
     question: "How do I convert CBSE CGPA to percentage?",
     answer:
@@ -72,6 +77,37 @@ export default function CgpaToPercentagePage() {
         explainer={
           <>
             <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+              Quick answer: convert 9.8 CGPA into percentage
+            </h2>
+            <p>
+              A 9.8 CGPA is not one percentage — it depends on who awarded your grades:
+            </p>
+            <ul className="list-disc space-y-2 pl-6">
+              {CGPA_FORMULAS.map((f) => {
+                const found = boardForFormula(f.id);
+                // Link each board once (VTU has two schemes, one board page).
+                const board = found && found.defaultFormulaId === f.id ? found : undefined;
+                const r = cgpaToPercentage(9.8, f.offset, f.multiplier);
+                return (
+                  <li key={f.id}>
+                    <strong>{f.short}:</strong> {r.ok ? formatPercentage(r.percentage) : ""}% ({f.formula})
+                    {board ? (
+                      <>
+                        {" — "}
+                        <Link href={cgpaBoardPath(board.slug)} className="text-blue-600 underline dark:text-blue-400">
+                          {board.name} CGPA calculator
+                        </Link>
+                      </>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+            <p>
+              For any other CGPA, use the calculator at the top of this page or the chart below —
+              both use the same official formulas.
+            </p>
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
               One CGPA, several possible percentages
             </h2>
             <p>
@@ -108,8 +144,13 @@ export default function CgpaToPercentagePage() {
             <p>
               For the reasoning behind these formulas and worked examples, read{" "}
               <a href="/guides/how-to-convert-cgpa-to-percentage" className="text-blue-600 underline">
-                how to convert CGPA to percentage
+                why every board&apos;s CGPA formula differs
               </a>
+              . Need a general percentage calculation instead — marks out of a total, or a
+              percentage increase? Use the{" "}
+              <Link href="/tools/percentage-calculator" className="text-blue-600 underline dark:text-blue-400">
+                percentage calculator
+              </Link>
               .
             </p>
           </>
