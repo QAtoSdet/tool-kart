@@ -84,7 +84,7 @@ export const HINDI_SIGNATURE_LABELS: SignatureCleanerLabels = {
   dropPrompt: "हस्ताक्षर की फ़ोटो यहाँ खींचकर छोड़ें, या",
   choose: "हस्ताक्षर चुनें",
   takePhoto: "फ़ोटो लें",
-  pasteHint: "आप Ctrl+V (Mac पर Cmd+V) से इमेज पेस्ट भी कर सकते हैं।",
+  pasteHint: "आप Ctrl+V (Mac पर Cmd+V) से फ़ोटो पेस्ट भी कर सकते हैं।",
   whitening: "पृष्ठभूमि सफ़ेद करना",
   whiteningHint: "ज़्यादा रखने से ग्रे रंग और परछाई ज़्यादा हटती है। बहुत ज़्यादा रखने से हल्की रेखाएँ मिट सकती हैं।",
   ink: "स्याही का गाढ़ापन",
@@ -101,8 +101,8 @@ export const HINDI_SIGNATURE_LABELS: SignatureCleanerLabels = {
   errHeic: "यह HEIC/HEIF फ़ोटो इस डिवाइस पर नहीं खुल सकी। पहले इसे JPG में बदलकर देखें, या iPhone कैमरा सेटिंग में “Most Compatible” चुनकर दोबारा फ़ोटो लें।",
   errTooLarge: "यह फ़ाइल फ़ोन पर सुरक्षित रूप से प्रोसेस करने के लिए बहुत बड़ी है। पहले इसे छोटा करें।",
   errEmpty: "यह फ़ाइल खाली या खराब है, इसलिए नहीं खुल सकती। दूसरी कॉपी चुनकर देखें।",
-  errNotImage: "कृपया कोई इमेज फ़ाइल चुनें (JPG, PNG या WebP)।",
-  errClean: "इमेज साफ़ नहीं हो सकी। दूसरी फ़ोटो चुनकर देखें।",
+  errNotImage: "कृपया कोई फ़ोटो फ़ाइल चुनें (JPG, PNG या WebP)।",
+  errClean: "फ़ोटो साफ़ नहीं हो सकी। दूसरी फ़ोटो चुनकर देखें।",
 };
 
 export function SignatureCleanerTool({ locale = "en" }: { locale?: "en" | "hi" }) {

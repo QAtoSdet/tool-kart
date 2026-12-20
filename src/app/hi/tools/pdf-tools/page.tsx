@@ -11,9 +11,9 @@ import { buildMetadata } from "@/components/seo/metadata";
 // Hindi copy drafted by Muse under Vikas's standing approval (20 Dec 2026); not native-reviewed.
 const englishPath = "/tools/pdf-tools";
 const path = `/hi${englishPath}`;
-const title = "PDF टूल — जोड़ें, अलग करें, Compress करें";
+const title = "PDF टूल — जोड़ें, अलग करें, छोटा करें";
 const metaDescription =
-  "PDF जोड़ें, अलग करें, KB सीमा तक compress करें, इमेज से PDF बनाएँ या optimize करें — मुफ़्त, आपके ब्राउज़र में, दस्तावेज़ अपलोड नहीं होते।";
+  "PDF जोड़ें, अलग करें, KB सीमा तक छोटा करें, फ़ोटो से PDF बनाएँ या optimize करें — मुफ़्त, आपके ब्राउज़र में, दस्तावेज़ अपलोड नहीं होते।";
 
 export const metadata: Metadata = buildMetadata({
   title: "PDF टूल हिंदी — Merge, Split, Compress PDF",
@@ -36,7 +36,7 @@ const faqs: FaqItem[] = [
   {
     question: "क्या Optimize से मेरी PDF छोटी होगी?",
     answer:
-      "अक्सर, टेक्स्ट से बनी PDF के लिए — जैसे दस्तावेज़ print या export करके बनी PDF। यह फ़ाइल को ज़्यादा compact तरीके से फिर बनाता है, दिखने में कुछ नहीं बदलता। यह इमेज को फिर compress नहीं करता, इसलिए स्कैन की हुई PDF मुश्किल से छोटी होती है। टूल पहले और बाद का साइज़ दिखाता है, ताकि जो छोटी हो वही रख सकें।",
+      "अक्सर, टेक्स्ट से बनी PDF के लिए — जैसे दस्तावेज़ print या export करके बनी PDF। यह फ़ाइल को ज़्यादा compact तरीके से फिर बनाता है, दिखने में कुछ नहीं बदलता। यह फ़ोटो को फिर छोटा नहीं करता, इसलिए स्कैन की हुई PDF मुश्किल से छोटी होती है। टूल पहले और बाद का साइज़ दिखाता है, ताकि जो छोटी हो वही रख सकें।",
   },
   {
     question: "भरने वाले फ़ॉर्म और डिजिटल हस्ताक्षर का क्या होता है?",
@@ -64,7 +64,7 @@ export default function HindiPdfToolsPage() {
       <ToolJsonLd name={title} description={metaDescription} path={path} faqs={faqs} inLanguage="hi" />
       <HindiToolPage
         title={title}
-        description="PDF जोड़ें, अलग करें, KB तक compress करें, इमेज से PDF बनाएँ और optimize करें — निजी तौर पर, आपके ब्राउज़र में।"
+        description="PDF जोड़ें, अलग करें, KB तक छोटा करें, फ़ोटो से PDF बनाएँ और optimize करें — निजी तौर पर, आपके ब्राउज़र में।"
         path={path}
         englishPath={englishPath}
         hub={{ name: "दस्तावेज़ टूल", href: "/document-tools" }}
@@ -87,9 +87,9 @@ export default function HindiPdfToolsPage() {
             <p>
               अपलोड सीमा के लिए स्कैन की हुई PDF छोटी करनी है? ऊपर Compress to KB तरीका इस्तेमाल करें (या अलग{" "}
               <Link href="/hi/tools/compress-pdf" className={link}>
-                PDF को KB तक Compress करें
+                PDF को KB तक छोटा करें
               </Link>{" "}
-              पेज): यह स्कैन तस्वीरों को 100/200/500 KB की ओर छोटा करता है और सीमा तक न पहुँचे तो साफ़ बता देता है।
+              पेज): यह स्कैन फ़ोटो को 100/200/500 KB की ओर छोटा करता है और सीमा तक न पहुँचे तो साफ़ बता देता है।
               एक फ़ोटो के लिए{" "}
               <Link href="/hi/tools/compress-image-to-kb" className={link}>
                 फ़ोटो का साइज़ KB में कम करें
@@ -106,7 +106,7 @@ export default function HindiPdfToolsPage() {
                 <strong>सिर्फ़ कुछ पेज:</strong> अलग करें — पूरा दस्तावेज़ भेजे बिना स्टेटमेंट का पेज 2 भेजें।
               </li>
               <li>
-                <strong>फ़ाइल बहुत बड़ी:</strong> फ़ॉर्म सीमा वाली स्कैन PDF के लिए KB तक compress; टेक्स्ट PDF
+                <strong>फ़ाइल बहुत बड़ी:</strong> फ़ॉर्म सीमा वाली स्कैन PDF के लिए KB तक छोटा करना; टेक्स्ट PDF
                 (Word, Excel या ब्राउज़र से export) के लिए optimize।
               </li>
               <li>

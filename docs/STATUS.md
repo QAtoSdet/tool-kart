@@ -1,5 +1,16 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Hindi terminology — Vikas accepted §9 recommendations)
+- Applied backlog §9 terminology site-wide: finance loanwords on tools,
+  formal terms + first-use loanword brackets in guides; साइज़/आकार,
+  प्रीसेट, जाँच-सूची, निकालें, नतीजा/परिणाम (no जवाब for results),
+  साइज़ बदलें, छोटा करें, वैकल्पिक/ज़रूरी नहीं, पृष्ठभूमि, पारदर्शी,
+  फ़ोटो, प्रीपेमेंट, मूलधन/मूल रकम, मूल्य/रकम, मार्कशीट, neutral
+  imperatives. SEO keyword/Hinglish variants preserved.
+- Terminology choices are Vikas-approved; surrounding Hindi remains
+  drafted, NOT native-reviewed. Consistency pinned by
+  src/lib/hindi-terminology.test.ts.
+
 ## Update 2026-12-20 (Hindi top-issues fix — standing approval)
 - Fixed all 12 §0 fix-first items from hindi-review-backlog-2026-12-20.md:
   black-ink exam template + all 84 exam rules now rendered in Hindi

@@ -101,8 +101,8 @@ export function HindiExamPage({ slug }: { slug: string }) {
                 <li key={u.id}>
                   <strong>{labelHi(u)}:</strong> {sizeText(u)}
                   {u.format ? `, ${u.format}` : ""}
-                  {copy.dimsHi[u.id] ? `। आकार: ${copy.dimsHi[u.id]}` : ""}
-                  {u.exactWidth && u.exactHeight ? `। ठीक साइज़: ${u.exactWidth} × ${u.exactHeight} पिक्सल` : ""}।
+                  {copy.dimsHi[u.id] ? `। साइज़: ${copy.dimsHi[u.id]}` : ""}
+                  {u.exactWidth && u.exactHeight ? `। ठीक पिक्सल साइज़: ${u.exactWidth} × ${u.exactHeight} पिक्सल` : ""}।
                 </li>
               ))}
             </ul>
@@ -121,10 +121,10 @@ export function HindiExamPage({ slug }: { slug: string }) {
             ))}
             {copy.cycleHi ? <p>{copy.cycleHi}</p> : null}
 
-            <h2 className={h2}>फ़ाइल सही साइज़ में कैसे करें</h2>
+            <h2 className={h2}>फ़ाइल का साइज़ कैसे बदलें</h2>
             <ol className="list-decimal space-y-1 pl-5">
               <li>सफ़ेद काग़ज़ पर काली स्याही के पेन से साफ़ लिखें, या दिन की रोशनी में साफ़ फ़ोटो लें।</li>
-              <li>खाली हिस्सा क्रॉप करें ताकि फ़ोटो या हस्ताक्षर तस्वीर में बड़ा और साफ़ दिखे।</li>
+              <li>खाली हिस्सा क्रॉप करें ताकि फ़ोटो या हस्ताक्षर फ़ोटो में बड़ा और साफ़ दिखे।</li>
               <li>
                 <Link href="/hi/tools/compress-image-to-kb" className={link}>
                   फ़ोटो का साइज़ KB में कम करें

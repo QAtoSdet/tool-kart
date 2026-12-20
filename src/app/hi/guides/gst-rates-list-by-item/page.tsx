@@ -211,7 +211,7 @@ export default function HindiGstRatesListPage() {
       >
         <div className="space-y-3">
           <p className="font-medium text-slate-900 dark:text-white">
-            सीधा जवाब: रोटी-पराठा-पनीर 0% · रोज़मर्रा की चीज़ें ज़्यादातर 5% · सीमेंट, छोटी कार, 350cc तक की बाइक 18% ·
+            संक्षेप में: रोटी-पराठा-पनीर 0% · रोज़मर्रा की चीज़ें ज़्यादातर 5% · सीमेंट, छोटी कार, 350cc तक की बाइक 18% ·
             तंबाकू और बड़ी कार 40%।
           </p>
           <p className="text-sm text-slate-600 dark:text-slate-300">

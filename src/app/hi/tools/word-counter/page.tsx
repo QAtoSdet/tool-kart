@@ -105,7 +105,7 @@ export default function HindiWordCounterPage() {
               अंक नहीं दिखाया जाता।
             </p>
             <p>
-              पोस्ट का लिंक साझा करना है तो{" "}
+              पोस्ट का लिंक शेयर करना है तो{" "}
               <Link href="/hi/tools/qr-code-generator" className={link}>QR कोड बनाएँ</Link>, और खाते
               के लिए{" "}
               <Link href="/hi/tools/password-generator" className={link}>मज़बूत पासवर्ड</Link> बनाएँ।
