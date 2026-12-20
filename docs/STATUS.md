@@ -1,5 +1,21 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Final batch B: remaining Hindi — autonomous merge)
+- Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
+  untouched; no Search Console action. **All Hindi copy below is drafted, NOT
+  native-reviewed — flagged for Vikas's review on return.**
+- Hindi coverage complete: tools 21/21, exams 12/12, guides 11/11. Added the
+  last 5 Hindi exam pages (JEE Main, NEET UG, KEAM, NICL AO, TNPSC Group 4;
+  figures from exams.ts, prose in hindi-exams.ts) and the last 9 Hindi guides
+  in demand order (GST explained, EMI, tax regime, CGPA, SIP vs lump sum,
+  simple vs compound, merge/split PDF, compress to 50/100 KB, JPG/PNG/WebP).
+- Hindi guides are data-driven (src/lib/hindi-guides.ts +
+  HindiGuidePage): worked-example figures are computed with the same libs as
+  the calculators (EMI/GST/SIP/tax/CGPA/interest), sourced facts match the
+  English guides, Hinglish answers included, hreflang/sitemap via hindi.ts.
+- No Hindi backlog remains. Native review of all drafted Hindi is the open
+  item for Vikas's return.
+
 ## Update 2026-12-20 (Final batch A: HEIC + ZIP + PAN/passport — autonomous merge)
 - Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
   untouched; no Search Console action. **New Hindi copy drafted, NOT
