@@ -264,6 +264,10 @@ export function ImageToKb({
   exactWidth,
   exactHeight,
   downloadBaseName,
+  presetIds,
+  defaultPresetId,
+  hidePicker = false,
+  cropKind,
 }: {
   defaultKb?: number;
   /** Lower size limit some portals enforce (e.g. 10–20 KB). 0 = none. */
@@ -290,13 +294,23 @@ export function ImageToKb({
   exactHeight?: number;
   /** Base for the download filename, e.g. "ibps-sbi-photo" → "ibps-sbi-photo-32kb.jpg". */
   downloadBaseName?: string;
+  /** Restrict the form-preset picker to these preset ids (signature cleaner). */
+  presetIds?: string[];
+  /** Preset selected on first render (its min/max/exact rules apply immediately). */
+  defaultPresetId?: string;
+  /** Hide the file picker (a parent flow already supplied the file, e.g. cleaned signature). */
+  hidePicker?: boolean;
+  /** Crop guide to show regardless of preset/download name. */
+  cropKind?: "photo" | "signature" | "free";
 }) {
   const [items, setItems] = useState<Item[]>(() =>
     initialFile ? [{ id: nextItemId++, file: initialFile, status: "ready" }] : [],
   );
-  const [targetKb, setTargetKb] = useState(String(defaultKb));
+  const [targetKb, setTargetKb] = useState(() =>
+    String((defaultPresetId ? getFormPreset(defaultPresetId)?.maxKb : undefined) ?? defaultKb),
+  );
   const [maxWidth, setMaxWidth] = useState("");
-  const [presetId, setPresetId] = useState("");
+  const [presetId, setPresetId] = useState(defaultPresetId ?? "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
@@ -516,6 +530,7 @@ export function ImageToKb({
 
   return (
     <div className="space-y-6">
+      {hidePicker ? null : (
       <div
         onDragOver={(e) => {
           e.preventDefault();
@@ -574,13 +589,14 @@ export function ImageToKb({
           </p>
         ) : null}
       </div>
+      )}
 
       {showFormPresets ? (
         <div className="space-y-2">
           <Field label={t.presetLabel} htmlFor="kb-form-preset">
             <Select id="kb-form-preset" value={presetId} onChange={(e) => choosePreset(e.target.value)}>
               <option value="">{t.presetNone}</option>
-              {FORM_PRESETS.map((p) => (
+              {(presetIds ? FORM_PRESETS.filter((p) => presetIds.includes(p.id)) : FORM_PRESETS).map((p) => (
                 <option key={p.id} value={p.id}>
                   {locale === "hi" ? p.labelHi : p.label}
                 </option>
@@ -687,11 +703,12 @@ export function ImageToKb({
             effectiveExact ? effectiveExact.exactWidth / effectiveExact.exactHeight : null
           }
           kind={
-            preset?.uploadId === "signature" || downloadBaseName?.endsWith("signature")
+            cropKind ??
+            (preset?.uploadId === "signature" || downloadBaseName?.endsWith("signature")
               ? "signature"
               : preset || downloadBaseName
                 ? "photo"
-                : "free"
+                : "free")
           }
           labels={t.crop}
           onChange={setCropSelection}

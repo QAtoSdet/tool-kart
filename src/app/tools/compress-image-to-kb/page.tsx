@@ -120,7 +120,11 @@ export default function CompressImageToKbPage() {
               <a href="/tools/image-format-converter" className="text-blue-600 underline">
                 image format converter
               </a>
-              .
+              . Signature photographed on paper with a grey background? The{" "}
+              <a href="/tools/signature-cleaner" className="text-blue-600 underline">
+                signature cleaner
+              </a>{" "}
+              whitens it, darkens the ink and resizes to your exam preset in one flow.
             </p>
             <p>
               Updating your Aadhaar card photo? There is no file to resize: UIDAI captures the

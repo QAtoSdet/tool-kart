@@ -4,6 +4,7 @@ import {
   cleanSignaturePixels,
   DEFAULT_BG_THRESHOLD,
   DEFAULT_FG_BOOST,
+  findInkBounds,
 } from "./signature-clean";
 
 // Helper: build a minimal RGBA pixel buffer for n pixels.
@@ -120,5 +121,44 @@ describe("cleanSignaturePixels", () => {
     expect(DEFAULT_BG_THRESHOLD).toBeLessThan(240);
     expect(DEFAULT_FG_BOOST).toBeGreaterThan(0);
     expect(DEFAULT_FG_BOOST).toBeLessThanOrEqual(1);
+  });
+});
+
+describe("findInkBounds", () => {
+  // 10x6 white image with a dark 4x2 ink block at x=3..6, y=2..3.
+  function imageWithInk(): Uint8ClampedArray {
+    const w = 10, h = 6;
+    const buf = new Uint8ClampedArray(w * h * 4).fill(255);
+    for (let y = 2; y <= 3; y++)
+      for (let x = 3; x <= 6; x++) {
+        const o = (y * w + x) * 4;
+        buf[o] = buf[o + 1] = buf[o + 2] = 20;
+      }
+    return buf;
+  }
+
+  it("finds the ink box plus a small margin", () => {
+    const b = findInkBounds(imageWithInk(), 10, 6)!;
+    expect(b.x).toBeLessThanOrEqual(3);
+    expect(b.y).toBeLessThanOrEqual(2);
+    expect(b.x + b.width).toBeGreaterThanOrEqual(7);
+    expect(b.y + b.height).toBeGreaterThanOrEqual(4);
+    expect(b.width).toBeLessThan(10); // actually trims
+  });
+
+  it("returns null for a blank page", () => {
+    const buf = new Uint8ClampedArray(4 * 4 * 4).fill(255);
+    expect(findInkBounds(buf, 4, 4)).toBeNull();
+  });
+
+  it("clamps the margin at image edges", () => {
+    const buf = imageWithInk();
+    // ink touching the corner
+    buf[0] = buf[1] = buf[2] = 0;
+    const b = findInkBounds(buf, 10, 6)!;
+    expect(b.x).toBe(0);
+    expect(b.y).toBe(0);
+    expect(b.x + b.width).toBeLessThanOrEqual(10);
+    expect(b.y + b.height).toBeLessThanOrEqual(6);
   });
 });

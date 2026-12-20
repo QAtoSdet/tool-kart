@@ -98,6 +98,26 @@ export const TOOLS: Tool[] = [
     lastModified: "2026-12-20",
   },
   {
+    slug: "signature-cleaner",
+    name: "Signature Cleaner & Resizer",
+    description:
+      "Clean a photographed signature — whiten the background, darken the ink, trim margins — then resize it to your exam's exact KB and pixel limits. No upload.",
+    category: "Image",
+    icon: "✍️",
+    keywords: [
+      "signature cleaner",
+      "signature resize",
+      "resize signature online",
+      "ssc signature size",
+      "signature size in kb",
+      "signature compressor",
+      "clean signature background",
+      "signature photo to jpg",
+    ],
+    available: true,
+    lastModified: "2026-12-20",
+  },
+  {
     slug: "pdf-tools",
     name: "PDF Tools",
     description:

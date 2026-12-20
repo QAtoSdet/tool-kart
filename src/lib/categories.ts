@@ -64,6 +64,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Form asks for an exact KB limit? Use Compress Image to KB and type the limit from your notice — it finds the settings automatically.",
       "Just need a smaller file? The image compressor lets you trade quality and dimensions yourself, with a before/after preview.",
       "Wrong file type? Convert between JPG, PNG and WebP first, then compress — converting alone can make a file bigger.",
+      "Signature photographed on paper? The signature cleaner whitens the background, darkens the ink and resizes to your exam's exact limits in one flow.",
       "Photos and signatures are processed in your browser only; nothing is uploaded or stored.",
     ],
     lastModified: "2026-12-20",
