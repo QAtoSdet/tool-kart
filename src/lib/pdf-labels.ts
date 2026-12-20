@@ -109,3 +109,43 @@ export const HINDI_PDF_LABELS: PdfLabels = {
   imagesResult: (p, s) => `आपकी तस्वीरों से ${p}-पेज PDF (${s}) बनाया।`,
   pageChipNote: "पेज चिप्स हर पेज का साइज़ और आकार (खड़ा/आड़ा) दिखाते हैं।",
 };
+
+/**
+ * Hindi rendering of coded PDF lib errors/warnings (see PdfToolError.code and
+ * PdfResult.warningDetails in pdf-tools.ts). Drafted Hindi — not native-reviewed.
+ * Returns undefined for an unknown code so the caller can fall back to English.
+ */
+export function hindiPdfMessage(
+  code: string | undefined,
+  params: Record<string, string | number> = {},
+): string | undefined {
+  const name = String(params.name ?? "");
+  switch (code) {
+    case "pages-empty": return "जो पेज चाहिए वे लिखें, जैसे 1-3, 5 — या all लिखें।";
+    case "page-invalid": return `"${params.part}" पेज या रेंज नहीं है। 1-3, 5 या 8-10 जैसे पूरे नंबर लिखें।`;
+    case "page-start": return "पेज नंबर 1 से शुरू होते हैं।";
+    case "page-missing": return `इस PDF में ${params.totalPages} पेज हैं, इसलिए पेज ${params.page} है ही नहीं।`;
+    case "file-empty": return `"${name}" खाली है (0 बाइट), इसलिए प्रोसेस करने को कुछ नहीं है।`;
+    case "file-too-large": return `"${name}" 100 MB से बड़ी है। प्रोसेसिंग आपके ब्राउज़र में होती है, इसलिए इतनी बड़ी फ़ाइल फ़ोन पर टैब क्रैश कर सकती है। पहले इसे अलग करें या कम रेज़ोल्यूशन पर स्कैन करें।`;
+    case "not-pdf": return `"${name}" असली PDF नहीं है। शायद यह किसी और तरह की फ़ाइल है जिसका नाम बदल दिया गया है। इसे खोलकर PDF के रूप में सेव या एक्सपोर्ट करें, फिर कोशिश करें।`;
+    case "file-unreadable": return `"${name}" पढ़ी नहीं जा सकी। फ़ाइल खराब या अधूरी हो सकती है।`;
+    case "password-protected": return `"${name}" पासवर्ड से सुरक्षित है। इसे अपने PDF रीडर में खोलें, पासवर्ड हटाएँ (या "Print to PDF" करें), फिर कोशिश करें।`;
+    case "need-two-pdfs": return "जोड़ने के लिए कम से कम दो PDF फ़ाइलें चुनें।";
+    case "all-pages-removed": return "सारे पेज हटा दिए गए, इसलिए जोड़ने को कुछ नहीं बचा। कम से कम एक पेज रखें।";
+    case "split-every-invalid": return "हर कितने पेज पर अलग करें? 1 या उससे बड़ा पूरा नंबर डालें।";
+    case "ranges-empty": return "हर फ़ाइल के लिए एक रेंज लिखें, सेमीकोलन से अलग करके — उदाहरण 1-3; 4-6; 8।";
+    case "need-image": return "कम से कम एक JPG या PNG तस्वीर चुनें।";
+    case "image-empty": return `"${name}" खाली है (0 बाइट)।`;
+    case "not-jpg-png": return `"${name}" JPG या PNG नहीं है। HEIC, WebP और अन्य फ़ॉर्मेट पहले बदलने होंगे — image format converter इस्तेमाल करें, फिर JPG यहाँ जोड़ें।`;
+    case "image-unreadable": return `"${name}" पढ़ी नहीं जा सकी। तस्वीर खराब हो सकती है — इसे फिर से JPG के रूप में सेव करके देखें।`;
+    case "target-range": return "10 KB से 10240 KB (10 MB) के बीच की साइज़ सीमा डालें।";
+    case "signed": return `"${name}" पर डिजिटल हस्ताक्षर है। नई फ़ाइल में हस्ताक्षर मान्य नहीं रहेगा, इसलिए जहाँ हस्ताक्षर वाली कॉपी चाहिए वहाँ मूल फ़ाइल रखें।`;
+    case "form-fields-merge": return `"${name}" में भरने वाले फ़ॉर्म फ़ील्ड हैं। जुड़ी हुई PDF में वे भरने योग्य नहीं रहेंगे, इसलिए पहले फ़ॉर्म भरें और अपने PDF रीडर के "Print to PDF" से सेव करें।`;
+    case "form-fields-extract": return `"${name}" में भरने वाले फ़ॉर्म फ़ील्ड हैं। निकाले गए पेजों में वे भरने योग्य नहीं रहेंगे।`;
+    case "file-all-removed": return `"${name}" के सारे पेज हटा दिए गए, इसलिए यह जुड़ी PDF में कुछ नहीं जोड़ती।`;
+    case "no-jpeg-scans": return "इस PDF में फिर से compress करने लायक JPEG स्कैन तस्वीरें नहीं हैं (यह ज़्यादातर टेक्स्ट है, या स्कैन किसी और फ़ॉर्मेट में हैं), इसलिए यहाँ सिर्फ़ compact तरीके से फिर सेव करना ही हो सकता है। ऐसी स्कैन PDF को आमतौर पर कम रेज़ोल्यूशन पर फिर स्कैन करना, या पेज JPG के रूप में सेव करके Image से PDF से फिर बनाना पड़ता है।";
+    case "recompressed": return "साइज़ सीमा तक पहुँचने के लिए PDF के अंदर की स्कैन तस्वीरें कम क्वालिटी पर फिर बनाई गई हैं, इसलिए पेज थोड़े धुंधले लग सकते हैं। टेक्स्ट selectable रहता है। अपलोड करने से पहले देख लें कि नाम, नंबर और मोहर पढ़े जा सकते हैं।";
+    case "still-above-limit": return `फिर compress करने के बाद भी यह PDF ${params.kb} KB है — आपकी ${params.targetKb} KB सीमा से ऊपर। कम रेज़ोल्यूशन पर फिर स्कैन करें, Split PDF से गैर-ज़रूरी पेज हटाएँ, या JPG से Image to PDF द्वारा फिर बनाएँ।`;
+    default: return undefined;
+  }
+}

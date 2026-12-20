@@ -1,5 +1,34 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Batch 8 Hindi/Hinglish parity — autonomous merge)
+- Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
+  untouched; no Search Console action taken. **All Hindi copy below is drafted,
+  NOT native-reviewed — flagged for Vikas's review on return.**
+- Inventory before: tools 18/21 with Hindi, exams 1/12, guides 2/11.
+- New Hindi tool pages (tools now 21/21): /hi/tools/image-compressor,
+  /hi/tools/image-format-converter (both widgets gained label interfaces;
+  English defaults unchanged; Hindi validation errors included) and
+  /hi/tools/pdf-tools (hub, Hindi modes). Hinglish quick answers with figures
+  computed by the same libs (passport pixels, 50% resize, PDF page ranges).
+- New Hindi exam pages (exams now 7/12), highest Hindi demand first:
+  SSC CGL, RRB NTPC, RRB Group D, IBPS/SBI, UPSC, CTET — data-driven from
+  exams.ts (figures/sources/checked dates identical to English; only prose
+  translated in src/lib/hindi-exams.ts). Remainder documented: JEE Main,
+  NEET UG, KEAM, NICL AO, TNPSC Group 4 (English/regional-leaning demand).
+- Guides remainder (9/11 still English-only, next parity batch): EMI guide,
+  GST explained, SIP vs lump sum, old vs new regime, CGPA formula, simple vs
+  compound, JPG/PNG/WebP, merge/split PDF, compress image to 50/100 KB.
+- Hindi lib errors: PDF lib errors/warnings now carry stable codes
+  (PdfToolError.code, PdfResult.warningDetails) rendered in Hindi on Hindi
+  pages (src/lib/pdf-labels.ts hindiPdfMessage); parsePageRanges/PdfToolError
+  moved to pure pdf-pages.ts (re-exported, API unchanged) so Hinglish does not
+  pull pdf-lib into first load. Image compressor/converter errors in Hindi via
+  labels. Other libs' validation errors remain English on Hindi pages.
+- Verification: full test suite, lint, tsc and production build clean
+  (counts in the PR). Indexing queue additions: the nine new Hindi URLs;
+  re-request the English image-compressor, format-converter, pdf-tools and
+  six exam pages after deploy (hreflang added).
+
 ## Update 2026-12-20 (Batch 7 Generators/text: QR + password + word counter — autonomous merge)
 - Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
   untouched; no Search Console action taken. **New Hindi copy is drafted, NOT

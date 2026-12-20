@@ -53,7 +53,7 @@ describe("ToolPage shell", () => {
     unmount();
 
     render(
-      <ToolPage slug="image-compressor" title="Unit" description="d" explainer={<p>x</p>}>
+      <ToolPage slug="no-such-tool" title="Unit" description="d" explainer={<p>x</p>}>
         <div />
       </ToolPage>,
     );

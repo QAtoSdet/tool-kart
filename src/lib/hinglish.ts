@@ -312,3 +312,66 @@ export function wordCounterHinglish(): HinglishItem[] {
     },
   ];
 }
+
+import { dimensionsFromPhysical, scaleDimensions } from "@/lib/image-compression";
+import { parsePageRanges } from "@/lib/pdf-pages";
+
+export function imageCompressorHinglish(): HinglishItem[] {
+  const passport = dimensionsFromPhysical(3.5, 4.5, "cm", 300);
+  const half = scaleDimensions({ width: 4000, height: 3000 }, 50);
+  return [
+    {
+      question: "Photo ka size kaise kam kare?",
+      answer:
+        "Upar photo chunein, quality 60–80% rakhein aur chaudaai (max width) kam karein, phir Compress dabayein. Photo upload nahi hoti — sab browser mein hota hai. Agar form mein seedha 50 KB ya 100 KB ki limit hai, to KB wala tool khud sahi setting dhoondh leta hai.",
+    },
+    {
+      question: "Passport photo 3.5 x 4.5 cm kitne pixel hota hai?",
+      answer: `300 DPI par 3.5 × 4.5 cm = ${passport.width} × ${passport.height} pixel. Upar "Centimetres / millimetres" wala tareeka chun kar yahi size daalein; photo khinchi nahi jaayegi, beech ka hissa ya aapka frame istemal hoga.`,
+    },
+    {
+      question: "Photo ko aadha size (50 percent) kaise kare?",
+      answer: `Percentage wala tareeka chun kar 50 daalein. Misaal ke taur par 4000 × 3000 pixel ki photo ${half.width} × ${half.height} pixel ho jaayegi — chaudaai aur unchaai dono aadhi.`,
+    },
+  ];
+}
+
+export function formatConverterHinglish(): HinglishItem[] {
+  return [
+    {
+      question: "PNG ko JPG me kaise badle?",
+      answer:
+        "Upar PNG photo chunein, \"JPG\" format chunein aur Convert dabayein. Pixel size wahi rahega, sirf format badlega. Dhyaan dein: JPG mein transparent hissa safed ho jaata hai.",
+    },
+    {
+      question: "JPG ko PNG me kaise kare?",
+      answer:
+        "Photo chun kar format mein PNG chunein. PNG lossless hai, isliye file aksar JPG se badi ho jaati hai — ye normal hai. File chhoti chahiye to WebP aazmayein.",
+    },
+    {
+      question: "HEIC photo JPG me kaise badle?",
+      answer:
+        "HEIC/HEIF yahan support nahi hoti. iPhone ki camera setting mein \"Most Compatible\" chunne se photo JPG mein banti hai; purani HEIC photo ko pehle kisi aur tareeke se JPG banana hoga.",
+    },
+  ];
+}
+
+export function pdfToolsHinglish(): HinglishItem[] {
+  const pages = parsePageRanges("1-3, 5", 10);
+  return [
+    {
+      question: "PDF ko jode (merge) kaise kare?",
+      answer:
+        "Upar Merge chunein, do ya zyada PDF jodein, ↑ ↓ se kram badlein, jo page nahi chahiye use tap karke hatayein, phir ek mili hui PDF download karein. File upload nahi hoti.",
+    },
+    {
+      question: "PDF ke kuch page alag kaise nikale?",
+      answer: `Split chunein aur page likhein, jaise 1-3, 5 — isse ${pages.length} page (${pages.join(", ")}) niklenge. Page chip tap karke bhi chun sakte hain, ya har N page par alag file bana sakte hain.`,
+    },
+    {
+      question: "PDF ka size 100 KB se kam kaise kare?",
+      answer:
+        "Compress to KB chunein aur 100 KB limit lagayein. Scan wali PDF ki tasveerein chhoti ki jaati hain; text selectable rehta hai. Agar limit tak na pahunche to tool saaf bata deta hai — phir kam resolution par dobara scan karein ya bekaar page Split se hatayein.",
+    },
+  ];
+}

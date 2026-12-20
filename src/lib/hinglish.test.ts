@@ -158,3 +158,24 @@ describe("generator/text Hinglish (Batch 7)", () => {
     expect(qrHinglish()[1].answer).toMatch(/Payment bilkul na karein/);
   });
 });
+
+import { formatConverterHinglish, imageCompressorHinglish, pdfToolsHinglish } from "./hinglish";
+import { dimensionsFromPhysical, scaleDimensions } from "./image-compression";
+
+describe("image/PDF Hinglish (Batch 8)", () => {
+  it("compressor answers carry computed pixel figures", () => {
+    const passport = dimensionsFromPhysical(3.5, 4.5, "cm", 300);
+    const half = scaleDimensions({ width: 4000, height: 3000 }, 50);
+    const items = imageCompressorHinglish();
+    expect(items[1].answer).toContain(`${passport.width} × ${passport.height} pixel`);
+    expect(items[2].answer).toContain(`${half.width} × ${half.height} pixel`);
+  });
+  it("converter answers cover PNG→JPG transparency and HEIC", () => {
+    const items = formatConverterHinglish();
+    expect(items[0].answer).toMatch(/transparent hissa safed/);
+    expect(items[2].answer).toMatch(/HEIC\/HEIF yahan support nahi/);
+  });
+  it("PDF answers carry the computed page list", () => {
+    expect(pdfToolsHinglish()[1].answer).toContain("4 page (1, 2, 3, 5)");
+  });
+});

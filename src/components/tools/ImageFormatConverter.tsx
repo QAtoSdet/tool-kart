@@ -17,6 +17,7 @@ import {
   type OutputFormat,
 } from "@/lib/image-compression";
 import { useImagePaste } from "./useImagePaste";
+import { HINDI_CONVERTER_LABELS } from "@/lib/image-labels-hi";
 
 interface ConversionResult {
   url: string;
@@ -31,7 +32,57 @@ interface ConversionResult {
 
 const FORMATS: OutputFormat[] = ["image/jpeg", "image/png", "image/webp"];
 
-export function ImageFormatConverter() {
+/** Widget labels; Hindi copy lives in src/lib/image-labels-hi.ts (drafted, not native-reviewed). */
+export interface ConverterLabels {
+  dropPrompt: string; choose: string; pasteHint: string;
+  errHeic: string; errTooLarge: (mb: number) => string; errEmpty: string; errNotImage: string; errOpen: string;
+  convertTo: string; sameAsOriginal: string; quality: (pct: number) => string;
+  pngLossless: string; qualityHint: string; converting: string; convert: string;
+  original: string; convertedTo: (format: string) => string;
+  convertedNote: (format: string, pct: number | null) => string;
+  sameSize: (size: string) => string; smallerBefore: string; smallerWord: string; smallerAfter: (from: string, to: string) => string;
+  largerNote: (from: string, to: string) => string; compressorLink: string; largerEnd: string;
+  download: string; compressorHref: string;
+}
+
+export const ENGLISH_CONVERTER_LABELS: ConverterLabels = {
+  dropPrompt: "Drag & drop a JPG, PNG or WebP image here, or",
+  choose: "Choose image",
+  pasteHint: "You can also paste an image with Ctrl+V (Cmd+V on a Mac).",
+  errHeic: "HEIC/HEIF files are not supported. Please convert the image to JPG, PNG or WebP first.",
+  errTooLarge: (mb) => `That file is over ${mb} MB, which is too large to process safely on a phone. Shrink or re-export it first, then try again.`,
+  errEmpty: "That file is empty or damaged, so it can't be opened. Try a different copy of the image.",
+  errNotImage: "Please choose a JPG, PNG or WebP image.",
+  errOpen: "Couldn't open that image. It may be damaged — try a different copy.",
+  convertTo: "Convert to",
+  sameAsOriginal: " (same as original)",
+  quality: (pct) => `Quality: ${pct}%`,
+  pngLossless: "PNG is lossless; quality is ignored.",
+  qualityHint: "Lower quality makes a smaller file. 85–92% usually looks identical.",
+  converting: "Converting…",
+  convert: "Convert image",
+  original: "Original",
+  convertedTo: (f) => `Converted to ${f}`,
+  convertedNote: (f, pct) => `Converted to ${f}${pct !== null ? ` at ${pct}% quality` : ""} without changing the image dimensions.`,
+  sameSize: (size) => `The new file is about the same size as the original (${size}).`,
+  smallerBefore: "The new file is",
+  smallerWord: "smaller",
+  smallerAfter: (from, to) => ` (${from} → ${to}).`,
+  largerNote: (from, to) => `The new file is larger than the original (${from} → ${to}). That's normal for some conversions, such as a screenshot to JPG or a photo to PNG. To make it smaller, try WebP or the`,
+  compressorLink: "image compressor",
+  largerEnd: ".",
+  download: "Download converted image",
+  compressorHref: "/tools/image-compressor",
+};
+
+export function ImageFormatConverter({
+  labels,
+  lang = "en",
+}: {
+  labels?: ConverterLabels;
+  lang?: "en" | "hi";
+}) {
+  const t = labels ?? (lang === "hi" ? HINDI_CONVERTER_LABELS : ENGLISH_CONVERTER_LABELS);
   const [file, setFile] = useState<File | null>(null);
   const [inputFormat, setInputFormat] = useState<OutputFormat | null>(null);
   const [originalUrl, setOriginalUrl] = useState<string | null>(null);
@@ -77,12 +128,12 @@ export function ImageFormatConverter() {
       setOriginalDims(null);
       setError(
         problem === "heic"
-          ? "HEIC/HEIF files are not supported. Please convert the image to JPG, PNG or WebP first."
+          ? t.errHeic
           : problem === "too-large"
-            ? `That file is over ${Math.round(MAX_IMAGE_BYTES / (1024 * 1024))} MB, which is too large to process safely on a phone. Shrink or re-export it first, then try again.`
+            ? t.errTooLarge(Math.round(MAX_IMAGE_BYTES / (1024 * 1024)))
             : problem === "empty"
-              ? "That file is empty or damaged, so it can't be opened. Try a different copy of the image."
-              : "Please choose a JPG, PNG or WebP image.",
+              ? t.errEmpty
+              : t.errNotImage,
       );
       return;
     }
@@ -97,7 +148,7 @@ export function ImageFormatConverter() {
     const img = new Image();
     img.onload = () => setOriginalDims({ width: img.naturalWidth, height: img.naturalHeight });
     img.src = url;
-  }, []);
+  }, [t]);
 
   useImagePaste(onSelectFiles);
 
@@ -121,11 +172,11 @@ export function ImageFormatConverter() {
     } catch {
       if (runId !== runIdRef.current) return;
       // Browser decode errors are technical and English-only; show our own message instead.
-      setError("Couldn't open that image. It may be damaged — try a different copy.");
+      setError(t.errOpen);
     } finally {
       if (activeRunRef.current === runId) setBusy(false);
     }
-  }, [file, format, quality]);
+  }, [file, format, quality, t]);
 
   const onDrop = useCallback(
     (event: React.DragEvent) => {
@@ -163,7 +214,7 @@ export function ImageFormatConverter() {
         }
       >
         <p className="text-sm text-slate-600 dark:text-slate-300">
-          Drag &amp; drop a JPG, PNG or WebP image here, or
+          {t.dropPrompt}
         </p>
         <Button
           type="button"
@@ -171,18 +222,18 @@ export function ImageFormatConverter() {
           className="mt-3"
           onClick={() => inputRef.current?.click()}
         >
-          Choose image
+          {t.choose}
         </Button>
         <input
           ref={inputRef}
           type="file"
           accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
           className="hidden"
-          aria-label="Choose image"
+          aria-label={t.choose}
           onChange={(event) => onSelectFiles(Array.from(event.target.files ?? []))}
         />
         <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-          You can also paste an image with Ctrl+V (Cmd+V on a Mac).
+          {t.pasteHint}
         </p>
         {file ? (
           <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
@@ -202,7 +253,7 @@ export function ImageFormatConverter() {
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end">
           <label htmlFor="image-output-format" className="flex w-full max-w-xs flex-col gap-1.5">
             <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
-              Convert to
+              {t.convertTo}
             </span>
             <Select
               id="image-output-format"
@@ -219,18 +270,16 @@ export function ImageFormatConverter() {
               {FORMATS.map((outputFormat) => (
                 <option key={outputFormat} value={outputFormat}>
                   {OUTPUT_FORMAT_LABELS[outputFormat]}
-                  {outputFormat === inputFormat ? " (same as original)" : ""}
+                  {outputFormat === inputFormat ? t.sameAsOriginal : ""}
                 </option>
               ))}
             </Select>
           </label>
           <Field
-            label={`Quality: ${Math.round(quality * 100)}%`}
+            label={t.quality(Math.round(quality * 100))}
             htmlFor="convert-quality"
             hint={
-              format === "image/png"
-                ? "PNG is lossless; quality is ignored."
-                : "Lower quality makes a smaller file. 85–92% usually looks identical."
+              format === "image/png" ? t.pngLossless : t.qualityHint
             }
           >
             <input
@@ -246,7 +295,7 @@ export function ImageFormatConverter() {
             />
           </Field>
           <Button type="button" onClick={convert} disabled={busy}>
-            {busy ? "Converting…" : "Convert image"}
+            {busy ? t.converting : t.convert}
           </Button>
         </div>
       ) : null}
@@ -255,15 +304,15 @@ export function ImageFormatConverter() {
         <div className="grid gap-4 sm:grid-cols-2">
           <figure className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={originalUrl} alt="Original" className="mx-auto max-h-64 w-auto" />
+            <img src={originalUrl} alt={t.original} className="mx-auto max-h-64 w-auto" />
             <figcaption className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
-              Original — {formatBytes(file?.size ?? 0)}
+              {t.original} — {formatBytes(file?.size ?? 0)}
               {originalDims ? ` (${originalDims.width}×${originalDims.height} px)` : ""}
             </figcaption>
           </figure>
           <figure className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={result.url} alt={`Converted to ${OUTPUT_FORMAT_LABELS[result.format]}`} className="mx-auto max-h-64 w-auto" />
+            <img src={result.url} alt={t.convertedTo(OUTPUT_FORMAT_LABELS[result.format])} className="mx-auto max-h-64 w-auto" />
             <figcaption className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
               {OUTPUT_FORMAT_LABELS[result.format]} — {formatBytes(result.blob.size)} ({result.width}×
               {result.height})
@@ -275,35 +324,34 @@ export function ImageFormatConverter() {
       {result && file ? (
         <div className="flex flex-col items-start gap-3 rounded-lg bg-slate-50 p-4 dark:bg-slate-800/60">
           <p className="text-sm text-slate-700 dark:text-slate-200">
-            Converted to {OUTPUT_FORMAT_LABELS[result.format]}
-            {result.format !== "image/png" ? ` at ${Math.round(result.quality * 100)}% quality` : ""} without
-            changing the image dimensions.
+            {t.convertedNote(
+              OUTPUT_FORMAT_LABELS[result.format],
+              result.format !== "image/png" ? Math.round(result.quality * 100) : null,
+            )}
           </p>
           <p role="status" className="text-sm text-slate-700 dark:text-slate-200">
             {Math.abs(result.blob.size - file.size) <= file.size * 0.01 ? (
-              <>The new file is about the same size as the original ({formatBytes(result.blob.size)}).</>
+              <>{t.sameSize(formatBytes(result.blob.size))}</>
             ) : result.blob.size < file.size ? (
               <>
-                The new file is{" "}
+                {t.smallerBefore}{" "}
                 <strong className="text-green-700 dark:text-green-400">
-                  {reductionPercent(file.size, result.blob.size)}% smaller
+                  {reductionPercent(file.size, result.blob.size)}% {t.smallerWord}
                 </strong>{" "}
-                ({formatBytes(file.size)} → {formatBytes(result.blob.size)}).
+                {t.smallerAfter(formatBytes(file.size), formatBytes(result.blob.size))}
               </>
             ) : (
               <>
-                The new file is larger than the original ({formatBytes(file.size)} →{" "}
-                {formatBytes(result.blob.size)}). That&apos;s normal for some conversions, such as a
-                screenshot to JPG or a photo to PNG. To make it smaller, try WebP or the{" "}
-                <a href="/tools/image-compressor" className="text-blue-600 underline">
-                  image compressor
+                {t.largerNote(formatBytes(file.size), formatBytes(result.blob.size))}{" "}
+                <a href={t.compressorHref} className="text-blue-600 underline">
+                  {t.compressorLink}
                 </a>
-                .
+                {t.largerEnd}
               </>
             )}
           </p>
           <Button type="button" onClick={download}>
-            Download converted image
+            {t.download}
           </Button>
         </div>
       ) : null}
