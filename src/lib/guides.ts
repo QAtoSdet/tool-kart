@@ -50,7 +50,7 @@ export const GUIDES: Guide[] = [
       "loan emi calculator india",
     ],
     datePublished: "2026-11-09",
-    lastModified: "2026-11-09",
+    lastModified: "2026-12-20",
   },
   {
     slug: "gst-rates-in-india-explained",

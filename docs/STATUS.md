@@ -1,5 +1,35 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Batch 4 Finance I: EMI + GST depth — autonomous merge)
+- Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
+  untouched; no Search Console action taken. **New Hindi copy is drafted, NOT
+  native-reviewed — flagged for Vikas's review on return** (EMI/GST widget
+  labels, Hindi EMI/GST pages, Hinglish prepayment/IGST answers). Amount in
+  words stays in English on the Hindi GST page (labelled as such), as on most
+  Indian invoices. "Not financial/tax advice" framing on both tools, EN+Hindi.
+- EMI: tenure in years or months (toggle + slider, sliders also for amount and
+  rate, all synced with typed inputs), example presets that set amount/tenure
+  only (no lender rate implied), processing fee in effective cost,
+  prepayment modelling (one-time lump sum in a chosen month and/or extra
+  monthly; reduce-tenure vs reduce-EMI, interest/months saved, new EMI),
+  principal/interest/fee split visual, yearly summary + expandable monthly
+  schedule, copy result + shareable link (`?p=&r=&m=&fee=&lump=&lm=&extra=&s=`),
+  specific validation. Maths in `loanSchedule` (`src/lib/emi.ts`), tested
+  against known values (₹1L lump at month 12 on ₹10L @8.5%/10y saves
+  ₹1,02,886 and 16 months reduce-tenure; EMI ₹11,071 reduce-EMI).
+- GST: same-state CGST+SGST vs other-state IGST toggle, custom rate, explicit
+  validation (no silent zeros), paise-exact rounding so invoice lines
+  reconcile (SGST takes the odd paisa), amount in words in Indian numbering
+  (lakh/crore), copyable invoice breakdown, link into the GST rates finder
+  (EN+Hindi). Rates unchanged — only the existing PIB/CBIC-sourced slabs plus
+  a user-typed custom rate; no new rate figure introduced.
+- Internal links: EMI ↔ EMI guide + interest guide/calculator; GST calculator
+  ↔ rates finder + GST explained guide. Registry descriptions/keywords and
+  `lastModified` bumped for both tools and the EMI guide.
+- Indexing queue additions (for Vikas, needs his Search Console sign-in):
+  re-request `/tools/emi-calculator`, `/hi/tools/emi-calculator`,
+  `/tools/gst-calculator`, `/hi/tools/gst-calculator` after deploy.
+
 ## Update 2026-12-20 (Batch 3 PDF form jobs — autonomous merge)
 - Merged under Vikas's standing approval while travelling. Ads/affiliates/GA
   untouched; no Search Console action taken. **New Hindi copy is drafted, NOT
