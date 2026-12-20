@@ -1,5 +1,23 @@
 # Project status — at a glance
 
+## Update 2026-12-20 (Batch 1b image quick wins — PR-pending, not merged)
+- Exam-page resizer now enforces exact pixel sizes where the sourced notice
+  states them unambiguously (`exactWidth`/`exactHeight` in `src/lib/exams.ts`:
+  IBPS/SBI + NICL photo/signature/thumb/declaration, CTET photo/signature cm
+  at 300 DPI, KEAM, TNPSC, RRB Group D signature), centre-crop, never stretch.
+  No exact size invented for about/range/minimum/conflicting wording.
+- Pass/fail checklist after processing (KB tool EN+Hindi, batch rows, exam
+  pages): file size vs min–max, exact dimensions where required, JPG format —
+  text verdicts, not colour-only.
+- Disclosed opt-in min-KB padding: JPEG COM-segment filler, labelled in-file,
+  image unchanged, only from an explicit button below a minimum; never silent.
+- Small wins: camera capture input, EXIF/location-strip copy (canvas
+  re-encode), preset/exam-aware download filenames, Hinglish block on Hindi
+  KB page, signature-cleaner picker validation.
+- New Hindi copy drafted, needs native review before merge. Ads/affiliates/GA
+  untouched; everything client-side, no uploads.
+
+
 ## Update 2026-12-20 (Batch 1 image/photo tools depth — PR-pending, not merged)
 - Compress-to-KB (EN + Hindi): exam form presets sourced from `src/lib/exams.ts`
   (SSC/RRB signature, IBPS/SBI photo 200×230 + signature 140×60, UPSC/JEE/NEET/CTET

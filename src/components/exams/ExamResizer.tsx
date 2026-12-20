@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import { ImageToKb } from "@/components/tools/ImageToKb";
 import type { ExamUpload } from "@/lib/exams";
 import { cleanSignature, blobToFile } from "@/lib/signature-clean";
+import { MAX_IMAGE_BYTES, validateImageFile } from "@/lib/image-compression";
 
 /**
  * Lets the user pick which document they're preparing (photo, signature…) and presets the
@@ -14,10 +15,14 @@ import { cleanSignature, blobToFile } from "@/lib/signature-clean";
  * the ink before compression — useful for phone photos where a grey/shadowed background prevents
  * the file from reaching the minimum KB floor.
  */
-export function ExamResizer({ uploads }: { uploads: ExamUpload[] }) {
+export function ExamResizer({ uploads, examSlug }: { uploads: ExamUpload[]; examSlug?: string }) {
   const items = uploads.filter((u) => u.uploadable && u.maxKb !== undefined);
   const [selectedId, setSelectedId] = useState(items[0]?.id);
   const selected = items.find((u) => u.id === selectedId) ?? items[0];
+  // e.g. "ibps-sbi-photo" → download "ibps-sbi-photo-32kb.jpg"
+  const downloadBaseName = selected
+    ? `${(examSlug ?? "exam").replace(/-photo-signature-size$/, "")}-${selected.id}`
+    : undefined;
 
   // Signature cleaner state.
   const [cleanEnabled, setCleanEnabled] = useState(false);
@@ -33,6 +38,19 @@ export function ExamResizer({ uploads }: { uploads: ExamUpload[] }) {
   const handleFileForCleaning = useCallback(
     async (file: File) => {
       if (!cleanEnabled) return;
+      const problem = validateImageFile(file);
+      if (problem) {
+        setCleanError(
+          problem === "heic"
+            ? "HEIC/HEIF photos (the default on many iPhones) can't be opened here. Convert the photo to JPG first, or change your camera setting to “Most Compatible”."
+            : problem === "too-large"
+              ? `That file is over ${Math.round(MAX_IMAGE_BYTES / (1024 * 1024))} MB, which is too large to process safely on a phone. Shrink or re-export it first.`
+              : problem === "empty"
+                ? "That file is empty or damaged, so it can't be opened. Try a different copy."
+                : "Please choose an image file (JPG, PNG or WebP).",
+        );
+        return;
+      }
       const runId = ++cleanRunRef.current;
       setCleaning(true);
       setCleanError(null);
@@ -143,12 +161,21 @@ export function ExamResizer({ uploads }: { uploads: ExamUpload[] }) {
         <SignatureCleanWrapper
           key={selected.id + ":clean"}
           selected={selected}
+          downloadBaseName={downloadBaseName}
           onFile={handleFileForCleaning}
           cleaning={cleaning}
           cleanedFile={cleanedFile}
         />
       ) : (
-        <ImageToKb key={selected.id} defaultKb={selected.maxKb} minKb={selected.minKb ?? 0} presets={[]} />
+        <ImageToKb
+          key={selected.id}
+          defaultKb={selected.maxKb}
+          minKb={selected.minKb ?? 0}
+          presets={[]}
+          exactWidth={selected.exactWidth}
+          exactHeight={selected.exactHeight}
+          downloadBaseName={downloadBaseName}
+        />
       )}
     </div>
   );
@@ -162,11 +189,13 @@ export function ExamResizer({ uploads }: { uploads: ExamUpload[] }) {
  */
 function SignatureCleanWrapper({
   selected,
+  downloadBaseName,
   onFile,
   cleaning,
   cleanedFile,
 }: {
   selected: ExamUpload;
+  downloadBaseName?: string;
   onFile: (f: File) => void;
   cleaning: boolean;
   cleanedFile: File | null;
@@ -178,6 +207,7 @@ function SignatureCleanWrapper({
   // phase and re-mount ImageToKb once we have the cleaned file.
 
   const inputRef = useRef<HTMLInputElement>(null);
+  const cameraRef = useRef<HTMLInputElement>(null);
 
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -201,6 +231,9 @@ function SignatureCleanWrapper({
           defaultKb={selected.maxKb}
           minKb={selected.minKb ?? 0}
           presets={[]}
+          exactWidth={selected.exactWidth}
+          exactHeight={selected.exactHeight}
+          downloadBaseName={downloadBaseName}
         />
         <button
           type="button"
@@ -230,6 +263,23 @@ function SignatureCleanWrapper({
           {cleaning ? "Cleaning…" : "Choose image"}
         </button>
         <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handleChange} />
+        <button
+          type="button"
+          onClick={() => cameraRef.current?.click()}
+          disabled={cleaning}
+          className="mt-2 rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
+        >
+          Take photo
+        </button>
+        <input
+          ref={cameraRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          className="hidden"
+          aria-label="Take photo"
+          onChange={handleChange}
+        />
       </div>
     </div>
   );

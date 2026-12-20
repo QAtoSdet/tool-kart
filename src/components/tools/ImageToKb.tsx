@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Field, Input, Select } from "@/components/ui/Input";
 import {
@@ -15,6 +15,8 @@ import {
   type TargetSizeResult,
 } from "@/lib/image-compression";
 import { FORM_PRESETS, getFormPreset } from "@/lib/image-presets";
+import { buildChecklist } from "@/lib/image-checklist";
+import { padJpegBlobToMin } from "@/lib/jpeg-padding";
 import { fill } from "@/lib/i18n";
 import { useImagePaste } from "./useImagePaste";
 
@@ -84,6 +86,21 @@ export interface ImageToKbLabels {
   alreadyUnder: string;
   download: string;
   footnote: string;
+  takePhoto: string;
+  checklistTitle: string;
+  /** {size}, {min}, {max} — min may be empty when no minimum. */
+  checkSize: string;
+  /** {w}, {h}, {ew}, {eh} */
+  checkDimensions: string;
+  checkFormat: string;
+  pass: string;
+  fail: string;
+  /** {min} */
+  padButton: string;
+  padDisclosure: string;
+  paddedNote: string;
+  /** {w}, {h} */
+  exactNote: string;
 }
 
 export const ENGLISH_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
@@ -127,18 +144,108 @@ export const ENGLISH_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
   alreadyUnder: " — it was already under the limit.",
   download: "Download JPG",
   footnote:
-    "The result is always a JPG, the format almost every form accepts. Sizes use 1 KB = 1,000 bytes, so the file fits even portals that count 1 KB as 1,024 bytes.",
+    "The result is always a JPG, the format almost every form accepts. Sizes use 1 KB = 1,000 bytes, so the file fits even portals that count 1 KB as 1,024 bytes. Re-encoding in your browser also removes EXIF and location metadata from the result.",
+  takePhoto: "Take photo",
+  checklistTitle: "Check against the form rules",
+  checkSize: "File size {size} (allowed {min}–{max} KB)",
+  checkDimensions: "Dimensions {w} × {h} px (required {ew} × {eh} px)",
+  checkFormat: "Format JPG",
+  pass: "Pass",
+  fail: "Fail",
+  padButton: "Pad file to reach the {min} KB minimum",
+  padDisclosure:
+    "Padding adds harmless filler data inside the JPG so the portal accepts its size. The image itself — pixels, dimensions and quality — is unchanged. This is optional and only happens if you tap the button.",
+  paddedNote: "Padding added at your request; the image is unchanged.",
+  exactNote:
+    "This form needs exactly {w} × {h} px. Your image is centre-cropped to that shape (never stretched), so keep the face or signature in the middle.",
 };
 
 interface Item {
   id: number;
   file: File;
   status: "ready" | "working" | "done" | "error";
-  result?: TargetSizeResult & { url: string; forKb: number; forMinKb: number };
+  result?: TargetSizeResult & {
+    url: string;
+    forKb: number;
+    forMinKb: number;
+    exactWidth?: number;
+    exactHeight?: number;
+    presetId?: string;
+    padded?: boolean;
+  };
   error?: string;
 }
 
 let nextItemId = 1;
+
+/**
+ * Pass/fail checklist against the spec used for this result. Verdicts are
+ * text (Pass/Fail with ✓/✗), never colour-only, so they read on any screen.
+ */
+function ResultChecklist({
+  t,
+  result,
+  compact = false,
+}: {
+  t: ImageToKbLabels;
+  result: NonNullable<Item["result"]>;
+  compact?: boolean;
+}) {
+  const rows = buildChecklist(
+    {
+      minKb: result.forMinKb,
+      maxKb: result.forKb,
+      exactWidth: result.exactWidth,
+      exactHeight: result.exactHeight,
+    },
+    { sizeBytes: result.blob.size, width: result.width, height: result.height, format: result.blob.type || "image/jpeg" },
+  );
+  const text = (id: string) =>
+    id === "size"
+      ? fill(t.checkSize, {
+          size: kb(result.blob.size),
+          min: result.forMinKb > 0 ? result.forMinKb : 0,
+          max: result.forKb,
+        })
+      : id === "dimensions"
+        ? fill(t.checkDimensions, {
+            w: result.width,
+            h: result.height,
+            ew: result.exactWidth ?? result.width,
+            eh: result.exactHeight ?? result.height,
+          })
+        : t.checkFormat;
+  return (
+    <div className={compact ? "" : "rounded-md border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900"}>
+      {!compact ? <p className="mb-2 font-medium">{t.checklistTitle}</p> : null}
+      <ul className="space-y-1">
+        {rows.map((row) => (
+          <li key={row.id} className="flex flex-wrap items-baseline gap-x-2">
+            <span aria-hidden>{row.pass ? "✓" : "✗"}</span>
+            <span className={row.pass ? "font-medium text-green-700 dark:text-green-400" : "font-medium text-red-600 dark:text-red-400"}>
+              {row.pass ? t.pass : t.fail}
+            </span>
+            <span>{text(row.id)}</span>
+          </li>
+        ))}
+      </ul>
+      {result.padded ? <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{t.paddedNote}</p> : null}
+    </div>
+  );
+}
+
+/** Disclosed opt-in padding offer, shown only below a minimum. */
+function PadOffer({ t, item, onPad }: { t: ImageToKbLabels; item: Item; onPad: (i: Item) => void }) {
+  if (!item.result) return null;
+  return (
+    <div className="space-y-2 rounded-md border border-amber-200 bg-amber-50 p-3 dark:border-amber-900/50 dark:bg-amber-950/30">
+      <p className="text-sm text-amber-900 dark:text-amber-200">{t.padDisclosure}</p>
+      <Button type="button" variant="secondary" onClick={() => onPad(item)}>
+        {fill(t.padButton, { min: item.result.forMinKb })}
+      </Button>
+    </div>
+  );
+}
 
 export function ImageToKb({
   defaultKb = 50,
@@ -149,6 +256,9 @@ export function ImageToKb({
   allowBatch = false,
   showFormPresets = false,
   locale = "en",
+  exactWidth,
+  exactHeight,
+  downloadBaseName,
 }: {
   defaultKb?: number;
   /** Lower size limit some portals enforce (e.g. 10–20 KB). 0 = none. */
@@ -167,6 +277,14 @@ export function ImageToKb({
   showFormPresets?: boolean;
   /** Which language preset names/notes are shown in. */
   locale?: "en" | "hi";
+  /**
+   * Exact pixel size required by the page's official spec (exam pages).
+   * Centre-cropped, never stretched. A chosen form preset overrides it.
+   */
+  exactWidth?: number;
+  exactHeight?: number;
+  /** Base for the download filename, e.g. "ibps-sbi-photo" → "ibps-sbi-photo-32kb.jpg". */
+  downloadBaseName?: string;
 }) {
   const [items, setItems] = useState<Item[]>(() =>
     initialFile ? [{ id: nextItemId++, file: initialFile, status: "ready" }] : [],
@@ -179,11 +297,21 @@ export function ImageToKb({
   const [dragOver, setDragOver] = useState(false);
   const [originalDims, setOriginalDims] = useState<{ width: number; height: number } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const cameraRef = useRef<HTMLInputElement>(null);
   // Bumped on every new selection so a slow run for previous files can't show its results.
   const runIdRef = useRef(0);
 
   const preset = presetId ? getFormPreset(presetId) : undefined;
   const effectiveMinKb = preset?.minKb ?? minKb;
+  const effectiveExact = useMemo(
+    () =>
+      preset?.exactWidth && preset?.exactHeight
+        ? { exactWidth: preset.exactWidth, exactHeight: preset.exactHeight }
+        : exactWidth && exactHeight
+          ? { exactWidth, exactHeight }
+          : undefined,
+    [preset, exactWidth, exactHeight],
+  );
   const single = items.length === 1 ? items[0] : null;
 
   // Revoke result/preview object URLs when they are replaced or the widget unmounts.
@@ -274,12 +402,10 @@ export function ImageToKb({
       minKb: effectiveMinKb,
       maxWidth: (() => {
         const mw = Number(maxWidth);
-        return !preset?.exactWidth && maxWidth.trim() && mw > 0 ? mw : undefined;
+        return !effectiveExact && maxWidth.trim() && mw > 0 ? mw : undefined;
       })(),
-      exact:
-        preset?.exactWidth && preset?.exactHeight
-          ? { exactWidth: preset.exactWidth, exactHeight: preset.exactHeight }
-          : undefined,
+      exact: effectiveExact,
+      presetId: preset?.id,
     };
     setBusy(true);
     setError(null);
@@ -307,7 +433,15 @@ export function ImageToKb({
             ),
           );
         } else {
-          const result = { ...res, url: URL.createObjectURL(res.blob), forKb: snapshot.target, forMinKb: snapshot.minKb };
+          const result = {
+            ...res,
+            url: URL.createObjectURL(res.blob),
+            forKb: snapshot.target,
+            forMinKb: snapshot.minKb,
+            exactWidth: snapshot.exact?.exactWidth,
+            exactHeight: snapshot.exact?.exactHeight,
+            presetId: snapshot.presetId,
+          };
           setItems((prev) => prev.map((i) => (i.id === item.id ? { ...i, status: "done", result } : i)));
         }
       } catch {
@@ -319,24 +453,51 @@ export function ImageToKb({
       }
     }
     if (runId === runIdRef.current) setBusy(false);
-  }, [items, target, targetValid, maxWidth, effectiveMinKb, preset, t]);
+  }, [items, target, targetValid, maxWidth, effectiveMinKb, effectiveExact, preset, t]);
 
   const download = useCallback(
     (item: Item) => {
       if (!item.result) return;
       const a = document.createElement("a");
       a.href = item.result.url;
-      // Disambiguate duplicate filenames within a batch (photo.jpg, photo.jpg…).
+      // Preset/exam-aware name with the actual size, e.g. "ssc-signature-15kb.jpg",
+      // so the right file is obvious when uploading to the portal.
+      const actualKb = Math.max(1, Math.round(item.result.blob.size / BYTES_PER_KB));
+      const namedBase = item.result.presetId ?? downloadBaseName;
       const sameName = items.filter((i) => i.file.name === item.file.name);
-      const base = targetFileName(item.file.name, item.result.forKb);
+      const base = namedBase ? `${namedBase}-${actualKb}kb.jpg` : targetFileName(item.file.name, item.result.forKb);
       a.download =
-        sameName.length > 1 ? base.replace(/\.jpg$/, `-${sameName.indexOf(item) + 1}.jpg`) : base;
+        sameName.length > 1 && !namedBase
+          ? base.replace(/\.jpg$/, `-${sameName.indexOf(item) + 1}.jpg`)
+          : base;
       document.body.appendChild(a);
       a.click();
       a.remove();
     },
-    [items],
+    [items, downloadBaseName],
   );
+
+  /**
+   * Opt-in disclosed padding: only ever runs from the explicit button shown
+   * when a result is below the minimum. Never silent, never automatic.
+   */
+  const padItem = useCallback(async (item: Item) => {
+    if (!item.result || item.result.forMinKb <= 0) return;
+    const padded = await padJpegBlobToMin(
+      item.result.blob,
+      item.result.forMinKb * MIN_BYTES_PER_KB,
+      item.result.forKb * BYTES_PER_KB,
+    );
+    if (!padded || padded === item.result.blob) return;
+    const url = URL.createObjectURL(padded);
+    setItems((prev) =>
+      prev.map((i) =>
+        i.id === item.id && i.result
+          ? { ...i, result: { ...i.result, blob: padded, url, padded: true } }
+          : i,
+      ),
+    );
+  }, []);
 
   const result = single?.result;
   const belowMin = !!result && result.forMinKb > 0 && result.blob.size < result.forMinKb * MIN_BYTES_PER_KB;
@@ -361,9 +522,23 @@ export function ImageToKb({
         }
       >
         <p className="text-sm text-slate-600 dark:text-slate-300">{t.dropPrompt}</p>
-        <Button type="button" variant="secondary" className="mt-3" onClick={() => inputRef.current?.click()}>
-          {t.choose}
-        </Button>
+        <div className="mt-3 flex flex-wrap justify-center gap-2">
+          <Button type="button" variant="secondary" onClick={() => inputRef.current?.click()}>
+            {t.choose}
+          </Button>
+          <Button type="button" variant="secondary" onClick={() => cameraRef.current?.click()}>
+            {t.takePhoto}
+          </Button>
+        </div>
+        <input
+          ref={cameraRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          className="hidden"
+          aria-label={t.takePhoto}
+          onChange={(e) => onSelectFiles(Array.from(e.target.files ?? []))}
+        />
         <input
           ref={inputRef}
           type="file"
@@ -470,7 +645,13 @@ export function ImageToKb({
         ) : null}
       </fieldset>
 
-      {!preset?.exactWidth ? (
+      {effectiveExact && !preset ? (
+        <p className="text-sm text-slate-600 dark:text-slate-300">
+          {fill(t.exactNote, { w: effectiveExact.exactWidth, h: effectiveExact.exactHeight })}
+        </p>
+      ) : null}
+
+      {!effectiveExact ? (
         <Field label={t.maxWidth} htmlFor="kb-max-width" hint={t.maxWidthHint}>
           <Input
             id="kb-max-width"
@@ -542,6 +723,8 @@ export function ImageToKb({
               {fill(t.original, { size: kb(single.file.size) })}
               {single.file.size <= result.forKb * BYTES_PER_KB ? t.alreadyUnder : ""}
             </p>
+            <ResultChecklist t={t} result={result} />
+            {belowMin ? <PadOffer t={t} item={single} onPad={padItem} /> : null}
             <Button type="button" onClick={() => download(single)}>
               {t.download}
             </Button>
@@ -590,6 +773,16 @@ export function ImageToKb({
                       <p className="text-xs text-amber-700 dark:text-amber-300">
                         {fill(t.belowMinShort, { min: item.result.forMinKb })}
                       </p>
+                    ) : null}
+                    {item.result ? (
+                      <div className="mt-1 text-xs">
+                        <ResultChecklist t={t} result={item.result} compact />
+                      </div>
+                    ) : null}
+                    {itemBelowMin ? (
+                      <div className="mt-2">
+                        <PadOffer t={t} item={item} onPad={padItem} />
+                      </div>
                     ) : null}
                     {item.status === "error" && item.error ? (
                       <p role="alert" className="text-xs text-red-600 dark:text-red-400">
