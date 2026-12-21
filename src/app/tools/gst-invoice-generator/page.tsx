@@ -35,7 +35,7 @@ const faqs: FaqItem[] = [
   {
     question: "Which GST rates can I use after the 2025 rate changes?",
     answer:
-      "Since 22 September 2025 (56th GST Council rate rationalisation) the slabs are 0%, 5% and 18%, a 40% de-merit rate for specified luxury/sin goods, and the special 3% rate on gold and precious metals. The old 12% and 28% slabs were abolished, except specified tobacco goods which kept 28% plus compensation cess until a later notified date. The generator offers current slabs first, legacy 12/28% for old bills, and a custom rate. Check your item&apos;s slab in the GST rates list before invoicing.",
+      "Since 22 September 2025 (56th GST Council rate rationalisation) the slabs are 0%, 5% and 18%, a 40% de-merit rate for specified luxury/sin goods, and the special 3% rate on gold and precious metals. The old 12% and 28% slabs were abolished, except specified tobacco goods which kept 28% plus compensation cess until a later notified date. The generator offers current slabs first, legacy 12/28% for old bills, and a custom rate. Check the slab for your item in the GST rates list before invoicing.",
   },
   {
     question: "Does this generator create an e-invoice or IRN?",
