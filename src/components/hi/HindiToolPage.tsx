@@ -81,8 +81,8 @@ export function HindiToolPage({
           </span>
           <p>
             <span className="font-semibold">पूरी तरह निजी।</span> {privacyText}{" "}
-            <Link href="/privacy" className="font-medium underline underline-offset-2">
-              डेटा नीति (अंग्रेज़ी में)
+            <Link href="/hi/privacy" className="font-medium underline underline-offset-2">
+              गोपनीयता नीति
             </Link>
           </p>
         </div>

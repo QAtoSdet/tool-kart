@@ -92,7 +92,7 @@ export const HINDI_PDF_LABELS: PdfLabels = {
   everyLabel: "प्रति फ़ाइल पेज", everyHint: "उदाहरण: 2 लिखने से 5-पेज PDF 2, 2 और 1 पेज की फ़ाइलों में बँटेगा।",
   keepTogether: "चुने गए पेज एक ही PDF में रखें (हर पेज की अलग फ़ाइल की जगह)",
   selectAll: "सभी चुनें", clearSelection: "साफ़ करें", selectedCount: (n) => `${n} पेज चुने गए`,
-  targetLabel: "साइज़ सीमा", customKb: "अपनी सीमा (KB)", targetHint: "आम फ़ॉर्म सीमाएँ दिखाई गई हैं; हमेशा अपने नोटिस की सही सीमा इस्तेमाल करें। यहाँ 1 KB = 1000 बाइट माना जाता है, इसलिए परिणाम सीमा के अंदर रहता है।",
+  targetLabel: "साइज़ सीमा", customKb: "अपनी सीमा (KB)", targetHint: "आम फ़ॉर्म सीमाएँ दिखाई गई हैं; हमेशा अपने नोटिस की सही सीमा इस्तेमाल करें। यहाँ 1 KB = 1000 बाइट माना जाता है, इसलिए नतीजा सीमा के अंदर रहता है।",
   pageSize: "पेज साइज़", orientation: "दिशा (Orientation)", margin: "किनारा (Margin)",
   sizeA4: "A4", sizeLetter: "Letter", sizeFit: "फ़ोटो के अनुसार",
   orientAuto: "Auto", orientPortrait: "Portrait (खड़ा)", orientLandscape: "Landscape (आड़ा)", noMargin: "कोई नहीं",

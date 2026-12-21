@@ -101,7 +101,7 @@ export default function HindiBmiPage() {
               एक ही BMI पर चर्बी का बँटवारा बहुत अलग हो सकता है। आसान साथी जाँच है{" "}
               <strong>waist-to-height ratio</strong>: कमर ऊँचाई की आधी से कम (ratio 0.5 से
               नीचे) आम कम-जोखिम मार्गदर्शक है। ऊपर कमर डालकर भारतीय 90/80 cm सीमा के साथ
-              देखें। खाने और exercise की सोच रहे हैं तो रोज़ की calorie खर्च{" "}
+              देखें। खाने और exercise की योजना हो तो रोज़ की calorie खर्च{" "}
               <a href="/hi/tools/bmr-calculator" className={link}>BMR और TDEE कैलकुलेटर</a> में
               देखें, और जन्मतिथि से सही उम्र{" "}
               <a href="/hi/tools/age-calculator" className={link}>उम्र कैलकुलेटर</a> में।

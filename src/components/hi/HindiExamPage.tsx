@@ -60,7 +60,7 @@ export function HindiExamPage({ slug }: { slug: string }) {
   const faqs: FaqItem[] = [
     ...(copy.extraFaqs ?? []),
     {
-      question: `${exam.name} में फ़ोटो और हस्ताक्षर का साइज़ कितना होना चाहिए?`,
+      question: `${exam.name} में फ़ोटो और हस्ताक्षर का साइज़ कितनी होनी चाहिए?`,
       answer: exam.uploads.map((u) => `${labelHi(u)}: ${sizeText(u)}${u.format ? `, ${u.format}` : ""}`).join("। ") + "।",
     },
     {

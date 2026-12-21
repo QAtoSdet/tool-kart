@@ -4,7 +4,7 @@ import type { SmallSavingsLabels } from "@/components/tools/SmallSavingsCalculat
  * Hindi labels for the PPF / Sukanya Samriddhi calculator widget.
  * Drafted by Muse under Vikas's standing approval (overnight Batch 2,
  * 21 Dec 2026); NOT native-reviewed. Finance loanword register per PR #23
- * (मैच्योरिटी, ब्याज, जमा, शेयर लिंक, नतीजा).
+ * (मैच्योरिटी, ब्याज, जमा, शेयर लिंक, परिणाम).
  */
 export const HINDI_SMALL_SAVINGS_LABELS: SmallSavingsLabels = {
   amountMonthly: "हर महीने जमा (₹)",
@@ -42,7 +42,7 @@ export const HINDI_SMALL_SAVINGS_LABELS: SmallSavingsLabels = {
   errRate: "ब्याज दर 0 या ज़्यादा डालें।",
   errOverLimit: "यह साल में {annual} बनता है — सालाना सीमा {max} से ज़्यादा। सीमा से ऊपर की जमा पर ब्याज नहीं मिलता, इसलिए रकम कम करें।",
   errUnderMin: "खाता चालू रखने के लिए एक वित्तीय वर्ष में कम से कम {min} जमा ज़रूरी है।",
-  copyResult: "नतीजा कॉपी करें",
+  copyResult: "परिणाम कॉपी करें",
   copyLink: "शेयर लिंक कॉपी करें",
   copied: "कॉपी हो गया!",
   sliderAmount: "जमा रकम स्लाइडर",

@@ -88,7 +88,7 @@ export const HINDI_INVOICE_LABELS: InvoiceLabels = {
   deleteDraft: "हटाएँ",
   newInvoice: "नया इनवॉइस शुरू करें",
   draftPrivacy:
-    "ड्राफ़्ट सिर्फ़ इसी ब्राउज़र (localStorage) में रहते हैं — इस डिवाइस/ब्राउज़र का कोई भी उपयोगकर्ता उन्हें खोल सकता है। लोगो और हस्ताक्षर की इमेज सेव नहीं होतीं।",
+    "ड्राफ़्ट सिर्फ़ इसी ब्राउज़र (localStorage) में रहते हैं — इस डिवाइस/ब्राउज़र के हर उपयोगकर्ता की उन तक पहुँच है। लोगो और हस्ताक्षर की इमेज सेव नहीं होतीं।",
   noShareLink:
     "इनवॉइस के लिए शेयर लिंक नहीं दिया जाता: बिज़नेस नाम, GSTIN और रकम कभी URL में नहीं होनी चाहिए। प्रिंट/PDF इनवॉइस भेजें।",
   checklist: "Rule 46 जाँच-सूची",
@@ -112,7 +112,7 @@ export const HINDI_INVOICE_LABELS: InvoiceLabels = {
   authorisedSignatory: "अधिकृत हस्ताक्षरकर्ता",
   forSeller: "वास्ते",
   taxSummary: "टैक्स सारांश",
-  taxableValue: "कर-योग्य रकम",
+  taxableValue: "टैक्स-योग्य रकम",
   notAdvice:
     "मुफ़्त दस्तावेज़ जनरेटर है, टैक्स सलाह नहीं और सरकार से स्वीकृत नहीं है। जारी करने से पहले GSTIN स्थिति, HSN/SAC, रेट और place of supply जाँचें; रिकॉर्ड कानून के अनुसार रखें।",
   eInvoiceNote:
