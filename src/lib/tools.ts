@@ -337,6 +337,25 @@ export const TOOLS: Tool[] = [
     lastModified: "2026-12-20",
   },
   {
+    slug: "gst-invoice-generator",
+    name: "GST Invoice Generator",
+    description:
+      "Create a GST tax invoice in your browser: CGST/SGST or IGST auto-split, GSTIN check, HSN, amount in words, UPI QR, A4 print/PDF. No upload.",
+    category: "Finance",
+    icon: "🧾",
+    keywords: [
+      "gst invoice generator",
+      "gst invoice maker",
+      "tax invoice generator",
+      "gst bill generator",
+      "gst invoice format",
+      "free invoice generator india",
+      "bill of supply generator",
+    ],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  {
     slug: "sip-calculator",
     name: "SIP Calculator",
     description:

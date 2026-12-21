@@ -11,3 +11,31 @@ html {
 body {
   font-family: var(--font-sans);
 }
+
+/* GST invoice printing: only the invoice sheet prints, on A4. The editor,
+   site header/footer, FAQs and ads are hidden via visibility so layout of
+   other pages (which have no .invoice-print) is untouched. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .invoice-print,
+  .invoice-print * {
+    visibility: visible;
+  }
+  .invoice-print {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .invoice-editor {
+    display: none !important;
+  }
+}

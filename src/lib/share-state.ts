@@ -11,6 +11,11 @@
  * and PDF-to-JPG (DPI/format/quality — generic settings that reveal nothing
  * about the document).
  *
+ * GST invoice generator (21 Dec 2026): deliberately NO share link at all.
+ * Seller/buyer names, GSTINs, addresses and amounts are business data and
+ * must never sit in a URL (history, referrers, screenshots). Drafts live in
+ * localStorage on the device only; the printed/PDF invoice is the share.
+ *
  * Deliberately NO URL state, because the inputs are personal or secret:
  * QR generator (UPI id, Wi-Fi password, vCard), password generator (the
  * output is a secret), word counter (the user's text), and every file tool

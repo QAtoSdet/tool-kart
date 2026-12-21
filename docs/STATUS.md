@@ -823,3 +823,32 @@ Your checklist:
   hreflang/schema/OG/shareable state wired.
 - Verified locally after integration: 1089/1089 tests, lint/tsc/build
   clean, sitemap 116 URLs in build (salary 116 kB, HRA 115 kB first load).
+
+## Update 2026-12-21 (GST invoice generator — 28th tool)
+- New `/tools/gst-invoice-generator` + Hindi `/hi/tools/gst-invoice-generator`
+  (drafted Hindi, NOT native-reviewed — flagged for Vikas) + Hinglish block.
+  28 tools total, sitemap 116 → 118 URLs. Indexing queue gains 2 URLs.
+- Features (client-side only, nothing uploaded): seller/buyer with GSTIN
+  format+checksum validation and state derivation, invoice number Rule 46(b)
+  check (≤16 chars), date/due date, place of supply with live CGST+SGST/UTGST
+  vs IGST explanation, reverse-charge flag, optional IRN field (generator does
+  NOT file e-invoices — e-invoicing >₹5cr aggregate turnover, Notification
+  10/2023-CT, stated on-page), line items (HSN/SAC, qty, UQC unit, rate,
+  discount %, per-item GST slab — current 0/3/5/18/40 from 22 Sep 2025,
+  legacy 12/28 labelled, custom rate — cess %, tax-inclusive/exclusive),
+  other charges, advance/balance, round-off, amount in words (Indian system),
+  tax summary by slab, Rule 46 checklist, document types Tax Invoice /
+  Bill of Supply (composition, no tax charged) / Proforma, 3 designs +
+  accent colour, logo + signature image (device-only, not saved), bank
+  details + UPI payment QR (balance due), terms/notes, A4 print stylesheet
+  (only the invoice sheet prints; Print / Save as PDF), copy summary.
+- Privacy decision: drafts in localStorage only (anyone using the browser can
+  open them — stated on-page); deliberately NO shareable link, because
+  business names/GSTINs/amounts must never sit in a URL (documented in
+  `src/lib/share-state.ts`). GSTIN check is format/checksum only, not proof
+  of active registration — verify on gst.gov.in (stated on-page).
+- Registry/related (inbound ≥3 pinned)/finance hub/homepage Popular/hreflang/
+  schema/OG wired; links from GST calculator + GST rates list guide.
+- Sources checked 21 Dec 2026: Rule 46 CGST Rules (CBIC), PIB 4 Sep 2025
+  rate rationalisation (0/5/18/40 + 3% gold, tobacco 28%+cess transition),
+  Notification 10/2023-Central Tax e-invoice threshold.

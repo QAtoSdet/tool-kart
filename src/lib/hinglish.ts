@@ -12,6 +12,7 @@
  */
 import { calculateEmi, formatINR, loanSchedule } from "@/lib/emi";
 import { calculateGst } from "@/lib/gst";
+import { calculateInvoice } from "@/lib/gst-invoice";
 import { discountFromPercent, marksNeeded, percentChange, percentOf, trim, whatPercent } from "@/lib/percentage";
 import { cgpaToPercentage, getFormula, neededSgpa } from "@/lib/cgpa";
 import { convert } from "@/lib/unit-convert";
@@ -536,6 +537,44 @@ export function hraHinglish(): HinglishItem[] {
       question: "Kiraya na dein to HRA par tax lagega kya?",
       answer:
         "Haan. Agar aap kiraya nahi dete ya apne ghar mein rehte hain to poora HRA tax yogya hoga — exemption sirf tab milti hai jab aap sach mein kiraya dekar aise ghar mein rehte hon jo aapka apna na ho. Kiraya (basic + DA) ke 10% ya usse kam ho tab bhi exemption nil hoti hai.",
+    },
+  ];
+}
+
+export function gstInvoiceHinglish(): HinglishItem[] {
+  const line = {
+    description: "Service", hsn: "9983", qty: 1, unit: "NOS", rate: 10000,
+    discountPercent: 0, taxRate: 18, cessRate: 0, taxInclusive: false,
+  };
+  const base = {
+    documentType: "tax-invoice" as const, sellerStateCode: "29",
+    roundToRupee: true, otherCharges: 0, otherChargesTaxRate: 18, advancePaid: 0,
+  };
+  const intra = calculateInvoice([line], { ...base, placeOfSupplyCode: "29" });
+  const inter = calculateInvoice([line], { ...base, placeOfSupplyCode: "27" });
+  return [
+    {
+      question: "GST invoice kaise banaye?",
+      answer: `Upar seller aur buyer ki jaankari, GSTIN, aur har item HSN/SAC, quantity, rate aur GST slab ke saath daalein. Example: 10000 rupaye ki service par 18% GST, seller aur place of supply dono Karnataka (29) hon to CGST ${num(intra.cgst)} aur SGST ${num(intra.sgst)} lagega, kul ${num(intra.payable)} rupaye. Print / PDF save karke bhej dein — sign-up nahi, kuch upload nahi hota.`,
+    },
+    {
+      question: "CGST SGST lagega ya IGST?",
+      answer: `Seller ka state aur place of supply ek hi ho to CGST + SGST (aadha-aadha), alag state ho to poora IGST. Upar wale example mein place of supply Maharashtra (27) kar dein to IGST ${num(inter.igst)} rupaye lagega, kul phir bhi ${num(inter.payable)} rupaye hi rahega.`,
+    },
+    {
+      question: "GST invoice mein kya kya hona chahiye?",
+      answer:
+        "Rule 46 ke hisaab se: seller ka naam, pata, GSTIN; 16 akshar tak ka invoice number jo saal bhar mein alag ho; tareekh; buyer ka naam, pata aur registered ho to GSTIN; HSN/SAC code; item ka vivaran, quantity, taxable rakam; har tax ki dar aur rakam; doosre state ki supply mein place of supply; reverse charge hai ya nahi; aur hastakshar. Upar ki checklist kami bata deti hai.",
+    },
+    {
+      question: "Composition scheme mein bill kaise banaye?",
+      answer:
+        "Document type mein Bill of Supply (composition) chunein. Composition dealer buyer se GST nahi le sakta, isliye bill mein koi tax nahi judega aur 'composition taxable person, not eligible to collect tax on supplies' likha aayega. Tax invoice mat banayein.",
+    },
+    {
+      question: "E-invoice IRN yahan banega kya?",
+      answer:
+        "Nahi. E-invoice sarkari Invoice Registration Portal (IRP) par report karke banta hai, wahi IRN deta hai. 2017-18 se kisi saal turnover 5 crore se zyada raha ho to B2B invoice ke liye ye zaroori hai. Ye tool IRN nahi banata; IRN pehle se mila ho to daal kar invoice par chhapwa sakte hain.",
     },
   ];
 }

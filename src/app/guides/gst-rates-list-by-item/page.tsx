@@ -175,7 +175,8 @@ export default function GstItemRatesPage() {
           thresholds or input tax credit can change the answer, so the exact description in
           the official rate notification — or the rate on your invoice — prevails. Confirm
           the rate of a specific product there before relying on it. Once you know the rate,
-          the <Link href="/tools/gst-calculator">GST calculator</Link> adds or removes GST
+          the <Link href="/tools/gst-calculator">GST calculator</Link> adds or removes GST, and the{" "}
+          <Link href="/tools/gst-invoice-generator">GST invoice generator</Link> turns the rate into a printable tax invoice
           and shows the CGST/SGST split.
         </p>
       </ContentPage>
