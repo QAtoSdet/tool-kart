@@ -1,5 +1,15 @@
 # Project status — at a glance
 
+## Update 2026-12-21 night (CI gate landed)
+- `.github/workflows/ci.yml` landed via PR #46 (merge `f3717d6`): the
+  Muse GitHub App does not offer the `workflows` permission, so Vikas
+  committed the Batch B file himself in the web UI on `ci/land-ci-gate`
+  (`f4ce167`); CI ran on the PR and passed in 2m22s. PRs + pushes to
+  main, Node 22, `npm ci` with cache, lint, `tsc --noEmit`, full test
+  suite, production build; no secrets, no deploy — Vercel deploys.
+  A red CI run blocks merge by convention; branch protection remains a
+  GitHub-settings change for Vikas if he wants it enforced.
+
 ## Update 2026-12-21 night (Hindi terminology decisions + Hindi legal pages)
 - Vikas accepted all §A6 recommendations; applied site-wide. Register split:
   रिजीम (masculine: पुराना/नया रिजीम) + टैक्स-योग्य/टैक्स-मुक्त + वोटर ID on
