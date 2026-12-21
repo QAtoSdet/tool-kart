@@ -386,6 +386,43 @@ export const TOOLS: Tool[] = [
     lastModified: "2026-12-20",
   },
   {
+    slug: "ppf-calculator",
+    name: "PPF Calculator",
+    description:
+      "PPF maturity calculator at the notified 7.1% rate (Oct–Dec 2026): monthly or yearly deposits, 5th-of-month interest rule, 15-year term and 5-year extensions.",
+    category: "Finance",
+    icon: "🏛️",
+    keywords: [
+      "ppf calculator",
+      "ppf calculator india",
+      "public provident fund calculator",
+      "ppf maturity calculator",
+      "ppf interest rate",
+      "ppf calculator 15 years",
+      "ppf 1.5 lakh calculator",
+    ],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  {
+    slug: "sukanya-samriddhi-calculator",
+    name: "Sukanya Samriddhi (SSY) Calculator",
+    description:
+      "Sukanya Samriddhi Yojana maturity calculator at the notified 8.2% rate (Oct–Dec 2026): deposits for 15 years, maturity at 21 years, year-by-year table.",
+    category: "Finance",
+    icon: "👧",
+    keywords: [
+      "sukanya samriddhi calculator",
+      "ssy calculator",
+      "sukanya samriddhi yojana calculator",
+      "ssy maturity calculator",
+      "sukanya samriddhi interest rate",
+      "beti bachao calculator",
+    ],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  {
     slug: "percentage-calculator",
     name: "Percentage Calculator",
     description:

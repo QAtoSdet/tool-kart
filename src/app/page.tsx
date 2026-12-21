@@ -57,6 +57,8 @@ const POPULAR_LINKS = [
   { href: "/tools/compress-pdf", label: "Compress PDF to KB", blurb: "Fit a scan under a 100, 200 or 500 KB form limit" },
   { href: "/tools/image-to-pdf", label: "Image to PDF", blurb: "Turn document photos into one A4 PDF" },
   { href: "/tools/signature-cleaner", label: "Signature Cleaner & Resizer", blurb: "Clean a paper signature to your exam's exact KB" },
+  { href: "/tools/ppf-calculator", label: "PPF Calculator", blurb: "Maturity at the notified 7.1% rate, 15 years and extensions" },
+  { href: "/tools/sukanya-samriddhi-calculator", label: "Sukanya Samriddhi Calculator", blurb: "SSY maturity at 21 years at the notified 8.2% rate" },
   { href: "/tools/passport-size-photo", label: "Passport-Size Photo Maker", blurb: "35 × 45 mm photo at 300 DPI plus a print sheet" },
 ] as const;
 
