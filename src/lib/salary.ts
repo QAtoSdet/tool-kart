@@ -16,7 +16,9 @@
  * state and salary slab; some states levy none).
  *
  * PF: 12% of basic for employee and employer, optionally capped at the
- * ₹15,000/month wage ceiling (₹1,800/month each). The employer's 12% is
+ * statutory wage ceiling — ₹25,000/month from 17 Sep 2026 (S.O. 5109(E),
+ * Code on Social Security; ₹3,000/month each), shared with the EPF tool
+ * via EPF_WAGE_CEILING so the two calculators cannot drift (re-audit fix). The employer's 12% is
  * shown as one total; in practice part of it goes to EPS (pension) with its
  * own ceiling — the split does not change take-home, so it is not modelled.
  * Gratuity provision: 15/26 of monthly basic per year of service ≈ 4.81% of
@@ -33,9 +35,11 @@
  * only in both periods.
  */
 import { compareRegimes, hraExemption, type Comparison } from "./income-tax";
+import { EPF_WAGE_CEILING } from "./epf";
 
 export const PF_RATE = 0.12;
-export const PF_WAGE_CEILING_MONTHLY = 15_000;
+/** Statutory PF wage ceiling, shared with the EPF calculator (single source). */
+export const PF_WAGE_CEILING_MONTHLY = EPF_WAGE_CEILING;
 /** 15 days' wages per year of service: 15/26 of a month ≈ 4.81% of annual basic. */
 export const GRATUITY_PROVISION_RATE = 15 / 26 / 12;
 
@@ -120,7 +124,7 @@ export interface SalaryInput {
   basicPercentOfCtc: number;
   /** HRA as a percentage of basic (editable assumption, commonly 40–50%). */
   hraPercentOfBasic: number;
-  /** Cap PF wages at ₹15,000/month; otherwise PF is 12% of full basic. */
+  /** Cap PF wages at the statutory ceiling (₹25,000/month); otherwise 12% of full basic. */
   pfCeiling: boolean;
   /** Include the gratuity provision (≈4.81% of basic) inside CTC. */
   gratuityInCtc: boolean;

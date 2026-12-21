@@ -8,10 +8,10 @@ dated row, never overwrite history.
 
 | Metric | Value | Date / source |
 |---|---|---|
-| Sitemap URLs | 132 | 2026-12-21, repo registry (35 tools EN+Hindi, exams, guides, hubs) |
+| Sitemap URLs | 146 | 2026-12-21, repo registry (38 tools EN+Hindi, 15 guides EN+Hindi, exams, hubs); resubmit pending (130 discovered at last read) |
 | Sitemap discovered by Google | 130 (was 61) | 2026-12-21 Search Console resubmit, Success |
 | Indexed pages | 45 indexed / 23 not indexed | Page-indexing report dated 2026-12-14, checked 2026-12-20 |
-| Indexed share | ~45/132 ≈ 34% | Derived 2026-12-21; numerator predates sitemap doubling, so this understates current indexation — re-measure, do not quote as live |
+| Indexed share | ~45/146 ≈ 31% | Derived 2026-12-21; numerator predates sitemap doubling, so this understates current indexation — re-measure, do not quote as live |
 | Clicks / impressions / CTR / avg position | 12 / 2,417 / 0.5% / 52.1 | Search Console 3 months to 2026-12-18, checked 2026-12-20 |
 | Brand position | "tool kart" 8.0, "toolkart" 4.4 | Same Search Console check, 2026-12-20 |
 | Indexing-request quota | Exceeded after 2 accepted requests | 2026-12-21 session (NICL AO + RRB Group D accepted; TNPSC Group 4 hit quota). Daily quota is far below the assumed ~10 — spend requests on highest-value URLs only; sitemap discovery is the main channel |
@@ -62,52 +62,57 @@ Findings and actions:
   host noise) suggests field LCP should pass once traffic exists — verify,
   don't assume.
 
-## First-load JS per tool (2026-12-21 production build)
+## First-load JS per tool (2026-12-21 production build, re-audit mini-batch)
 
-Shared by all routes: 103 kB. Tools: min 121 kB, median 128 kB, max 144 kB.
-Heaviest: white-background-photo 144, gst-invoice-generator 143,
-signature-cleaner 141, add-page-numbers / rotate-pdf / watermark-pdf 140.
-Lightest: gst-calculator 121, password-generator / word-counter 122.
-Heavy libraries (pdf.js, pdf-lib, heic2any) stay lazy-loaded on file pick
-and are not in first load.
+Shared by all routes: 103 kB. Tools: min 127 kB, median 138 kB,
+max 149 kB (38 tools). Retention/share/affiliate client
+components added ~5–9 kB per tool since Batch B; white-background-photo
+dropped 149 → 143 kB and signature-cleaner 141 → 139 kB by lazy-loading
+the exact-KB pipeline (loads after a photo/signature is processed).
+Heavy libraries (pdf.js, pdf-lib, heic2any, @cantoo/pdf-lib) stay
+lazy-loaded on file pick/action and are not in first load.
 
 | Tool | First load JS |
 |---|---|
-| `/tools/add-page-numbers` | 140 kB |
-| `/tools/age-calculator` | 124 kB |
-| `/tools/cgpa-to-percentage` | 123 kB |
-| `/tools/compress-image-to-kb` | 134 kB |
-| `/tools/compress-pdf` | 134 kB |
-| `/tools/document-scanner` | 134 kB |
-| `/tools/emi-calculator` | 126 kB |
-| `/tools/gratuity-calculator` | 124 kB |
-| `/tools/gst-calculator` | 121 kB |
-| `/tools/gst-invoice-generator` | 143 kB |
-| `/tools/hra-calculator` | 125 kB |
-| `/tools/image-compressor` | 132 kB |
-| `/tools/image-format-converter` | 128 kB |
-| `/tools/image-to-pdf` | 134 kB |
-| `/tools/income-tax-calculator` | 125 kB |
-| `/tools/interest-calculator` | 124 kB |
-| `/tools/merge-pdf` | 134 kB |
-| `/tools/nps-calculator` | 126 kB |
-| `/tools/passport-size-photo` | 137 kB |
-| `/tools/password-generator` | 122 kB |
-| `/tools/pdf-to-jpg` | 136 kB |
-| `/tools/pdf-tools` | 134 kB |
-| `/tools/percentage-calculator` | 123 kB |
-| `/tools/ppf-calculator` | 125 kB |
-| `/tools/qr-code-generator` | 132 kB |
-| `/tools/rotate-pdf` | 140 kB |
-| `/tools/salary-calculator` | 126 kB |
-| `/tools/signature-cleaner` | 141 kB |
-| `/tools/sip-calculator` | 128 kB |
-| `/tools/split-pdf` | 134 kB |
-| `/tools/sukanya-samriddhi-calculator` | 125 kB |
-| `/tools/unit-converter` | 123 kB |
-| `/tools/watermark-pdf` | 140 kB |
-| `/tools/white-background-photo` | 144 kB |
-| `/tools/word-counter` | 122 kB |
+| `/tools/add-page-numbers` | 149 kB |
+| `/tools/age-calculator` | 129 kB |
+| `/tools/cgpa-to-percentage` | 128 kB |
+| `/tools/compress-image-to-kb` | 144 kB |
+| `/tools/compress-pdf` | 140 kB |
+| `/tools/crop-pdf` | 149 kB |
+| `/tools/document-scanner` | 140 kB |
+| `/tools/emi-calculator` | 131 kB |
+| `/tools/epf-calculator` | 133 kB |
+| `/tools/gratuity-calculator` | 129 kB |
+| `/tools/gst-calculator` | 127 kB |
+| `/tools/gst-invoice-generator` | 148 kB |
+| `/tools/hra-calculator` | 131 kB |
+| `/tools/image-compressor` | 141 kB |
+| `/tools/image-format-converter` | 138 kB |
+| `/tools/image-to-pdf` | 140 kB |
+| `/tools/income-tax-calculator` | 130 kB |
+| `/tools/interest-calculator` | 129 kB |
+| `/tools/merge-pdf` | 140 kB |
+| `/tools/nps-calculator` | 132 kB |
+| `/tools/passport-size-photo` | 143 kB |
+| `/tools/password-generator` | 127 kB |
+| `/tools/pdf-to-jpg` | 142 kB |
+| `/tools/pdf-tools` | 140 kB |
+| `/tools/percentage-calculator` | 128 kB |
+| `/tools/ppf-calculator` | 130 kB |
+| `/tools/protect-pdf` | 149 kB |
+| `/tools/qr-code-generator` | 138 kB |
+| `/tools/rotate-pdf` | 149 kB |
+| `/tools/salary-calculator` | 132 kB |
+| `/tools/signature-cleaner` | 139 kB |
+| `/tools/sip-calculator` | 133 kB |
+| `/tools/split-pdf` | 140 kB |
+| `/tools/sukanya-samriddhi-calculator` | 130 kB |
+| `/tools/unit-converter` | 128 kB |
+| `/tools/watermark-pdf` | 149 kB |
+| `/tools/white-background-photo` | 143 kB |
+| `/tools/word-counter` | 127 kB |
+
 ## GA4 events (from 2026-12-21, Batch B)
 
 Category-level only, allowlisted in `src/lib/analytics.ts`
@@ -119,13 +124,18 @@ defaults apply (EEA/UK/CH analytics denied, no banner yet).
 | Event | Params | Coverage |
 |---|---|---|
 | `share_click` | tool_slug (or page_slug), language, method (whatsapp/twitter/copy_link) | ShareButtons on all tool pages EN+Hindi. From Batch E (21 Dec), in-tool "copy shareable link" buttons are also counted as copy_link (centrally in share-state copyText + direct-clipboard calculators); slug + method only, never the URL |
-| `related_tool_click` | tool_slug, language, target_tool | MoreTools strip on all 35 tool pages EN+Hindi |
+| `related_tool_click` | tool_slug, language, target_tool | MoreTools strip on all 38 tool pages EN+Hindi |
 | `tool_complete` | tool_slug, language, method (download/copy_result/print) | Download helpers in image/PDF/QR/passport/scanner/white-background tools (signature cleaner via the image pipeline); CopyButton result-copy on 14 calculators; password/word-counter copy; GST invoice print. From Batch E, the exam-resizer embedded flow counts tool_complete against the exam page_slug. Not counted: calculators without a copy action |
 | `favourite_toggle` | tool_slug, language, method (add/remove) | Star toggles on cards + tool pages EN+Hindi (Batch D) |
 | `install_prompt` | language, method (shown/accepted/dismissed), tool_slug/page_slug when on such a page | Engagement/repeat-visit install prompt (Batch D); shown counted once per page load |
+| `affiliate_click` | language, method (finance/exam cluster), page_slug | Labelled affiliate links EN+Hindi finance tools/guides + exam pages; scaffold only, no live links yet (re-audit mini-batch) |
 | `web_share` | language, method (file/page), tool_slug or page_slug | Share-file buttons on download tools; share buttons on guides/exams/hubs (Batch D). Tool-page link shares stay `share_click` (method web_share added) |
 
-Privacy Policy discloses these three counts in plain language.
+Privacy Policy discloses these counts in plain language. Every custom event
+carries scrubbed `page_location`/`page_path`/`page_referrer` (origin +
+pathname only, re-audit mini-batch 2026-12-21), and `gtag('set', …)` pins
+the same for Enhanced Measurement auto-events — share-link query values
+cannot reach GA4 via events either (test-pinned for all event types).
 
 ## CI gate (from 2026-12-21, Batch B)
 
@@ -151,7 +161,7 @@ February otherwise is not failure.
 
 | Trigger | Status 2026-12-21 |
 |---|---|
-| Indexed pages ≥ ~55 of then-61 sitemap, or share clearly rising week on week | Unmeasured since sitemap doubled: 45 indexed (2026-12-14 report) vs 132 URLs now; 130 discovered 2026-12-21. KPI: ≥90% indexed by 2027-01-31 |
+| Indexed pages ≥ ~55 of then-61 sitemap, or share clearly rising week on week | Unmeasured since sitemap doubled: 45 indexed (2026-12-14 report) vs 146 URLs now; 130 discovered 2026-12-21, resubmit at 146 pending. KPI: ≥90% indexed by 2027-01-31 |
 | ~10–20 clicks in latest 28 days and rising | Not met on last data: 12 clicks in 3 months to 2026-12-18. Needs fresh Search Console export |
 | GA4 live ≥ 2 weeks | In progress: live 2026-12-20, met ~2027-01-03 |
 | Privacy copy aligned, CLS reserve shipped | Done (Batch A privacy; AdSlot reserve earlier; CLS 0.000 lab 2026-12-21) |

@@ -37,11 +37,15 @@ the newest log row for that exam.
 | 2026-12-21 | UPSC | UPSC photo & signature upload instructions (upsconline.nic.in PDF) | Confirmed: photo JPG 20–200 KB, 75% face, white background; mandatory live photo matched to upload; triple signature JPG 20–100 KB, 350–500 px. No content change. |
 | 2026-12-21 | JEE Main 2027 | NTA Information Bulletin JEE (Main) 2027, Step 2 | Confirmed: live photo + scanned photo JPG 10–200 KB, 80% face incl. ears, white background; signature JPG 10–100 KB; Class 10 certificate PDF 50–300 KB. No content change. |
 
-Not re-checked in Batch C (dates unchanged, do not bump without checking):
-SSC CHSL, RRB NTPC, IBPS/SBI, NEET UG, CTET (all 2026-11-14); KEAM,
-RRB Group D, NICL AO, TNPSC Group 4 (all 2026-12-13). Next sweep should
-prioritise the 14 Nov group, starting with whichever exam's next notice
-lands first.
+| 2026-12-21 | SSC CHSL 2026 | SSC notice 07-09-2026 (ssc.gov.in PDF), paras 9.4–9.6 + Annexure-IV | Confirmed: live photo only; signature JPG 10–20 KB, 6.0×2.0 cm vs annexure 4.0×2.0 cm inconsistency still shown on-page. No content change. |
+| 2026-12-21 | IBPS/SBI | IBPS Clerk CRP CSA-XVI Annexure IV; SBI Junior Associates 2026 Annexure II (ibpsreg.ibps.in) | Confirmed all figures: photo 20–50 KB 200×230, signature 10–20 KB 140×60, thumb 20–50 KB 240×240, declaration 50–100 KB 800×400, live photo also captured. No content change. |
+| 2026-12-21 | NEET UG 2026 | NTA Information Bulletin NEET (UG)-2026 Ch.3 Step 2 | Figures confirmed (photo 10–200 KB, signature 10–100 KB, impressions conflict 10–200 vs 50–300 KB, live photo). Wording fixed: photo taken *after* 1 Jan 2026; keep 6–8 passport + 4–6 postcard printed copies. |
+| 2026-12-21 | CTET Sep 2026 | CBSE Information Bulletin CTET–September 2026 §2(c) | Confirmed: photo JPG 10–100 KB 3.5×4.5 cm, signature 3–30 KB 3.5×1.5 cm, no live capture; pixel sizes remain a labelled 300 DPI conversion. No content change. |
+
+Not re-checked (dates unchanged, do not bump without checking): RRB NTPC
+(2026-11-14 — official CEN PDFs unreachable 21 Dec 2026; re-check when
+rrb.indianrailways.gov.in responds, incl. reported closing-date
+extensions); KEAM, RRB Group D, NICL AO, TNPSC Group 4 (all 2026-12-13).
 
 ## Rate/rule re-verification log (Batch C)
 

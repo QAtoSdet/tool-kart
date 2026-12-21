@@ -79,7 +79,7 @@ describe("WhiteBackgroundPhoto", () => {
     const { container } = render(<WhiteBackgroundPhoto />);
     await addPhoto(container);
     expect(await screen.findByText(/Crop and resize for your form/)).toBeInTheDocument();
-    expect(screen.getByText(/IBPS \/ SBI photo/)).toBeInTheDocument();
+    expect(await screen.findByText(/IBPS \/ SBI photo/)).toBeInTheDocument();
   });
 
   it("switching to transparent offers PNG download and hides the JPG pipeline", async () => {

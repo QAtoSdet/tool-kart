@@ -14,7 +14,14 @@ import {
   blobToFile,
   cleanSignature,
 } from "@/lib/signature-clean";
-import { ImageToKb, ENGLISH_IMAGE_TO_KB_LABELS, type ImageToKbLabels } from "./ImageToKb";
+import dynamic from "next/dynamic";
+import { ENGLISH_IMAGE_TO_KB_LABELS, type ImageToKbLabels } from "@/lib/image-to-kb-labels";
+
+// Exact-KB pipeline loads only after a signature is cleaned (re-audit fix).
+const ImageToKb = dynamic(
+  () => import("./ImageToKb").then((m) => m.ImageToKb),
+  { ssr: false },
+);
 import { HINDI_IMAGE_TO_KB_LABELS } from "@/lib/image-to-kb-labels-hi";
 import { useImagePaste } from "./useImagePaste";
 import { prepareImageFile } from "@/lib/heic";

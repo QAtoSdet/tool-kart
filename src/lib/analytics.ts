@@ -58,6 +58,9 @@ export const ANALYTICS_EVENTS = [
   "favourite_toggle",
   "install_prompt",
   "web_share",
+  // Re-audit mini-batch: affiliate clicks counted like other events
+  // (slug + language + cluster enum only; never the destination URL).
+  "affiliate_click",
 ] as const;
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 
@@ -66,17 +69,20 @@ const COMPLETE_METHODS = ["download", "copy_result", "print"] as const;
 const FAVOURITE_METHODS = ["add", "remove"] as const;
 const INSTALL_METHODS = ["shown", "accepted", "dismissed"] as const;
 const WEB_SHARE_METHODS = ["file", "page"] as const;
+const AFFILIATE_METHODS = ["finance", "exam"] as const;
 export type ShareMethod = (typeof SHARE_METHODS)[number];
 export type CompleteMethod = (typeof COMPLETE_METHODS)[number];
 export type FavouriteMethod = (typeof FAVOURITE_METHODS)[number];
 export type InstallMethod = (typeof INSTALL_METHODS)[number];
 export type WebShareMethod = (typeof WEB_SHARE_METHODS)[number];
+export type AffiliateMethod = (typeof AFFILIATE_METHODS)[number];
 export type EventMethod =
   | ShareMethod
   | CompleteMethod
   | FavouriteMethod
   | InstallMethod
-  | WebShareMethod;
+  | WebShareMethod
+  | AffiliateMethod;
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -115,7 +121,7 @@ export function sanitizeToolEvent(
   // tool_complete also fires from exam pages (embedded resizer), where there
   // is no tool slug — a page_slug is accepted instead (Batch E).
   const toolRequired = ["related_tool_click", "favourite_toggle"].includes(event) ||
-    ((event === "tool_complete" || event === "share_click") && raw.page_slug === undefined);
+    ((event === "tool_complete" || event === "share_click" || event === "affiliate_click") && raw.page_slug === undefined);
   if (raw.tool_slug !== undefined) {
     if (typeof raw.tool_slug !== "string" || !SLUG_PATTERN.test(raw.tool_slug)) return null;
     params.tool_slug = raw.tool_slug;
@@ -132,6 +138,7 @@ export function sanitizeToolEvent(
     favourite_toggle: FAVOURITE_METHODS,
     install_prompt: INSTALL_METHODS,
     web_share: WEB_SHARE_METHODS,
+    affiliate_click: AFFILIATE_METHODS,
   };
   const allowed = methodEnums[event];
   if (allowed) {
@@ -145,13 +152,34 @@ export function sanitizeToolEvent(
   return { event: event as AnalyticsEvent, params };
 }
 
+/**
+ * Scrubbed location params attached to EVERY custom event (re-audit fix).
+ * Without an explicit page_location, GA4 fills it from the browser URL —
+ * which for a share-link visitor contains typed inputs (DOB, salary, tax).
+ * Origin + pathname only, referrer likewise; raw caller-supplied
+ * page_location values are never trusted (sanitizeToolEvent strips them).
+ */
+export function scrubbedLocationParams(
+  locationHref: string,
+  referrer: string,
+): { page_location: string; page_path: string; page_referrer?: string } {
+  return {
+    page_location: scrubAnalyticsUrl(locationHref),
+    page_path: scrubAnalyticsPath(locationHref),
+    ...(referrer ? { page_referrer: scrubAnalyticsUrl(referrer) } : {}),
+  };
+}
+
 /** Send an allowlisted event via gtag if present; no-op otherwise (dev/tests). */
 export function trackToolEvent(event: AnalyticsEvent, raw: Record<string, unknown>): boolean {
   const clean = sanitizeToolEvent(event, raw);
   if (!clean || typeof window === "undefined") return false;
   const gtag = (window as { gtag?: (...args: unknown[]) => void }).gtag;
   if (typeof gtag !== "function") return false;
-  gtag("event", clean.event, clean.params);
+  gtag("event", clean.event, {
+    ...clean.params,
+    ...scrubbedLocationParams(window.location.href, document.referrer),
+  });
   return true;
 }
 

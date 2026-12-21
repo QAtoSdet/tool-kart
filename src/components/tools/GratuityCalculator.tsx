@@ -83,7 +83,7 @@ function Stat({ value, label, highlight, sub }: { value: string; label: string; 
     <div className="rounded-lg bg-slate-50 p-4 text-center dark:bg-slate-800/60">
       <div className={"text-xl font-bold " + (highlight ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white")}>{value}</div>
       <div className="text-xs text-slate-500 dark:text-slate-400">{label}</div>
-      {sub ? <div className="mt-0.5 text-xs text-slate-400 dark:text-slate-500">{sub}</div> : null}
+      {sub ? <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{sub}</div> : null}
     </div>
   );
 }

@@ -68,7 +68,7 @@ export function AdSlot({
     <div
       data-ad-slot={slot}
       className={
-        "flex min-h-[90px] items-center justify-center rounded-md border border-dashed border-slate-300 text-xs text-slate-400 dark:border-slate-700 " +
+        "flex min-h-[90px] items-center justify-center rounded-md border border-dashed border-slate-300 text-xs text-slate-500 dark:text-slate-400 dark:border-slate-700 " +
         (className ?? "")
       }
     >

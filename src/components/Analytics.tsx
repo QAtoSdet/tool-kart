@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { GA_ID } from "@/lib/ads";
-import { pageViewParams } from "@/lib/analytics";
+import { pageViewParams, scrubbedLocationParams } from "@/lib/analytics";
 
 declare global {
   interface Window {
@@ -24,8 +24,9 @@ declare global {
  * in the query string and GA4 would otherwise send the full URL — including
  * on Enhanced Measurement history-change events. Instead this component
  * sends one page_view per pathname change with the URL scrubbed to
- * origin + pathname (see src/lib/analytics.ts). Query strings and fragments
- * never reach Google Analytics.
+ * origin + pathname (see src/lib/analytics.ts), custom events carry the
+ * same scrubbed page_location, and gtag('set', …) pins it for Enhanced
+ * Measurement auto-events. Query strings and fragments never reach GA.
  */
 export function Analytics() {
   const pathname = usePathname();
@@ -41,6 +42,12 @@ export function Analytics() {
       function gtag(...args: unknown[]) {
         window.dataLayer?.push(args);
       };
+    // Pin scrubbed location for any Enhanced Measurement auto-events
+    // (scroll/outbound) GA4 may fire on this page, then send page_view.
+    window.gtag(
+      "set",
+      scrubbedLocationParams(window.location.href, document.referrer),
+    );
     window.gtag(
       "event",
       "page_view",

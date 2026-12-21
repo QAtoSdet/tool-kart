@@ -20,12 +20,12 @@ const faqs: FaqItem[] = [
   {
     question: "How much in-hand salary will I get on a ₹12 lakh CTC?",
     answer:
-      "On the default assumptions above (basic 50% of CTC, HRA 50% of basic, PF capped at the ₹15,000 wage ceiling, gratuity provision inside CTC, ₹200/month professional tax), gross cash salary is about ₹11,49,554 a year and in-hand pay is about ₹93,796 a month (₹11,25,554 a year) under the new regime, where tax is nil because taxable income is under ₹12 lakh after the ₹75,000 standard deduction and 87A rebate. Your actual figure depends on your employer's breakup — change the percentages to match your offer letter.",
+      "On the default assumptions above (basic 50% of CTC, HRA 50% of basic, PF capped at the ₹25,000 wage ceiling, gratuity provision inside CTC, ₹200/month professional tax), gross cash salary is about ₹11,35,154 a year and in-hand pay is about ₹91,396 a month (₹10,96,754 a year) under the new regime, where tax is nil because taxable income is under ₹12 lakh after the ₹75,000 standard deduction and 87A rebate. Your actual figure depends on your employer's breakup — change the percentages to match your offer letter.",
   },
   {
     question: "Why is in-hand salary less than CTC divided by 12?",
     answer:
-      "CTC is the employer's total cost, not your cash salary. It usually includes the employer's PF contribution and a gratuity provision, which are deferred pay rather than monthly cash. From gross cash salary, your employee PF, professional tax and income tax (TDS) are then deducted. On ₹12 lakh CTC above, in-hand pay is about 93.8% of CTC; the gap is employer PF, gratuity, employee PF (your own savings), professional tax and tax.",
+      "CTC is the employer's total cost, not your cash salary. It usually includes the employer's PF contribution and a gratuity provision, which are deferred pay rather than monthly cash. From gross cash salary, your employee PF, professional tax and income tax (TDS) are then deducted. On ₹12 lakh CTC above, in-hand pay is about 91.4% of CTC; the gap is employer PF, gratuity, employee PF (your own savings), professional tax and tax.",
   },
   {
     question: "What is the difference between CTC, gross salary and take-home pay?",
@@ -35,7 +35,7 @@ const faqs: FaqItem[] = [
   {
     question: "How is PF calculated in this calculator?",
     answer:
-      "Employee and employer PF are each 12% of basic. With the wage-ceiling toggle on, PF wages are capped at ₹15,000 a month, so each side is ₹1,800 a month (₹21,600 a year) however high basic is. With it off, each side is 12% of full basic — on ₹50,000 basic that is ₹6,000 a month. Employers differ, so check your payslip. Part of the employer's share goes to the pension scheme (EPS); that split does not change take-home, so it is shown as one employer PF line.",
+      "Employee and employer PF are each 12% of basic. With the wage-ceiling toggle on, PF wages are capped at ₹25,000 a month — the statutory ceiling from 17 September 2026 (S.O. 5109(E)); older articles still quote ₹15,000 — so each side is ₹3,000 a month (₹36,000 a year) however high basic is. With it off, each side is 12% of full basic — on ₹50,000 basic that is ₹6,000 a month. Employers differ, so check your payslip. Part of the employer's share goes to the pension scheme (EPS); that split does not change take-home, so it is shown as one employer PF line.",
   },
   {
     question: "How much professional tax should I enter?",
@@ -83,17 +83,17 @@ export default function SalaryCalculatorPage() {
             <p>
               A ₹12,00,000 CTC is not ₹1,00,000 a month in your bank account. On the default
               structure above — basic 50% of CTC (₹6,00,000), HRA 50% of basic (₹3,00,000),
-              employer PF capped at ₹21,600 a year and a gratuity provision of about ₹28,846 —
-              the special allowance works out to about ₹2,49,554 and gross cash salary to about
-              ₹11,49,554. Deduct employee PF (₹21,600), professional tax (₹2,400 at ₹200 a month)
-              and income tax, and in-hand pay is about <strong>₹93,796 a month</strong> under the
-              new regime — roughly 93.8% of CTC. The gap is mostly deferred pay (employer PF,
+              employer PF capped at ₹36,000 a year (₹25,000 wage ceiling from 17 Sep 2026) and a gratuity provision of about ₹28,846 —
+              the special allowance works out to about ₹2,35,154 and gross cash salary to about
+              ₹11,35,154. Deduct employee PF (₹36,000), professional tax (₹2,400 at ₹200 a month)
+              and income tax, and in-hand pay is about <strong>₹91,396 a month</strong> under the
+              new regime — roughly 91.4% of CTC. The gap is mostly deferred pay (employer PF,
               gratuity, your own PF savings), not money lost.
             </p>
             <h3 className={h3}>Every assumption is editable — deliberately</h3>
             <p>
               There is no single Indian salary structure. Basic ranges from 40% to 50% of CTC,
-              HRA from 40% to 50% of basic, PF may be capped at the ₹15,000 wage ceiling or paid
+              HRA from 40% to 50% of basic, PF may be capped at the ₹25,000 wage ceiling or paid
               on full basic, and gratuity may or may not sit inside CTC. Professional tax depends
               on your state and slab, so instead of a state table that can go stale, you type the
               amount from your payslip. Match the inputs to your offer letter and the estimate

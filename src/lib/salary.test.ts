@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { EPF_WAGE_CEILING } from "./epf";
 import {
+  PF_WAGE_CEILING_MONTHLY,
   calculateHra,
   calculateSalary,
   isFiftyPercentCity,
@@ -98,8 +100,12 @@ describe("calculateHra (least of three)", () => {
 });
 
 describe("pfMonthly", () => {
-  it("caps at ₹1,800/month with the ₹15,000 wage ceiling", () => {
-    expect(pfMonthly(50_000, true)).toBe(1_800);
+  it("invariant: salary PF ceiling is the EPF ceiling (single source, no drift)", () => {
+    expect(PF_WAGE_CEILING_MONTHLY).toBe(EPF_WAGE_CEILING);
+    expect(PF_WAGE_CEILING_MONTHLY).toBe(25_000);
+  });
+  it("caps at ₹3,000/month with the ₹25,000 wage ceiling (from 17 Sep 2026)", () => {
+    expect(pfMonthly(50_000, true)).toBe(3_000);
     expect(pfMonthly(10_000, true)).toBe(1_200);
   });
   it("is 12% of full basic without the ceiling", () => {
@@ -112,27 +118,27 @@ describe("calculateSalary", () => {
     const r = calculateSalary(base);
     expect(r.basic).toBe(600_000);
     expect(r.hra).toBe(300_000);
-    expect(r.employeePf).toBe(21_600);
-    expect(r.employerPf).toBe(21_600);
+    expect(r.employeePf).toBe(36_000);
+    expect(r.employerPf).toBe(36_000);
     expect(Math.round(r.gratuityProvision)).toBe(28_846);
-    expect(Math.round(r.specialAllowance)).toBe(249_554);
+    expect(Math.round(r.specialAllowance)).toBe(235_154);
     expect(
       Math.round(r.basic + r.hra + r.specialAllowance + r.employerPf + r.gratuityProvision),
     ).toBe(1_200_000);
-    expect(Math.round(r.grossCash)).toBe(1_149_554);
+    expect(Math.round(r.grossCash)).toBe(1_135_154);
   });
 
-  it("₹12L CTC: new-regime tax is nil (87A), take-home ≈ ₹93,796/month", () => {
+  it("₹12L CTC: new-regime tax is nil (87A), take-home ≈ ₹91,396/month", () => {
     const r = calculateSalary(base);
     expect(r.hraExemptionAmount).toBe(240_000);
     expect(r.newRegime.tax).toBe(0);
-    expect(Math.round(r.newRegime.takeHomeMonthly)).toBe(93_796);
-    expect(Math.round(r.newRegime.takeHomeAnnual)).toBe(1_125_554);
+    expect(Math.round(r.newRegime.takeHomeMonthly)).toBe(91_396);
+    expect(Math.round(r.newRegime.takeHomeAnnual)).toBe(1_096_754);
     // Old regime, even with ₹2.4L HRA exemption, pays tax here.
-    expect(r.oldRegime.tax).toBe(83_294);
+    expect(r.oldRegime.tax).toBe(77_304);
     expect(r.better).toBe("new");
-    expect(r.takeHomePercentOfCtc).toBeCloseTo(93.8, 1);
-    expect(Math.round(r.gapFromCtc)).toBe(74_446);
+    expect(r.takeHomePercentOfCtc).toBeCloseTo(91.4, 1);
+    expect(Math.round(r.gapFromCtc)).toBe(103_246);
   });
 
   it("without the PF ceiling, PF is 12% of full basic and special shrinks", () => {
@@ -153,21 +159,21 @@ describe("calculateSalary", () => {
     expect(r.section80CAllowed).toBe(150_000);
   });
 
-  it("₹6L CTC, no rent/PT: both regimes nil tax, in-hand ≈ ₹45,198/month", () => {
+  it("₹6L CTC, no rent/PT: both regimes nil tax, in-hand ≈ ₹42,798/month", () => {
     const r = calculateSalary({
       ...base, ctc: 600_000, rentMonthly: 0, city: "Other", professionalTaxMonthly: 0,
     });
     expect(r.newRegime.tax).toBe(0);
     expect(r.oldRegime.tax).toBe(0);
     expect(r.better).toBe("equal");
-    expect(Math.round(r.newRegime.takeHomeMonthly)).toBe(45_198);
+    expect(Math.round(r.newRegime.takeHomeMonthly)).toBe(42_798);
   });
 
   it("₹25L CTC: new regime still wins on these assumptions", () => {
     const r = calculateSalary({ ...base, ctc: 2_500_000 });
-    expect(r.newRegime.tax).toBe(297_259);
-    expect(r.oldRegime.tax).toBe(482_572);
-    expect(Math.round(r.newRegime.takeHomeMonthly)).toBe(174_754);
+    expect(r.newRegime.tax).toBe(293_515);
+    expect(r.oldRegime.tax).toBe(473_586);
+    expect(Math.round(r.newRegime.takeHomeMonthly)).toBe(172_666);
     expect(r.better).toBe("new");
   });
 

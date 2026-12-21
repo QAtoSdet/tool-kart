@@ -225,7 +225,7 @@ export const EXAMS: Exam[] = [
         url: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsle_2026.pdf",
       },
     ],
-    lastChecked: "2026-11-14",
+    lastChecked: "2026-12-21",
     keywords: ["ssc chsl signature size", "ssc chsl photo size", "chsl signature 10 to 20 kb", "ssc chsl 2026 photo signature"],
   },
   {
@@ -538,7 +538,7 @@ export const EXAMS: Exam[] = [
         url: "https://ibpsreg.ibps.in/sbijajul26/uploads/loadpdf.php?file=k7m5p%20fQ15e7vNTdwtPa1pucmdWyp5rXppSo3aRx&t=1LHArOLA2di0yczXwNDa083LmNWypw%3D%3D",
       },
     ],
-    lastChecked: "2026-11-14",
+    lastChecked: "2026-12-21",
     keywords: [
       "ibps photo signature size",
       "ibps thumb impression size",
@@ -662,7 +662,7 @@ export const EXAMS: Exam[] = [
         format: "JPG/JPEG",
         uploadable: true,
         rules: [
-          "Taken on or after 1 January 2026.",
+          "Taken after 1 January 2026.",
           "Colour or black and white. Your face (without a mask), including the ears, should fill 80% of the image, against a white background.",
           "A live photo is also captured during the form through your webcam or a QR code on your phone.",
         ],
@@ -691,7 +691,7 @@ export const EXAMS: Exam[] = [
     ],
     notes: [
       "Many sites say the NEET signature must be 4–30 KB. The NEET (UG) 2026 bulletin says 10–100 KB.",
-      "A postcard-size photo was not uploaded in 2026: the bulletin only asks you to keep 4–6 printed copies of the passport-size and postcard-size photos.",
+      "A postcard-size photo was not uploaded in 2026: the bulletin only asks you to keep 6–8 printed passport-size and 4–6 postcard-size (4×6 inch) colour photos.",
       "NTA doesn't allow correction of these uploads later, so check them before submitting.",
       "The 2026 cycle has finished. NTA publishes a new bulletin each year (usually around February), so check the NEET 2027 bulletin before applying.",
     ],
@@ -699,7 +699,7 @@ export const EXAMS: Exam[] = [
       {
         question: "What is the NEET photo size?",
         answer:
-          "A JPG between 10 KB and 200 KB, taken on or after 1 January 2026, with your face including ears filling 80% of the image against a white background.",
+          "A JPG between 10 KB and 200 KB, taken after 1 January 2026, with your face including ears filling 80% of the image against a white background.",
       },
       {
         question: "What is the NEET signature size?",
@@ -722,7 +722,7 @@ export const EXAMS: Exam[] = [
         url: "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602231394640855.pdf",
       },
     ],
-    lastChecked: "2026-11-14",
+    lastChecked: "2026-12-21",
     keywords: ["neet photo size", "neet signature size", "neet thumb impression size", "neet ug 2026 photo size"],
   },
   {
@@ -794,7 +794,7 @@ export const EXAMS: Exam[] = [
         url: "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/05/202605111250310617.pdf",
       },
     ],
-    lastChecked: "2026-11-14",
+    lastChecked: "2026-12-21",
     keywords: ["ctet photo size", "ctet signature size", "ctet photo 10 to 100 kb", "ctet signature 3 to 30 kb"],
   },
   {

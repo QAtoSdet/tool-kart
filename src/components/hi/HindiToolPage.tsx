@@ -7,6 +7,8 @@ import { MoreTools } from "@/components/tools/MoreTools";
 import { FavouriteButton } from "@/components/retention/FavouriteButton";
 import { RecordRecentTool } from "@/components/retention/RecordRecentTool";
 import { getToolBySlug } from "@/lib/tools";
+import { getGuideBySlug } from "@/lib/guides";
+import { AffiliatePlacement } from "@/components/affiliate/AffiliatePlacement";
 import type { FaqItem } from "@/components/tools/ToolPage";
 
 /**
@@ -95,6 +97,18 @@ export function HindiToolPage({
         </section>
 
         <section className="prose-tool mb-10 space-y-4 text-slate-700 dark:text-slate-300">{explainer}</section>
+
+        {/* Affiliate scaffold (Hindi finance tools/guides): renders nothing
+            until enabled with approved links; disclosure built in. */}
+        {(() => {
+          const slug = path.split("/").filter(Boolean).pop() ?? "";
+          const isFinance =
+            getToolBySlug(slug)?.category === "Finance" ||
+            getGuideBySlug(slug)?.category === "Finance";
+          return isFinance ? (
+            <AffiliatePlacement cluster="finance" pageSlug={slug} locale="hi" />
+          ) : null;
+        })()}
 
         <section aria-labelledby="faq-heading" className="mb-10">
           <h2 id="faq-heading" className="mb-4 text-xl font-semibold text-slate-900 dark:text-white">
