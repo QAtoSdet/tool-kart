@@ -65,6 +65,8 @@ const POPULAR_LINKS = [
   { href: "/tools/passport-size-photo", label: "Passport-Size Photo Maker", blurb: "35 × 45 mm photo at 300 DPI plus a print sheet" },
   { href: "/tools/salary-calculator", label: "Salary Calculator", blurb: "CTC to monthly in-hand pay, both tax regimes" },
   { href: "/tools/hra-calculator", label: "HRA Calculator", blurb: "Tax-free HRA by the least-of-three rule" },
+  { href: "/tools/nps-calculator", label: "NPS Calculator", blurb: "Corpus at 60, 80% lump sum and pension estimate" },
+  { href: "/tools/gratuity-calculator", label: "Gratuity Calculator", blurb: "15/26 formula, 5-year rule and tax-free limit" },
 ] as const;
 
 const linkPill =

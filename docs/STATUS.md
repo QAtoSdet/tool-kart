@@ -1,5 +1,28 @@
 # Project status — at a glance
 
+## Update 2026-12-21 (NPS + gratuity calculators — tools 32–33)
+- New `/tools/nps-calculator` and `/tools/gratuity-calculator` + Hindi twins
+  + Hinglish blocks, chosen by Vikas 21 Dec 2026. **Hindi drafted, NOT
+  native-reviewed** (loanword register per PR #23).
+- NPS rules verified against PFRDA press release 19 Dec 2025 + consolidated
+  Exit Regulations: Amendment Regulations effective 16 Dec 2025 —
+  non-government normal exit up to 80% lump sum / at least 20% annuity
+  (govt stays 60/40), corpus ≤₹8L full withdrawal, ₹8–12L ₹6L + SUR ≥6y
+  alternative, All Citizen normal exit 15y-or-60, premature 20/80 with
+  ≤₹5L full exit, lock-in removed, continuation to 85. Tax exemption still
+  capped at 60% of corpus (80CCD(1)/(1B)/(2) per NPS Trust / Income Tax
+  Dept) — the 60–80% slice is shown taxable. Market-linked framing,
+  step-up, existing balance, editable annuity rate, chart + year table.
+- Gratuity verified against PIB 21 Nov 2025 (Labour Codes in force),
+  Code on Social Security s.53 and Income Tax Dept s.10(10): 15/26 covered,
+  15/30 not-covered, fixed-term pro-rata from 1 year, 5-year rule with
+  death/disablement exception, >6-month rounding, ₹20L ceiling/exemption,
+  government fully exempt, 50%-of-remuneration wage definition helper.
+  Central Rules notified 8 May 2026; state rules still rolling out.
+- Registry, finance hub, homepage Popular, related inbound ≥3, shareable
+  state, schema/FAQ/HowTo/OG. Sitemap 124 → 128 URLs. Tests 1160 → 1185.
+  Ads/affiliates/GA4/env untouched.
+
 ## Update 2026-12-21 (Overnight Batch 2: PPF + Sukanya Samriddhi — merged, PR #25)
 - Merged 21 Dec 2026 as PR #25, squash merge `569c3d4`; live sitemap 110 URLs.
 - New 23rd/24th tools `/tools/ppf-calculator` and

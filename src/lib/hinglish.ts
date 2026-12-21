@@ -24,6 +24,8 @@ import { fdMaturity, rdMaturity } from "@/lib/interest";
 import { passphraseEntropyBits, passwordEntropyBits } from "@/lib/password";
 import { analyzeText } from "@/lib/text-stats";
 import { calculateSmallSavings } from "@/lib/small-savings";
+import { annuityMonthlyPension, npsExitSplit, projectNps } from "@/lib/nps";
+import { calculateGratuity } from "@/lib/gratuity";
 
 export interface HinglishItem {
   question: string;
@@ -635,6 +637,45 @@ export function watermarkPdfHinglish(): HinglishItem[] {
       question: "Har page par watermark lagega ya sirf kuch page par?",
       answer:
         "Default mein har page par lagta hai. Sirf kuch page chahiye hon to page range likhein, jaise 1-3, 5. Poore page par baar-baar watermark chahiye to layout mein 'Tiled' chunein.",
+    },
+  ];
+}
+
+export function npsHinglish(): HinglishItem[] {
+  const r = projectNps({ monthlyContribution: 10000, currentAge: 30, retirementAge: 60, annualReturnPercent: 10 });
+  const split = npsExitSplit(r.corpus, "non-government", 80);
+  const pension = annuityMonthlyPension(split.annuityAmount, 7.5);
+  return [
+    {
+      question: "NPS mein 10000 mahina daalein to 60 saal par kitna milega?",
+      answer: `30 saal ki umar se 60 saal tak har mahine 10000 daalne par kul jama ${formatINR(r.totalInvested)} hoga. 10% saalana return maanein to corpus lagbhag ${formatINR(r.corpus)} hoga. NPS bazaar se juda hai, isliye return guarantee nahi hai — kam return daalkar bhi dekhein.`,
+    },
+    {
+      question: "NPS se 80 percent lump sum milta hai kya? Tax kitna lagega?",
+      answer: `16 December 2025 se gair-sarkari khaate mein 80% tak lump sum aur kam se kam 20% annuity hai. Upar wale example mein lump sum ${formatINR(split.lumpSum)} hoga, lekin tax-free sirf corpus ka 60% yaani ${formatINR(split.taxFreeLumpSum)} hai; baaki ${formatINR(split.taxableLumpSum)} par slab rate se tax lagega. Annuity ${formatINR(split.annuityAmount)} se 7.5% rate par lagbhag ${formatINR(pension)} mahina pension banegi, jo tax yogya hai.`,
+    },
+    {
+      question: "NPS mein tax chhoot kitni milti hai?",
+      answer: "Purani vyavastha mein apne yogdaan par 80CCD(1) mein 80C seema ke andar 150000 tak aur 80CCD(1B) mein atirikt 50000 — kul 200000 tak. Nayi vyavastha mein apne yogdaan par chhoot nahi hai. Employer ka yogdaan 80CCD(2) mein dono vyavastha mein chhoot yogya hai.",
+    },
+  ];
+}
+
+export function gratuityHinglish(): HinglishItem[] {
+  const g = calculateGratuity({ monthlyBasicPlusDa: 50000, years: 10, months: 0, mode: "covered" });
+  const g5 = calculateGratuity({ monthlyBasicPlusDa: 30000, years: 5, months: 0, mode: "covered" });
+  return [
+    {
+      question: "Gratuity kaise nikale? Formula kya hai?",
+      answer: `Covered sansthan mein gratuity = (aakhiri basic + DA) x 15/26 x seva ke saal. Example: basic + DA 50000 mahina aur 10 saal seva par gratuity ${formatINR(g.payable)} hogi. 6 mahine se zyada ka hissa poora saal gina jaata hai.`,
+    },
+    {
+      question: "5 saal mein gratuity kitni milegi?",
+      answer: `Basic + DA 30000 mahina aur 5 saal seva par gratuity ${formatINR(g5.payable)} hogi. Retirement ya istife par kam se kam 5 saal ki nirantar seva chahiye; mrityu ya apangta par ye shart nahi hai. Fixed-term karmchari 21 November 2025 se 1 saal baad anupaat mein paatra hain.`,
+    },
+    {
+      question: "Gratuity par tax lagta hai kya?",
+      answer: "Gair-sarkari karmchari ke liye 2000000 rupaye tak gratuity aam taur par poori tax-free hai; usse zyada par salary aay ke roop mein tax lagta hai. Sarkari karmchari ki gratuity poori tax-mukt hai.",
     },
   ];
 }

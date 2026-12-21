@@ -36,7 +36,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     title: "Finance Calculators: Salary, Tax, EMI, PPF",
     shortTitle: "Finance Calculators",
     description:
-      "Free Indian finance calculators: salary CTC to in-hand, HRA exemption, income tax (new vs old regime), EMI, GST, SIP, PPF and Sukanya Samriddhi. No sign-up.",
+      "Free Indian finance calculators: salary CTC to in-hand, HRA, income tax, EMI, GST, SIP, PPF, Sukanya Samriddhi, NPS and gratuity. No sign-up.",
     intro:
       "Plan loans, taxes and investments with calculators built for Indian users. Each runs in your browser — your numbers never leave your device.",
     whoFor:
@@ -47,6 +47,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Comparing a job offer? Run the salary calculator to turn CTC into monthly in-hand pay, then the HRA calculator if you rent — the exemption is old-regime only.",
       "Billing or buying? The GST calculator adds or removes GST and splits CGST/SGST; the GST invoice generator makes a printable tax invoice (or composition bill of supply) with the split worked out; the GST guides explain which slab applies.",
       "Saving for the long term or a daughter's future? The PPF and Sukanya Samriddhi calculators use the government-notified small-savings rates, date-stamped on each page, with the 5th-of-month deposit rule modelled.",
+      "Planning retirement or leaving a job? The NPS calculator uses the December 2025 exit rules (80% lump sum, 20% annuity, only 60% tax-free) and the gratuity calculator applies the 15/26 formula with the fixed-term 1-year rule.",
       "Every figure is an estimate for planning, not financial advice — verify against your bank, employer or CA before acting.",
     ],
     lastModified: "2026-12-21",
