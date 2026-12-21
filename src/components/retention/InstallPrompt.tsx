@@ -140,7 +140,7 @@ export function InstallPrompt() {
   return (
     <div
       role="status"
-      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md rounded-xl border border-slate-200 bg-white p-4 shadow-lg dark:border-slate-700 dark:bg-slate-900"
+      className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-md rounded-xl border border-slate-200 bg-white p-4 shadow-lg dark:border-slate-700 dark:bg-slate-900"
     >
       <p className="text-sm font-semibold text-slate-900 dark:text-white">
         {hindi ? "Tool Kart को होम स्क्रीन पर जोड़ें" : "Add Tool Kart to your home screen"}

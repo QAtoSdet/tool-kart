@@ -142,6 +142,16 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         answer:
           "Exact to the day: years, months and days from your date of birth to any date you choose, which is what eligibility cut-offs in exam notices are judged against. Your date of birth is calculated in your browser and never uploaded.",
       },
+      {
+        question: "Which calculator do I need for marks and discounts?",
+        answer:
+          "The percentage calculator: it covers marks obtained out of total, what percent one number is of another, percent increase/decrease, and discount price after a percentage off — the four forms these questions take on forms and in shops.",
+      },
+      {
+        question: "Do these calculators work offline or need sign-up?",
+        answer:
+          "No sign-up, and once a page has loaded the calculation runs entirely in your browser. Results can be copied or shared as a link with the inputs included — only share such links with people you trust, since the values are visible in the link.",
+      },
     ],
     lastModified: "2026-12-21",
   },
@@ -172,6 +182,16 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         answer:
           "Results are shown rounded for readability, but the underlying conversion uses exact factors (for example 1 inch = 2.54 cm exactly). For legal or survey purposes, confirm with the official measurement.",
       },
+      {
+        question: "Why do Indian land units like bigha differ by state?",
+        answer:
+          "Because bigha, kattha and similar units were never standardised nationally — a bigha in one state can be a different area in another. The converter states which regional value it uses; for a property transaction, confirm the local definition in the sale deed or with the revenue office.",
+      },
+      {
+        question: "Can I convert temperature for cooking and weather?",
+        answer:
+          "Yes — Celsius and Fahrenheit convert both ways instantly, which covers oven temperatures in recipes and weather reports quoted in Fahrenheit. The conversion is exact arithmetic in your browser, nothing is uploaded.",
+      },
     ],
     lastModified: "2026-12-21",
   },
@@ -201,6 +221,16 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         question: "What can I put in a QR code?",
         answer:
           "Links, text, Wi-Fi details, contact cards and UPI payment strings. The QR code is created on your device as a PNG or SVG; test it with your phone camera before printing, especially for payment codes.",
+      },
+      {
+        question: "How long should a generated password be?",
+        answer:
+          "At least 16 characters for important accounts, or a passphrase of several random words — length beats complexity tricks. The generator shows strength guidance and creates the password locally; store it in a password manager rather than reusing it.",
+      },
+      {
+        question: "Is a UPI QR code from this generator safe to share?",
+        answer:
+          "The QR only encodes the UPI ID and details you type, created on your device — but always verify the payee name your UPI app shows before paying anyone, and never scan a payment QR sent by a stranger asking you to receive money: receiving never needs a PIN.",
       },
     ],
     lastModified: "2026-12-21",

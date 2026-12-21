@@ -495,7 +495,7 @@ export function salaryHinglish(): HinglishItem[] {
   return [
     {
       question: "12 lakh CTC par in-hand salary kitni hogi?",
-      answer: `Aam structure par (basic CTC ka 50%, HRA basic ka 50%, PF 15000 wage ceiling par, gratuity CTC mein, professional tax 200 rupaye mahina) 12 lakh CTC par gross cash salary lagbhag ${formatINR(lakh12.grossCash)} saal hogi aur naye regime mein in-hand lagbhag ${formatINR(lakh12.newRegime.takeHomeMonthly)} mahina (${formatINR(lakh12.newRegime.takeHomeAnnual)} saal) hoga. Tax nil hoga kyunki 75000 standard deduction ke baad taxable income 12 lakh se kam hai aur 87A rebate milti hai. Apne offer letter ka breakup upar daalein — asal rakam usi par nirbhar hai.`,
+      answer: `Aam structure par (basic CTC ka 50%, HRA basic ka 50%, PF 25000 wage ceiling par (17 Sep 2026 se; purane articles mein 15000 hai), gratuity CTC mein, professional tax 200 rupaye mahina) 12 lakh CTC par gross cash salary lagbhag ${formatINR(lakh12.grossCash)} saal hogi aur naye regime mein in-hand lagbhag ${formatINR(lakh12.newRegime.takeHomeMonthly)} mahina (${formatINR(lakh12.newRegime.takeHomeAnnual)} saal) hoga. Tax nil hoga kyunki 75000 standard deduction ke baad taxable income 12 lakh se kam hai aur 87A rebate milti hai. Apne offer letter ka breakup upar daalein — asal rakam usi par nirbhar hai.`,
     },
     {
       question: "CTC aur in-hand salary mein kya farak hai?",
@@ -509,7 +509,7 @@ export function salaryHinglish(): HinglishItem[] {
     {
       question: "PF kitna katta hai salary se?",
       answer:
-        "Employee PF basic ka 12% hota hai. Agar company 15000 rupaye mahina wage ceiling par PF kaatti hai to har taraf 1800 rupaye mahina (saal ke 21600) katega, basic chahe kitna bhi ho. Poore basic par PF ho to 50000 basic par 6000 rupaye mahina katega. Upar toggle se dono hisaab dekh sakte hain.",
+        "Employee PF basic ka 12% hota hai. Agar company 25000 rupaye mahina wage ceiling par PF kaatti hai (17 Sep 2026 se nayi ceiling; purani 15000 thi) to har taraf 3000 rupaye mahina (saal ke 36000) katega, basic chahe kitna bhi ho. Poore basic par PF ho to 50000 basic par 6000 rupaye mahina katega. Upar toggle se dono hisaab dekh sakte hain.",
     },
   ];
 }

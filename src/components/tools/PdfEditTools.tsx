@@ -444,7 +444,7 @@ export function RotatePdf({ lang = "en", engine = defaultEngine }: { lang?: Lang
                           style={{ transform: `rotate(${delta}deg)` }}
                         />
                       ) : (
-                        <span className="flex h-28 items-center justify-center text-2xl text-slate-400" aria-hidden>
+                        <span className="flex h-28 items-center justify-center text-2xl text-slate-500 dark:text-slate-400" aria-hidden>
                           <span style={{ transform: `rotate(${delta}deg)`, display: "inline-block" }}>📄</span>
                         </span>
                       )}

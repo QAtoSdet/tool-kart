@@ -23,7 +23,8 @@ export const RETENTION_EVENT = "toolkart:retention-changed";
 export const ENGAGED_EVENT = "toolkart:engaged";
 
 export const RECENT_CAP = 8;
-export const FAVOURITES_CAP = 35;
+/** Cap above tool count (38) with growth room; slug list stays tiny. */
+export const FAVOURITES_CAP = 100;
 /** After "Not now", the install prompt stays away for 90 days. */
 export const INSTALL_COOLDOWN_MS = 90 * 24 * 60 * 60 * 1000;
 

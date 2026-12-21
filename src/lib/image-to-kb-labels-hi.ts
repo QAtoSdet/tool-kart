@@ -3,7 +3,7 @@
  * page and the Hindi signature cleaner. Drafted Hindi — new copy needs native
  * review before merge, like any Hindi copy on this site.
  */
-import type { ImageToKbLabels } from "@/components/tools/ImageToKb";
+import type { ImageToKbLabels } from "./image-to-kb-labels";
 
 // NOTE: labels added for batch/paste/presets and Batch 1b (checklist, padding,
 // camera) are drafted Hindi and need native review before merge.

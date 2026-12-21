@@ -7,6 +7,8 @@ import {
   toolContextFromPath,
   trackToolEvent,
   pageContextFromPath,
+  scrubbedLocationParams,
+  ANALYTICS_EVENTS,
 } from "./analytics";
 
 describe("analytics URL scrubbing", () => {
@@ -118,9 +120,14 @@ describe("privacy-safe tool events (Batch B)", () => {
         dob: "1990-05-01",
       }),
     ).toBe(true);
-    expect(calls).toEqual([
-      ["event", "share_click", { tool_slug: "age-calculator", language: "en", method: "whatsapp" }],
-    ]);
+    expect(calls).toHaveLength(1);
+    expect(calls[0][0]).toBe("event");
+    expect(calls[0][1]).toBe("share_click");
+    expect(calls[0][2]).toMatchObject({
+      tool_slug: "age-calculator", language: "en", method: "whatsapp",
+      page_location: expect.not.stringContaining("?"),
+      page_path: expect.any(String),
+    });
     expect(JSON.stringify(calls)).not.toContain("1990");
     delete (window as { gtag?: unknown }).gtag;
     expect(
@@ -203,5 +210,69 @@ describe("Batch E event counting", () => {
       sanitizeToolEvent("share_click", { language: "hi", tool_slug: "epf-calculator", method: "copy_link", salary: 50000 }),
     ).toEqual({ event: "share_click", params: { language: "hi", tool_slug: "epf-calculator", method: "copy_link" } });
     expect(sanitizeToolEvent("share_click", { language: "en", method: "copy_link" })).toBeNull();
+  });
+});
+
+describe("custom-event location scrub (re-audit mini-batch)", () => {
+  it("scrubbedLocationParams strips query/fragment from location and referrer", () => {
+    expect(
+      scrubbedLocationParams(
+        "https://www.tool-kart.com/tools/salary-calculator?ctc=2400000#x",
+        "https://www.tool-kart.com/tools/age-calculator?dob=1990-05-01",
+      ),
+    ).toEqual({
+      page_location: "https://www.tool-kart.com/tools/salary-calculator",
+      page_path: "/tools/salary-calculator",
+      page_referrer: "https://www.tool-kart.com/tools/age-calculator",
+    });
+  });
+
+  it("every event type sent from a share-link URL carries no query values", () => {
+    window.history.pushState({}, "", "/tools/salary-calculator?ctc=2400000&dob=1990-05-01");
+    const calls: unknown[][] = [];
+    (window as { gtag?: (...args: unknown[]) => void }).gtag = (...args: unknown[]) => {
+      calls.push(args);
+    };
+    const samples: Record<string, Record<string, unknown>> = {
+      share_click: { tool_slug: "salary-calculator", language: "en", method: "copy_link" },
+      related_tool_click: { tool_slug: "salary-calculator", language: "en", target_tool: "epf-calculator" },
+      tool_complete: { tool_slug: "salary-calculator", language: "en", method: "copy_result" },
+      favourite_toggle: { tool_slug: "salary-calculator", language: "en", method: "add" },
+      install_prompt: { language: "en", method: "shown" },
+      web_share: { language: "en", page_slug: "salary-calculator", method: "page" },
+      affiliate_click: { language: "en", page_slug: "salary-calculator", method: "finance" },
+    };
+    for (const event of ANALYTICS_EVENTS) {
+      expect(trackToolEvent(event, samples[event]), event).toBe(true);
+    }
+    expect(calls).toHaveLength(ANALYTICS_EVENTS.length);
+    const payload = JSON.stringify(calls);
+    expect(payload).not.toContain("2400000");
+    expect(payload).not.toContain("1990");
+    expect(payload).not.toContain("ctc=");
+    for (const call of calls) {
+      const params = call[2] as Record<string, unknown>;
+      expect(params.page_location).toBe(
+        `${window.location.origin}/tools/salary-calculator`,
+      );
+      expect(params.page_path).toBe("/tools/salary-calculator");
+    }
+    delete (window as { gtag?: unknown }).gtag;
+    window.history.pushState({}, "", "/");
+  });
+
+  it("affiliate_click allowlists cluster enum, rejects destination URLs", () => {
+    expect(
+      sanitizeToolEvent("affiliate_click", {
+        language: "hi", page_slug: "sip-calculator", method: "finance",
+        url: "https://partner.example/?ref=secret",
+      }),
+    ).toEqual({
+      event: "affiliate_click",
+      params: { language: "hi", page_slug: "sip-calculator", method: "finance" },
+    });
+    expect(
+      sanitizeToolEvent("affiliate_click", { language: "en", page_slug: "x", method: "https://x" }),
+    ).toBeNull();
   });
 });

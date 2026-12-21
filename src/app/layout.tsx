@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { SiteShell } from "@/components/layout/SiteShell";
@@ -14,6 +14,9 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
 });
+
+/** viewport-fit=cover so env(safe-area-inset-*) works on notched phones. */
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

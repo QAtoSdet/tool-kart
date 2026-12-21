@@ -29,6 +29,7 @@ import {
 } from "@/lib/batch-images";
 import { prepareImageFile } from "@/lib/heic";
 import { createZipBlob, dedupeFileNames } from "@/lib/zip";
+import { ShareFileButton } from "@/components/retention/ShareFileButton";
 
 interface BatchResult {
   blob: Blob;
@@ -187,11 +188,16 @@ export function BatchImages({
     setTimeout(() => URL.revokeObjectURL(url), 3000);
   };
 
-  const downloadZip = async () => {
+  const makeZipBlob = async (): Promise<Blob | null> => {
     const done = outcomes.filter((o) => o.result);
-    if (done.length < 2) return;
+    if (done.length < 2) return null;
     const names = dedupeFileNames(done.map((o) => o.result!.name));
-    const blob = await createZipBlob(done.map((o, i) => ({ name: names[i], blob: o.result!.blob })));
+    return createZipBlob(done.map((o, i) => ({ name: names[i], blob: o.result!.blob })));
+  };
+
+  const downloadZip = async () => {
+    const blob = await makeZipBlob();
+    if (!blob) return;
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -278,9 +284,16 @@ export function BatchImages({
               : ""}
           </p>
           {summary.done > 1 ? (
-            <Button type="button" onClick={downloadZip}>
-              {t.downloadZip(summary.done)}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button type="button" onClick={downloadZip}>
+                {t.downloadZip(summary.done)}
+              </Button>
+              <ShareFileButton
+                fileName={variant === "compress" ? "compressed-images.zip" : "converted-images.zip"}
+                mimeType="application/zip"
+                getBlob={makeZipBlob}
+              />
+            </div>
           ) : null}
           <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200 dark:divide-slate-700 dark:border-slate-700">
             {outcomes.map((o, i) => (

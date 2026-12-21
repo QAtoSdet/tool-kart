@@ -1,5 +1,38 @@
 # Project status — at a glance
 
+## Update 2026-12-21 (Re-audit mini-batch fix-first)
+- Chosen by Vikas 21 Dec 2026 after re-audit (application 8.5/10).
+  **38 tools EN+Hindi, sitemap 146 (unchanged).** Hindi copy drafted,
+  NOT native-reviewed.
+- **Salary PF ceiling fixed**: ₹15,000 → ₹25,000/month (17 Sep 2026,
+  S.O. 5109(E)), now imported from the EPF lib (`EPF_WAGE_CEILING`) with
+  an invariant test so salary/EPF cannot drift. ₹12L CTC default example
+  recomputed everywhere EN+Hindi+Hinglish: gross ₹11,35,154, in-hand
+  ₹91,396/month new regime. Old-ceiling note kept on-page for users
+  comparing older articles.
+- **GA event scrub proven**: every custom event now carries scrubbed
+  page_location/page_path/page_referrer (origin+pathname); gtag('set')
+  pins the same for Enhanced Measurement auto-events. Test sends all 7
+  event types from a share-link URL and asserts no query values.
+  New `affiliate_click` event (cluster enum only); affiliate scaffold
+  now also mounts on Hindi finance tools/guides. No live affiliate links.
+- **MEASUREMENT.md refreshed**: 38 tools, sitemap 146, first-load table
+  regenerated (median 138 kB), events + scrub documented.
+- **Favourites cap 35 → 100** (above 38 tools); recents cap 8 kept.
+- **Contrast sweep**: light-mode slate-400 text → slate-500 (EPF/NPS/SIP/
+  gratuity/small-savings sub-labels, favourite star, ad placeholder,
+  PDF placeholder icon), dark counterparts to slate-400.
+- **First-load**: exact-KB pipeline lazy-loaded in white-background
+  (149 → 143 kB) and signature-cleaner (141 → 139 kB); labels extracted
+  to lib so label imports stay light.
+- **Also**: safe-area insets (viewport-fit=cover + prompt offsets),
+  batch ZIP Web Share, 2 FAQs each added to calculators/converters/
+  generators hubs, exam re-verification SSC CHSL + IBPS/SBI + NEET UG
+  (wording fixes) + CTET confirmed 21 Dec 2026; RRB NTPC unverified
+  (official PDFs unreachable, date not bumped).
+- No env/ads/affiliate/GA4-ID changes; no workflow files (CI still
+  blocked on GitHub App `workflows` permission).
+
 ## Update 2026-12-21 (Audit Batch E functionality)
 - Chosen by Vikas 21 Dec 2026 (Batch E after A–D). **38 tools EN+Hindi,
   sitemap 140 → 146.** Hindi copy drafted, NOT native-reviewed.

@@ -1,3 +1,5 @@
+"use client";
+
 import {
   AFFILIATE_DISCLOSURE,
   FINANCE_DISCLAIMER,
@@ -5,6 +7,7 @@ import {
   type AffiliateCluster,
   type AffiliatePlacement as Placement,
 } from "@/lib/affiliates";
+import { trackToolEvent } from "@/lib/analytics";
 
 /**
  * Disclosure-ready affiliate placement.
@@ -73,6 +76,13 @@ export function AffiliatePlacement({
               rel="sponsored nofollow noopener"
               data-affiliate-id={p.id}
               data-affiliate-cluster={cluster}
+              onClick={() =>
+                trackToolEvent("affiliate_click", {
+                  language: locale,
+                  page_slug: pageSlug,
+                  method: cluster,
+                })
+              }
               className="mt-2 inline-block text-sm font-medium text-blue-600 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-400"
             >
               {p.ctaLabel} ↗

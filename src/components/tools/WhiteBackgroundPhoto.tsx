@@ -22,7 +22,15 @@ import {
   ENGLISH_WHITE_BG_LABELS,
   HINDI_WHITE_BG_LABELS,
 } from "@/lib/white-background-labels";
-import { ImageToKb, ENGLISH_IMAGE_TO_KB_LABELS, type ImageToKbLabels } from "./ImageToKb";
+import dynamic from "next/dynamic";
+import { ENGLISH_IMAGE_TO_KB_LABELS, type ImageToKbLabels } from "@/lib/image-to-kb-labels";
+
+// Exact-KB pipeline (crop/checklist/padding) loads only after a photo is
+// processed — keeps it out of this page's first-load JS (re-audit fix).
+const ImageToKb = dynamic(
+  () => import("./ImageToKb").then((m) => m.ImageToKb),
+  { ssr: false },
+);
 import { HINDI_IMAGE_TO_KB_LABELS } from "@/lib/image-to-kb-labels-hi";
 import { useImagePaste } from "./useImagePaste";
 
