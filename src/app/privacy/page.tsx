@@ -16,8 +16,8 @@ export default function PrivacyPage() {
       <p>
         This Privacy Policy explains what data {SITE.name} (&quot;we&quot;, &quot;us&quot;) does
         and does not collect when you use our tools. In plain terms: the content you process with
-        our tools stays on your device. If advertising or analytics are enabled, those services
-        may collect limited usage data, as described below.
+        our tools stays on your device. Analytics is enabled and collects limited usage data, as
+        described below; advertising is not currently enabled.
       </p>
 
       <h2>The content you process stays on your device</h2>
@@ -29,19 +29,39 @@ export default function PrivacyPage() {
         reaches us. You can verify this yourself using your browser&apos;s developer tools (Network
         tab): no upload requests are made when you use a tool.
       </p>
+      <p>
+        Two features store data <strong>on your device only</strong>, never on our servers. The
+        GST invoice generator saves drafts you choose to save in your browser&apos;s local
+        storage — anyone using the same browser can open them, they stay until you delete the
+        draft or clear site data, and logo/signature images are not saved. Our offline support
+        uses a service worker that caches pages you have visited so they reopen without a
+        connection; that cache also stays on your device and can be cleared with your
+        browser&apos;s site-data controls.
+      </p>
+      <p>
+        Some calculators offer an opt-in &quot;copy link&quot; button that puts the numbers you
+        typed (for example a date of birth or salary) into the link&apos;s URL so the result can
+        be shared. Anyone with that link can see those numbers, and the link may remain in
+        browser history. We scrub query strings from analytics (below), so those values are not
+        sent to Google Analytics, but only share such links with people you trust. Tools with
+        secrets or files — password and QR generators, image and PDF tools, the GST invoice
+        generator — deliberately have no such link.
+      </p>
 
       <h2>Data collected by third-party services</h2>
       <p>
-        To keep the site free, we may enable third-party services that collect limited data. Each
-        service below only loads when it is configured; until then it collects nothing:
+        To keep the site free, third-party services collect limited data as described below.
+        Analytics is live; advertising is not yet enabled and collects nothing until it is:
       </p>
       <ul>
         <li>
-          <strong>Advertising (Google AdSense).</strong> When advertising is enabled, Google and
+          <strong>Advertising (Google AdSense) — not currently enabled.</strong> When advertising
+          is enabled, Google and
           its partners may use cookies and similar technologies to serve ads based on your visits
           to this and other sites. Google&apos;s use of advertising cookies enables it and its
           partners to serve ads based on your visits. If you are in the EEA, UK or Switzerland, a
-          consent message will ask for your choice before personalised ads are served. You can
+          consent message will be enabled to ask for your choice before personalised ads are
+          served; until advertising and that message are live, no ad cookies are set. You can
           learn more and opt out of personalised advertising at{" "}
           <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">
             Google Ads Settings
@@ -49,11 +69,13 @@ export default function PrivacyPage() {
           .
         </li>
         <li>
-          <strong>Analytics (Google Analytics 4).</strong> When a measurement ID is configured in
-          production, Google Analytics 4 counts page views and helps us understand which tools are
-          popular. It collects usage data such as page, referrer, approximate location and device
-          type. In the EEA, UK and Switzerland, analytics storage is denied by default until you
-          consent. When no measurement ID is configured, no analytics script loads at all.
+          <strong>Analytics (Google Analytics 4) — enabled.</strong> Google Analytics 4 counts
+          page views and helps us understand which tools are popular. It collects usage data such
+          as page path, referrer, approximate location and device type. We strip query strings
+          and fragments from the page address before sending it, so calculator inputs in shared
+          links are not sent to Google Analytics. In the EEA, UK and Switzerland, analytics
+          storage is denied by default; there is currently no consent banner on this site to
+          change that, so analytics cookies are not set for visitors in those regions.
         </li>
         <li>
           <strong>Hosting.</strong> Our host records standard server logs (such as IP address and
@@ -77,9 +99,11 @@ export default function PrivacyPage() {
 
       <h2>Cookies</h2>
       <p>
-        We do not set our own tracking cookies for the tools. If enabled, the third-party
-        services described above (advertising and analytics) may set cookies, subject to the
-        consent choices described above. You can control or delete cookies through your
+        We do not set our own tracking cookies for the tools. Analytics may set cookies as
+        described above (denied by default in the EEA, UK and Switzerland); advertising cookies
+        are not set because advertising is not enabled. Local storage and the offline cache
+        described above are not cookies and hold only data on your device. You can control or
+        delete cookies through your
         browser settings. Third parties such as Google may use cookies to serve ads based on your
         prior visits to this website or other websites.
       </p>
@@ -94,7 +118,11 @@ export default function PrivacyPage() {
       <ul>
         <li>Use your browser settings to block or clear cookies.</li>
         <li>Opt out of personalised ads via Google Ads Settings (linked above).</li>
-        <li>Because the tools run locally, simply closing the tab removes any data from memory.</li>
+        <li>
+          Closing the tab removes tool inputs from memory. Saved GST invoice drafts and the
+          offline page cache remain on your device until you delete them or clear site data in
+          your browser.
+        </li>
       </ul>
 
       <h2>Changes to this policy</h2>

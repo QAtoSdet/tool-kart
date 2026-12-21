@@ -1,5 +1,33 @@
 # Project status — at a glance
 
+## Update 2026-12-21 (Audit Batch A fix-first)
+- Chosen by Vikas 21 Dec 2026 after the comprehensive audit
+  (workspace/tool-kart/audit-2026-12-21.md, application 8.1/10).
+- **GA4 query-string leak fixed:** automatic page_view disabled
+  (`send_page_view: false`, incl. Enhanced Measurement history events);
+  Analytics sends one scrubbed page_view per pathname with origin+pathname
+  only (`src/lib/analytics.ts`), referrer scrubbed too. Share-link inputs
+  (DOB/salary/tax) no longer reach Google Analytics. GA ID/env unchanged.
+- **Hindi lang fixed:** `src/app/hi/layout.tsx` wraps Hindi content in
+  `lang="hi"` (SSR/screen readers; English chrome stays English) and an
+  inline root-layout script sets `<html lang="hi">` on /hi/* before paint.
+  Multiple-root-layout route groups rejected: would move every page file.
+- **Privacy aligned with reality:** GA4 stated enabled with query scrubbing;
+  advertising stated not enabled; EEA/UK/CH analytics denied by default with
+  no consent banner yet (honest dead end, CMP comes with AdSense message);
+  GST invoice localStorage drafts + service-worker cache disclosed;
+  share-link URL behaviour and warning added; "closing the tab" corrected.
+  No Hindi legal pages exist yet (Batch C/later) — English privacy is the
+  only legal copy changed.
+- **Sitemap lastmods:** per-static-route dates (home/privacy 2026-12-21,
+  others 2026-12-20) replacing stale 2026-11-09.
+- **Mobile/a11y quick wins:** 16px form controls under 768px (iOS zoom),
+  skip-to-content link, Button md 44px / sm 36px, mobile nav 44px targets +
+  scrollable panel + Escape close, slate-400 light-text/placeholder contrast
+  fixes, prefers-reduced-motion guard.
+- `.env.example` gains `NEXT_PUBLIC_AFFILIATES_ENABLED=false`.
+- No env/ads/affiliate/GA4-ID changes; no URL changes; sitemap still 132.
+
 ## Update 2026-12-21 (White-background photo — tool 35)
 - New `/tools/white-background-photo` + Hindi twin + Hinglish block, chosen
   by Vikas 21 Dec 2026 ("Build the white-background photo tool next").

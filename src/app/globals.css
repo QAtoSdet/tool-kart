@@ -8,6 +8,30 @@ html {
   scroll-behavior: smooth;
 }
 
+/* iOS Safari auto-zooms when a focused form control is under 16px; keep
+   inputs/selects/textareas at 16px on small screens (Batch A audit fix).
+   Desktop keeps the designed 14px text-sm sizing. */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 body {
   font-family: var(--font-sans);
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { Tool } from "@/lib/tools";
 
@@ -18,6 +18,15 @@ const legalLinks = [
 export function MobileNav({ tools }: { tools: Tool[] }) {
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <div className="md:hidden">
       <button
@@ -26,7 +35,7 @@ export function MobileNav({ tools }: { tools: Tool[] }) {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200 dark:hover:bg-slate-800"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200 dark:hover:bg-slate-800"
       >
         <span aria-hidden className="text-xl leading-none">
           {open ? "✕" : "☰"}
@@ -36,10 +45,10 @@ export function MobileNav({ tools }: { tools: Tool[] }) {
       {open ? (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-14 z-40 border-b border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900"
+          className="absolute inset-x-0 top-14 z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-b border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900"
         >
           <nav aria-label="All tools" className="mx-auto max-w-5xl px-4 py-3">
-            <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Tools
             </p>
             <ul className="space-y-0.5">
@@ -48,7 +57,7 @@ export function MobileNav({ tools }: { tools: Tool[] }) {
                   <Link
                     href={`/tools/${tool.slug}`}
                     onClick={() => setOpen(false)}
-                    className="flex items-center gap-3 rounded-md px-2 py-2.5 text-sm text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200 dark:hover:bg-slate-800"
+                    className="flex min-h-11 items-center gap-3 rounded-md px-2 py-2.5 text-sm text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200 dark:hover:bg-slate-800"
                   >
                     <span aria-hidden className="text-base">
                       {tool.icon}
@@ -65,7 +74,7 @@ export function MobileNav({ tools }: { tools: Tool[] }) {
                   <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="block rounded-md px-2 py-2.5 text-sm text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-300 dark:hover:bg-slate-800"
+                    className="flex min-h-11 items-center rounded-md px-2 py-2.5 text-sm text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-300 dark:hover:bg-slate-800"
                   >
                     {link.label}
                   </Link>
