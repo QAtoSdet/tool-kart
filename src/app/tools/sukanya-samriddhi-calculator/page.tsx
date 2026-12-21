@@ -40,7 +40,12 @@ const faqs: FaqItem[] = [
   {
     question: "What are the deposit limits and maturity?",
     answer:
-      "Between ₹250 and ₹1,50,000 in a financial year. Deposits are made for 15 years from the date of opening; the account then keeps earning interest and matures 21 years from opening. Missing the ₹250 minimum in a year makes the account irregular until regularised with a ₹50 penalty per default year plus the minimum deposit.",
+      "Between ₹250 and ₹1,50,000 in a financial year. Deposits are made for 15 years from the date of opening; the account then keeps earning interest and matures 21 years from opening. Missing the ₹250 minimum in a year makes the account inactive (irregular); it can be revived with a ₹50 penalty per default year plus the minimum ₹250 deposit.",
+  },
+  {
+    question: "Can the account be closed before 21 years for marriage?",
+    answer:
+      "Yes. For the account holder's intended marriage, the account can be closed before 21 years if she is at least 18 on the date of marriage. Apply not earlier than one month before and not later than three months after the marriage, with a declaration of the intended marriage and proof of age (Sukanya Samriddhi Account Scheme, 2019).",
   },
   {
     question: "Is Sukanya Samriddhi tax-free? Does it count under 80C?",
@@ -50,7 +55,7 @@ const faqs: FaqItem[] = [
   {
     question: "Why does the balance keep growing after year 15?",
     answer:
-      "Deposits stop after 15 years, but the full balance keeps earning the notified interest for six more years until maturity at 21 years. In the year-by-year table above, years 16–21 show interest with no deposit — that compounding tail is a large part of the final amount.",
+      "Deposits stop after 15 years, but the balance keeps earning the notified interest for six more years until maturity at 21 years — worked out each month on the lowest balance between the close of the 5th and month-end, like PPF. In the year-by-year table above, years 16–21 show interest with no deposit — that compounding tail is a large part of the final amount.",
   },
   {
     question: "Is the maturity amount guaranteed?",
@@ -80,7 +85,7 @@ export default function SukanyaSamriddhiCalculatorPage() {
       <ToolPage
         slug={tool.slug}
         title="Sukanya Samriddhi (SSY) Calculator"
-        description="Maturity at 21 years at the 8.2% rate notified for Oct–Dec 2026 — deposits for 15 years, then six years of interest on the full balance."
+        description="Maturity at 21 years at the 8.2% rate notified for Oct–Dec 2026 — deposits for 15 years, then six more years of interest."
         howToSteps={howToSteps}
         explainer={
           <>
@@ -101,8 +106,8 @@ export default function SukanyaSamriddhiCalculatorPage() {
               Depositing the maximum ₹1,50,000 a year for 15 years invests ₹22,50,000 and, if the
               rate stayed at 8.2%, matures at about ₹71,82,119. A smaller, steadier plan also
               compounds well: ₹1,000 a month by the 5th invests ₹1,80,000 and grows to about
-              ₹5,54,612. Interest is calculated monthly on the lowest balance between the 5th and
-              month-end, so depositing on or before the 5th — or by 5 April for a yearly deposit —
+              ₹5,54,612. Interest is calculated monthly on the lowest balance between the close of the 5th
+              and month-end, so depositing on or before the 5th — or by 5 April for a yearly deposit —
               earns interest for that month or the full year. Both timings are modelled above.
               These figures assume a constant rate, which quarterly reviews can change.
             </p>

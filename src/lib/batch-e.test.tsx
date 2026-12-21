@@ -55,9 +55,18 @@ describe("EpfCalculator", () => {
   it("pages render with FAQs", () => {
     const { unmount } = render(<EpfPage />);
     expect(screen.getByText(/What is the current EPF interest rate/)).toBeInTheDocument();
+    // Employer ₹3,000 = EPS ₹2,083 + EPF ₹917 (same money as salary tool);
+    // reduced early EPS pension from 50, permanent cut.
+    expect(document.body.textContent).toContain("that is the same ₹3,000");
+    expect(document.body.textContent).toContain("reduced early pension from age 50");
+    expect(document.body.textContent).toContain("para 12(7)");
+    expect(document.body.textContent).toContain("balance eligible for withdrawal");
     unmount();
     render(<HindiEpfPage />);
     expect(screen.getByText(/EPF की ब्याज दर अभी कितनी है/)).toBeInTheDocument();
+    expect(document.body.textContent).toContain("वही ₹3,000 है");
+    expect(document.body.textContent).toContain("50 की उम्र से घटी हुई पेंशन");
+    expect(document.body.textContent).toContain("निकासी के लिए योग्य बैलेंस");
   });
 });
 

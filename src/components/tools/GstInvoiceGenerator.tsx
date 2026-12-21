@@ -170,7 +170,7 @@ export const ENGLISH_INVOICE_LABELS: InvoiceLabels = {
   cessRate: "Cess %",
   customRate: "Custom…",
   currentRates: "Current slabs (from 22 Sep 2025)",
-  legacyRates: "Legacy 12/28% (old bills; specified tobacco)",
+  legacyRates: "Legacy 12/28% (old bills; some tobacco goods still on 28% + cess)",
   addItem: "+ Add item",
   removeItem: "Remove",
   duplicateItem: "Duplicate",

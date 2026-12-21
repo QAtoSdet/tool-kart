@@ -40,6 +40,14 @@ describe("loan / voter / DL batch", () => {
     expect(document.body.textContent).toContain("90% for loans up to");
     expect(document.body.textContent).toContain("not financial advice");
     expect(document.body.textContent).toContain("no RBI-mandated FOIR");
+    // Result is an estimate; FOIR expanded at first use in the widget.
+    expect(document.body.textContent).toContain("Estimated maximum loan");
+    expect(document.body.textContent).toContain(
+      "FOIR (Fixed Obligation to Income Ratio",
+    );
+    expect(document.body.textContent).toContain(
+      "A bank can lend only up to a set percentage of the property",
+    );
   });
 
   it("Hindi loan page renders with Hinglish answers from the same lib", () => {
@@ -49,6 +57,12 @@ describe("loan / voter / DL batch", () => {
     const items = loanEligibilityHinglish();
     expect(items[0].answer).toContain("46,09,234");
     expect(items[0].answer).toContain("57,61,542");
+    // Hindi result wording + consistent maujooda EMI (not purani).
+    expect(document.body.textContent).toContain("अनुमानित अधिकतम लोन");
+    expect(document.body.textContent).toContain("दे सकने योग्य EMI");
+    expect(document.body.textContent).not.toContain("वहन योग्य");
+    expect(items[0].answer).toContain("maujooda EMI");
+    expect(items[0].answer).not.toContain("purani EMI");
   });
 
   it("voter guide states the verified print size and no invented KB rule", () => {

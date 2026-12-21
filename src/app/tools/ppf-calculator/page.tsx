@@ -33,7 +33,7 @@ const faqs: FaqItem[] = [
       "Depositing ₹12,500 on or before the 5th of every month for 15 years at 7.1% gives about ₹39,44,599 on ₹22,50,000 invested. Depositing after the 5th each month gives about ₹39,22,125 — roughly ₹22,000 less — because that month's deposit earns no interest for the month.",
   },
   {
-    question: "Why does depositing before the 5th matter?",
+    question: "Why does depositing on or before the 5th matter?",
     answer:
       "PPF interest is calculated each month on the lowest balance between the close of the 5th day and the end of the month, and credited once a year. Money deposited on or before the 5th earns interest for that month; money deposited on the 6th or later starts earning from the next month. A single yearly deposit by 5 April therefore earns a full year of interest.",
   },

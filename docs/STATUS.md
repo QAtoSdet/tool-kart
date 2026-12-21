@@ -1,5 +1,21 @@
 # Project status — at a glance
 
+## Update 2026-12-21 night (Hindi A1 money/rules wording + author decision)
+- Vikas accepted the A1 money/rules wording recommendations; applied
+  EN+Hindi+Hinglish across PPF/SSY/salary/HRA/GST invoice/NPS/gratuity/
+  EPF/loan (5th-date single phrasing, SSY marriage closure, PF basic+DA
+  basis, HRA टैक्स-मुक्त हिस्सा + PAN duty, आपूर्ति का स्थान, NPS
+  SLW/SUR + 80CCD(5), gratuity covered/pro-rata plain, EPF EPS diversion
+  inside employer ₹3,000 + reduced pension from 50, loan अनुमानित
+  अधिकतम + FOIR expanded). Pinned by src/lib/hindi-a1.test.ts.
+  Hindi remains drafted, not native-reviewed; remaining A1 strings
+  still need his native pass.
+- **Author decision (Vikas, 2026-12-21): organisation-only author.**
+  No named author or pen name; do not publish his personal name as
+  author. Organisation byline + operator contact is the settled state;
+  audits should no longer list named-author as an open decision.
+- CI gate live since PR #46/#47 (see below); this PR is CI-gated.
+
 ## Update 2026-12-21 night (CI gate landed)
 - `.github/workflows/ci.yml` landed via PR #46 (merge `f3717d6`): the
   Muse GitHub App does not offer the `workflows` permission, so Vikas

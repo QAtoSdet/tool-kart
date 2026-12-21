@@ -49,7 +49,7 @@ const faqs: FaqItem[] = [
   {
     question: "What is the RBI LTV cap for home loans?",
     answer:
-      "For individual housing loans RBI caps the loan-to-value ratio by loan size: up to 90% for loans up to ₹30 lakh, 80% above ₹30 lakh and up to ₹75 lakh, and 75% above ₹75 lakh (RBI Master Circular – Housing Finance, para 3(a), checked 21 December 2026). So even if your income supports a larger loan, the property value caps it — you need at least 10–25% down payment, plus stamp duty and registration from your own funds. Your lender may cap lower than RBI allows.",
+      "A bank can lend only up to a percentage of the property's value. For individual housing loans RBI caps that percentage (the loan-to-value ratio, LTV) by loan size: up to 90% for loans up to ₹30 lakh, 80% above ₹30 lakh and up to ₹75 lakh, and 75% above ₹75 lakh (RBI Master Circular – Housing Finance, para 3(a), checked 21 December 2026). So even if your income supports a larger loan, the property value caps it — you need at least 10–25% down payment, plus stamp duty and registration from your own funds. Your lender may cap lower than RBI allows.",
   },
   {
     question: "Does age limit my loan tenure?",
@@ -66,7 +66,7 @@ const faqs: FaqItem[] = [
 const howToSteps: string[] = [
   "Enter your net (take-home) monthly income, a co-applicant's income if you are pooling it, and your existing EMIs and fixed obligations.",
   "Set the FOIR cap — 50% is the common lender convention; slide it if your lender uses a different slab — plus the interest rate, tenure, age and retirement age.",
-  "See the maximum loan, the EMI you can afford, the RBI LTV property-value floor for a home loan, and how the maximum moves with rate and tenure. Copy the result or a shareable link.",
+  "See the estimated maximum loan, the EMI you can afford, the RBI LTV property-value floor for a home loan, and how the maximum moves with rate and tenure. Copy the result or a shareable link.",
 ];
 
 const h2 = "text-xl font-semibold text-slate-900 dark:text-white";
@@ -108,8 +108,8 @@ export default function LoanEligibilityCalculatorPage() {
             <h3 className={h3}>Example: ₹1 lakh salary, ₹10,000 existing EMI</h3>
             <p>
               Net income ₹1,00,000 at 50% FOIR allows ₹50,000 for all EMIs together; existing
-              EMIs of ₹10,000 leave ₹40,000 for the new loan. At 8.5% over 20 years that is a
-              maximum loan of about <strong>₹46,09,234</strong>. Clear the existing EMI first and
+              EMIs of ₹10,000 leave ₹40,000 for the new loan. At 8.5% over 20 years that is an
+              estimated maximum loan of about <strong>₹46,09,234</strong>. Clear the existing EMI first and
               the same salary supports about ₹57,61,542 — which is why closing a small loan
               before applying is often the fastest lever. Adding a co-applicant works the other
               way: incomes pool before the cap, though their EMIs count too. Your take-home pay
@@ -118,8 +118,9 @@ export default function LoanEligibilityCalculatorPage() {
             </p>
             <h3 className={h3}>Home loans: RBI&apos;s LTV cap sits on top</h3>
             <p>
-              Income is only one of two caps on a home loan. RBI caps the loan-to-value (LTV)
-              ratio for individual housing loans by loan size: <strong>up to 90% for loans up to
+              Income is only one of two caps on a home loan. The other is the property value: a
+              bank can lend only up to a percentage of it, and RBI caps that percentage (the
+              loan-to-value ratio, LTV) for individual housing loans by loan size: <strong>up to 90% for loans up to
               ₹30 lakh, 80% above ₹30 lakh and up to ₹75 lakh, 75% above ₹75 lakh</strong> (RBI
               Master Circular – Housing Finance, para 3(a); checked on rbi.org.in on 21 December
               2026). The band follows the loan amount, not the property price, and stamp duty and

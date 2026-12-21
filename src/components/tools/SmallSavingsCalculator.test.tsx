@@ -79,5 +79,9 @@ describe("Sukanya Samriddhi calculator", () => {
     );
     expect(screen.getAllByText("मैच्योरिटी मूल्य").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("₹69,32,648").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/अक्टूबर–दिसंबर 2026 के लिए घोषित दर/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/ब्याज हर महीने 5 तारीख़ के समापन से महीने के अंत तक के सबसे कम बैलेंस पर बनता है/),
+    ).toBeInTheDocument();
   });
 });

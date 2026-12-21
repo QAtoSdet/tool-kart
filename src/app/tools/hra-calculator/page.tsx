@@ -103,12 +103,12 @@ export default function HraCalculatorPage() {
             <h3 className={h3}>Old regime only — compare before you claim</h3>
             <p>
               HRA exemption exists only in the old tax regime; in the new regime the full HRA is
-              taxable but slabs are lower. Put the exemption into the{" "}
+              taxable but slab rates are lower. Put the exemption into the{" "}
               <a href="/tools/income-tax-calculator" className={link}>income tax calculator</a>{" "}
               with your 80C and other deductions, or see both regimes as take-home pay in the{" "}
               <a href="/tools/salary-calculator" className={link}>salary calculator</a>. If annual
-              rent exceeds ₹1,00,000, your employer will ask for the landlord&apos;s name, address
-              and PAN.
+              rent exceeds ₹1,00,000, you must furnish the landlord&apos;s name, address and PAN
+              to your employer.
             </p>
             <p>
               This is an educational calculator, not tax advice. It assumes steady monthly basic,

@@ -19,6 +19,7 @@ export interface SmallSavingsLabels {
   amountMonthly: string; amountYearly: string; amountOneTime: string;
   frequency: string; freqMonthly: string; freqYearly: string; freqOneTime: string;
   rate: string; rateHint: string; // {rate} {quarter}
+  quarterName?: string; // localised quarter for rateHint; defaults to English
   timing: string; timingBy5th: string; timingAfter5th: string; timingHint: string;
   totalYears: string; // PPF extension select label
   years15: string; yearsExtension: string; // {years}
@@ -51,7 +52,7 @@ export const ENGLISH_SMALL_SAVINGS_LABELS: SmallSavingsLabels = {
   timing: "When do you deposit?",
   timingBy5th: "On or before the 5th",
   timingAfter5th: "After the 5th",
-  timingHint: "Interest is worked out on the lowest balance between the 5th and month-end, so depositing by the 5th earns interest for that month. For a yearly deposit, read this as by 5 April.",
+  timingHint: "Interest is worked out each month on the lowest balance between the close of the 5th and month-end, so depositing by the 5th earns interest for that month. For a yearly deposit, read this as by 5 April.",
   totalYears: "Term (with 5-year extensions)",
   years15: "15 years (maturity)",
   yearsExtension: "{years} years (extended)",
@@ -196,7 +197,7 @@ export function SmallSavingsCalculator({
           </Field>
           <Field
             label={labels.rate} htmlFor={id("rate")}
-            hint={fill(labels.rateHint, { rate: String(config.notifiedRatePercent), quarter: "Oct–Dec 2026" })}
+            hint={fill(labels.rateHint, { rate: String(config.notifiedRatePercent), quarter: labels.quarterName ?? "Oct–Dec 2026" })}
           >
             <Input id={id("rate")} type="number" min={0} step="0.1" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} />
           </Field>

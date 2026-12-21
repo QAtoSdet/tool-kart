@@ -25,12 +25,12 @@ const faqs: FaqItem[] = [
   {
     question: "What is the EPF wage ceiling now — ₹15,000 or ₹25,000?",
     answer:
-      "₹25,000 a month from 17 September 2026 (notification S.O. 5109(E) under the Code on Social Security, 2020; PIB). It was ₹15,000 until 16 September 2026. At the new ceiling the employee contribution is ₹3,000 a month, the EPS diversion is at most ₹2,083, and the employer's EPF share is ₹917. Older articles quoting ₹1,800/₹1,250/₹550 are using the old ceiling.",
+      "₹25,000 a month from 17 September 2026 (notification S.O. 5109(E) under the Code on Social Security, 2020; PIB). It was ₹15,000 until 16 September 2026. At the new ceiling the employee contribution is ₹3,000 a month, the EPS diversion is at most ₹2,083, and the employer&rsquo;s EPF share is ₹917. Older articles quoting ₹1,800/₹1,250/₹550 are using the old ceiling.",
   },
   {
-    question: "Where does the employer's 12% go?",
+    question: "Where does the employer&rsquo;s 12% go?",
     answer:
-      "Not all of it reaches your PF account. Of the employer's 12%, 8.33% of wages (up to the ₹25,000 ceiling, so at most ₹2,083 a month) goes to the EPS pension scheme, and the balance goes to your EPF. Your own 12% goes entirely to EPF. The employer also pays EDLI insurance (0.5%, at most ₹125) and admin charges (0.5%) on top — neither is deducted from your salary. If you joined EPF with wages above the ceiling and have no EPS account, the employer's full 12% goes to EPF; untick the EPS box above.",
+      "Not all of it reaches your PF account. Of the employer&rsquo;s 12%, 8.33% of wages (up to the ₹25,000 ceiling, so at most ₹2,083 a month) goes to the EPS pension scheme, and the balance goes to your EPF. Your own 12% goes entirely to EPF. The employer also pays EDLI insurance (0.5%, at most ₹125) and admin charges (0.5%) on top — neither is deducted from your salary. At the ₹25,000 ceiling the employer&rsquo;s 12% is ₹3,000 a month in total: ₹2,083 (8.33% of wages, capped at the ceiling) goes to EPS pension and ₹917 goes to your EPF. So if the salary calculator shows \"employer PF ₹3,000\", that is the same ₹3,000 — this page splits it into its EPS and EPF parts; it is not extra money on top. If you joined EPF with wages above the ceiling and have no EPS account, the employer&rsquo;s full 12% goes to EPF; untick the EPS box above.",
   },
   {
     question: "How much EPF will I have at 58?",
@@ -45,7 +45,7 @@ const faqs: FaqItem[] = [
   {
     question: "When can I withdraw EPF?",
     answer:
-      "Under the simplified rules EPFO announced in 2025: partial withdrawal of up to 75% of the eligible balance (employee + employer share + interest) after 12 months, keeping 25% in the account. If you are unemployed, 75% can be withdrawn immediately and the remaining 25% after one year. Full withdrawal is allowed on retirement, permanent disability, retrenchment, voluntary retirement or permanently leaving India. EPS pension is payable from age 58 after at least 10 years of EPS membership. Check EPFO's current rules before claiming — they change.",
+      "Under the simplified rules EPFO announced in 2025: partial withdrawal of up to 75% of the balance eligible for withdrawal (your share + the employer&rsquo;s EPF share + interest on both) after 12 months, keeping 25% in the account. If you are unemployed, 75% can be withdrawn immediately and the remaining 25% after one year. Full withdrawal is allowed on retirement, permanent disability, retrenchment, voluntary retirement or permanently leaving India. EPS pension normally starts at age 58, after at least 10 years of EPS membership. You may instead start a reduced early pension from age 50: it is cut by 4% for every year you are short of 58 (starting at 50 means about 32% less), and that reduction is permanent — the pension does not go back up at 58 (Employees' Pension Scheme, 1995, para 12(7)). Deferring pension past 58, up to age 60, raises it by 4% for each year deferred. Check EPFO's current rules before claiming — they change.",
   },
   {
     question: "How is EPF interest calculated?",
@@ -99,7 +99,7 @@ export default function EpfCalculatorPage() {
               takes ₹2,083 and the employer&apos;s EPF share is ₹917 — not the ₹1,800/₹1,250/₹550
               older articles still quote. Many employers restrict PF to the ceiling; some pay on
               full basic + DA. Your payslip tells you which, and the calculator models both.
-              EPS and EDLI stay capped at the ceiling either way, and EDLI (0.5%, max ₹125) plus
+              That ₹3,000 is the employer&rsquo;s whole 12% at the ceiling — ₹2,083 to EPS pension plus ₹917 to EPF — so the &quot;employer PF ₹3,000&quot; shown in the salary calculator and the EPS/EPF split above are the same money, not two separate amounts. EPS and EDLI stay capped at the ceiling either way, and EDLI (0.5%, max ₹125) plus
               admin charges (0.5%) are employer-paid on top, never deducted from your salary.
             </p>
             <h3 className={h3}>Example: age 30 to 58 on the ceiling</h3>
@@ -113,12 +113,17 @@ export default function EpfCalculatorPage() {
             </p>
             <h3 className={h3}>Withdrawals and pension</h3>
             <p>
-              Under EPFO&apos;s simplified 2025 rules, up to 75% of the eligible balance can be
+              Under EPFO&apos;s simplified 2025 rules, up to 75% of the balance eligible for
+              withdrawal (your share + the employer&apos;s EPF share + interest on both) can be
               withdrawn after 12 months, keeping 25% in the account; if unemployed, 75%
               immediately and the rest after a year; full withdrawal on retirement, permanent
               disability, retrenchment, voluntary retirement or permanently leaving India. EPS
-              pension starts at 58 after at least 10 years of EPS membership — the EPS money in
-              the split above is pension, not part of your withdrawable PF balance. Compare
+              pension normally starts at 58 after at least 10 years of EPS membership — the EPS
+              money in the split above is pension, not part of your withdrawable PF balance. A
+              reduced early pension can start from age 50 instead, cut by 4% for every year
+              short of 58 (about 32% less at 50), and that cut is permanent — it does not go
+              back up at 58 (Employees&apos; Pension Scheme, 1995, para 12(7)); deferring past
+              58, up to 60, adds 4% for each year deferred. Compare
               voluntary saving in the{" "}
               <a href="/tools/ppf-calculator" className={link}>PPF calculator</a>, retirement
               income in the{" "}

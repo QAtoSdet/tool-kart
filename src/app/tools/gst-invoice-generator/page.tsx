@@ -35,7 +35,7 @@ const faqs: FaqItem[] = [
   {
     question: "Which GST rates can I use after the 2025 rate changes?",
     answer:
-      "Since 22 September 2025 (56th GST Council rate rationalisation) the slabs are 0%, 5% and 18%, a 40% de-merit rate for specified luxury/sin goods, and the special 3% rate on gold and precious metals. The old 12% and 28% slabs were abolished, except specified tobacco goods which kept 28% plus compensation cess until a later notified date. The generator offers current slabs first, legacy 12/28% for old bills, and a custom rate. Check the slab for your item in the GST rates list before invoicing.",
+      "Since 22 September 2025 (56th GST Council rate rationalisation) the slabs are 0%, 5% and 18%, a higher 40% rate (called the de-merit rate) for a specified list of luxury and harmful (&lsquo;sin&rsquo;) goods, such as pan masala and aerated drinks, and the special 3% rate on gold and precious metals. The old 12% and 28% slabs were abolished, except some tobacco goods, which stay on the old 28% plus compensation cess until a later date the government notifies. The generator offers current slabs first, legacy 12/28% for old bills, and a custom rate. Check the slab for your item in the GST rates list before invoicing.",
   },
   {
     question: "Does this generator create an e-invoice or IRN?",
@@ -96,10 +96,12 @@ export default function GstInvoiceGeneratorPage() {
             </p>
             <h3 className={h3}>Rates after GST 2.0 (22 September 2025)</h3>
             <p>
-              The 2025 rate rationalisation moved India to 0%, 5% and 18% slabs, a 40% de-merit
-              rate for specified luxury and sin goods, and kept the special 3% on gold and precious
-              metals. The old 12% and 28% slabs were abolished — except specified tobacco goods,
-              which kept 28% plus compensation cess until a later notified date. That is why the
+              The 2025 rate rationalisation moved India to 0%, 5% and 18% slabs, a higher 40% rate
+              (the de-merit rate) for a specified list of luxury and harmful (&lsquo;sin&rsquo;) goods,
+              such as pan masala and aerated drinks, and kept the special 3% on gold and precious
+              metals. The old 12% and 28% slabs were abolished — except some tobacco goods,
+              which stay on the old 28% plus compensation cess until a later date the
+              government notifies. That is why the
               item rate menu shows current slabs first and 12/28% under “legacy”, with a custom
               rate and a cess field for notified goods. The{" "}
               <a href="/guides/gst-rates-in-india-explained" className={link}>GST rates guide</a>{" "}
