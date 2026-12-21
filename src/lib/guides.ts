@@ -231,6 +231,74 @@ export const GUIDES: Guide[] = [
     datePublished: "2026-12-20",
     lastModified: "2026-12-20",
   },
+  {
+    slug: "ppf-vs-sukanya-samriddhi",
+    title: "PPF vs Sukanya Samriddhi (SSY): Which 80C Account Fits Your Family?",
+    metaTitle: "PPF vs Sukanya Samriddhi: Which to Choose?",
+    description:
+      "PPF at 7.1% vs Sukanya Samriddhi at 8.2% (Oct–Dec 2026): who can open each, lock-ins, the 5th-of-month rule, 80C limits and when holding both makes sense.",
+    category: "Finance",
+    relatedToolSlug: "ppf-calculator",
+    keywords: [
+      "ppf vs sukanya samriddhi",
+      "ppf or ssy which is better",
+      "sukanya samriddhi vs ppf interest rate",
+      "80c ppf ssy january investment",
+    ],
+    datePublished: "2026-12-21",
+    lastModified: "2026-12-21",
+  },
+  {
+    slug: "hra-exemption-and-rent-declaration",
+    title: "HRA Exemption and Rent Declaration: What to Submit, and When",
+    metaTitle: "HRA Exemption & Rent Declaration Guide",
+    description:
+      "HRA exemption in declaration season: least-of-three rule, eight 50% cities from April 2026, rent receipts, landlord PAN over ₹1 lakh, old regime only.",
+    category: "Finance",
+    relatedToolSlug: "hra-calculator",
+    keywords: [
+      "hra exemption declaration",
+      "rent declaration for hra",
+      "hra exemption documents employer",
+      "landlord pan hra 1 lakh",
+    ],
+    datePublished: "2026-12-21",
+    lastModified: "2026-12-21",
+  },
+  {
+    slug: "nps-new-exit-rules-80-20",
+    title: "NPS New Exit Rules: 80% Lump Sum, 20% Annuity — and the Tax Gap",
+    metaTitle: "NPS New Exit Rules: 80:20 Explained",
+    description:
+      "PFRDA's December 2025 NPS exit rules: 80% lump sum, 20% annuity, ₹8/₹12 lakh corpus bands, 15-year vesting — and why only 60% is tax-free.",
+    category: "Finance",
+    relatedToolSlug: "nps-calculator",
+    keywords: [
+      "nps new exit rules 80 20",
+      "nps withdrawal rules 2025 pfrda",
+      "nps 80 percent lump sum tax",
+      "nps annuity 20 percent",
+    ],
+    datePublished: "2026-12-21",
+    lastModified: "2026-12-21",
+  },
+  {
+    slug: "passport-size-photo-printing-guide",
+    title: "Passport-Size Photo Printing: Sizes, DPI and Print Sheets Explained",
+    metaTitle: "Passport-Size Photo Printing Guide",
+    description:
+      "35 × 45 mm vs 2 × 2 inch, why 300 DPI matters, how many copies fit on 4 × 6 and A4, printing at 100% scale, and when a form wants an upload instead of a print.",
+    category: "Image",
+    relatedToolSlug: "passport-size-photo",
+    keywords: [
+      "passport size photo printing",
+      "35x45 mm photo print size",
+      "passport photo print sheet 4x6",
+      "passport size photo dpi",
+    ],
+    datePublished: "2026-12-21",
+    lastModified: "2026-12-21",
+  },
 ];
 
 /** All published guides. */

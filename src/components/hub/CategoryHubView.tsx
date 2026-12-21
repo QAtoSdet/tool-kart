@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/Card";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ItemListJsonLd } from "@/components/seo/ItemListJsonLd";
 import { getAvailableTools } from "@/lib/tools";
+import { getAvailableGuides } from "@/lib/guides";
 import type { CategoryHub } from "@/lib/categories";
 
 /**
@@ -14,10 +15,24 @@ import type { CategoryHub } from "@/lib/categories";
  */
 export function CategoryHubView({ hub }: { hub: CategoryHub }) {
   const tools = getAvailableTools().filter((t) => t.category === hub.category);
+  const guides = getAvailableGuides().filter((g) => g.category === hub.category);
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: hub.faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
   const hubPath = `/${hub.slug}`;
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <ItemListJsonLd
         items={tools.map((t) => ({ name: t.name, path: `/tools/${t.slug}` }))}
       />
@@ -67,6 +82,55 @@ export function CategoryHubView({ hub }: { hub: CategoryHub }) {
               <li key={tip}>{tip}</li>
             ))}
           </ul>
+        </section>
+
+        {guides.length > 0 ? (
+          <section aria-labelledby="hub-guides-heading" className="mt-12 max-w-3xl">
+            <h2
+              id="hub-guides-heading"
+              className="text-xl font-semibold text-slate-900 dark:text-white"
+            >
+              Guides in this category
+            </h2>
+            <ul className="mt-3 space-y-2">
+              {guides.map((guide) => (
+                <li key={guide.slug}>
+                  <Link
+                    href={`/guides/${guide.slug}`}
+                    className="text-blue-600 underline dark:text-blue-400"
+                  >
+                    {guide.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        <section aria-labelledby="hub-faq-heading" className="mt-12 max-w-3xl">
+          <h2
+            id="hub-faq-heading"
+            className="text-xl font-semibold text-slate-900 dark:text-white"
+          >
+            Frequently asked questions
+          </h2>
+          <dl className="mt-4 space-y-4">
+            {hub.faqs.map((faq) => (
+              <div
+                key={faq.question}
+                className="rounded-lg border border-slate-200 p-4 dark:border-slate-700"
+              >
+                <dt className="font-medium text-slate-900 dark:text-white">{faq.question}</dt>
+                <dd className="mt-1 text-sm text-slate-600 dark:text-slate-400">{faq.answer}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+            Last updated <time dateTime={hub.lastModified}>{hub.lastModified}</time> ·{" "}
+            <Link href="/about#how-we-check-facts" className="underline">
+              How we check facts
+            </Link>
+          </p>
         </section>
       </Container>
     </>

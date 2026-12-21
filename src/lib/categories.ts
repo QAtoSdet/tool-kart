@@ -25,6 +25,8 @@ export interface CategoryHub {
   whoFor: string;
   /** "Choosing the right tool" tips, rendered as a list under the cards. */
   choosing: string[];
+  /** Hub-level FAQs, rendered under the guidance and emitted as FAQPage schema. */
+  faqs: { question: string; answer: string }[];
   /** ISO date of the last meaningful update (sitemap lastmod). */
   lastModified: string;
 }
@@ -50,6 +52,28 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Planning retirement or leaving a job? The NPS calculator uses the December 2025 exit rules (80% lump sum, 20% annuity, only 60% tax-free) and the gratuity calculator applies the 15/26 formula with the fixed-term 1-year rule.",
       "Every figure is an estimate for planning, not financial advice — verify against your bank, employer or CA before acting.",
     ],
+    faqs: [
+      {
+        question: "Are these finance calculators free, and is my salary data uploaded?",
+        answer:
+          "Free, with no sign-up, and nothing is uploaded: every calculator runs in your browser, so salary, rent and tax figures never leave your device. A shareable link only contains the numbers you typed, and only if you copy and send it yourself.",
+      },
+      {
+        question: "Which tax regime should I pick, old or new?",
+        answer:
+          "It depends on your deductions. HRA exemption and 80C deductions (PPF, Sukanya Samriddhi, ELSS) only count in the old regime; the new regime has lower slabs but almost no deductions. Run the income-tax calculator with your real rent and deductions, or read the old-vs-new-regime guide — there is no universal winner.",
+      },
+      {
+        question: "Where do the PPF, Sukanya Samriddhi and NPS figures come from?",
+        answer:
+          "From the issuing authorities, date-stamped on each page: PPF 7.1% and Sukanya Samriddhi 8.2% are the rates notified by the Ministry of Finance for Oct–Dec 2026 (reviewed quarterly), and the NPS calculator uses PFRDA's December 2025 exit rules (up to 80% lump sum, at least 20% annuity for non-government subscribers).",
+      },
+      {
+        question: "Can I rely on these results for filing or investing?",
+        answer:
+          "Use them to plan and to check figures, not as financial or tax advice. Rules change and personal situations differ — verify against your bank, employer, the official portal, or a CA before filing, borrowing or investing.",
+      },
+    ],
     lastModified: "2026-12-21",
   },
   {
@@ -72,7 +96,24 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Photo taken against a coloured wall but the form wants white? The white background photo maker replaces the background on your device — no upload, unlike popular background removers — then crops and resizes to your exam preset.",
       "Photos and signatures are processed in your browser only; nothing is uploaded or stored.",
     ],
-    lastModified: "2026-12-20",
+    faqs: [
+      {
+        question: "Are my photos uploaded to a server?",
+        answer:
+          "No. Every image tool here processes the photo in your browser, including the white-background maker and signature cleaner — unlike most background removers, your face is never uploaded or stored.",
+      },
+      {
+        question: "My form wants a photo under an exact KB limit. Which tool?",
+        answer:
+          "Compress Image to KB: type the minimum and maximum KB (and pixel size, if the notice gives one) and it searches quality and dimensions automatically. For a named exam, start from the exam size pages, which quote the official notice and pre-fill the limits.",
+      },
+      {
+        question: "What size is a passport-size photo in India?",
+        answer:
+          "The common print size is 35 × 45 mm (413 × 531 pixels at 300 DPI), which the passport-size photo maker produces with a print sheet. An actual passport application is different — check Passport Seva's current specification, and always follow your own form's notice over any general size.",
+      },
+    ],
+    lastModified: "2026-12-21",
   },
   {
     category: "Calculators",
@@ -90,7 +131,19 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Need age for eligibility? The age calculator gives exact years, months and days, which matters when a notice sets a cut-off date.",
       "Checking marks or discounts? The percentage calculator handles \"what percent\", \"percent of\" and increase/decrease in one place.",
     ],
-    lastModified: "2026-12-20",
+    faqs: [
+      {
+        question: "Why does CGPA conversion differ between boards?",
+        answer:
+          "Because each board and university defines its own formula — CBSE uses × 9.5, others use different multipliers or grade-point tables. Pick your board in the CGPA calculator first; using another board's formula is the most common reason a converted percentage is rejected on a form.",
+      },
+      {
+        question: "How exact is the age calculator?",
+        answer:
+          "Exact to the day: years, months and days from your date of birth to any date you choose, which is what eligibility cut-offs in exam notices are judged against. Your date of birth is calculated in your browser and never uploaded.",
+      },
+    ],
+    lastModified: "2026-12-21",
   },
   {
     category: "Converters",
@@ -108,7 +161,19 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Cooking or travelling? Weight and temperature conversions cover grams/ounces and Celsius/Fahrenheit.",
       "Results are instant and calculated in your browser — handy for checking a figure mid-conversation.",
     ],
-    lastModified: "2026-12-20",
+    faqs: [
+      {
+        question: "How do I convert sq ft to sq m for a flat listing?",
+        answer:
+          "Divide square feet by 10.7639, or use the unit converter's area tab and type the figure — it converts both ways instantly, including Indian land units such as bigha, kattha and guntha where the regional value is stated.",
+      },
+      {
+        question: "Are the conversions rounded?",
+        answer:
+          "Results are shown rounded for readability, but the underlying conversion uses exact factors (for example 1 inch = 2.54 cm exactly). For legal or survey purposes, confirm with the official measurement.",
+      },
+    ],
+    lastModified: "2026-12-21",
   },
   {
     category: "Generators",
@@ -126,7 +191,19 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Creating an account? Generate a long random password here, then store it in a password manager — never reuse it elsewhere.",
       "Generated passwords and QR contents never leave your device; there is no account and nothing is logged.",
     ],
-    lastModified: "2026-12-20",
+    faqs: [
+      {
+        question: "Is it safe to generate a password on a website?",
+        answer:
+          "On this one, yes: the password is generated in your browser with the Web Crypto API and is never sent to or stored on a server. Still, save it in a password manager, never reuse it, and prefer long passphrases for important accounts.",
+      },
+      {
+        question: "What can I put in a QR code?",
+        answer:
+          "Links, text, Wi-Fi details, contact cards and UPI payment strings. The QR code is created on your device as a PNG or SVG; test it with your phone camera before printing, especially for payment codes.",
+      },
+    ],
+    lastModified: "2026-12-21",
   },
   {
     category: "Documents",
@@ -148,6 +225,23 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Form wants a JPG but the document is a PDF? PDF to JPG turns the pages you tap into JPG/PNG images at 150 or 300 DPI, singly or as a ZIP.",
       "Page sideways? Rotate PDF turns just those pages. Assembling a report? Add page numbers (skip the cover, roman numerals if needed) or stamp a DRAFT/COPY watermark — visual only, not security.",
       "Bank statements, ID scans and forms stay on your device — processing happens in your browser.",
+    ],
+    faqs: [
+      {
+        question: "Are my documents uploaded?",
+        answer:
+          "No. Merging, splitting, compressing, scanning and converting all happen in your browser, so bank statements, ID scans and certificates never leave your device — the main reason to prefer these over upload-based PDF sites for form documents.",
+      },
+      {
+        question: "A form wants one PDF under a size limit. What order should I work in?",
+        answer:
+          "Assemble first, shrink last: scan or collect the pages, merge them in the order the form lists, then compress the merged PDF toward the KB limit. Compressing before merging can waste quality and still miss the final limit.",
+      },
+      {
+        question: "Does the document scanner read text (OCR)?",
+        answer:
+          "No — it straightens, cleans and builds a PDF or JPGs, but it does not extract text. That limit is stated on the tool page; if you need searchable text, use a dedicated OCR tool and check its privacy terms before uploading ID documents.",
+      },
     ],
     lastModified: "2026-12-21",
   },

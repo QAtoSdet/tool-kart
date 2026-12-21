@@ -102,7 +102,10 @@ export default function GstCalculatorPage() {
               <Link href="/guides/gst-rates-in-india-explained" className="text-blue-600 underline">
                 GST rates in India explained
               </Link>
-              . This is a calculation aid, not tax advice.
+              . Slab structure source: 56th GST Council recommendations (PIB, 3 September 2025)
+              and CBIC rate notifications effective 22 September 2025, re-checked 21 December
+              2026; the item-wise list was checked 20 December 2026. This is a calculation aid,
+              not tax advice.
             </p>
             <p lang="hi">
               यह कैलकुलेटर{" "}

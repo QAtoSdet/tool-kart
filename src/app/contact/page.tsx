@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage } from "@/components/LegalPage";
 import { buildMetadata } from "@/components/seo/metadata";
 import { SITE } from "@/lib/site";
@@ -32,6 +33,14 @@ export default function ContactPage() {
       <p>
         We read every message. Because our tools run in your browser and we don&apos;t store your
         data, we may ask for details to reproduce an issue — never send us sensitive files.
+      </p>
+
+      <h2>Corrections and grievances</h2>
+      <p>
+        Found a wrong rate, size limit or rule? Email us the page address and the official source
+        that differs, and we will check it, fix the page if you are right, and update its
+        checked date — see our corrections policy on the <Link href="/about#corrections">About page</Link>. The same inbox reaches the site operator for privacy questions and grievances
+        about Tool Kart itself.
       </p>
     </LegalPage>
   );

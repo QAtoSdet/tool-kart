@@ -92,7 +92,7 @@ export default function PpfCalculatorPage() {
               the end of the year you open it, and it can then be extended in blocks of 5 years.
               The interest rate is notified by the Ministry of Finance every quarter:{" "}
               <strong>7.1% a year for Oct–Dec 2026</strong> (Department of Economic Affairs
-              memorandum dated 30 September 2026). Rates for Jan–Mar 2027 are announced around
+              memorandum dated 30 September 2026); rate re-checked 21 December 2026. Rates for Jan–Mar 2027 are announced around
               31 December 2026, which is why the rate above is an editable field, date-stamped
               rather than silently going stale.
             </p>

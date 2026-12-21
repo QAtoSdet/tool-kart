@@ -42,7 +42,7 @@ export function HindiGuidePage({ slug }: { slug: string }) {
         description={copy.description}
         path={path}
         datePublished={guide.datePublished}
-        dateModified="2026-12-20"
+        dateModified={guide.lastModified}
         faqs={copy.faqs}
         inLanguage="hi"
       />

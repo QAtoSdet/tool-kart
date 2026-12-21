@@ -81,7 +81,7 @@ export const EXAMS: Exam[] = [
     conductingBody: "Staff Selection Commission (SSC)",
     group: "SSC & Railways",
     related: ["ssc-chsl-photo-signature-size", "rrb-ntpc-photo-signature-size", "upsc-photo-signature-size"],
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-21",
     summary:
       "For CGL 2026 you no longer upload a passport photo. The portal captures a live photo through your webcam or the mobile app. The only image you upload is your signature, which must be a JPG between 10 KB and 20 KB.",
     uploads: [
@@ -143,7 +143,7 @@ export const EXAMS: Exam[] = [
         url: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
       },
     ],
-    lastChecked: "2026-11-14",
+    lastChecked: "2026-12-21",
     keywords: ["ssc cgl signature size", "ssc cgl photo size 2026", "ssc signature 10 to 20 kb", "ssc cgl signature resize"],
   },
   {
@@ -344,7 +344,7 @@ export const EXAMS: Exam[] = [
     conductingBody: "Union Public Service Commission (UPSC)",
     group: "Civil services & teaching",
     related: ["tnpsc-group-4-photo-signature-size", "ibps-sbi-photo-signature-size", "ssc-cgl-photo-signature-size"],
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-21",
     summary:
       "UPSC applications need a passport-size photo, a live photo captured in the portal, and a triple signature: your signature written three times, one below the other, scanned as a single image.",
     uploads: [
@@ -418,7 +418,7 @@ export const EXAMS: Exam[] = [
         url: "https://upsconline.nic.in/candidate/resources/bzh30/login/upsc-candidates-portal/dist/assets/instruction-photo-signature-upload-upsc-CCLCIgId.pdf",
       },
     ],
-    lastChecked: "2026-11-14",
+    lastChecked: "2026-12-21",
     keywords: ["upsc photo size", "upsc signature size", "upsc triple signature", "upsc photo 20 to 200 kb"],
   },
   {
@@ -557,7 +557,7 @@ export const EXAMS: Exam[] = [
     group: "Entrance exams",
     related: ["neet-ug-photo-signature-size", "keam-photo-signature-size", "ctet-photo-signature-size"],
     cycleNote: "Session 1 applications have closed; Session 2 applications open on 5 January 2027, per the bulletin. Check the Session 2 notice for any change before applying.",
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-21",
     summary:
       "The JEE Main 2027 application asks for a live photo captured in the form, plus two uploaded images: a recent passport-size photo and your signature, both as JPG files. Your Class 10 certificate is uploaded as a PDF.",
     uploads: [
@@ -636,7 +636,7 @@ export const EXAMS: Exam[] = [
         url: "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/202611131752745450.pdf",
       },
     ],
-    lastChecked: "2026-11-14",
+    lastChecked: "2026-12-21",
     keywords: ["jee main photo size", "jee main signature size", "jee main 2027 photo size", "jee mains photo 10 to 200 kb"],
   },
   {

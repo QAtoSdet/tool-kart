@@ -19,7 +19,7 @@ describe("exam pages", () => {
     expect(within(table).getByRole("row", { name: /Passport-size photograph.*20–200 KB/ })).toBeInTheDocument();
     expect(within(table).getByRole("row", { name: /Live photograph.*captured live/ })).toBeInTheDocument();
     expect(within(table).getByRole("row", { name: /Triple signature.*20–100 KB/ })).toBeInTheDocument();
-    expect(screen.getByText(/Checked against the official document on/)).toHaveTextContent("14 November 2026");
+    expect(screen.getByText(/Checked against the official document on/)).toHaveTextContent("21 December 2026");
     expect(screen.getByRole("link", { name: /Instructions for uploading the photo/ })).toHaveAttribute(
       "href",
       expect.stringMatching(/^https:\/\/upsconline\.nic\.in\//),

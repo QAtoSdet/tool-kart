@@ -1,5 +1,47 @@
 # Project status — at a glance
 
+## Update 2026-12-21 (Audit Batch C E-E-A-T/content)
+- Chosen by Vikas 21 Dec 2026 (Batch C after A/B). **Named-author decision
+  still pending with Vikas** — nothing personal published; options are
+  (1) named author with credentials, (2) pen name, (3) organisation-only +
+  operator contact (current state, strengthened below).
+- **About/operator transparency:** who runs Tool Kart (independent,
+  organisation byline, not a government site, no affiliation), how tools are
+  built/tested (client-side, 1,200+ automated tests), sources policy
+  (official sources only, date-stamped, contradictions shown), corrections
+  policy + operator/grievance contact, re-verification cadence. Contact
+  page gains corrections/grievance section. Inbox monitoring still
+  Vikas-only to verify.
+- **Terms strengthened:** your-files ownership, site-content IP/trademark
+  non-affiliation, advertising/affiliate clause (not currently enabled,
+  labelled if introduced), governing law (India). General drafting, not
+  legal advice — Vikas may want a lawyer's pass before AdSense.
+- **Schema alignment:** single Organization entity (`organizationJsonLd` in
+  src/lib/site.ts) as author/publisher in Site/Article/WebApplication
+  JSON-LD, logo as ImageObject, contactPoint with en/hi. **No sameAs** —
+  no official social profiles exist; do not invent. Hindi guide
+  dateModified now uses the guide registry date (was hard-coded).
+- **4 new guides EN+Hindi** (15 guides total; Hindi drafted, NOT
+  native-reviewed): PPF vs Sukanya Samriddhi (Jan 80C), HRA exemption &
+  rent declaration (declaration season, 8-city list), NPS new 80:20 exit
+  rules (+ tax gap), passport-size photo printing. Each with official
+  sources, FAQs, bidirectional tool links, hreflang/sitemap/schema.
+  Sitemap 132 → 140 URLs.
+- **Exam re-verification:** cadence + log in docs/CONTENT-VERIFICATION.md.
+  Actually re-checked 21 Dec 2026 against official notices: **SSC CGL,
+  UPSC, JEE Main 2027** — all confirmed, no content change, lastChecked
+  updated for those three only. Remaining 9 keep their real older dates.
+- **Hub depth:** all 6 category hubs gain FAQs (rendered + FAQPage schema),
+  related-guides links, last-updated line. Finance hub no longer thinnest.
+- **Rate-page citations:** PPF/SSY/NPS/GST pages gain source + re-checked
+  21 Dec 2026 lines (actually re-verified this batch); gratuity gains
+  source line (Code on Social Security s.53) without a fresh-date claim.
+- **Deferred:** Hindi home/hubs/legal pages (Later/heavy per audit, not
+  Batch C); named author (Vikas decision); scanner/invoice/white-bg/salary
+  guides (next content batch); remaining 9 exam re-checks.
+- No env/ads/affiliate changes. CI workflow still blocked on GitHub App
+  `workflows` permission (Batch B) — not included in this PR.
+
 ## Update 2026-12-21 (Audit Batch B measurement + CI)
 - Chosen by Vikas 21 Dec 2026 ("Continue with Batch B: measurement and CI").
 - **CI gate:** `.github/workflows/ci.yml` written (PRs + pushes to main —

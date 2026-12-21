@@ -92,7 +92,7 @@ export default function SukanyaSamriddhiCalculatorPage() {
               15 years from opening. The account matures 21 years from opening, earning interest
               for the six years after deposits stop. The rate is notified by the Ministry of
               Finance every quarter: <strong>8.2% a year for Oct–Dec 2026</strong> (Department of
-              Economic Affairs memorandum dated 30 September 2026). Rates for Jan–Mar 2027 are
+              Economic Affairs memorandum dated 30 September 2026); rate re-checked 21 December 2026. Rates for Jan–Mar 2027 are
               announced around 31 December 2026, which is why the rate above is an editable,
               date-stamped field.
             </p>
@@ -123,7 +123,12 @@ export default function SukanyaSamriddhiCalculatorPage() {
               This is an educational calculator, not financial advice. It assumes a constant
               rate; actual maturity depends on the rates notified each quarter and your exact
               deposit dates. Verify current rates and rules on India Post or the Department of
-              Economic Affairs before opening or depositing.
+              Economic Affairs before opening or depositing. Choosing between this and PPF?
+              Read the{" "}
+              <a href="/guides/ppf-vs-sukanya-samriddhi" className={link}>
+                PPF vs Sukanya Samriddhi guide
+              </a>
+              .
             </p>
           </>
         }
