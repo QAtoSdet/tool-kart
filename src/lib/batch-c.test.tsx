@@ -57,10 +57,10 @@ describe("Batch C guides", () => {
     expect(HINDI_GUIDES).toHaveLength(15);
   });
 
-  it("sitemap has no duplicates (146 after Batch E, 152 after loan/voter/DL batch)", () => {
+  it("sitemap has no duplicates (146 after Batch E, 159 after developer-tools batch)", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(152);
-    expect(new Set(entries.map((e) => e.url)).size).toBe(152);
+    expect(entries).toHaveLength(159);
+    expect(new Set(entries.map((e) => e.url)).size).toBe(159);
   });
 
   it("Hindi guide copy is substantive with FAQs and Hinglish", () => {

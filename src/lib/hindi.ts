@@ -101,6 +101,10 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/loan-eligibility-calculator", name: "लोन पात्रता कैलकुलेटर — सैलरी पर कितना लोन", lastModified: "2026-12-21" },
   { enPath: "/guides/voter-id-photo-size", name: "वोटर ID फ़ोटो साइज़ (Form 6) गाइड", lastModified: "2026-12-21" },
   { enPath: "/guides/driving-licence-photo-size", name: "ड्राइविंग लाइसेंस फ़ोटो साइज़ (Sarathi) गाइड", lastModified: "2026-12-21" },
+  // Developer tools (21 Dec 2026): drafted Hindi, not native-reviewed.
+  { enPath: "/tools/json-formatter", name: "JSON Formatter — JSON सही करें और जाँचें", lastModified: "2026-12-21" },
+  { enPath: "/tools/base64-encode-decode", name: "Base64 Encode / Decode हिंदी में", lastModified: "2026-12-21" },
+  { enPath: "/tools/url-encode-decode", name: "URL Encode / Decode हिंदी में", lastModified: "2026-12-21" },
 ];
 
 export const hindiPath = (enPath: string) => `/hi${enPath}`;

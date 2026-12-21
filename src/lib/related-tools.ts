@@ -37,14 +37,14 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "add-page-numbers": ["watermark-pdf", "rotate-pdf", "merge-pdf", "pdf-tools", "split-pdf", "compress-pdf"],
   "watermark-pdf": ["protect-pdf", "add-page-numbers", "rotate-pdf", "merge-pdf", "pdf-tools", "compress-pdf"],
   // Generators / text
-  "qr-code-generator": ["gst-invoice-generator", "password-generator", "word-counter", "unit-converter", "percentage-calculator", "gst-calculator"],
-  "password-generator": ["qr-code-generator", "word-counter", "unit-converter", "age-calculator", "percentage-calculator", "emi-calculator"],
-  "word-counter": ["percentage-calculator", "password-generator", "qr-code-generator", "cgpa-to-percentage", "unit-converter", "age-calculator"],
+  "qr-code-generator": ["gst-invoice-generator", "password-generator", "word-counter", "url-encode-decode", "base64-encode-decode", "json-formatter"],
+  "password-generator": ["qr-code-generator", "word-counter", "base64-encode-decode", "json-formatter", "url-encode-decode", "percentage-calculator"],
+  "word-counter": ["json-formatter", "url-encode-decode", "password-generator", "qr-code-generator", "cgpa-to-percentage", "unit-converter"],
   // Calculators / students
   "age-calculator": ["percentage-calculator", "cgpa-to-percentage", "compress-image-to-kb", "signature-cleaner", "unit-converter", "emi-calculator"],
   "percentage-calculator": ["cgpa-to-percentage", "age-calculator", "gst-calculator", "unit-converter", "emi-calculator", "sip-calculator"],
   "cgpa-to-percentage": ["percentage-calculator", "age-calculator", "unit-converter", "word-counter", "compress-image-to-kb", "sip-calculator"],
-  "unit-converter": ["percentage-calculator", "age-calculator", "cgpa-to-percentage", "gst-calculator", "emi-calculator", "qr-code-generator"],
+  "unit-converter": ["percentage-calculator", "age-calculator", "cgpa-to-percentage", "gst-calculator", "url-encode-decode", "qr-code-generator"],
   // Finance cluster
   "emi-calculator": ["loan-eligibility-calculator", "interest-calculator", "sip-calculator", "salary-calculator", "income-tax-calculator", "gst-calculator"],
   "gst-calculator": ["gst-invoice-generator", "percentage-calculator", "income-tax-calculator", "emi-calculator", "unit-converter", "sip-calculator"],
@@ -64,6 +64,10 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "protect-pdf": ["crop-pdf", "watermark-pdf", "merge-pdf", "pdf-tools", "split-pdf", "password-generator"],
   // Loan eligibility + ID-photo guides (21 Dec 2026)
   "loan-eligibility-calculator": ["emi-calculator", "salary-calculator", "interest-calculator", "income-tax-calculator", "sip-calculator", "percentage-calculator"],
+  // Developer tools (21 Dec 2026)
+  "json-formatter": ["base64-encode-decode", "url-encode-decode", "word-counter", "password-generator", "qr-code-generator", "unit-converter"],
+  "base64-encode-decode": ["json-formatter", "url-encode-decode", "password-generator", "qr-code-generator", "word-counter", "image-format-converter"],
+  "url-encode-decode": ["json-formatter", "base64-encode-decode", "qr-code-generator", "word-counter", "unit-converter", "password-generator"],
 };
 
 /**
@@ -111,6 +115,9 @@ export const HINDI_TOOL_DESCRIPTIONS: Record<string, string> = {
   "crop-pdf": "PDF के पेजों के किनारे काटें — बिना अपलोड।",
   "protect-pdf": "PDF पर पासवर्ड लगाएँ या पता पासवर्ड हटाएँ।",
   "loan-eligibility-calculator": "सैलरी पर कितना लोन मिलेगा — FOIR से पात्रता जानें।",
+  "json-formatter": "JSON format, validate और minify करें — गलती की पंक्ति समेत, बिना upload।",
+  "base64-encode-decode": "Text और फ़ाइल Base64 में बदलें और वापस — हिंदी/emoji सही, बिना upload।",
+  "url-encode-decode": "URL encode/decode करें और query parameters बदलें — बिना upload।",
 };
 
 export interface RelatedToolLink {

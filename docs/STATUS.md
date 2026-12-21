@@ -1,5 +1,30 @@
 # Project status — at a glance
 
+## Update 2026-12-21 (Developer tools — JSON, Base64, URL; tools 40–42)
+- Chosen by Vikas 21 Dec 2026 (remaining backlog). **42 tools EN+Hindi,
+  17 guides, sitemap 152 → 159.** New **Developer** category + hub
+  `/developer-tools` (EN; Hindi hubs remain deferred sitewide) — the three
+  tools do not fit Generators/Converters honestly, and a dev cluster
+  needs its own landing page. Hindi copy drafted, NOT native-reviewed;
+  code terms stay English.
+- **JSON formatter/validator**: format 2/4/tab, minify, sort keys,
+  precise error line/column, collapsible tree (200/level cap),
+  JSONPath-ish lookup, stats, .json file open, 2 MB honest cap.
+- **Base64 encode/decode**: UTF-8-safe text (Hindi/emoji), URL-safe
+  variant, 76-char MIME wrap, file→Base64 + data URI (10 MB cap),
+  decode-to-file with magic-byte type guess labelled as a guess,
+  strict invalid-char/padding/length errors, data-URI prefix accepted.
+- **URL encode/decode**: component vs full-URL modes explained,
+  + as space toggle, malformed-% position errors, query-string table
+  editor with rebuild, percent-encoding reference table.
+- Privacy: pasted content never uploaded and never in share links
+  (settings only — in fact no share state on these pages); GA4
+  tool_complete via CopyButton/download (slug+language+enum only).
+  Related inbound ≥3 each; hub + homepage category section pick the
+  cluster up automatically. Ads/affiliates/GA4/env untouched; no
+  workflow files.
+- Tests 1342 → 1366.
+
 ## Update 2026-12-21 (Loan eligibility + voter/DL photo guides — tool 39, guides 16–17)
 - Chosen by Vikas 21 Dec 2026 (continuing the backlog). **39 tools
   EN+Hindi, 17 guides, sitemap 146 → 152.** Hindi copy drafted, NOT
