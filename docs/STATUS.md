@@ -2,9 +2,11 @@
 
 ## Update 2026-12-21 (Audit Batch B measurement + CI)
 - Chosen by Vikas 21 Dec 2026 ("Continue with Batch B: measurement and CI").
-- **CI gate:** `.github/workflows/ci.yml` on PRs + pushes to main — Node 22,
-  `npm ci` with cache, lint, `tsc --noEmit`, full tests, production build.
-  No secrets/deploy. Branch protection enforcement is Vikas's GitHub setting.
+- **CI gate:** `.github/workflows/ci.yml` written (PRs + pushes to main —
+  Node 22, `npm ci` with cache, lint, `tsc --noEmit`, full tests, build;
+  no secrets/deploy) but **not yet landed**: GitHub App lacks `workflows`
+  permission (403). Needs Vikas to grant it or paste the file via GitHub UI
+  (copy in PR description). See docs/MEASUREMENT.md.
 - **Lighthouse/CWV lab pass** (mobile, simulated throttling, local prod
   build — live blocked from build VM by proxy; slow VM inflates TBT):
   Perf 57–71, A11y 99–100, Best Practices/SEO 100, **CLS 0.000 on all 6
