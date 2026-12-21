@@ -179,3 +179,16 @@ describe("image/PDF Hinglish (Batch 8)", () => {
     expect(pdfToolsHinglish()[1].answer).toContain("4 page (1, 2, 3, 5)");
   });
 });
+
+import { pdfToJpgHinglish } from "./hinglish";
+import { pagePixels } from "./pdf-to-jpg";
+
+describe("PDF-to-JPG Hinglish (Overnight Batch 3)", () => {
+  it("answers carry the computed A4 pixel figure and password honesty", () => {
+    const a4 = pagePixels(595.28, 841.89, 150);
+    const items = pdfToJpgHinglish();
+    expect(items[1].answer).toContain(`${a4.width} × ${a4.height} pixel`);
+    expect(items[2].answer).toMatch(/password nahi hatata/);
+    expect(items[0].answer).toMatch(/upload nahi hoti/);
+  });
+});

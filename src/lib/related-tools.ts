@@ -25,10 +25,11 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "signature-cleaner": ["compress-image-to-kb", "passport-size-photo", "image-compressor", "image-format-converter", "image-to-pdf", "age-calculator"],
   "passport-size-photo": ["compress-image-to-kb", "signature-cleaner", "image-compressor", "image-format-converter", "image-to-pdf", "age-calculator"],
   // Documents cluster
-  "pdf-tools": ["merge-pdf", "split-pdf", "compress-pdf", "image-to-pdf", "compress-image-to-kb", "signature-cleaner"],
+  "pdf-tools": ["merge-pdf", "split-pdf", "compress-pdf", "image-to-pdf", "pdf-to-jpg", "compress-image-to-kb"],
   "merge-pdf": ["split-pdf", "compress-pdf", "image-to-pdf", "pdf-tools", "compress-image-to-kb", "word-counter"],
-  "split-pdf": ["merge-pdf", "compress-pdf", "pdf-tools", "image-to-pdf", "compress-image-to-kb", "word-counter"],
-  "image-to-pdf": ["compress-pdf", "merge-pdf", "compress-image-to-kb", "signature-cleaner", "pdf-tools", "split-pdf"],
+  "split-pdf": ["merge-pdf", "compress-pdf", "pdf-tools", "image-to-pdf", "pdf-to-jpg", "compress-image-to-kb"],
+  "image-to-pdf": ["pdf-to-jpg", "compress-pdf", "merge-pdf", "compress-image-to-kb", "pdf-tools", "split-pdf"],
+  "pdf-to-jpg": ["compress-image-to-kb", "image-to-pdf", "split-pdf", "compress-pdf", "pdf-tools", "image-format-converter"],
   "compress-pdf": ["merge-pdf", "split-pdf", "image-to-pdf", "compress-image-to-kb", "pdf-tools", "signature-cleaner"],
   // Generators / text
   "qr-code-generator": ["password-generator", "word-counter", "unit-converter", "percentage-calculator", "gst-calculator", "image-format-converter"],
@@ -64,6 +65,7 @@ export const HINDI_TOOL_DESCRIPTIONS: Record<string, string> = {
   "merge-pdf": "कई PDF को एक फ़ाइल में जोड़ें, पेज क्रम बदलें।",
   "split-pdf": "PDF से पेज निकालें या हिस्सों में बाँटें।",
   "image-to-pdf": "फ़ोटो और स्कैन को एक PDF में बदलें।",
+  "pdf-to-jpg": "PDF के पेज JPG/PNG इमेज में बदलें — बिना अपलोड।",
   "compress-pdf": "PDF को 100, 200 या 500 KB सीमा से नीचे लाएँ।",
   "qr-code-generator": "UPI, Wi-Fi, संपर्क और लिंक के QR कोड बनाएँ।",
   "age-calculator": "जन्मतिथि से सही उम्र और कट-ऑफ़ तारीख़ पर उम्र जानें।",
