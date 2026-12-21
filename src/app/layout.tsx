@@ -48,6 +48,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+        {/* Hindi pages: set <html lang="hi"> before first paint (the Hindi
+            layout also wraps content in lang="hi" for SSR/screen readers). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(location.pathname==='/hi'||location.pathname.indexOf('/hi/')===0){document.documentElement.lang='hi';}",
+          }}
+        />
         <SiteJsonLd />
         <ConsentDefaults />
         <AdSenseScript />

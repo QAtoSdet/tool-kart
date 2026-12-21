@@ -15,7 +15,11 @@ describe("Legal/info pages", () => {
     expect(screen.getByText(/AdSense/i)).toBeInTheDocument();
     // Analytics is named accurately (GA4, env-gated), not an unnamed tool.
     expect(screen.getAllByText(/Google Analytics 4/).length).toBeGreaterThan(0);
-    expect(screen.getByText(/no analytics script loads/i)).toBeInTheDocument();
+    expect(screen.getByText(/strip query strings/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/local\s+storage/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/service worker/i)).toBeInTheDocument();
+    expect(screen.getByText(/no consent banner/i)).toBeInTheDocument();
+    expect(screen.getByText(/advertising is not currently enabled/i)).toBeInTheDocument();
     expect(screen.queryByText(/privacy-conscious analytics tool/i)).toBeNull();
   });
 

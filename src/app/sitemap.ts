@@ -19,7 +19,22 @@ import { CGPA_BOARD_BASE, getCgpaBoard } from "@/lib/cgpa-boards";
  *
  * Pages that exist in English and Hindi carry hreflang alternates on both entries.
  */
-const STATIC_LASTMOD = "2026-11-09";
+const STATIC_LASTMOD = "2026-12-20";
+
+/**
+ * Per-static-route lastmod, updated when the page content actually changes
+ * (Batch A, 2026-12-21: these were all stuck at 2026-11-09 despite December
+ * changes, which teaches Google to discount lastmod sitewide).
+ */
+const STATIC_ROUTE_LASTMOD: Record<string, string> = {
+  "/": "2026-12-21",
+  "/guides": "2026-12-20",
+  "/exams": "2026-12-20",
+  "/about": "2026-12-20",
+  "/contact": "2026-12-20",
+  "/privacy": "2026-12-21",
+  "/terms": "2026-12-20",
+};
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -91,8 +106,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const isGuidesIndex = path === "/guides" || path === "/exams";
     return {
       url: `${base}${path === "/" ? "" : path}`,
-      // The exams hub was regrouped with guidance copy on 2026-12-20.
-      lastModified: path === "/exams" || path === "/about" ? "2026-12-20" : STATIC_LASTMOD,
+      lastModified: STATIC_ROUTE_LASTMOD[path] ?? STATIC_LASTMOD,
       changeFrequency: (isHome || isGuidesIndex ? "monthly" : "yearly") as "monthly" | "yearly",
       priority: isHome ? 1 : isGuidesIndex ? 0.6 : 0.4,
     };
