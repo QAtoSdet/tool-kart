@@ -38,7 +38,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     title: "Finance Calculators: Salary, Tax, EMI, PPF",
     shortTitle: "Finance Calculators",
     description:
-      "Free Indian finance calculators: salary CTC to in-hand, HRA, income tax, EMI, GST, SIP, PPF, Sukanya Samriddhi, NPS and gratuity. No sign-up.",
+      "Free Indian finance calculators: salary CTC to in-hand, EPF, HRA, income tax, EMI, GST, SIP, PPF, Sukanya Samriddhi, NPS and gratuity. No sign-up.",
     intro:
       "Plan loans, taxes and investments with calculators built for Indian users. Each runs in your browser — your numbers never leave your device.",
     whoFor:
@@ -49,7 +49,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Comparing a job offer? Run the salary calculator to turn CTC into monthly in-hand pay, then the HRA calculator if you rent — the exemption is old-regime only.",
       "Billing or buying? The GST calculator adds or removes GST and splits CGST/SGST; the GST invoice generator makes a printable tax invoice (or composition bill of supply) with the split worked out; the GST guides explain which slab applies.",
       "Saving for the long term or a daughter's future? The PPF and Sukanya Samriddhi calculators use the government-notified small-savings rates, date-stamped on each page, with the 5th-of-month deposit rule modelled.",
-      "Planning retirement or leaving a job? The NPS calculator uses the December 2025 exit rules (80% lump sum, 20% annuity, only 60% tax-free) and the gratuity calculator applies the 15/26 formula with the fixed-term 1-year rule.",
+      "Planning retirement or leaving a job? The EPF calculator projects your PF balance at the declared 8.25% rate with the ₹25,000 wage ceiling (from 17 Sep 2026), EPS split and VPF; the NPS calculator uses the December 2025 exit rules (80% lump sum, 20% annuity, only 60% tax-free) and the gratuity calculator applies the 15/26 formula with the fixed-term 1-year rule.",
       "Every figure is an estimate for planning, not financial advice — verify against your bank, employer or CA before acting.",
     ],
     faqs: [
@@ -89,7 +89,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Students and job applicants fixing photo/signature uploads for exam and government forms, plus anyone shrinking images for WhatsApp, email or a website without uploading them.",
     choosing: [
       "Form asks for an exact KB limit? Use Compress Image to KB and type the limit from your notice — it finds the settings automatically.",
-      "Just need a smaller file? The image compressor lets you trade quality and dimensions yourself, with a before/after preview.",
+      "Just need smaller files? The image compressor lets you trade quality and dimensions yourself, with a before/after preview — and its batch panel does up to 20 images at once with a ZIP download, as does the format converter.",
       "Wrong file type? Convert between JPG, PNG and WebP first, then compress — converting alone can make a file bigger.",
       "Signature photographed on paper? The signature cleaner whitens the background, darkens the ink and resizes to your exam's exact limits in one flow.",
       "Need printed copies? The passport-size photo maker crops to 35 × 45 mm at 300 DPI and lays out a print sheet for 4 × 6 inch paper or A4 with cut lines.",
@@ -211,7 +211,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     title: "Document Tools — Scan, Merge, Split PDFs",
     shortTitle: "Document Tools",
     description:
-      "Free PDF tools in your browser: document scanner, merge, split, compress, rotate, page numbers, watermark, images to PDF, PDF to JPG. Never uploaded.",
+      "Free PDF tools in your browser: scan, merge, split, compress, rotate, crop, password-protect, watermark, images to PDF, PDF to JPG. Never uploaded.",
     intro:
       "Work with PDFs privately. Bank statements, ID scans and forms stay on your device, because everything happens in your browser.",
     whoFor:
@@ -223,7 +223,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Paper document in hand? The document scanner finds the corners, straightens and cleans each page, and builds one PDF — optionally under a 100/200/500 KB form limit, without uploading.",
       "Only have photos of documents? Image to PDF puts JPG/PNG scans into one A4 PDF in the order you choose.",
       "Form wants a JPG but the document is a PDF? PDF to JPG turns the pages you tap into JPG/PNG images at 150 or 300 DPI, singly or as a ZIP.",
-      "Page sideways? Rotate PDF turns just those pages. Assembling a report? Add page numbers (skip the cover, roman numerals if needed) or stamp a DRAFT/COPY watermark — visual only, not security.",
+      "Page sideways? Rotate PDF turns just those pages. Scan borders too wide? Crop PDF trims margins (it hides, not deletes, the trimmed area). Sending a sensitive PDF? Protect PDF adds an AES-256 password in your browser, or removes one you know. Assembling a report? Add page numbers (skip the cover, roman numerals if needed) or stamp a DRAFT/COPY watermark — visual only, not security.",
       "Bank statements, ID scans and forms stay on your device — processing happens in your browser.",
     ],
     faqs: [

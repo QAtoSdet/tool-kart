@@ -117,6 +117,20 @@ export default function HindiPdfToolsPage() {
                 सिर्फ़ गलत पेजों को 90° या 180° घुमाता है, क्वालिटी छुए बिना।
               </li>
               <li>
+                <strong>चौड़े स्कैन किनारे:</strong>{" "}
+                <Link href="/hi/tools/crop-pdf" className={link}>
+                  PDF क्रॉप करें
+                </Link>{" "}
+                सभी या चुने पेजों के किनारे काटता है (कटा हिस्सा छिपता है, मिटता नहीं)।
+              </li>
+              <li>
+                <strong>संवेदनशील दस्तावेज़:</strong>{" "}
+                <Link href="/hi/tools/protect-pdf" className={link}>
+                  PDF पर पासवर्ड लगाएँ
+                </Link>{" "}
+                आपके ब्राउज़र में AES-256 पासवर्ड लगाता है, या पता पासवर्ड हटाता है।
+              </li>
+              <li>
                 <strong>रिपोर्ट पूरी करना:</strong>{" "}
                 <Link href="/hi/tools/add-page-numbers" className={link}>
                   पेज नंबर लगाएँ

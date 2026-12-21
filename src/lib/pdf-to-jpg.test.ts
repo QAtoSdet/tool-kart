@@ -70,7 +70,7 @@ describe("pdf-to-jpg pure helpers", () => {
   it("classifies password / invalid / unreadable honestly", () => {
     const pw = classifyPdfError(Object.assign(new Error("No password given"), { name: "PasswordException" }), "bank.pdf");
     expect(pw.code).toBe("password-protected");
-    expect(pw.message).toMatch(/does not remove passwords/);
+    expect(pw.message).toMatch(/Protect PDF tool/);
     const inv = classifyPdfError(Object.assign(new Error("Invalid PDF structure"), { name: "InvalidPDFException" }), "x.pdf");
     expect(inv.code).toBe("not-pdf");
     expect(classifyPdfError(new Error("boom"), "x.pdf").code).toBe("file-unreadable");

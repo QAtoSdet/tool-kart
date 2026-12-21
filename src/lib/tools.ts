@@ -42,7 +42,7 @@ export const TOOLS: Tool[] = [
     slug: "image-compressor",
     name: "Image Compressor",
     description:
-      "Compress and resize JPG, PNG and WebP images right in your browser. No upload, fully private.",
+      "Compress and resize JPG, PNG and WebP images — one or a batch of 20 with ZIP download — right in your browser. No upload, fully private.",
     category: "Image",
     icon: "🖼️",
     keywords: [
@@ -55,7 +55,7 @@ export const TOOLS: Tool[] = [
       "passport photo resizer",
     ],
     available: true,
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-21",
   },
   {
     slug: "compress-image-to-kb",
@@ -75,13 +75,13 @@ export const TOOLS: Tool[] = [
       "passport photo size in kb",
     ],
     available: true,
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-21",
   },
   {
     slug: "image-format-converter",
     name: "Image Format Converter",
     description:
-      "Convert JPG, PNG and WebP images in your browser without uploading them or changing their dimensions.",
+      "Convert JPG, PNG and WebP images — one or a batch of 20 with ZIP download — in your browser without uploading them.",
     category: "Image",
     icon: "🔄",
     keywords: [
@@ -95,7 +95,7 @@ export const TOOLS: Tool[] = [
       "jpg to webp",
     ],
     available: true,
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-21",
   },
   {
     slug: "signature-cleaner",
@@ -160,7 +160,7 @@ export const TOOLS: Tool[] = [
     slug: "pdf-tools",
     name: "PDF Tools",
     description:
-      "Merge, split, compress, rotate, add page numbers or a watermark, images to PDF, PDF to JPG — without uploading.",
+      "Merge, split, compress, rotate, crop, password-protect, add page numbers or a watermark, images to PDF, PDF to JPG — without uploading.",
     category: "Documents",
     icon: "📄",
     keywords: [
@@ -170,7 +170,7 @@ export const TOOLS: Tool[] = [
       "reduce pdf file size",
     ],
     available: true,
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-21",
   },
   {
     slug: "merge-pdf",
@@ -701,6 +701,65 @@ export const TOOLS: Tool[] = [
     available: true,
     lastModified: "2026-12-20",
   },
+  {
+    slug: "epf-calculator",
+    name: "EPF Calculator",
+    description:
+      "EPF balance at retirement at the declared 8.25% rate (FY2025-26): 12% + employer split, EPS pension share, ₹25,000 wage ceiling, VPF and tax flag.",
+    category: "Finance",
+    icon: "🏦",
+    keywords: [
+      "epf calculator",
+      "pf calculator",
+      "epf interest rate",
+      "provident fund calculator",
+      "epf balance calculator",
+      "pf balance at retirement",
+      "eps calculator",
+      "vpf calculator",
+      "epf wage ceiling 25000",
+    ],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  {
+    slug: "crop-pdf",
+    name: "Crop PDF",
+    description:
+      "Crop PDF pages by trimming margins — all pages or selected ones, with preview. No upload, no watermark.",
+    category: "Documents",
+    icon: "✂️",
+    keywords: [
+      "crop pdf",
+      "crop pdf pages",
+      "trim pdf margins",
+      "pdf crop online",
+      "remove pdf margins",
+      "crop scanned pdf",
+    ],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  {
+    slug: "protect-pdf",
+    name: "Protect PDF with Password",
+    description:
+      "Add an AES-256 password to a PDF, or remove a password you know — entirely in your browser, no upload.",
+    category: "Documents",
+    icon: "🔒",
+    keywords: [
+      "protect pdf",
+      "password protect pdf",
+      "add password to pdf",
+      "lock pdf",
+      "unlock pdf",
+      "remove pdf password",
+      "encrypt pdf online",
+    ],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+
 ];
 
 /** Tools that are implemented and should be shown/indexed. */

@@ -26,16 +26,16 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "passport-size-photo": ["white-background-photo", "compress-image-to-kb", "signature-cleaner", "image-compressor", "image-format-converter", "image-to-pdf"],
   "white-background-photo": ["passport-size-photo", "compress-image-to-kb", "signature-cleaner", "image-compressor", "image-format-converter", "age-calculator"],
   // Documents cluster
-  "pdf-tools": ["document-scanner", "merge-pdf", "split-pdf", "compress-pdf", "image-to-pdf", "pdf-to-jpg"],
+  "pdf-tools": ["document-scanner", "merge-pdf", "split-pdf", "compress-pdf", "crop-pdf", "protect-pdf"],
   "merge-pdf": ["split-pdf", "compress-pdf", "image-to-pdf", "pdf-tools", "rotate-pdf", "add-page-numbers"],
-  "split-pdf": ["merge-pdf", "compress-pdf", "pdf-tools", "image-to-pdf", "pdf-to-jpg", "rotate-pdf"],
+  "split-pdf": ["merge-pdf", "compress-pdf", "pdf-tools", "crop-pdf", "pdf-to-jpg", "rotate-pdf"],
   "image-to-pdf": ["document-scanner", "pdf-to-jpg", "compress-pdf", "merge-pdf", "pdf-tools", "split-pdf"],
   "document-scanner": ["image-to-pdf", "compress-pdf", "pdf-to-jpg", "compress-image-to-kb", "pdf-tools", "merge-pdf"],
   "pdf-to-jpg": ["compress-image-to-kb", "image-to-pdf", "split-pdf", "compress-pdf", "pdf-tools", "image-format-converter"],
   "compress-pdf": ["document-scanner", "merge-pdf", "split-pdf", "image-to-pdf", "pdf-tools", "add-page-numbers"],
-  "rotate-pdf": ["merge-pdf", "split-pdf", "pdf-tools", "compress-pdf", "add-page-numbers", "watermark-pdf"],
+  "rotate-pdf": ["crop-pdf", "merge-pdf", "split-pdf", "pdf-tools", "compress-pdf", "watermark-pdf"],
   "add-page-numbers": ["watermark-pdf", "rotate-pdf", "merge-pdf", "pdf-tools", "split-pdf", "compress-pdf"],
-  "watermark-pdf": ["add-page-numbers", "rotate-pdf", "merge-pdf", "pdf-tools", "image-to-pdf", "compress-pdf"],
+  "watermark-pdf": ["protect-pdf", "add-page-numbers", "rotate-pdf", "merge-pdf", "pdf-tools", "compress-pdf"],
   // Generators / text
   "qr-code-generator": ["gst-invoice-generator", "password-generator", "word-counter", "unit-converter", "percentage-calculator", "gst-calculator"],
   "password-generator": ["qr-code-generator", "word-counter", "unit-converter", "age-calculator", "percentage-calculator", "emi-calculator"],
@@ -51,13 +51,17 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "gst-invoice-generator": ["gst-calculator", "qr-code-generator", "income-tax-calculator", "percentage-calculator", "salary-calculator", "watermark-pdf"],
   "sip-calculator": ["ppf-calculator", "nps-calculator", "income-tax-calculator", "salary-calculator", "emi-calculator", "percentage-calculator"],
   "income-tax-calculator": ["salary-calculator", "gst-invoice-generator", "hra-calculator", "sukanya-samriddhi-calculator", "sip-calculator", "interest-calculator"],
-  "salary-calculator": ["hra-calculator", "gratuity-calculator", "income-tax-calculator", "sip-calculator", "emi-calculator", "interest-calculator"],
+  "salary-calculator": ["epf-calculator", "hra-calculator", "gratuity-calculator", "income-tax-calculator", "sip-calculator", "emi-calculator"],
   "hra-calculator": ["salary-calculator", "gratuity-calculator", "income-tax-calculator", "sip-calculator", "emi-calculator", "gst-calculator"],
   "interest-calculator": ["ppf-calculator", "sukanya-samriddhi-calculator", "sip-calculator", "salary-calculator", "hra-calculator", "emi-calculator"],
-  "ppf-calculator": ["sukanya-samriddhi-calculator", "nps-calculator", "sip-calculator", "income-tax-calculator", "interest-calculator", "gratuity-calculator"],
+  "ppf-calculator": ["epf-calculator", "sukanya-samriddhi-calculator", "nps-calculator", "sip-calculator", "income-tax-calculator", "interest-calculator"],
   "sukanya-samriddhi-calculator": ["ppf-calculator", "nps-calculator", "income-tax-calculator", "interest-calculator", "percentage-calculator", "age-calculator"],
-  "nps-calculator": ["ppf-calculator", "sip-calculator", "income-tax-calculator", "salary-calculator", "gratuity-calculator", "sukanya-samriddhi-calculator"],
+  "nps-calculator": ["epf-calculator", "ppf-calculator", "sip-calculator", "income-tax-calculator", "salary-calculator", "gratuity-calculator"],
   "gratuity-calculator": ["salary-calculator", "income-tax-calculator", "nps-calculator", "hra-calculator", "ppf-calculator", "emi-calculator"],
+  // Batch E
+  "epf-calculator": ["salary-calculator", "ppf-calculator", "nps-calculator", "gratuity-calculator", "income-tax-calculator", "sip-calculator"],
+  "crop-pdf": ["rotate-pdf", "split-pdf", "compress-pdf", "pdf-tools", "protect-pdf", "add-page-numbers"],
+  "protect-pdf": ["crop-pdf", "watermark-pdf", "merge-pdf", "pdf-tools", "split-pdf", "password-generator"],
 };
 
 /**
@@ -101,6 +105,9 @@ export const HINDI_TOOL_DESCRIPTIONS: Record<string, string> = {
   "gratuity-calculator": "ग्रेच्युटी, 5 साल का नियम और टैक्स-मुक्त हिस्सा जानें।",
   "sukanya-samriddhi-calculator": "सुकन्या समृद्धि में 21 साल पर कितना मिलेगा, जानें।",
   "password-generator": "मज़बूत पासवर्ड और पासफ़्रेज़ ब्राउज़र में बनाएँ।",
+  "epf-calculator": "EPF बैलेंस, EPS हिस्सा और VPF का हिसाब जानें।",
+  "crop-pdf": "PDF के पेजों के किनारे काटें — बिना अपलोड।",
+  "protect-pdf": "PDF पर पासवर्ड लगाएँ या पता पासवर्ड हटाएँ।",
 };
 
 export interface RelatedToolLink {

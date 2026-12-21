@@ -112,7 +112,10 @@ export function sanitizeToolEvent(
   // tool_slug is required for tool events; install_prompt (often on the
   // homepage) and web_share (content pages) may omit it, but a present
   // value must still be a bare slug — filenames/URLs are rejected.
-  const toolRequired = ["share_click", "related_tool_click", "tool_complete", "favourite_toggle"].includes(event);
+  // tool_complete also fires from exam pages (embedded resizer), where there
+  // is no tool slug — a page_slug is accepted instead (Batch E).
+  const toolRequired = ["related_tool_click", "favourite_toggle"].includes(event) ||
+    ((event === "tool_complete" || event === "share_click") && raw.page_slug === undefined);
   if (raw.tool_slug !== undefined) {
     if (typeof raw.tool_slug !== "string" || !SLUG_PATTERN.test(raw.tool_slug)) return null;
     params.tool_slug = raw.tool_slug;
@@ -159,8 +162,12 @@ export function trackToolComplete(method: CompleteMethod): boolean {
   // no data attached. InstallPrompt persists it locally.
   window.dispatchEvent(new CustomEvent("toolkart:engaged"));
   const ctx = toolContextFromPath(window.location.pathname);
-  if (!ctx) return false;
-  return trackToolEvent("tool_complete", { ...ctx, method });
+  if (ctx) return trackToolEvent("tool_complete", { ...ctx, method });
+  // Exam/guide pages embed tools (exam resizer): count completion against
+  // the page slug so the funnel is visible without inventing a tool slug.
+  const page = pageContextFromPath(window.location.pathname);
+  if (!page.page_slug) return false;
+  return trackToolEvent("tool_complete", { ...page, method });
 }
 
 /** Language + slug for any shareable path (tool, guide, exam, hub, home). */
@@ -173,4 +180,14 @@ export function pageContextFromPath(
   const parts = pathname.replace(/^\/hi/, "").split("/").filter(Boolean);
   const last = parts[parts.length - 1];
   return last && SLUG_PATTERN.test(last) ? { language, page_slug: last } : { language };
+}
+
+/** share_click(copy_link) for in-tool "copy shareable link" buttons (Batch E). */
+export function trackShareLinkCopy(): boolean {
+  if (typeof window === "undefined") return false;
+  const ctx = toolContextFromPath(window.location.pathname);
+  if (ctx) return trackToolEvent("share_click", { ...ctx, method: "copy_link" });
+  const page = pageContextFromPath(window.location.pathname);
+  if (!page.page_slug) return false;
+  return trackToolEvent("share_click", { ...page, method: "copy_link" });
 }

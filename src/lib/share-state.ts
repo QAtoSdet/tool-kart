@@ -57,6 +57,16 @@ export function shareUrl(params: Record<string, string>): string {
 export async function copyText(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);
+    // In-tool share-link copies are counted (slug + method only, never the
+    // URL or its values) — Batch B documented this as uncounted; Batch E
+    // closes it centrally here, where every shareUrl() copy passes through.
+    if (
+      typeof window !== "undefined" &&
+      text.startsWith(`${window.location.origin}${window.location.pathname}?`)
+    ) {
+      const { trackShareLinkCopy } = await import("./analytics");
+      trackShareLinkCopy();
+    }
     return true;
   } catch {
     return false;

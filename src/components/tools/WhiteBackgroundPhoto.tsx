@@ -58,6 +58,9 @@ export function WhiteBackgroundPhoto({ locale = "en" }: { locale?: "en" | "hi" }
   const [feather, setFeather] = useState(30);
   const [brushMode, setBrushMode] = useState<"off" | "erase" | "restore">("off");
   const [brushSize, setBrushSize] = useState(40);
+  // Keyboard brush cursor, as fractions of the photo (Batch E a11y).
+  const [brushCursor, setBrushCursor] = useState({ x: 0.5, y: 0.5 });
+  const [brushFocused, setBrushFocused] = useState(false);
   const [compare, setCompare] = useState(50);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -223,6 +226,56 @@ export function WhiteBackgroundPhoto({ locale = "en" }: { locale?: "en" | "hi" }
     [brushMode, brushSize, renderAfter],
   );
 
+  const paintAt = useCallback(
+    (fx: number, fy: number) => {
+      const img = imgRef.current;
+      const mask = maskRef.current;
+      if (!img || !mask || brushMode === "off") return;
+      const radius = (brushSize / 200) * Math.max(img.width, img.height);
+      applyBrush(mask, img.width, img.height, fx * img.width, fy * img.height, radius, brushMode === "erase" ? 0 : 255);
+      renderAfter();
+    },
+    [brushMode, brushSize, renderAfter],
+  );
+
+  const onBrushKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLCanvasElement>) => {
+      if (brushMode === "off") return;
+      const step = e.shiftKey ? 0.01 : 0.04;
+      const move = (dx: number, dy: number) => {
+        e.preventDefault();
+        setBrushCursor((c) => ({
+          x: Math.min(1, Math.max(0, c.x + dx)),
+          y: Math.min(1, Math.max(0, c.y + dy)),
+        }));
+      };
+      switch (e.key) {
+        case "ArrowLeft": move(-step, 0); break;
+        case "ArrowRight": move(step, 0); break;
+        case "ArrowUp": move(0, -step); break;
+        case "ArrowDown": move(0, step); break;
+        case " ":
+        case "Enter": {
+          e.preventDefault();
+          if (!e.repeat && maskRef.current) {
+            undoRef.current.push(new Uint8ClampedArray(maskRef.current));
+            if (undoRef.current.length > 20) undoRef.current.shift();
+            setCanUndo(true);
+          }
+          paintAt(brushCursor.x, brushCursor.y);
+          void publishResult();
+          break;
+        }
+        case "+":
+        case "=": e.preventDefault(); setBrushSize((v) => Math.min(100, v + 5)); break;
+        case "-":
+        case "_": e.preventDefault(); setBrushSize((v) => Math.max(5, v - 5)); break;
+        default: break;
+      }
+    },
+    [brushMode, brushCursor, paintAt, publishResult],
+  );
+
   const download = useCallback(
     (format: "jpg" | "png") => {
       const canvas = afterRef.current;
@@ -287,7 +340,12 @@ export function WhiteBackgroundPhoto({ locale = "en" }: { locale?: "en" | "hi" }
         {hasPhoto ? (
           <>
             <div className="relative mx-auto max-w-md overflow-hidden rounded-lg border border-slate-200 bg-[repeating-conic-gradient(#e2e8f0_0%_25%,#fff_0%_50%)] bg-[length:20px_20px] dark:border-slate-700">
-              <canvas ref={afterRef} role="img" aria-label={t.previewAlt} className="block h-auto w-full touch-none"
+              <canvas ref={afterRef} role="img" aria-label={brushMode === "off" ? t.previewAlt : `${t.previewAlt}. ${t.brushKeyboard}`}
+                tabIndex={brushMode === "off" ? undefined : 0}
+                onKeyDown={onBrushKeyDown}
+                onFocus={() => setBrushFocused(true)}
+                onBlur={() => setBrushFocused(false)}
+                className="block h-auto w-full touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 onPointerDown={(e) => {
                   if (brushMode === "off" || !maskRef.current) return;
                   undoRef.current.push(new Uint8ClampedArray(maskRef.current));
@@ -304,6 +362,18 @@ export function WhiteBackgroundPhoto({ locale = "en" }: { locale?: "en" | "hi" }
                 }} />
               <canvas ref={beforeRef} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full"
                 style={{ clipPath: `inset(0 ${100 - compare}% 0 0)` }} />
+              {brushMode !== "off" && brushFocused ? (
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-blue-500 bg-blue-500/20"
+                  style={{
+                    left: `${brushCursor.x * 100}%`,
+                    top: `${brushCursor.y * 100}%`,
+                    width: `${brushSize / 2}%`,
+                    paddingTop: `${brushSize / 2}%`,
+                  }}
+                />
+              ) : null}
               <span className="absolute left-2 top-2 rounded bg-black/60 px-2 py-0.5 text-xs text-white">{t.before}</span>
               <span className="absolute right-2 top-2 rounded bg-black/60 px-2 py-0.5 text-xs text-white">{t.after}</span>
             </div>
@@ -367,7 +437,7 @@ export function WhiteBackgroundPhoto({ locale = "en" }: { locale?: "en" | "hi" }
                   }}>{t.undo}</Button>
                 <Button type="button" variant="secondary" onClick={() => recompute(sensitivity, feather)}>{t.resetMask}</Button>
               </div>
-              <Field label={`${t.brushSize}: ${brushSize}`} htmlFor="wb-brush" hint={t.brushHint}>
+              <Field label={`${t.brushSize}: ${brushSize}`} htmlFor="wb-brush" hint={`${t.brushHint} ${t.brushKeyboard}`}>
                 <input id="wb-brush" type="range" min={5} max={100} value={brushSize}
                   onChange={(e) => setBrushSize(Number(e.target.value))} className="w-full accent-blue-600" />
               </Field>

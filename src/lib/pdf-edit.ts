@@ -413,3 +413,106 @@ export function assertWatermarkImage(file: { name: string; type: string; size: n
     { name: file.name },
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* Crop PDF (Batch E)                                                  */
+/* ------------------------------------------------------------------ */
+
+export interface CropMargins {
+  /** Percent of page width/height trimmed from each side (0–45). */
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+export const DEFAULT_CROP_MARGINS: CropMargins = { left: 5, right: 5, top: 5, bottom: 5 };
+
+export interface CropBox {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Crop box in PDF points (origin bottom-left) for a page, from percentage
+ * margins as the user sees the page (top = top). Rotation is handled by
+ * mapping the viewed margins back to unrotated page coordinates, so what
+ * the preview shows is what gets cropped on sideways pages too.
+ * Throws when the margins would leave nothing (or almost nothing).
+ */
+export function cropBoxForPage(args: {
+  pageWidthPt: number;
+  pageHeightPt: number;
+  rotation: number;
+  margins: CropMargins;
+}): CropBox {
+  const clampPct = (v: number) => Math.min(45, Math.max(0, Number.isFinite(v) ? v : 0));
+  const m = {
+    left: clampPct(args.margins.left),
+    right: clampPct(args.margins.right),
+    top: clampPct(args.margins.top),
+    bottom: clampPct(args.margins.bottom),
+  };
+  if (m.left + m.right >= 95 || m.top + m.bottom >= 95) {
+    throw new PdfToolError(
+      "Those margins would crop away almost the whole page. Reduce them so at least a small strip remains.",
+      "crop-too-much",
+    );
+  }
+  const viewed = viewedSize(args.pageWidthPt, args.pageHeightPt, args.rotation);
+  // Viewed-space box (origin bottom-left of the viewed page).
+  const vx = (viewed.width * m.left) / 100;
+  const vy = (viewed.height * m.bottom) / 100;
+  const vw = viewed.width * (1 - (m.left + m.right) / 100);
+  const vh = viewed.height * (1 - (m.top + m.bottom) / 100);
+  const rot = normaliseRotation(args.rotation);
+  const W = args.pageWidthPt;
+  const H = args.pageHeightPt;
+  switch (rot) {
+    case 90:
+      // Displayed 90° clockwise: viewed (vx,vy) maps to page (W-vy, vx).
+      return { x: W - vy - vh, y: vx, width: vh, height: vw };
+    case 180:
+      return { x: W - vx - vw, y: H - vy - vh, width: vw, height: vh };
+    case 270:
+      // Displayed 270° clockwise: viewed (vx,vy) maps to page (vy, H-vx).
+      return { x: vy, y: H - vx - vw, width: vh, height: vw };
+    default:
+      return { x: vx, y: vy, width: vw, height: vh };
+  }
+}
+
+/** True when every margin is zero (nothing would change). */
+export function isZeroCrop(m: CropMargins): boolean {
+  return [m.left, m.right, m.top, m.bottom].every((v) => !Number.isFinite(v) || v <= 0);
+}
+
+/* ------------------------------------------------------------------ */
+/* Protect / unlock PDF (Batch E)                                      */
+/* ------------------------------------------------------------------ */
+
+export interface ProtectOptions {
+  userPassword: string;
+  /** Optional stronger owner password; defaults to the user password. */
+  ownerPassword?: string;
+  allowPrinting: boolean;
+  allowCopying: boolean;
+}
+
+/** Validate protect inputs; returns the trimmed passwords. */
+export function assertProtectOptions(options: ProtectOptions): { user: string; owner: string } {
+  const user = options.userPassword ?? "";
+  if (user.length < 4) {
+    throw new PdfToolError(
+      "Choose a password of at least 4 characters. Longer is stronger — a short phrase you can remember beats a short code.",
+      "protect-password-short",
+    );
+  }
+  if (user.length > 127) {
+    throw new PdfToolError("That password is over 127 characters, which PDF passwords cannot hold. Shorten it.", "protect-password-long");
+  }
+  const owner = options.ownerPassword?.trim() ? options.ownerPassword : user;
+  return { user, owner };
+}
