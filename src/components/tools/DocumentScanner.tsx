@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
+import { ShareFileButton } from "@/components/retention/ShareFileButton";
 import { formatBytes } from "@/lib/image-compression";
 import { isHeicFile, prepareImageFile } from "@/lib/heic";
 import { createZipBlob } from "@/lib/zip";
@@ -974,6 +975,7 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
             <Button type="button" onClick={() => download(result.pdfBlob, "scanned-document.pdf")}>
               {labels.downloadPdf}
             </Button>
+            <ShareFileButton fileName="scanned-document.pdf" mimeType="application/pdf" getBlob={() => result.pdfBlob} />
             <Button
               type="button"
               variant="secondary"

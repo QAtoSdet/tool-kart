@@ -6,6 +6,7 @@ import { ItemListJsonLd } from "@/components/seo/ItemListJsonLd";
 import { buildMetadata } from "@/components/seo/metadata";
 import { getAvailableGuides, getGuidesByCategory } from "@/lib/guides";
 import { SITE } from "@/lib/site";
+import { ShareButtons } from "@/components/tools/ShareButtons";
 
 export const metadata: Metadata = buildMetadata({
   title: "Guides — Learn How the Tools Work",
@@ -60,6 +61,14 @@ export default function GuidesPage() {
             </div>
           </section>
         ))}
+
+        <div className="max-w-3xl">
+          <ShareButtons
+            title="Tool Kart Guides"
+            path="/guides"
+            labels={{ heading: "Share this page", copyLink: "Copy link", copied: "Copied!", share: "Share…" }}
+          />
+        </div>
       </Container>
     </>
   );

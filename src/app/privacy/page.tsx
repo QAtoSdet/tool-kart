@@ -30,13 +30,19 @@ export default function PrivacyPage() {
         tab): no upload requests are made when you use a tool.
       </p>
       <p>
-        Two features store data <strong>on your device only</strong>, never on our servers. The
+        A few features store data <strong>on your device only</strong>, never on our servers. The
         GST invoice generator saves drafts you choose to save in your browser&apos;s local
         storage — anyone using the same browser can open them, they stay until you delete the
         draft or clear site data, and logo/signature images are not saved. Our offline support
         uses a service worker that caches pages you have visited so they reopen without a
         connection; that cache also stays on your device and can be cleared with your
-        browser&apos;s site-data controls.
+        browser&apos;s site-data controls. The &quot;Your tools&quot; section keeps a list of
+        tools you recently opened and tools you marked as favourites (tool names only, never
+        anything you typed or processed) in local storage so you can find them again; you can
+        clear the recent list on the homepage, un-star favourites, or clear site data to remove
+        both. If you dismiss the &quot;add to home screen&quot; suggestion, that choice and a
+        simple visit count are also remembered in local storage so we do not keep asking. None
+        of this is sent to us or used to identify you.
       </p>
       <p>
         Some calculators offer an opt-in &quot;copy link&quot; button that puts the numbers you
@@ -73,10 +79,12 @@ export default function PrivacyPage() {
           page views and helps us understand which tools are popular. It collects usage data such
           as page path, referrer, approximate location and device type. We strip query strings
           and fragments from the page address before sending it, so calculator inputs in shared
-          links are not sent to Google Analytics. We also count three category-level actions —
-          sharing a tool, clicking a related tool, and completing a tool (download, copy result
-          or print) — sending only the tool name, language and action type, never anything you
-          typed, uploaded or downloaded. In the EEA, UK and Switzerland, analytics
+          links are not sent to Google Analytics. We also count a few category-level actions —
+          sharing a tool or page, clicking a related tool, completing a tool (download, copy
+          result or print), marking a favourite, and whether the &quot;add to home screen&quot;
+          suggestion was shown, accepted or dismissed — sending only the tool or page name,
+          language and action type, never anything you typed, uploaded or downloaded, and never
+          file names. In the EEA, UK and Switzerland, analytics
           storage is denied by default; there is currently no consent banner on this site to
           change that, so analytics cookies are not set for visitors in those regions.
         </li>
@@ -122,9 +130,9 @@ export default function PrivacyPage() {
         <li>Use your browser settings to block or clear cookies.</li>
         <li>Opt out of personalised ads via Google Ads Settings (linked above).</li>
         <li>
-          Closing the tab removes tool inputs from memory. Saved GST invoice drafts and the
-          offline page cache remain on your device until you delete them or clear site data in
-          your browser.
+          Closing the tab removes tool inputs from memory. Saved GST invoice drafts, the offline
+          page cache, your recent/favourite tool lists and the install-suggestion choice remain
+          on your device until you delete them or clear site data in your browser.
         </li>
       </ul>
 

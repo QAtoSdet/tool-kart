@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
+import { ShareFileButton } from "@/components/retention/ShareFileButton";
 import { Field, Input } from "@/components/ui/Input";
 import { formatBytes, reductionPercent } from "@/lib/image-compression";
 import { formatPageSelection } from "@/lib/pdf-pages";
@@ -526,9 +527,12 @@ export function PdfTools({ fixedMode, lang = "en" }: { fixedMode?: PdfMode; lang
                     ({o.pageCount} {o.pageCount === 1 ? labels.page : labels.pages}, {formatBytes(o.blob.size)})
                   </span>
                 </span>
-                <Button type="button" size="sm" variant="secondary" onClick={() => download(o.blob, outputNames[i])}>
-                  {labels.download}
-                </Button>
+                <span className="flex shrink-0 gap-2">
+                  <Button type="button" size="sm" variant="secondary" onClick={() => download(o.blob, outputNames[i])}>
+                    {labels.download}
+                  </Button>
+                  <ShareFileButton fileName={outputNames[i]} mimeType={o.blob.type} getBlob={() => o.blob} size="sm" />
+                </span>
               </li>
             ))}
           </ul>

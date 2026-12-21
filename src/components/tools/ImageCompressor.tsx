@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
+import { ShareFileButton } from "@/components/retention/ShareFileButton";
 import { Field, Input, Select } from "@/components/ui/Input";
 import {
   MAX_IMAGE_BYTES,
@@ -607,9 +608,16 @@ export function ImageCompressor({
               </>
             )}
           </p>
-          <Button type="button" onClick={download}>
-            {t.download}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" onClick={download}>
+              {t.download}
+            </Button>
+            <ShareFileButton
+              fileName={outputFileName(file.name, result.format)}
+              mimeType={result.blob.type}
+              getBlob={() => result.blob}
+            />
+          </div>
         </div>
       ) : null}
     </div>

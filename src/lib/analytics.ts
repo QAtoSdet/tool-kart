@@ -50,20 +50,43 @@ export function pageViewParams(locationHref: string, referrer: string, title: st
  * outside the enums/slug pattern are rejected. Events go through the same
  * gtag as page_views, so Consent Mode defaults (EEA/UK/CH denied) apply.
  */
-export const ANALYTICS_EVENTS = ["share_click", "related_tool_click", "tool_complete"] as const;
+export const ANALYTICS_EVENTS = [
+  "share_click",
+  "related_tool_click",
+  "tool_complete",
+  // Batch D retention events. Same rules: slug + language + fixed enum only.
+  "favourite_toggle",
+  "install_prompt",
+  "web_share",
+] as const;
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 
-const SHARE_METHODS = ["whatsapp", "twitter", "copy_link"] as const;
+const SHARE_METHODS = ["whatsapp", "twitter", "copy_link", "web_share"] as const;
 const COMPLETE_METHODS = ["download", "copy_result", "print"] as const;
+const FAVOURITE_METHODS = ["add", "remove"] as const;
+const INSTALL_METHODS = ["shown", "accepted", "dismissed"] as const;
+const WEB_SHARE_METHODS = ["file", "page"] as const;
 export type ShareMethod = (typeof SHARE_METHODS)[number];
 export type CompleteMethod = (typeof COMPLETE_METHODS)[number];
+export type FavouriteMethod = (typeof FAVOURITE_METHODS)[number];
+export type InstallMethod = (typeof INSTALL_METHODS)[number];
+export type WebShareMethod = (typeof WEB_SHARE_METHODS)[number];
+export type EventMethod =
+  | ShareMethod
+  | CompleteMethod
+  | FavouriteMethod
+  | InstallMethod
+  | WebShareMethod;
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export interface ToolEventParams {
-  tool_slug: string;
+  /** Tool slug; optional for install_prompt/web_share on non-tool pages. */
+  tool_slug?: string;
+  /** Guide/exam/hub slug for content-page shares (never a URL or title). */
+  page_slug?: string;
   language: "en" | "hi";
-  method?: ShareMethod | CompleteMethod;
+  method?: EventMethod;
   target_tool?: string;
 }
 
@@ -83,18 +106,36 @@ export function sanitizeToolEvent(
   raw: Record<string, unknown>,
 ): { event: AnalyticsEvent; params: ToolEventParams } | null {
   if (!(ANALYTICS_EVENTS as readonly string[]).includes(event)) return null;
-  const slug = raw.tool_slug;
-  if (typeof slug !== "string" || !SLUG_PATTERN.test(slug)) return null;
   const language = raw.language === "hi" ? "hi" : raw.language === "en" ? "en" : null;
   if (!language) return null;
-  const params: ToolEventParams = { tool_slug: slug, language };
-  if (event === "share_click") {
-    if (!(SHARE_METHODS as readonly unknown[]).includes(raw.method)) return null;
-    params.method = raw.method as ShareMethod;
-  } else if (event === "tool_complete") {
-    if (!(COMPLETE_METHODS as readonly unknown[]).includes(raw.method)) return null;
-    params.method = raw.method as CompleteMethod;
-  } else if (event === "related_tool_click") {
+  const params: ToolEventParams = { language };
+  // tool_slug is required for tool events; install_prompt (often on the
+  // homepage) and web_share (content pages) may omit it, but a present
+  // value must still be a bare slug — filenames/URLs are rejected.
+  const toolRequired = ["share_click", "related_tool_click", "tool_complete", "favourite_toggle"].includes(event);
+  if (raw.tool_slug !== undefined) {
+    if (typeof raw.tool_slug !== "string" || !SLUG_PATTERN.test(raw.tool_slug)) return null;
+    params.tool_slug = raw.tool_slug;
+  } else if (toolRequired) {
+    return null;
+  }
+  if (raw.page_slug !== undefined) {
+    if (typeof raw.page_slug !== "string" || !SLUG_PATTERN.test(raw.page_slug)) return null;
+    params.page_slug = raw.page_slug;
+  }
+  const methodEnums: Record<string, readonly string[]> = {
+    share_click: SHARE_METHODS,
+    tool_complete: COMPLETE_METHODS,
+    favourite_toggle: FAVOURITE_METHODS,
+    install_prompt: INSTALL_METHODS,
+    web_share: WEB_SHARE_METHODS,
+  };
+  const allowed = methodEnums[event];
+  if (allowed) {
+    if (!allowed.includes(raw.method as string)) return null;
+    params.method = raw.method as EventMethod;
+  }
+  if (event === "related_tool_click") {
     if (typeof raw.target_tool !== "string" || !SLUG_PATTERN.test(raw.target_tool)) return null;
     params.target_tool = raw.target_tool;
   }
@@ -114,7 +155,22 @@ export function trackToolEvent(event: AnalyticsEvent, raw: Record<string, unknow
 /** tool_complete for the tool in the current URL; slug/lang derived, never typed data. */
 export function trackToolComplete(method: CompleteMethod): boolean {
   if (typeof window === "undefined") return false;
+  // Engagement signal for the install prompt (Batch D): category only,
+  // no data attached. InstallPrompt persists it locally.
+  window.dispatchEvent(new CustomEvent("toolkart:engaged"));
   const ctx = toolContextFromPath(window.location.pathname);
   if (!ctx) return false;
   return trackToolEvent("tool_complete", { ...ctx, method });
+}
+
+/** Language + slug for any shareable path (tool, guide, exam, hub, home). */
+export function pageContextFromPath(
+  pathname: string,
+): { language: "en" | "hi"; tool_slug?: string; page_slug?: string } {
+  const language = pathname === "/hi" || pathname.startsWith("/hi/") ? "hi" : "en";
+  const tool = toolContextFromPath(pathname);
+  if (tool) return { language, tool_slug: tool.tool_slug };
+  const parts = pathname.replace(/^\/hi/, "").split("/").filter(Boolean);
+  const last = parts[parts.length - 1];
+  return last && SLUG_PATTERN.test(last) ? { language, page_slug: last } : { language };
 }

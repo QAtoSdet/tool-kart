@@ -4,6 +4,8 @@ import { PrivacyBadge } from "@/components/PrivacyBadge";
 import { MoreTools } from "@/components/tools/MoreTools";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { ShareButtons } from "@/components/tools/ShareButtons";
+import { FavouriteButton } from "@/components/retention/FavouriteButton";
+import { RecordRecentTool } from "@/components/retention/RecordRecentTool";
 import { AffiliatePlacement } from "@/components/affiliate/AffiliatePlacement";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import Link from "next/link";
@@ -78,10 +80,14 @@ export function ToolPage({
     <Container className="py-8">
       <article className="mx-auto max-w-3xl">
         <Breadcrumbs items={[{ name: "Home", href: "/" }, middleCrumb, { name: title }]} />
+        <RecordRecentTool slug={slug} />
         <header className="mb-4">
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-            {title}
-          </h1>
+          <div className="flex items-start justify-between gap-2">
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              {title}
+            </h1>
+            <FavouriteButton slug={slug} toolName={title} />
+          </div>
           <p className="mt-2 text-slate-600 dark:text-slate-300">{description}</p>
           {hindi ? (
             <p className="mt-2 text-sm">

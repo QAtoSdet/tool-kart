@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
+import { ShareFileButton } from "@/components/retention/ShareFileButton";
 import { Field, Input, Select } from "@/components/ui/Input";
 import {
   BYTES_PER_KB,
@@ -832,9 +833,16 @@ export function ImageToKb({
             </p>
             <ResultChecklist t={t} result={result} />
             {belowMin ? <PadOffer t={t} item={single} onPad={padItem} /> : null}
-            <Button type="button" onClick={() => download(single)}>
-              {t.download}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button type="button" onClick={() => download(single)}>
+                {t.download}
+              </Button>
+              <ShareFileButton
+                fileName={candidateName(single)}
+                mimeType="image/jpeg"
+                getBlob={() => single.result?.blob ?? null}
+              />
+            </div>
           </div>
         </div>
       ) : null}

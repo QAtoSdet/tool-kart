@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { trackToolComplete } from "@/lib/analytics";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { ShareFileButton } from "@/components/retention/ShareFileButton";
 import { Field, Input, Select } from "@/components/ui/Input";
 import {
   compressImage,
@@ -884,7 +885,12 @@ export function PassportPhotoTool({ locale = "en" }: { locale?: "en" | "hi" }) {
                   }
                 >
                   {t.downloadSingle}
-                </Button>
+                </Button>{" "}
+                <ShareFileButton
+                  fileName={`passport-size-photo-${result.width}x${result.height}.jpg`}
+                  mimeType="image/jpeg"
+                  getBlob={() => result.singleBlob}
+                />
               </div>
             </figure>
             <figure className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
@@ -905,7 +911,12 @@ export function PassportPhotoTool({ locale = "en" }: { locale?: "en" | "hi" }) {
                   }
                 >
                   {t.downloadSheet}
-                </Button>
+                </Button>{" "}
+                <ShareFileButton
+                  fileName={`passport-photo-sheet-${result.layout.copies}-copies.${result.sheetFormat === "image/png" ? "png" : "jpg"}`}
+                  mimeType={result.sheetFormat}
+                  getBlob={() => result.sheetBlob}
+                />
               </div>
             </figure>
           </div>

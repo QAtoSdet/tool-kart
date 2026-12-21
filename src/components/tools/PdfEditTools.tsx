@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
+import { ShareFileButton } from "@/components/retention/ShareFileButton";
 import { Field, Input, Select } from "@/components/ui/Input";
 import { formatBytes } from "@/lib/image-compression";
 import { formatPageSelection, parsePageRanges, PdfToolError } from "@/lib/pdf-pages";
@@ -293,7 +294,10 @@ function ResultBox({ lang, result }: { lang: Lang; result: EditResult }) {
           ⚠️ {(lang === "hi" ? hindiPdfMessage(w.code, w.params) : undefined) ?? w.text}
         </p>
       ))}
-      <Button type="button" onClick={download}>{t.download}</Button>
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" onClick={download}>{t.download}</Button>
+        <ShareFileButton fileName={result.fileName} mimeType="application/pdf" getBlob={() => result.blob} />
+      </div>
     </div>
   );
 }

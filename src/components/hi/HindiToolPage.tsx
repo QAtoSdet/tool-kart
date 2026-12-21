@@ -4,6 +4,8 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { ShareButtons } from "@/components/tools/ShareButtons";
 import { MoreTools } from "@/components/tools/MoreTools";
+import { FavouriteButton } from "@/components/retention/FavouriteButton";
+import { RecordRecentTool } from "@/components/retention/RecordRecentTool";
 import { getToolBySlug } from "@/lib/tools";
 import type { FaqItem } from "@/components/tools/ToolPage";
 
@@ -22,7 +24,10 @@ export function HindiToolPage({
   explainer,
   faqs,
   privacyText = "सारी गणना आपके ब्राउज़र में ही होती है। आपके डाले गए नंबर हमारे सर्वर पर न भेजे जाते हैं, न सेव होते हैं।",
+  shareHeading = "इस टूल को शेयर करें",
 }: {
+  /** Share section heading; guides/exams pass their own wording. */
+  shareHeading?: string;
   /** Sentence after "पूरी तरह निजी।" — defaults to the wording for calculators. */
   privacyText?: string;
   title: string;
@@ -41,8 +46,16 @@ export function HindiToolPage({
     <Container className="py-8">
       <article lang="hi" className="mx-auto max-w-3xl">
         <Breadcrumbs items={[{ name: "होम", href: "/" }, hub, { name: title }]} />
+        {path.startsWith("/hi/tools/") ? (
+          <RecordRecentTool slug={path.replace("/hi/tools/", "")} />
+        ) : null}
         <header className="mb-4">
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{title}</h1>
+          <div className="flex items-start justify-between gap-2">
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{title}</h1>
+            {path.startsWith("/hi/tools/") ? (
+              <FavouriteButton slug={path.replace("/hi/tools/", "")} toolName={title} lang="hi" />
+            ) : null}
+          </div>
           <p className="mt-2 text-slate-600 dark:text-slate-300">{description}</p>
           <p className="mt-2 text-sm">
             <Link href={englishPath} lang="en" hrefLang="en" className="text-blue-600 underline dark:text-blue-400">
@@ -100,7 +113,7 @@ export function HindiToolPage({
         <ShareButtons
           title={title}
           path={path}
-          labels={{ heading: "इस टूल को शेयर करें", copyLink: "लिंक कॉपी करें", copied: "कॉपी हो गया!" }}
+          labels={{ heading: shareHeading, copyLink: "लिंक कॉपी करें", copied: "कॉपी हो गया!", share: "शेयर करें…" }}
         />
 
         {/* Curated related tools, Hindi names/links (Batch 9). */}

@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
+import { ShareFileButton } from "@/components/retention/ShareFileButton";
 import { Field, Input, Select } from "@/components/ui/Input";
 import { formatBytes } from "@/lib/image-compression";
 import { formatPageSelection, parsePageRanges, PdfToolError } from "@/lib/pdf-pages";
@@ -485,9 +486,12 @@ export function PdfToJpg({ lang = "en", engine = defaultEngine }: { lang?: "en" 
                   {o.name}{" "}
                   <span className="text-xs text-slate-500 dark:text-slate-400">({formatBytes(o.blob.size)})</span>
                 </span>
-                <Button type="button" size="sm" variant="secondary" onClick={() => download(o.blob, o.name)}>
-                  {t.download}
-                </Button>
+                <span className="flex shrink-0 gap-2">
+                  <Button type="button" size="sm" variant="secondary" onClick={() => download(o.blob, o.name)}>
+                    {t.download}
+                  </Button>
+                  <ShareFileButton fileName={o.name} mimeType={o.blob.type} getBlob={() => o.blob} size="sm" />
+                </span>
               </li>
             ))}
           </ul>
