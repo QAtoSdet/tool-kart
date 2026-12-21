@@ -548,6 +548,45 @@ export const TOOLS: Tool[] = [
     lastModified: "2026-12-21",
   },
   {
+    slug: "nps-calculator",
+    name: "NPS Calculator",
+    description:
+      "NPS corpus at 60 from monthly contributions, with December 2025 exit rules: up to 80% lump sum, at least 20% annuity, pension and tax split.",
+    category: "Finance",
+    icon: "🌅",
+    keywords: [
+      "nps calculator",
+      "nps calculator india",
+      "national pension system calculator",
+      "nps pension calculator",
+      "nps corpus calculator",
+      "nps lump sum calculator",
+      "nps annuity calculator",
+      "nps tax benefit 80ccd",
+    ],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  {
+    slug: "gratuity-calculator",
+    name: "Gratuity Calculator",
+    description:
+      "Gratuity by the 15/26 formula on last basic + DA: 5-year rule, fixed-term from 1 year, ₹20 lakh ceiling and tax-exempt part.",
+    category: "Finance",
+    icon: "🎁",
+    keywords: [
+      "gratuity calculator",
+      "gratuity calculator india",
+      "gratuity formula",
+      "gratuity calculation",
+      "gratuity eligibility 5 years",
+      "fixed term gratuity",
+      "gratuity tax exemption 20 lakh",
+    ],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  {
     slug: "percentage-calculator",
     name: "Percentage Calculator",
     description:

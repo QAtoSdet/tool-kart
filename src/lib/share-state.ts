@@ -4,8 +4,8 @@
  * Calculators with URL-param state + opt-in copy-link button:
  * age, EMI, SIP, income tax, interest/FD/RD, CGPA, unit converter
  * (Batches 2/4/5/6), GST + percentage (Batch 9, via this helper),
- * PPF + Sukanya Samriddhi (overnight Batch 2), and salary + HRA
- * (overnight Batch 4, via this helper).
+ * PPF + Sukanya Samriddhi (overnight Batch 2), salary + HRA
+ * (overnight Batch 4, via this helper), and NPS + gratuity (21 Dec 2026).
  *
  * Settings-only URL state (no file, no page choices): passport-size photo,
  * PDF-to-JPG (DPI/format/quality), add-page-numbers (position/format/start/
