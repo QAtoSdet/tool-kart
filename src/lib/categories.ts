@@ -317,6 +317,47 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     ],
     lastModified: "2026-12-21",
   },
+  {
+    category: "Health",
+    slug: "health-calculators",
+    title: "Health Calculators — BMI, BMR & TDEE",
+    shortTitle: "Health Calculators",
+    description:
+      "Free health calculators for Indian adults: BMI on WHO and Indian (23/25) cut-offs, BMR and TDEE daily calories. Private, educational, no sign-up.",
+    intro:
+      "Understand your weight and daily calorie burn with calculators that show Indian cut-offs alongside WHO bands — educational estimates that run in your browser, never uploaded.",
+    whoFor:
+      "Indian adults checking whether their weight is in a healthy range for their height, or estimating daily calorie needs before changing food or exercise — who want the Indian 23/25 BMI cut-offs most global calculators hide, and honest limits instead of a diagnosis.",
+    choosing: [
+      "Checking your weight against your height? The BMI calculator reads the same number on both WHO global bands (overweight from 25, obesity from 30) and Indian/Asian bands (overweight from 23, obesity from 25), because South Asian risk rises at a lower BMI — plus your healthy weight range and optional waist-to-height ratio.",
+      "Planning food or exercise around calories? The BMR & TDEE calculator estimates resting burn with the Mifflin–St Jeor equation (the one validation research found most reliable), multiplies by your activity level, and shows maintain / lose / gain targets at safe, gradual rates.",
+      "Both are educational estimates, not medical advice, diagnosis or a diet plan: BMI cannot tell muscle from fat, and calorie equations miss by ±10% or more for individuals. Children, pregnancy, athletes and older adults need different assessment — talk to a doctor or registered dietitian for personal guidance.",
+      "Your height, weight, age and waist are never uploaded and never put in a share link — unlike finance tools, these pages deliberately have no shareable-link state.",
+    ],
+    faqs: [
+      {
+        question: "What is a healthy BMI for Indians?",
+        answer:
+          "On Indian/Asian bands, 18.5–22.9 is normal, 23–24.9 overweight and 25 or more obesity (WHO Asia-Pacific bands adopted by the 2009 Asian-Indian consensus and used in ICMR-INDIAB). WHO global bands are higher: normal up to 24.9, overweight from 25, obesity from 30. ICMR-NIN's 2024 dietary guidelines keep the healthy ceiling at 23 but place obesity above 27.5 — the BMI page shows both systems and states the disagreement.",
+      },
+      {
+        question: "BMR or TDEE — which calorie number do I use?",
+        answer:
+          "BMR is what your body burns at complete rest; TDEE is BMR multiplied by your activity level and estimates your full daily burn. Eat around TDEE to maintain weight; the calculator's lose/gain targets move gradually (about 0.25–0.5 kg a week), never crash-diet levels.",
+      },
+      {
+        question: "Are my height and weight uploaded or saved?",
+        answer:
+          "No. Both calculators run in your browser, nothing is uploaded or stored, and — deliberately, unlike shareable finance links — your body data is never placed in a URL. Copying a result copies only the text you choose to share.",
+      },
+      {
+        question: "Can these calculators diagnose obesity or plan my diet?",
+        answer:
+          "No. They are educational estimates for adults. BMI misreads muscular people, pregnancy, older adults and children (who need growth charts), and calorie targets are not a diet plan. For diagnosis or a personal plan, see a doctor or registered dietitian.",
+      },
+    ],
+    lastModified: "2026-12-21",
+  },
 ];
 
 /** All category hubs. */

@@ -13,7 +13,8 @@ export type ToolCategory =
   | "Converters"
   | "Generators"
   | "Documents"
-  | "Developer";
+  | "Developer"
+  | "Health";
 
 export interface Tool {
   /** URL slug; the tool lives at /tools/<slug> */
@@ -809,6 +810,30 @@ export const TOOLS: Tool[] = [
     category: "Developer",
     icon: "%",
     keywords: ["url encode", "url decode", "percent encoding", "encodeURIComponent online", "query string parser"],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  // Health tools (21 Dec 2026) — new Health category/hub, like Developer:
+  // BMI/BMR are a YMYL cluster that does not fit Calculators/Finance honestly.
+  {
+    slug: "bmi-calculator",
+    name: "BMI Calculator",
+    description:
+      "Body mass index on both WHO global (25/30) and Indian/Asian (23/25) cut-offs, healthy weight range and waist-to-height. Private, no upload.",
+    category: "Health",
+    icon: "⚖️",
+    keywords: ["bmi calculator", "bmi calculator india", "body mass index calculator", "healthy weight calculator", "bmi chart india", "waist to height ratio"],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  {
+    slug: "bmr-calculator",
+    name: "BMR & TDEE Calculator",
+    description:
+      "Daily calorie burn by Mifflin–St Jeor BMR × activity (TDEE), with maintain/lose/gain targets and macro split. Private, no upload.",
+    category: "Health",
+    icon: "🔥",
+    keywords: ["bmr calculator", "tdee calculator", "calorie calculator", "daily calorie calculator", "maintenance calories", "mifflin st jeor calculator"],
     available: true,
     lastModified: "2026-12-21",
   },

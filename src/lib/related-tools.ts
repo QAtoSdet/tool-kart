@@ -41,10 +41,10 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "password-generator": ["qr-code-generator", "word-counter", "base64-encode-decode", "json-formatter", "url-encode-decode", "percentage-calculator"],
   "word-counter": ["json-formatter", "url-encode-decode", "password-generator", "qr-code-generator", "cgpa-to-percentage", "unit-converter"],
   // Calculators / students
-  "age-calculator": ["percentage-calculator", "cgpa-to-percentage", "compress-image-to-kb", "signature-cleaner", "unit-converter", "emi-calculator"],
-  "percentage-calculator": ["cgpa-to-percentage", "age-calculator", "gst-calculator", "unit-converter", "emi-calculator", "sip-calculator"],
-  "cgpa-to-percentage": ["percentage-calculator", "age-calculator", "unit-converter", "word-counter", "compress-image-to-kb", "sip-calculator"],
-  "unit-converter": ["percentage-calculator", "age-calculator", "cgpa-to-percentage", "gst-calculator", "url-encode-decode", "qr-code-generator"],
+  "age-calculator": ["bmi-calculator", "bmr-calculator", "percentage-calculator", "cgpa-to-percentage", "compress-image-to-kb", "unit-converter"],
+  "percentage-calculator": ["bmi-calculator", "cgpa-to-percentage", "age-calculator", "gst-calculator", "unit-converter", "emi-calculator"],
+  "cgpa-to-percentage": ["bmr-calculator", "percentage-calculator", "age-calculator", "unit-converter", "word-counter", "compress-image-to-kb"],
+  "unit-converter": ["bmi-calculator", "percentage-calculator", "age-calculator", "cgpa-to-percentage", "gst-calculator", "bmr-calculator"],
   // Finance cluster
   "emi-calculator": ["loan-eligibility-calculator", "interest-calculator", "sip-calculator", "salary-calculator", "income-tax-calculator", "gst-calculator"],
   "gst-calculator": ["gst-invoice-generator", "percentage-calculator", "income-tax-calculator", "emi-calculator", "unit-converter", "sip-calculator"],
@@ -68,6 +68,9 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "json-formatter": ["base64-encode-decode", "url-encode-decode", "word-counter", "password-generator", "qr-code-generator", "unit-converter"],
   "base64-encode-decode": ["json-formatter", "url-encode-decode", "password-generator", "qr-code-generator", "word-counter", "image-format-converter"],
   "url-encode-decode": ["json-formatter", "base64-encode-decode", "qr-code-generator", "word-counter", "unit-converter", "password-generator"],
+  // Health tools (21 Dec 2026)
+  "bmi-calculator": ["bmr-calculator", "age-calculator", "unit-converter", "percentage-calculator", "cgpa-to-percentage", "word-counter"],
+  "bmr-calculator": ["bmi-calculator", "age-calculator", "unit-converter", "percentage-calculator", "cgpa-to-percentage", "emi-calculator"],
 };
 
 /**
@@ -118,6 +121,8 @@ export const HINDI_TOOL_DESCRIPTIONS: Record<string, string> = {
   "json-formatter": "JSON format, validate और minify करें — गलती की पंक्ति समेत, बिना upload।",
   "base64-encode-decode": "Text और फ़ाइल Base64 में बदलें और वापस — हिंदी/emoji सही, बिना upload।",
   "url-encode-decode": "URL encode/decode करें और query parameters बदलें — बिना upload।",
+  "bmi-calculator": "BMI WHO और भारतीय (23/25) कट-ऑफ़ दोनों में देखें — बिना upload।",
+  "bmr-calculator": "BMR, TDEE और रोज़ की calorie ज़रूरत जानें — बिना upload।",
 };
 
 export interface RelatedToolLink {

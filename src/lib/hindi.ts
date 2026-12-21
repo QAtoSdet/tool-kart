@@ -105,6 +105,9 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/json-formatter", name: "JSON Formatter — JSON सही करें और जाँचें", lastModified: "2026-12-21" },
   { enPath: "/tools/base64-encode-decode", name: "Base64 Encode / Decode हिंदी में", lastModified: "2026-12-21" },
   { enPath: "/tools/url-encode-decode", name: "URL Encode / Decode हिंदी में", lastModified: "2026-12-21" },
+  // Health tools (21 Dec 2026): drafted Hindi, not native-reviewed.
+  { enPath: "/tools/bmi-calculator", name: "BMI कैलकुलेटर — भारतीय कट-ऑफ़ के साथ", lastModified: "2026-12-21" },
+  { enPath: "/tools/bmr-calculator", name: "BMR और TDEE कैलकुलेटर — रोज़ की calorie", lastModified: "2026-12-21" },
 ];
 
 export const hindiPath = (enPath: string) => `/hi${enPath}`;

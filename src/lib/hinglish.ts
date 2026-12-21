@@ -28,6 +28,7 @@ import { annuityMonthlyPension, npsExitSplit, projectNps } from "@/lib/nps";
 import { calculateGratuity } from "@/lib/gratuity";
 import { calculateEpf } from "@/lib/epf";
 import { calculateLoanEligibility } from "@/lib/loan-eligibility";
+import { bmi, bmrMifflin, healthyWeightRange, tdee } from "@/lib/health";
 
 export interface HinglishItem {
   question: string;
@@ -827,6 +828,43 @@ export function urlEncodeHinglish(): HinglishItem[] {
       question: "Query string ke parameter kaise badlein?",
       answer:
         "Apna pura link upar paste karke Query parameters wala button dabayein — saare parameter table mein khul jayenge. Value badlein, naya parameter jodein ya hatayein, aur neeche bana hua naya URL copy kar lein.",
+    },
+  ];
+}
+
+export function bmiHinglish(): HinglishItem[] {
+  const ex = bmi(70, 170)!;
+  const range = healthyWeightRange(170, "indian")!;
+  return [
+    {
+      question: "BMI kaise nikale, 170 cm aur 70 kg ka BMI kitna hoga?",
+      answer: `BMI = wazan (kg) ÷ (height metre mein × height metre mein). 70 kg aur 170 cm (1.70 m) ka BMI = 70 ÷ (1.70 × 1.70) = lagbhag ${num(Math.round(ex * 10) / 10)}. WHO ke hisaab se ye normal hai (18.5–24.9), lekin Bharatiya/Eshiyai cut-off mein 23 se upar overweight maana jata hai, isliye yahi number India mein overweight dikhega. 170 cm ke liye Bharatiya swasth wazan lagbhag ${num(Math.round(range.minKg * 10) / 10)}–${num(Math.round(range.maxKg * 10) / 10)} kg hai.`,
+    },
+    {
+      question: "Bharat mein normal BMI kitna hota hai?",
+      answer:
+        "Bharatiya/Eshiyai cut-off: 18.5 se kam kam wazan, 18.5–22.9 normal, 23–24.9 overweight, 25 ya zyada motapa (obesity). WHO ka vaishvik scale zyada hai: normal 24.9 tak, overweight 25 se, motapa 30 se. ICMR-NIN ki 2024 diet guidelines sehat ki seema 23 par rakhti hain lekin motapa 27.5 se upar batati hain. Ye sirf jaankari hai, ilaaj ya diet plan nahi — chinta ho to doctor se milein.",
+    },
+    {
+      question: "Height feet-inch mein hai, BMI kaise nikale?",
+      answer:
+        "Upar ft/in wala button chunein aur feet-inch daalein, calculator khud cm mein badal lega (1 inch = 2.54 cm). Jaise 5 feet 7 inch = lagbhag 170 cm. Wazan kg mein daalein, BMI turant dikhega — kuch bhi upload nahi hota.",
+    },
+  ];
+}
+
+export function bmrHinglish(): HinglishItem[] {
+  const b = bmrMifflin("male", 70, 170, 30);
+  const daily = tdee(b, "moderate");
+  return [
+    {
+      question: "BMR aur TDEE kya hota hai, roz kitni calorie chahiye?",
+      answer: `BMR matlab pure aaram par sharir ki calorie kharch; TDEE matlab BMR × activity level, yani pure din ki kharch. Udaharan: 30 saal ke purush, 70 kg, 170 cm ka BMR (Mifflin–St Jeor formula) lagbhag ${num(Math.round(b))} kcal/day hai. Moderate activity (hafte mein 3–5 din exercise, ×1.55) par TDEE lagbhag ${num(Math.round(daily))} kcal/day — itna khane se wazan aam taur par bana rehta hai. Ye andaza hai, har insaan mein ±10% ya zyada farak ho sakta hai.`,
+    },
+    {
+      question: "Wazan ghatane ke liye kitni calorie kam karein?",
+      answer:
+        "Dheere-dheere ghatana hi surakshit maana jata hai: hafte mein lagbhag 0.25–0.5 kg ke liye TDEE se roz lagbhag 275–550 kcal kam. Crash diet na karein — aam taur par mahilaon ke liye 1,200 aur purushon ke liye 1,500 kcal/day se neeche bina doctor ki dekhrekh jaana theek nahi maana jata. Ye diet plan nahi hai; personal salah ke liye doctor ya dietitian se milein.",
     },
   ];
 }
