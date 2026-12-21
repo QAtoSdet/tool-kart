@@ -206,6 +206,26 @@ export const TOOLS: Tool[] = [
     lastModified: "2026-12-20",
   },
   {
+    slug: "document-scanner",
+    name: "Document Scanner",
+    description:
+      "Scan paper documents to a clean multi-page PDF in your browser: auto corners, straighten, black & white or colour, under 100/200/500 KB. No upload.",
+    category: "Documents",
+    icon: "📠",
+    keywords: [
+      "document scanner",
+      "scan to pdf",
+      "online scanner",
+      "scan document online",
+      "photo to pdf scanner",
+      "camscanner alternative",
+      "scan documents to pdf free",
+      "document scan kaise kare",
+    ],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  {
     slug: "pdf-to-jpg",
     name: "PDF to JPG",
     description:

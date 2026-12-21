@@ -7,7 +7,8 @@
  * PPF + Sukanya Samriddhi (overnight Batch 2), salary + HRA
  * (overnight Batch 4, via this helper), and NPS + gratuity (21 Dec 2026).
  *
- * Settings-only URL state (no file, no page choices): passport-size photo,
+ * Settings-only URL state (no file, no page choices): document scanner
+ * (page size/DPI/margin/KB target — never pages or corners), passport-size photo,
  * PDF-to-JPG (DPI/format/quality), add-page-numbers (position/format/start/
  * size/colour/margin) and watermark-PDF (mode/size/opacity/angle/layout/
  * colour or logo scale/anchor — never the watermark text or logo, which can

@@ -343,9 +343,9 @@ import { hindiPdfMessage } from "@/lib/pdf-labels";
 import { dimensionsFromPhysical } from "@/lib/image-compression";
 
 describe("Batch 8 Hindi parity", () => {
-  it("every registered tool now has a Hindi version (33/33)", () => {
+  it("every registered tool now has a Hindi version (34/34)", () => {
     const tools = getAvailableTools();
-    expect(tools.length).toBe(33);
+    expect(tools.length).toBe(34);
     for (const tool of tools) {
       expect(languageAlternates(`/tools/${tool.slug}`)?.hi, tool.slug).toBe(`/hi/tools/${tool.slug}`);
     }

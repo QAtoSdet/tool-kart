@@ -56,6 +56,7 @@ const POPULAR_LINKS = [
   { href: "/tools/merge-pdf", label: "Merge PDF", blurb: "Combine PDF files without uploading them" },
   { href: "/tools/pdf-tools", label: "PDF Tools", blurb: "Merge, split, compress to KB and image to PDF" },
   { href: "/tools/compress-pdf", label: "Compress PDF to KB", blurb: "Fit a scan under a 100, 200 or 500 KB form limit" },
+  { href: "/tools/document-scanner", label: "Document Scanner", blurb: "Scan paper to a clean PDF, corners auto-found, no upload" },
   { href: "/tools/image-to-pdf", label: "Image to PDF", blurb: "Turn document photos into one A4 PDF" },
   { href: "/tools/pdf-to-jpg", label: "PDF to JPG", blurb: "Turn PDF pages into JPG images, no upload" },
   { href: "/tools/rotate-pdf", label: "Rotate PDF", blurb: "Fix sideways PDF pages, no upload" },
