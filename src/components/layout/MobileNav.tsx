@@ -3,11 +3,21 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { Tool } from "@/lib/tools";
+import { usePathname } from "next/navigation";
+import { isHindiPath } from "./LegalLinks";
 
-const legalLinks = [
+const legalLinksEn = [
   { href: "/guides", label: "Guides" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+];
+
+// Hindi pages: About goes to the Hindi page; guides index and contact have
+// no Hindi version yet, so they stay labelled as English.
+const legalLinksHi = [
+  { href: "/guides", label: "गाइड (अंग्रेज़ी में)" },
+  { href: "/hi/about", label: "हमारे बारे में" },
+  { href: "/contact", label: "संपर्क (अंग्रेज़ी में)" },
 ];
 
 /**
@@ -17,6 +27,7 @@ const legalLinks = [
  */
 export function MobileNav({ tools }: { tools: Tool[] }) {
   const [open, setOpen] = useState(false);
+  const legalLinks = isHindiPath(usePathname()) ? legalLinksHi : legalLinksEn;
 
   useEffect(() => {
     if (!open) return;

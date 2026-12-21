@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { MobileNav } from "@/components/layout/MobileNav";
+import { AboutNavLink } from "@/components/layout/LegalLinks";
 import { ToolsMenu } from "@/components/layout/ToolsMenu";
 import { SITE } from "@/lib/site";
 import { getAvailableTools } from "@/lib/tools";
@@ -28,12 +29,7 @@ export function Header() {
           >
             Guides
           </Link>
-          <Link
-            href="/about"
-            className="rounded-md px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-          >
-            About
-          </Link>
+          <AboutNavLink className="rounded-md px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white" />
           <Link
             href="/contact"
             className="rounded-md px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"

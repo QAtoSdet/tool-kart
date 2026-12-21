@@ -7,13 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { SITE } from "@/lib/site";
 import { getAvailableTools } from "@/lib/tools";
 import { getAvailableHubs } from "@/lib/categories";
-
-const legalLinks = [
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-  { href: "/privacy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms" },
-];
+import { FooterLegalLinks } from "./LegalLinks";
 
 export function Footer() {
   const tools = getAvailableTools();
@@ -66,19 +60,7 @@ export function Footer() {
         </nav>
         <nav aria-label="Site">
           <p className="text-sm font-semibold text-slate-900 dark:text-white">Site</p>
-          <ul className="mt-3 space-y-2">
-            {legalLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  prefetch={false}
-                  href={link.href}
-                  className="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <FooterLegalLinks />
         </nav>
       </Container>
       <div className="border-t border-slate-200 py-4 dark:border-slate-700">

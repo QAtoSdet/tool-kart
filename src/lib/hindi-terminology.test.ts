@@ -62,6 +62,83 @@ const BANNED: Array<[string, string]> = [
   ["Compress करें", "छोटा करें"],
   ["compress करें", "छोटा करें"],
   ["तस्वीर", "फ़ोटो"],
+  // 21 Dec 2026 decisions (backlog §A6, all recommendations accepted):
+  ["अपंगता", "दिव्यांगता"],
+  ["पेस्लिप", "सैलरी स्लिप"],
+  ["मान्यता", "धारणा/अनुमान (assumption)"],
+  ["चेकलिस्ट", "जाँच-सूची"],
+];
+
+/**
+ * Register split (21 Dec 2026): tool pages and tool label libs use spoken
+ * loanwords (रिजीम, टैक्स-योग्य/टैक्स-मुक्त, वोटर ID); guides and the Hindi
+ * legal pages use formal Hindi (कर व्यवस्था with a (रिजीम) bracket at first
+ * use, कर-योग्य/कर-मुक्त, मतदाता पहचान पत्र). src/lib/hindi.ts is the page
+ * registry — it names both registers, so it is in neither set.
+ */
+const GUIDE_FILES = FILES.filter(
+  (file) =>
+    file === "src/lib/hindi-guides.ts" ||
+    file.startsWith("src/app/hi/guides/") ||
+    file.startsWith("src/app/hi/about/") ||
+    file.startsWith("src/app/hi/privacy/") ||
+    file.startsWith("src/app/hi/terms/"),
+);
+const TOOL_FILES = FILES.filter(
+  (file) => !GUIDE_FILES.includes(file) && file !== "src/lib/hindi.ts",
+);
+
+/**
+ * Pattern bans with justified allowlists. An allowlisted line is a
+ * legitimate use, not drift:
+ * - "रिटायरमेंट बचत व्यवस्था": व्यवस्था as generic "system" (NPS), not the
+ *   tax regime.
+ * - "(वोटर ID)": first-use bracket in the voter guide, formal term first.
+ * - "साइज़ का अंदाज़ा" / "साइज़ का सौदा": का agrees with अंदाज़ा/सौदा, not साइज़.
+ * - "Form 6 चाहता है": inanimate subject, grammatical gender of the form.
+ * कीमत (price) stays for GST/MRP/unit-price contexts; only the value
+ * senses below are banned (मूल्य is the value word). आप सकते हैं / आप चाहते
+ * हैं and plural subjects (उम्मीदवार … सकते हैं) are the neutral respectful
+ * forms and are allowed; सकता है/सकती है agreeing with an inanimate noun
+ * (फ़ाइल, दर, टूल) is ordinary agreement and is allowed.
+ */
+const PATTERN_BANS: Array<{
+  name: string;
+  files: string[];
+  pattern: RegExp;
+  allow?: string[];
+}> = [
+  { name: "व्यवस्था for tax regime on tools (use रिजीम)", files: TOOL_FILES, pattern: /व्यवस्था/, allow: ["रिटायरमेंट बचत व्यवस्था"] },
+  { name: "कर-योग्य/कर-मुक्त on tools (use टैक्स-योग्य/टैक्स-मुक्त)", files: TOOL_FILES, pattern: /(?<!आय)कर[- ]योग्य|(?<!आय)कर[- ]मुक्त/ },
+  { name: "टैक्स-योग्य/टैक्स-मुक्त in guides (use कर-योग्य/कर-मुक्त)", files: GUIDE_FILES, pattern: /टैक्स[- ]योग्य|टैक्स[- ]मुक्त/ },
+  { name: "वोटर ID in guides (use मतदाता पहचान पत्र)", files: GUIDE_FILES, pattern: /वोटर ID/, allow: ["(वोटर ID)"] },
+  { name: "मतदाता पहचान पत्र on tools (use वोटर ID)", files: TOOL_FILES, pattern: /मतदाता पहचान पत्र/ },
+  { name: "प्रीपे without मेंट (use प्रीपेमेंट)", files: FILES, pattern: /प्रीपे(?!मेंट)/ },
+  { name: "कीमत for value (use मूल्य; कीमत = price stays)", files: FILES, pattern: /संपत्ति की कीमत|रुपयों में कीमत|अब कीमत/ },
+  { name: "masculine साइज़ (साइज़ is feminine)", files: FILES, pattern: /साइज़ (कितना|बदलेगा|बड़ा है)|(छपा|छोटा|नया) साइज़/ },
+  { name: "साइज़ का agreeing with साइज़ (use साइज़ की)", files: FILES, pattern: /साइज़ का(?=\s)/, allow: ["साइज़ का अंदाज़ा", "साइज़ का सौदा"] },
+  {
+    name: "gendered generic person (neutral imperative / respectful plural)",
+    files: FILES,
+    pattern:
+      /(अभिभावक|नियोक्ता|ग्राहक|ऋणदाता|dietitian)[^।"]{0,50}(सकता है|चाहता है|माँगेगा|करेगा|डालेगा|चलाता है|खोलता है|देता है|रखता है|करता है)/,
+  },
+  {
+    name: "कोई भी/कौन/उपयोगकर्ता + सकता है (neutral rewrite)",
+    files: FILES,
+    pattern: /कोई भी[^।"]{0,30}(खोल|बदल|हटा|ढक|कर) सकता है|कौन खोल सकता है|उपयोगकर्ता[^।"]{0,30}सकता है/,
+  },
+  {
+    name: "बैंक singular masculine (respectful plural)",
+    files: FILES,
+    pattern: /बैंक[^।"]{0,40}(रख सकता है|काट सकता है|कर सकता है|देता है|रखता है|चाहते हैं)/,
+  },
+  {
+    name: "second-person masculine रहे हैं/हों (neutral imperative)",
+    files: FILES,
+    pattern: /(कर|जाँच|सोच) रहे (हैं|हों)|रहे हो सकते हैं|खुद नियंत्रण चाहते हैं/,
+  },
+  { name: "चाहता है/चाहती है generic", files: FILES, pattern: /चाहता है|चाहती है/, allow: ["Form 6 चाहता है"] },
 ];
 
 describe("Hindi terminology consistency", () => {
@@ -81,6 +158,19 @@ describe("Hindi terminology consistency", () => {
     });
   }
 
+  for (const ban of PATTERN_BANS) {
+    it(`does not use ${ban.name}`, () => {
+      const hits: string[] = [];
+      for (const file of ban.files) {
+        for (const line of copyLines(file)) {
+          if (ban.pattern.test(line) && !(ban.allow ?? []).some((a) => line.includes(a)))
+            hits.push(`${file}: ${line.trim().slice(0, 90)}`);
+        }
+      }
+      expect(hits).toEqual([]);
+    });
+  }
+
   it("finance guides carry first-use loanword brackets", () => {
     const guides = readFileSync(join(process.cwd(), "src/lib/hindi-guides.ts"), "utf8");
     for (const term of [
@@ -93,5 +183,10 @@ describe("Hindi terminology consistency", () => {
     ]) {
       expect(guides, term).toContain(term);
     }
+    // कर व्यवस्था (रिजीम) bracket at first use in each guide that mentions
+    // the regime: old-vs-new title, PPF-vs-SSY and HRA guides.
+    expect(guides.split("कर व्यवस्था (रिजीम)").length - 1).toBeGreaterThanOrEqual(3);
+    // Voter guide: formal term first, loanword in brackets at first use.
+    expect(guides).toContain("मतदाता पहचान पत्र (वोटर ID)");
   });
 });

@@ -1,0 +1,61 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+/**
+ * Language-aware legal/info links. The footer and header are server
+ * components shared by every page, so they cannot know the page language
+ * themselves; this small client piece reads the pathname instead. Hindi
+ * pages link the Hindi About/Privacy/Terms (contact has no Hindi version
+ * yet, so it stays labelled as English); every other page keeps English.
+ * During static prerendering usePathname returns the path being rendered,
+ * so the correct links are in the HTML, not swapped in after hydration.
+ */
+export function isHindiPath(pathname: string | null): boolean {
+  return pathname === "/hi" || (pathname?.startsWith("/hi/") ?? false);
+}
+
+const EN_LINKS = [
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms" },
+];
+
+const HI_LINKS = [
+  { href: "/hi/about", label: "हमारे बारे में" },
+  { href: "/contact", label: "संपर्क (अंग्रेज़ी में)" },
+  { href: "/hi/privacy", label: "गोपनीयता नीति" },
+  { href: "/hi/terms", label: "उपयोग की शर्तें" },
+];
+
+export function FooterLegalLinks() {
+  const hindi = isHindiPath(usePathname());
+  const links = hindi ? HI_LINKS : EN_LINKS;
+  return (
+    <ul className="mt-3 space-y-2">
+      {links.map((link) => (
+        <li key={link.href + link.label}>
+          <Link
+            prefetch={false}
+            href={link.href}
+            className="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+          >
+            {link.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Header "About" link: Hindi label + target on Hindi pages. */
+export function AboutNavLink({ className }: { className?: string }) {
+  const hindi = isHindiPath(usePathname());
+  return (
+    <Link href={hindi ? "/hi/about" : "/about"} className={className}>
+      {hindi ? "हमारे बारे में" : "About"}
+    </Link>
+  );
+}

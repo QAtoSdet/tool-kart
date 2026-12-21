@@ -1,5 +1,31 @@
 # Project status — at a glance
 
+## Update 2026-12-21 night (Hindi terminology decisions + Hindi legal pages)
+- Vikas accepted all §A6 recommendations; applied site-wide. Register split:
+  रिजीम (masculine: पुराना/नया रिजीम) + टैक्स-योग्य/टैक्स-मुक्त + वोटर ID on
+  Hindi tool pages/label libs; कर व्यवस्था (रिजीम bracket at first use in
+  each guide) + कर-योग्य/कर-मुक्त + मतदाता पहचान पत्र (वोटर ID bracket at
+  first use) in guides. Generic व्यवस्था (NPS "रिटायरमेंट बचत व्यवस्था")
+  kept. Also: दिव्यांगता, सैलरी स्लिप, प्रीपेमेंट (no bare प्रीपे), नतीजा
+  non-finance tools / परिणाम finance+guides (consistent within page),
+  मूल्य for value (कीमत = price kept), सीधा जवाब headings exempt, साइज़ =
+  file size and feminine uniform (साइज़ की/कितनी/बदलेगी; फ़ाइल का साइज़
+  unchanged — का agrees with फ़ाइल), आकार = shape/dimensions only,
+  gendered generics rewritten neutral (अभिभावक/कोई भी/बैंक/नियोक्ता…),
+  धारणा/अनुमान and जाँच-सूची verified (no मान्यता/चेकलिस्ट left), dev-tools
+  Latin Hinglish exception kept, NPS default lump verified 80%
+  (NpsCalculator useState). Pinned by extended
+  src/lib/hindi-terminology.test.ts (pattern bans + justified allowlists,
+  zero violations).
+- Hindi About/Privacy/Terms now exist (/hi/about, /hi/privacy, /hi/terms),
+  formal register mirroring EN faithfully (GA query scrubbing/events,
+  localStorage, share-link behaviour, dev/health no-data-in-URLs,
+  non-affiliation, corrections), drafted not native-reviewed. hreflang
+  EN↔HI on all six pages via HINDI_PAGES; footer/header/mobile-nav link
+  Hindi legal on Hindi pages (contact still English, labelled); Hindi tool
+  privacy badge links /hi/privacy. **Sitemap 164 → 167.** Ads/affiliates/
+  env untouched.
+
 ## Update 2026-12-21 night (Hindi A0 correctness fixes)
 - All 15 A0 fix-first items from the Hindi backlog addendum fixed
   (correctness only; register decisions व्यवस्था/रिजीम, कर-योग्य/टैक्स योग्य

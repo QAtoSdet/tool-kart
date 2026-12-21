@@ -163,7 +163,7 @@ export const HINDI_HEALTH_LABELS: HealthLabels = {
   adultNote: "सिर्फ़ वयस्क: 18 साल से कम के लिए उम्र/लिंग growth chart (IAP/WHO) देखें, ये बैंड नहीं।",
   errInputs: "ऊँचाई और वज़न शून्य से ज़्यादा डालें।",
   errAge: "उम्र 18 से 100 साल के बीच डालें — ये वयस्क बैंड और फ़ॉर्मूले बच्चों के लिए नहीं हैं।",
-  copyResult: "परिणाम कॉपी करें", copied: "कॉपी हो गया!",
+  copyResult: "नतीजा कॉपी करें", copied: "कॉपी हो गया!",
   bmiResultLine: "मेरा BMI {bmi} है — WHO वैश्विक बैंड में {who}, भारतीय/एशियाई बैंड में {indian}। यह शैक्षणिक अनुमान है, चिकित्सा सलाह नहीं।",
   bmrLink: "रोज़ कितनी calorie खर्च होती है? BMR और TDEE कैलकुलेटर देखें →",
   bmiLink: "WHO और भारतीय बैंड में अपना BMI देखें — BMI कैलकुलेटर →",
@@ -192,7 +192,7 @@ export const HINDI_HEALTH_LABELS: HealthLabels = {
   perDay: "kcal/दिन",
   floorWarn: "⚠ यह लक्ष्य {floor} kcal/दिन से नीचे है — आम तौर पर बताई गई वह सीमा जिसके नीचे बिना देखरेख खाना बहुत कम करना ठीक नहीं माना जाता। Crash diet न करें — ज़्यादा खाएँ, ज़्यादा चलें-फिरें, या डॉक्टर की सलाह लें।",
   macroTitle: "Maintenance calorie पर macro बँटवारा (शैक्षणिक)",
-  macroNote: "सिर्फ़ उदाहरण बँटवारे — diet plan नहीं। Protein/carbs 4 kcal/g, fat 9 kcal/g। ज़रूरत सेहत, training और पसंद से बदलती है; dietitian इसे व्यक्तिगत बना सकता है।",
+  macroNote: "सिर्फ़ उदाहरण बँटवारे — diet plan नहीं। Protein/carbs 4 kcal/g, fat 9 kcal/g। ज़रूरत सेहत, training और पसंद से बदलती है; dietitian से इसे व्यक्तिगत बनवाएँ।",
   macroPresets: {
     balanced: "संतुलित 30/40/30",
     higherProtein: "ज़्यादा protein 40/30/30",

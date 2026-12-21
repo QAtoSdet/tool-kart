@@ -32,7 +32,7 @@ const faqs: FaqItem[] = [
   {
     question: "क्या Base64 encryption है? Password छिपा सकते हैं?",
     answer:
-      "नहीं। Base64 सिर्फ़ एक encoding है जिसे कोई भी तुरंत वापस बदल सकता है। Password, token या आधार नंबर को Base64 करके सुरक्षित बिल्कुल न समझें।",
+      "नहीं। Base64 सिर्फ़ एक encoding है जिसे कोई भी तुरंत वापस बदल सके। Password, token या आधार नंबर को Base64 करके सुरक्षित बिल्कुल न समझें।",
   },
   {
     question: "URL-safe Base64 क्या है?",
@@ -79,7 +79,7 @@ export default function HindiBase64Page() {
             <p>
               10 MB तक की फ़ाइल Base64 में बदलें या data URI copy करके HTML/CSS में image लगाएँ।
               Base64 से फ़ाइल वापस बनती है, प्रकार का अनुमान शुरुआती bytes से लगता है। URL-safe
-              विकल्प JWT वाला - और _ रूप देता है। Token जाँच रहे हैं तो payload के लिए{" "}
+              विकल्प JWT वाला - और _ रूप देता है। Token जाँचना हो तो payload के लिए{" "}
               <Link href="/hi/tools/json-formatter" className={link}>JSON formatter</Link> इस्तेमाल
               करें, और असली secret किसी server वाले decoder में कभी paste न करें।
             </p>

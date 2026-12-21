@@ -114,7 +114,7 @@ export function HindiGuidePage({ slug }: { slug: string }) {
         }
       >
         <div className="space-y-3">
-          <p className="font-medium text-slate-900 dark:text-white">नतीजा: {copy.summary}</p>
+          <p className="font-medium text-slate-900 dark:text-white">परिणाम: {copy.summary}</p>
           <p className="text-sm text-slate-600 dark:text-slate-300">
             <Link href={copy.toolHref} className={link}>
               {copy.toolLabel}

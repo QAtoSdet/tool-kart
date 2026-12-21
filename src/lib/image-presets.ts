@@ -68,7 +68,7 @@ export const FORM_PRESETS: FormPreset[] = [
     examSlug: "rrb-ntpc-photo-signature-size",
     uploadId: "signature",
     note: "30 KB is a high minimum: start from a large, sharp photo or scan (at least 140 × 60 px) and don't shrink it first.",
-    noteHi: "30 KB न्यूनतम साइज़ काफ़ी बड़ा है: बड़ी और साफ़ फ़ोटो या स्कैन (कम से कम 140 × 60 पिक्सल) से शुरू करें, पहले छोटा न करें।",
+    noteHi: "30 KB न्यूनतम साइज़ काफ़ी बड़ी है: बड़ी और साफ़ फ़ोटो या स्कैन (कम से कम 140 × 60 पिक्सल) से शुरू करें, पहले छोटा न करें।",
   },
   {
     id: "ibps-photo",

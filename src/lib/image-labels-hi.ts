@@ -34,7 +34,7 @@ export const HINDI_COMPRESSOR_LABELS: CompressorLabels = {
   keepAspect: "चौड़ाई-ऊँचाई अनुपात बनाए रखें",
   exactNote:
     "अगर तय चौड़ाई × ऊँचाई का अनुपात आपकी फ़ोटो से अलग है, तो नीचे फ्रेम करें या बीच का हिस्सा इस्तेमाल होगा — खींचकर बिगाड़ा किसी हाल में नहीं जाएगा।",
-  percentLabel: "नया साइज़ (मूल का %)",
+  percentLabel: "नई साइज़ (मूल का %)",
   percentHint: (w, h) => `इससे यह ${w} × ${h} px हो जाएगी।`,
   width: "चौड़ाई",
   height: "ऊँचाई",
@@ -61,7 +61,7 @@ export const HINDI_COMPRESSOR_LABELS: CompressorLabels = {
   reducedBefore: "साइज़ घटा",
   reducedAfter: (from, to) => ` — ${from} से ${to}।`,
   notSmaller: (size) =>
-    `आउटपुट (${size}) छोटा नहीं हुआ। कम क्वालिटी, छोटा साइज़ या दूसरा फ़ॉर्मेट आज़माएँ।`,
+    `आउटपुट (${size}) छोटा नहीं हुआ। कम क्वालिटी, छोटी साइज़ या दूसरा फ़ॉर्मेट आज़माएँ।`,
   download: "डाउनलोड करें",
   crop: HINDI_IMAGE_TO_KB_LABELS.crop,
 };
