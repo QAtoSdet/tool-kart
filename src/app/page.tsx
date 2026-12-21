@@ -72,6 +72,8 @@ const POPULAR_LINKS = [
   { href: "/tools/hra-calculator", label: "HRA Calculator", blurb: "Tax-free HRA by the least-of-three rule" },
   { href: "/tools/nps-calculator", label: "NPS Calculator", blurb: "Corpus at 60, 80% lump sum and pension estimate" },
   { href: "/tools/gratuity-calculator", label: "Gratuity Calculator", blurb: "15/26 formula, 5-year rule and tax-free limit" },
+  { href: "/tools/bmi-calculator", label: "BMI Calculator", blurb: "WHO and Indian 23/25 cut-offs side by side" },
+  { href: "/tools/bmr-calculator", label: "BMR & TDEE Calculator", blurb: "Daily calorie burn and safe targets" },
 ] as const;
 
 const linkPill =

@@ -15,11 +15,11 @@ import sitemap from "@/app/sitemap";
  * Hindi copy drafted, not native-reviewed.
  */
 describe("loan / voter / DL batch", () => {
-  it("42 tools, 17 guides, sitemap 159", () => {
-    expect(getAvailableTools()).toHaveLength(42);
+  it("44 tools, 17 guides, sitemap 164", () => {
+    expect(getAvailableTools()).toHaveLength(44);
     expect(GUIDES).toHaveLength(17);
     const urls = sitemap().map((e) => e.url);
-    expect(urls).toHaveLength(159);
+    expect(urls).toHaveLength(164);
     for (const path of [
       "/tools/loan-eligibility-calculator",
       "/hi/tools/loan-eligibility-calculator",

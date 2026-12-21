@@ -7,12 +7,12 @@ import { getAllRoutes } from "@/lib/routes";
 import { getHubBySlug } from "@/lib/categories";
 
 describe("developer tools batch (21 Dec 2026)", () => {
-  it("42 tools, developer hub, sitemap 159 with the seven new URLs", () => {
-    expect(getAvailableTools()).toHaveLength(42);
+  it("44 tools, developer hub, sitemap 164 with the seven new URLs", () => {
+    expect(getAvailableTools()).toHaveLength(44);
     expect(getHubBySlug("developer-tools")?.category).toBe("Developer");
     const routes = getAllRoutes();
-    expect(routes).toHaveLength(159);
-    expect(new Set(routes).size).toBe(159);
+    expect(routes).toHaveLength(164);
+    expect(new Set(routes).size).toBe(164);
     for (const url of [
       "/developer-tools",
       "/tools/json-formatter",

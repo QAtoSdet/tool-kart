@@ -1,5 +1,46 @@
 # Project status — at a glance
 
+## Update 2026-12-21 (Health tools — BMI + BMR/TDEE; tools 43–44; backlog complete)
+- Chosen by Vikas 21 Dec 2026 ("Build BMI and BMR calculators — finish
+  the backlog"). **44 tools EN+Hindi, 17 guides, sitemap 159 → 164.**
+  New **Health** category + hub `/health-calculators` (EN; Hindi hubs
+  remain deferred sitewide) — BMI/BMR are a YMYL cluster that does not
+  fit Calculators/Finance honestly, same reasoning as Developer (#41).
+  This completes the ranked overnight backlog (passport, PPF/SSY,
+  PDF-to-JPG, salary/HRA, GST invoice, PDF finishers, NPS/gratuity,
+  scanner, white-background, loan eligibility, voter/DL guides,
+  developer tools, BMI/BMR). Deliberately not building remains:
+  ration-card guide, standalone case converter, standalone compound
+  interest. Hindi copy drafted, NOT native-reviewed; BMI/BMR/calorie
+  loanwords stay English on Hindi tools (PR #23 terminology).
+- **BMI calculator**: height cm or ft/in + sliders, weight, age/sex,
+  optional waist. Reads BMI on **both** WHO global bands (18.5/25/30,
+  WHO TRS 894 2000) and Indian/Asian bands (overweight ≥23, obesity
+  ≥25, waist ≥90/80 cm — WHO Asia-Pacific 2000, Misra et al. JAPI 2009
+  consensus, ICMR-INDIAB 2023), healthy weight range under each,
+  visual gauge, waist-to-height ratio. ICMR-NIN Dietary Guidelines
+  2024 (healthy ceiling 23, obesity >27.5) and the 2025 staged Indian
+  definition are stated on-page — sources disagree on the obesity
+  label, agree risk rises from ~23. Default 170 cm/70 kg = BMI 24.2
+  (WHO normal, Indian overweight) pinned EN+Hindi+Hinglish.
+- **BMR & TDEE calculator**: Mifflin–St Jeor primary (Am J Clin Nutr
+  1990; Frankenfield 2005 most-reliable), Harris–Benedict 1984
+  comparison, activity ×1.2–1.9 → TDEE, maintain/lose/gain targets at
+  gradual ±275/±550 kcal (≈0.25/0.5 kg/week, 7,700 kcal/kg labelled
+  approximation), caution-floor warning below 1,200 (women) / 1,500
+  (men) kcal, educational macro splits. Default man 30/70 kg/170 cm
+  moderate: BMR 1,618, TDEE 2,507 kcal/day.
+- YMYL framing throughout: educational only, not medical advice /
+  diagnosis / diet plan, adults only (children → growth charts),
+  muscle/pregnancy/elderly limitations, clinician signposting.
+  Privacy: body data never uploaded and **never in share URLs**
+  (GST-invoice precedent — copy-result only, no share-state);
+  GA4 tool_complete via CopyButton (slug+language+enum only).
+  Related inbound ≥3 each; BMI↔BMR↔age cross-links; hub + homepage
+  Popular pick the cluster up. Ads/affiliates/GA4/env untouched;
+  no workflow files.
+- Tests 1366 → 1395; lint/tsc/build clean.
+
 ## Update 2026-12-21 (Developer tools — JSON, Base64, URL; tools 40–42)
 - Chosen by Vikas 21 Dec 2026 (remaining backlog). **42 tools EN+Hindi,
   17 guides, sitemap 152 → 159.** New **Developer** category + hub
