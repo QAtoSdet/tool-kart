@@ -276,6 +276,47 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     ],
     lastModified: "2026-12-21",
   },
+  {
+    category: "Developer",
+    slug: "developer-tools",
+    title: "Developer Tools — JSON, Base64, URL Encoder",
+    shortTitle: "Developer Tools",
+    description:
+      "Free developer tools that never upload your data: JSON formatter and validator, Base64 encode/decode, URL encode/decode with query editor.",
+    intro:
+      "Format JSON, convert Base64 and fix URLs without pasting secrets into a stranger's server — everything runs in your browser.",
+    whoFor:
+      "Developers, testers and students debugging API responses, tokens, webhooks and links — especially anything containing keys or personal data that must not be pasted into an upload-based formatter.",
+    choosing: [
+      "API response unreadable or rejected? The JSON formatter beautifies it, validates with the exact error line and column, sorts keys for diffs, and shows a collapsible tree with a JSONPath lookup.",
+      "Token, image or file as text? Base64 encode/decode handles Hindi and emoji correctly (UTF-8), files up to 10 MB, URL-safe output and data URIs — and decodes back to a file with an honest type guess.",
+      "Link broken by spaces, Hindi text or & in a value? URL encode/decode explains component vs full-URL mode, parses the query string into an editable table and rebuilds the link.",
+      "Pasted JSON, tokens and files never leave your device; share links never contain what you pasted.",
+    ],
+    faqs: [
+      {
+        question: "Is it safe to paste API keys or tokens here?",
+        answer:
+          "Safer than server-side formatters: formatting, encoding and decoding all happen in your browser, nothing is uploaded, stored or logged, and share links never include pasted content. Still, treat live production secrets with care — rotate any key you have pasted into any website you do not control.",
+      },
+      {
+        question: "Why does my JSON fail validation?",
+        answer:
+          "The usual causes are trailing commas, single quotes instead of double quotes, unquoted keys, comments, and unclosed brackets — all invalid in strict JSON even though JavaScript allows some. The validator points at the exact line and column so you can fix it in seconds.",
+      },
+      {
+        question: "Is Base64 encryption?",
+        answer:
+          "No. Base64 is an encoding anyone can reverse instantly — it makes binary data safe to transport as text, it does not hide it. Never treat a Base64-encoded password or token as protected.",
+      },
+      {
+        question: "encodeURIComponent or encodeURI — which do I need?",
+        answer:
+          "encodeURIComponent for one value inside a URL (a search term, a name with & or spaces); encodeURI for a whole URL, where : / ? & = must stay intact. Using the wrong one is why links break — the URL tool shows both modes side by side.",
+      },
+    ],
+    lastModified: "2026-12-21",
+  },
 ];
 
 /** All category hubs. */

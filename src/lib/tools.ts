@@ -12,7 +12,8 @@ export type ToolCategory =
   | "Calculators"
   | "Converters"
   | "Generators"
-  | "Documents";
+  | "Documents"
+  | "Developer";
 
 export interface Tool {
   /** URL slug; the tool lives at /tools/<slug> */
@@ -774,6 +775,40 @@ export const TOOLS: Tool[] = [
       "loan eligibility on salary",
       "home loan eligibility india",
     ],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  // Developer tools (21 Dec 2026)
+  {
+    slug: "json-formatter",
+    name: "JSON Formatter & Validator",
+    description:
+      "Format, validate and minify JSON in your browser with exact error line/column and a tree view. Nothing is uploaded.",
+    category: "Developer",
+    icon: "{ }",
+    keywords: ["json formatter", "json validator", "format json online", "json beautifier", "json minifier", "validate json"],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  {
+    slug: "base64-encode-decode",
+    name: "Base64 Encode / Decode",
+    description:
+      "Encode text or files to Base64 and decode back, UTF-8 safe for Hindi and emoji, URL-safe option. Private, no upload.",
+    category: "Developer",
+    icon: "64",
+    keywords: ["base64 encode", "base64 decode", "base64 encoder online", "file to base64", "base64 to file"],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  {
+    slug: "url-encode-decode",
+    name: "URL Encode / Decode",
+    description:
+      "Percent-encode or decode URLs and query strings, edit query parameters in a table. Private, in your browser.",
+    category: "Developer",
+    icon: "%",
+    keywords: ["url encode", "url decode", "percent encoding", "encodeURIComponent online", "query string parser"],
     available: true,
     lastModified: "2026-12-21",
   },

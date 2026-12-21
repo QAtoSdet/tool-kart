@@ -785,3 +785,48 @@ export function loanEligibilityHinglish(): HinglishItem[] {
     },
   ];
 }
+
+export function jsonFormatterHinglish(): HinglishItem[] {
+  return [
+    {
+      question: "JSON format kaise karein, galti kahan hai kaise pata chalega?",
+      answer:
+        "Upar apna JSON paste karein — sahi hoga to format hokar dikhega, galat hoga to exact line aur column number milega jahan galti hai. Aam galtiyan: aakhri item ke baad extra comma, single quote (' ') ki jagah double quote chahiye, aur key par quote na lagana. Paste kiya JSON kahin upload nahi hota, browser mein hi rehta hai.",
+    },
+    {
+      question: "JSON minify karne se kya hota hai?",
+      answer:
+        "Minify saari extra jagah aur nayi line hata deta hai, file chhoti ho jati hai aur API mein bhejne ke liye sahi rehti hai. Data bilkul wahi rehta hai, sirf dikhne ka tareeka badalta hai. Sort keys wala option keys ko A–Z kram mein laga deta hai, jisse do JSON file ka farak (diff) dekhna aasan hota hai.",
+    },
+  ];
+}
+
+export function base64Hinglish(): HinglishItem[] {
+  return [
+    {
+      question: "Base64 encode/decode kaise karein, Hindi text chalega kya?",
+      answer:
+        "Haan, chalega. Upar text likhkar Encode dabayein, Base64 mil jayega; Base64 paste karke Decode dabayein, asli text wapas. Hindi aur emoji ke liye ye UTF-8 tareeka use karta hai, isliye akshar bigadte nahi. File bhi Base64 mein badli ja sakti hai aur Base64 se file wapas ban sakti hai — sab browser mein, upload kuch nahi hota.",
+    },
+    {
+      question: "Kya Base64 password chhupane ke liye safe hai?",
+      answer:
+        "Bilkul nahi. Base64 sirf ek encoding hai, encryption nahi — koi bhi use ek second mein wapas asli text mein badal sakta hai. Password ya token ko Base64 karke safe mat samjhein.",
+    },
+  ];
+}
+
+export function urlEncodeHinglish(): HinglishItem[] {
+  return [
+    {
+      question: "URL encode kyun karna padta hai?",
+      answer:
+        "URL mein space, Hindi akshar aur & = ? jaise nishan seedhe nahi chal sakte, isliye unhe %20, %26 jaise code mein badla jata hai. Upar apna link ya text daalein, encoded roop mil jayega. Ek value ke liye Component mode aur pure link ke liye Full URL mode chunein.",
+    },
+    {
+      question: "Query string ke parameter kaise badlein?",
+      answer:
+        "Apna pura link upar paste karke Query parameters wala button dabayein — saare parameter table mein khul jayenge. Value badlein, naya parameter jodein ya hatayein, aur neeche bana hua naya URL copy kar lein.",
+    },
+  ];
+}
