@@ -137,6 +137,26 @@ export const TOOLS: Tool[] = [
     lastModified: "2026-12-20",
   },
   {
+    slug: "white-background-photo",
+    name: "White Background Photo Maker",
+    description:
+      "Change your photo background to plain white for exam forms, fix edges with a brush, then crop and resize to your preset KB. No upload.",
+    category: "Image",
+    icon: "⬜",
+    keywords: [
+      "white background photo maker",
+      "photo background white",
+      "change photo background to white",
+      "passport photo background change",
+      "exam photo white background",
+      "remove background photo",
+      "photo ka background white kaise kare",
+      "background remover no upload",
+    ],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  {
     slug: "pdf-tools",
     name: "PDF Tools",
     description:

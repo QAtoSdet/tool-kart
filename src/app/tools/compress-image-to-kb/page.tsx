@@ -136,7 +136,12 @@ export default function CompressImageToKbPage() {
               <a href="/tools/signature-cleaner" className="text-blue-600 underline">
                 signature cleaner
               </a>{" "}
-              whitens it, darkens the ink and resizes to your exam preset in one flow.
+              whitens it, darkens the ink and resizes to your exam preset in one flow. Photo
+              background not white enough for your notice? The{" "}
+              <a href="/tools/white-background-photo" className="text-blue-600 underline">
+                white background photo maker
+              </a>{" "}
+              replaces it on your device, then crops and resizes to the same presets.
             </p>
             <p>
               Updating your Aadhaar card photo? There is no file to resize: UIDAI captures the

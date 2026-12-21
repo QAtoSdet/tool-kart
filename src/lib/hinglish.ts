@@ -704,3 +704,28 @@ export function documentScannerHinglish(): HinglishItem[] {
     },
   ];
 }
+
+export function whiteBackgroundHinglish(): HinglishItem[] {
+  return [
+    {
+      question: "Photo ka background white kaise kare exam form ke liye?",
+      answer:
+        "Upar apni photo daalein, safed (white) background chuna rakhein, aur removal ki taakat itni rakhein ki purana background hat jaye par baal aur kapde salamat rahein. Kinare brush se theek karein, phir apni exam ka preset chunein (jaise IBPS 20-50 KB) aur JPG download karein. Photo upload nahi hoti — sab browser mein hota hai.",
+    },
+    {
+      question: "Passport photo ka background change karna safe hai kya?",
+      answer:
+        "Sirf background badalna aam taur par theek hai, lekin chehra badalna, sundar banana ya reshape karna risky hai — edited photo reject ho sakti hai. Ye tool sirf background badalta hai, chehra nahi chhoota. Phir bhi apna notice zaroor padhein: kuch exam (SSC, RRB) upload ki jagah live photo lete hain.",
+    },
+    {
+      question: "Background hatane par baal kat rahe hain, kya karun?",
+      answer:
+        "Removal ki taakat thodi kam karein, kinare ki narmi (edge softness) badhayein, aur restore brush se kate hue baal wapas layein. Sabse achha result saadi, ek rang ki deewar ke saamne li gayi photo par milta hai — bheed-bhaad wala background, udte baal aur safed deewar par safed kapde mushkil hote hain.",
+    },
+    {
+      question: "Kya photo kisi server par upload hoti hai?",
+      answer:
+        "Nahi. Mashhoor background remover photo apne server par bhejte hain, lekin ye tool background aapke phone par hi badalta hai. Aapke chehre ki photo device se bahar nahi jaati.",
+    },
+  ];
+}

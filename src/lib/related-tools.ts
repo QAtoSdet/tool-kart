@@ -20,10 +20,11 @@ export const RELATED_COUNT = 6;
 export const RELATED_TOOLS: Record<string, string[]> = {
   // Image / form-photo cluster
   "image-compressor": ["compress-image-to-kb", "passport-size-photo", "image-format-converter", "signature-cleaner", "image-to-pdf", "age-calculator"],
-  "compress-image-to-kb": ["passport-size-photo", "signature-cleaner", "image-compressor", "image-format-converter", "image-to-pdf", "compress-pdf"],
+  "compress-image-to-kb": ["white-background-photo", "passport-size-photo", "signature-cleaner", "image-compressor", "image-format-converter", "image-to-pdf"],
   "image-format-converter": ["compress-image-to-kb", "image-compressor", "passport-size-photo", "image-to-pdf", "signature-cleaner", "password-generator"],
-  "signature-cleaner": ["compress-image-to-kb", "passport-size-photo", "image-compressor", "image-format-converter", "image-to-pdf", "age-calculator"],
-  "passport-size-photo": ["compress-image-to-kb", "signature-cleaner", "image-compressor", "image-format-converter", "image-to-pdf", "age-calculator"],
+  "signature-cleaner": ["white-background-photo", "compress-image-to-kb", "passport-size-photo", "image-compressor", "image-format-converter", "image-to-pdf"],
+  "passport-size-photo": ["white-background-photo", "compress-image-to-kb", "signature-cleaner", "image-compressor", "image-format-converter", "image-to-pdf"],
+  "white-background-photo": ["passport-size-photo", "compress-image-to-kb", "signature-cleaner", "image-compressor", "image-format-converter", "age-calculator"],
   // Documents cluster
   "pdf-tools": ["document-scanner", "merge-pdf", "split-pdf", "compress-pdf", "image-to-pdf", "pdf-to-jpg"],
   "merge-pdf": ["split-pdf", "compress-pdf", "image-to-pdf", "pdf-tools", "rotate-pdf", "add-page-numbers"],
@@ -70,6 +71,7 @@ export const HINDI_TOOL_DESCRIPTIONS: Record<string, string> = {
   "image-format-converter": "JPG, PNG, WebP फ़ॉर्मेट ब्राउज़र में बदलें।",
   "signature-cleaner": "हस्ताक्षर की पृष्ठभूमि सफ़ेद करें और साइज़ बदलें।",
   "passport-size-photo": "35 × 45 mm पासपोर्ट साइज़ फ़ोटो और प्रिंट शीट बनाएँ।",
+  "white-background-photo": "फ़ोटो की पृष्ठभूमि सफ़ेद करें — परीक्षा फ़ॉर्म के लिए, बिना अपलोड।",
   "pdf-tools": "PDF जोड़ें, अलग करें, KB तक छोटा करें — बिना अपलोड।",
   "merge-pdf": "कई PDF को एक फ़ाइल में जोड़ें, पेज क्रम बदलें।",
   "split-pdf": "PDF से पेज निकालें या हिस्सों में बाँटें।",

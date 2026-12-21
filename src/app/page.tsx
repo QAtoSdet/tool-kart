@@ -64,6 +64,7 @@ const POPULAR_LINKS = [
   { href: "/tools/ppf-calculator", label: "PPF Calculator", blurb: "Maturity at the notified 7.1% rate, 15 years and extensions" },
   { href: "/tools/sukanya-samriddhi-calculator", label: "Sukanya Samriddhi Calculator", blurb: "SSY maturity at 21 years at the notified 8.2% rate" },
   { href: "/tools/passport-size-photo", label: "Passport-Size Photo Maker", blurb: "35 × 45 mm photo at 300 DPI plus a print sheet" },
+  { href: "/tools/white-background-photo", label: "White Background Photo", blurb: "Exam-ready white background, brush fix, no upload" },
   { href: "/tools/salary-calculator", label: "Salary Calculator", blurb: "CTC to monthly in-hand pay, both tax regimes" },
   { href: "/tools/hra-calculator", label: "HRA Calculator", blurb: "Tax-free HRA by the least-of-three rule" },
   { href: "/tools/nps-calculator", label: "NPS Calculator", blurb: "Corpus at 60, 80% lump sum and pension estimate" },
