@@ -334,6 +334,7 @@ describe("Batch 7 Hindi generator/text pages", () => {
 import HindiImageCompressorPage from "./tools/image-compressor/page";
 import HindiFormatConverterPage from "./tools/image-format-converter/page";
 import HindiPdfToolsPage from "./tools/pdf-tools/page";
+import HindiPdfToJpgPage from "./tools/pdf-to-jpg/page";
 import { getAvailableTools } from "@/lib/tools";
 import { EXAMS, getExamBySlug } from "@/lib/exams";
 import { HINDI_EXAMS } from "@/lib/hindi-exams";
@@ -342,9 +343,9 @@ import { hindiPdfMessage } from "@/lib/pdf-labels";
 import { dimensionsFromPhysical } from "@/lib/image-compression";
 
 describe("Batch 8 Hindi parity", () => {
-  it("every registered tool now has a Hindi version (24/24)", () => {
+  it("every registered tool now has a Hindi version (25/25)", () => {
     const tools = getAvailableTools();
-    expect(tools.length).toBe(24);
+    expect(tools.length).toBe(25);
     for (const tool of tools) {
       expect(languageAlternates(`/tools/${tool.slug}`)?.hi, tool.slug).toBe(`/hi/tools/${tool.slug}`);
     }
@@ -377,6 +378,14 @@ describe("Batch 8 Hindi parity", () => {
     expect(screen.getByRole("button", { name: /PDF जोड़ें \(Merge\)/ })).toBeInTheDocument();
     expect(screen.getByText("PDF ko jode (merge) kaise kare?")).toBeInTheDocument();
     expect(container.textContent).toContain("4 page (1, 2, 3, 5)");
+  });
+
+  it("renders the Hindi PDF-to-JPG page with Hinglish (Batch 3, drafted)", () => {
+    const { container } = render(<HindiPdfToJpgPage />);
+    expect(container.querySelector("article")).toHaveAttribute("lang", "hi");
+    expect(screen.getByRole("button", { name: "PDF चुनें" })).toBeInTheDocument();
+    expect(screen.getByText("PDF ko JPG me kaise badle?")).toBeInTheDocument();
+    expect(container.textContent).toContain("1240 × 1754 pixel");
   });
 
   it("PDF lib errors carry codes that render in Hindi", () => {

@@ -131,7 +131,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     title: "Document Tools — Merge, Split & Compress PDFs",
     shortTitle: "Document Tools",
     description:
-      "Free PDF tools that run in your browser: merge, split, compress to a KB limit and turn images into PDFs. Your documents are never uploaded.",
+      "Free PDF tools that run in your browser: merge, split, compress to a KB limit, images to PDF and PDF pages to JPG. Never uploaded.",
     intro:
       "Work with PDFs privately. Bank statements, ID scans and forms stay on your device, because everything happens in your browser.",
     whoFor:
@@ -141,6 +141,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Form wants one page? Split/extract just that page instead of sending the whole document.",
       "Scan too large for a form limit? Compress PDF to KB recompresses scan images toward 100/200/500 KB; optimize suits text PDFs. Note merge/split cannot preserve fillable form fields.",
       "Only have photos of documents? Image to PDF puts JPG/PNG scans into one A4 PDF in the order you choose.",
+      "Form wants a JPG but the document is a PDF? PDF to JPG turns the pages you tap into JPG/PNG images at 150 or 300 DPI, singly or as a ZIP.",
       "Bank statements, ID scans and forms stay on your device — processing happens in your browser.",
     ],
     lastModified: "2026-12-20",

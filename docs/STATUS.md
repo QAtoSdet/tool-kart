@@ -1,6 +1,7 @@
 # Project status — at a glance
 
-## Update 2026-12-21 (Overnight Batch 2: PPF + Sukanya Samriddhi — standing approval)
+## Update 2026-12-21 (Overnight Batch 2: PPF + Sukanya Samriddhi — merged, PR #25)
+- Merged 21 Dec 2026 as PR #25, squash merge `569c3d4`; live sitemap 110 URLs.
 - New 23rd/24th tools `/tools/ppf-calculator` and
   `/tools/sukanya-samriddhi-calculator` (full-name slug chosen over
   `ssy-calculator` for search clarity; "ssy calculator" is a keyword) +
@@ -757,3 +758,36 @@ Your checklist:
   checklist, shareable size/sheet settings link (never the photo).
 - Registry/related-tools/image-hub/homepage Popular/sitemap/hreflang wired;
   sitemap 104 → 106 URLs. Indexing queue gains both URLs.
+
+## Update 2026-12-21 (overnight Batch 3 — PDF to JPG, merged after PR #25)
+- New 25th tool (built as 23rd on the pre-PPF/SSY base, integrated on top of
+  PR #25 `569c3d4` by three-way merge keeping both batches; 25 tools total) `/tools/pdf-to-jpg` + Hindi `/hi/tools/pdf-to-jpg` (drafted
+  Hindi, not native-reviewed — flagged for Vikas) with a Hinglish block.
+  pdf.js spike succeeded, so the rotate/page-numbers/watermark fallback was
+  not needed: `pdfjs-dist` 6.5.438 is dynamic-imported only when a PDF is
+  picked (like the HEIC decoder), worker emitted as a separate asset via
+  `new URL(..., import.meta.url)`. First-load JS 126 kB (≈ PDF hub 124 kB);
+  lazy payload fetched on first PDF only: pdf.js chunk 449 kB raw / 134 kB
+  gzip + worker 1.19 MB raw / 367 kB gzip.
+- Features: upload/drag-drop, page thumbnails (first 60) + tap/range page
+  selection (`parsePageRanges`), 72/150/200/300 DPI, JPG quality slider or
+  PNG, honest size estimate (calibrated on a real render) with exact sizes
+  after, single + ZIP download (existing ZIP writer), shareable
+  DPI/format/quality settings link (never file/pages). Caps with clear coded
+  EN/Hindi errors: 50 MB file, 50 pages/run, ~24 MP canvas. Password PDFs
+  fail fast with honest copy (tool does not remove passwords); renamed
+  non-PDFs caught by header check. Client-side only, privacy copy, links to
+  compress-to-KB / image-to-pdf / PDF hub; registry, related tools, document
+  hub, homepage Popular, sitemap (110 → 112) and hreflang wired.
+- Known limits: no cMap/standard-font assets bundled (embedded-font PDFs —
+  the norm for certificates/statements — render fine; a PDF relying on
+  non-embedded CJK cMaps may miss glyphs); real-phone check still Vikas's.
+- Verified locally: 1036/1036 tests (17 new), lint/tsc/build clean, plus a
+  headless-Chromium smoke test rendering a real 2-page PDF to JPGs + ZIP.
+- Built overnight in `repo-overnight-pdf-jpg` from main `459a5d5` (manifest
+  `overnight-batch3-paths.txt`); push waited for Vikas's morning approval.
+  Integrated 21 Dec on top of PPF/SSY (PR #25, `569c3d4`) in
+  `repo-merge-pdf-jpg` by three-way merge of the shared files (`tools.ts`,
+  `hindi.ts`, `hinglish.ts`, `related-tools.ts`, `categories.ts`,
+  `src/app/page.tsx`, `hindi-pages.test.tsx`, `share-state.ts`, this file),
+  counts bumped to 25 tools / 112 sitemap URLs, both batches kept.

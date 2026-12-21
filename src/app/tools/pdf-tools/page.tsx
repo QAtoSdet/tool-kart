@@ -106,6 +106,14 @@ export default function PdfToolsPage() {
                 limit; optimize for text PDFs (exported from Word, Excel or a browser).
               </li>
               <li>
+                <strong>Pages as images:</strong>{" "}
+                <Link href="/tools/pdf-to-jpg" className="text-blue-600 underline dark:text-blue-400">
+                  PDF to JPG
+                </Link>{" "}
+                renders the pages you tap as JPG/PNG images (150 DPI for forms, 300 for print),
+                singly or as a ZIP — for forms that want an image, not a PDF.
+              </li>
+              <li>
                 <strong>Only photos:</strong>{" "}
                 <Link href="/tools/image-to-pdf" className="text-blue-600 underline dark:text-blue-400">
                   image to PDF

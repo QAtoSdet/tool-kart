@@ -6,6 +6,10 @@
  * PPF + Sukanya Samriddhi (overnight Batch 2)
  * (Batches 2/4/5/6), and GST + percentage (Batch 9, via this helper).
  *
+ * Settings-only URL state (no file, no page choices): passport-size photo
+ * and PDF-to-JPG (DPI/format/quality — generic settings that reveal nothing
+ * about the document).
+ *
  * Deliberately NO URL state, because the inputs are personal or secret:
  * QR generator (UPI id, Wi-Fi password, vCard), password generator (the
  * output is a secret), word counter (the user's text), and every file tool

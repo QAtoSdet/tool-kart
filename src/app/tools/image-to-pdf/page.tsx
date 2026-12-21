@@ -86,7 +86,11 @@ export default function ImageToPdfPage() {
               <Link href="/tools/split-pdf" className="text-blue-600 underline dark:text-blue-400">
                 Split PDF
               </Link>{" "}
-              lets you tap the pages to extract.
+              lets you tap the pages to extract. Going the other way,{" "}
+              <Link href="/tools/pdf-to-jpg" className="text-blue-600 underline dark:text-blue-400">
+                PDF to JPG
+              </Link>{" "}
+              turns PDF pages back into images.
             </p>
           </>
         }

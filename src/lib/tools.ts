@@ -140,7 +140,7 @@ export const TOOLS: Tool[] = [
     slug: "pdf-tools",
     name: "PDF Tools",
     description:
-      "Merge, split, compress to a KB limit, turn images into a PDF, or optimize — all without uploading your documents.",
+      "Merge, split, compress to a KB limit, turn images into a PDF, convert PDF pages to JPG, or optimize — without uploading.",
     category: "Documents",
     icon: "📄",
     keywords: [
@@ -204,6 +204,24 @@ export const TOOLS: Tool[] = [
     ],
     available: true,
     lastModified: "2026-12-20",
+  },
+  {
+    slug: "pdf-to-jpg",
+    name: "PDF to JPG",
+    description:
+      "Convert PDF pages to JPG or PNG images: tap pages from previews, 150 or 300 DPI, download singly or as ZIP. No upload, no watermark.",
+    category: "Documents",
+    icon: "🖼️",
+    keywords: [
+      "pdf to jpg",
+      "pdf to image",
+      "convert pdf to jpg online",
+      "pdf page to jpg",
+      "pdf to png",
+      "pdf se jpg",
+    ],
+    available: true,
+    lastModified: "2026-12-21",
   },
   {
     slug: "compress-pdf",

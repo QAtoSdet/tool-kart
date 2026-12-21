@@ -451,3 +451,30 @@ export function ssyHinglish(): HinglishItem[] {
     },
   ];
 }
+
+import { pagePixels } from "@/lib/pdf-to-jpg";
+
+export function pdfToJpgHinglish(): HinglishItem[] {
+  const a4at150 = pagePixels(595.28, 841.89, 150);
+  return [
+    {
+      question: "PDF ko JPG me kaise badle?",
+      answer:
+        "Upar PDF chunein ya khinch kar chhodein, jo page chahiye unki jhalak tap karein (ya 1-3, 5 jaise page likhein), phir Convert dabayein. Har page alag JPG banega; ek-ek karke ya saare ZIP mein download karein. PDF upload nahi hoti — sab browser mein hota hai.",
+    },
+    {
+      question: "PDF ka ek page photo kaise banaye?",
+      answer: `Sirf wahi page tap karke chunein aur 150 DPI par convert karein — A4 page ${a4at150.width} × ${a4at150.height} pixel ki JPG banega, jo form upload aur WhatsApp dono ke liye saaf rehta hai. Print karna ho to 300 DPI chunein, lekin file bahut badi banegi.`,
+    },
+    {
+      question: "Password wali PDF JPG me kaise badle?",
+      answer:
+        "Ye tool password nahi hatata. PDF ko apne reader mein password daal kar kholein, bina password wali copy save karein (ya Print to PDF karein), phir us copy ko yahan badlein.",
+    },
+    {
+      question: "JPG ka size KB me kaise kam kare?",
+      answer:
+        "150 DPI aur 70–85% quality par convert karein, phir Compress Image to KB tool mein apne form ki sahi limit (jaise 100 KB) daal dein — woh khud sahi setting dhoondh lega.",
+    },
+  ];
+}
