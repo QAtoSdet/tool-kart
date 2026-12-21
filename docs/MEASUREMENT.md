@@ -8,13 +8,13 @@ dated row, never overwrite history.
 
 | Metric | Value | Date / source |
 |---|---|---|
-| Sitemap URLs | 146 | 2026-12-21, repo registry (38 tools EN+Hindi, 15 guides EN+Hindi, exams, hubs); resubmit pending (130 discovered at last read) |
-| Sitemap discovered by Google | 130 (was 61) | 2026-12-21 Search Console resubmit, Success |
-| Indexed pages | 45 indexed / 23 not indexed | Page-indexing report dated 2026-12-14, checked 2026-12-20 |
-| Indexed share | ~45/146 ≈ 31% | Derived 2026-12-21; numerator predates sitemap doubling, so this understates current indexation — re-measure, do not quote as live |
-| Clicks / impressions / CTR / avg position | 12 / 2,417 / 0.5% / 52.1 | Search Console 3 months to 2026-12-18, checked 2026-12-20 |
+| Sitemap URLs | 164 | 2026-12-21 evening, repo registry (44 tools EN+Hindi, 17 guides EN+Hindi, exams, 8 hubs); resubmit at 164 pending (146 discovered at last read) |
+| Sitemap discovered by Google | 146 (was 61, then 130) | 2026-12-21 afternoon Search Console resubmit, Success; resubmit at 164 pending |
+| Indexed pages | 45 indexed / 23 not indexed | Page-indexing report dated 2026-12-18, checked 2026-12-21 afternoon |
+| Indexed share | ~45/164 ≈ 27% known | Derived 2026-12-21 evening; numerator predates sitemap growth, so this understates current indexation — re-measure, do not quote as live |
+| Clicks / impressions / CTR / avg position | 3 / 1,481 / 0.2% / 43.5 (28 days); 12 / 2,417 / 0.5% / 52.1 (3 months) | Search Console checked 2026-12-21 afternoon (28d) and 2026-12-20 (3mo to 2026-12-18) |
 | Brand position | "tool kart" 8.0, "toolkart" 4.4 | Same Search Console check, 2026-12-20 |
-| Indexing-request quota | Exceeded after 2 accepted requests | 2026-12-21 session (NICL AO + RRB Group D accepted; TNPSC Group 4 hit quota). Daily quota is far below the assumed ~10 — spend requests on highest-value URLs only; sitemap discovery is the main channel |
+| Indexing-request quota | 13 accepted 2026-12-21, then exceeded | Morning session hit quota after 2; afternoon session accepted 11 more before quota. Quota is variable (~13 observed that day), not ~2/day — still spend requests on highest-value URLs first; sitemap discovery is the main channel |
 | GA4 | Live since 2026-12-20 | Property created + `NEXT_PUBLIC_GA_ID` set in Vercel Production 2026-12-20; 2-week clock met ~2027-01-03 |
 | GA4 pageviews/users | Not recorded here | Needs Vikas's GA4 sign-in to read; do not invent |
 | Core Web Vitals (field) | No data | Search Console: insufficient traffic (checked 2026-12-20). Lab data below |
@@ -62,7 +62,7 @@ Findings and actions:
   host noise) suggests field LCP should pass once traffic exists — verify,
   don't assume.
 
-## First-load JS per tool (2026-12-21 production build, re-audit mini-batch)
+## First-load JS per tool (2026-12-21 production build, re-audit mini-batch; 38 tools — 6 newer tools ~129–133 kB, table refresh pending next build audit)
 
 Shared by all routes: 103 kB. Tools: min 127 kB, median 138 kB,
 max 149 kB (38 tools). Retention/share/affiliate client
@@ -124,7 +124,7 @@ defaults apply (EEA/UK/CH analytics denied, no banner yet).
 | Event | Params | Coverage |
 |---|---|---|
 | `share_click` | tool_slug (or page_slug), language, method (whatsapp/twitter/copy_link) | ShareButtons on all tool pages EN+Hindi. From Batch E (21 Dec), in-tool "copy shareable link" buttons are also counted as copy_link (centrally in share-state copyText + direct-clipboard calculators); slug + method only, never the URL |
-| `related_tool_click` | tool_slug, language, target_tool | MoreTools strip on all 38 tool pages EN+Hindi |
+| `related_tool_click` | tool_slug, language, target_tool | MoreTools strip on all 44 tool pages EN+Hindi |
 | `tool_complete` | tool_slug, language, method (download/copy_result/print) | Download helpers in image/PDF/QR/passport/scanner/white-background tools (signature cleaner via the image pipeline); CopyButton result-copy on 14 calculators; password/word-counter copy; GST invoice print. From Batch E, the exam-resizer embedded flow counts tool_complete against the exam page_slug. Not counted: calculators without a copy action |
 | `favourite_toggle` | tool_slug, language, method (add/remove) | Star toggles on cards + tool pages EN+Hindi (Batch D) |
 | `install_prompt` | language, method (shown/accepted/dismissed), tool_slug/page_slug when on such a page | Engagement/repeat-visit install prompt (Batch D); shown counted once per page load |
@@ -157,12 +157,14 @@ lint/tsc/test/build remain the gate.
 ## AdSense trigger tracker (window: mid-to-late January 2027)
 
 Source: adsense-readiness plan 2026-12-20. Apply only when all hold;
-February otherwise is not failure.
+**February 2027 is the honest base case** (evening audit 2026-12-21:
+3 clicks/28d vs 10–20 trigger, indexed share unmeasured vs 164);
+January only if early-January data inflects.
 
 | Trigger | Status 2026-12-21 |
 |---|---|
-| Indexed pages ≥ ~55 of then-61 sitemap, or share clearly rising week on week | Unmeasured since sitemap doubled: 45 indexed (2026-12-14 report) vs 146 URLs now; 130 discovered 2026-12-21, resubmit at 146 pending. KPI: ≥90% indexed by 2027-01-31 |
-| ~10–20 clicks in latest 28 days and rising | Not met on last data: 12 clicks in 3 months to 2026-12-18. Needs fresh Search Console export |
+| Indexed pages ≥ ~55 of then-61 sitemap, or share clearly rising week on week | Unmeasured since sitemap grew: 45 indexed (2026-12-18 report) vs 164 URLs now; 146 discovered 2026-12-21, resubmit at 164 pending. KPI: ≥90% indexed by 2027-01-31 means ≥148 pages |
+| ~10–20 clicks in latest 28 days and rising | Not met: 3 clicks in 28 days checked 2026-12-21 (position 43.5 improving). Needs January inflection |
 | GA4 live ≥ 2 weeks | In progress: live 2026-12-20, met ~2027-01-03 |
 | Privacy copy aligned, CLS reserve shipped | Done (Batch A privacy; AdSlot reserve earlier; CLS 0.000 lab 2026-12-21) |
 | Contact inbox monitored | Unverified — Vikas |
@@ -179,7 +181,7 @@ Needs Vikas's Search Console + GA4 sign-in (no connectors). ~15 minutes:
    position; note top queries/pages and brand position.
 3. Sitemap status: last read date, discovered pages; resubmit only if the
    sitemap changed materially since last read.
-4. Spend indexing requests (expect ~2/day quota) on the highest-value
+4. Spend indexing requests (quota variable, ~13 accepted 2026-12-21) on the highest-value
    unindexed URLs from the queue; log which were accepted.
 5. GA4: users, sessions, pageviews (7/28 days), top tools, and
    share_click / related_tool_click / tool_complete counts by tool.

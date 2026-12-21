@@ -27,8 +27,8 @@ export default function AboutPage() {
       <h2>Who runs Tool Kart</h2>
       <p>
         Tool Kart is run by the <strong>Tool Kart team</strong> as an independent website — it is
-        not a government website, and it is not affiliated with UIDAI, SSC, UPSC, NTA, the Income
-        Tax Department, PFRDA, or any other body whose rules its pages summarise. Pages are
+        not a government website, and it is not affiliated with UIDAI, SSC, UPSC, NTA, the Election Commission
+        of India, the Income Tax Department, PFRDA, or any other body whose rules its pages summarise. Pages are
         published under the Tool Kart name rather than an individual byline; where a page states a
         rule, rate or size limit, it names the official source it came from and the date it was
         checked, so you can verify it yourself instead of trusting us. The way to reach the
@@ -51,7 +51,7 @@ export default function AboutPage() {
         your files or numbers (see the <Link href="/privacy">Privacy Policy</Link> for the few
         things that do leave the device, such as privacy-scrubbed analytics). The calculation
         logic behind each tool — EMI, tax, PPF/SSY, NPS, GST, gratuity and the rest — is covered
-        by an automated test suite of over 1,200 tests that runs before changes are published,
+        by an automated test suite of over 1,300 tests that runs before changes are published,
         including worked examples checked against the official rules the pages cite. Where a tool
         has a real limit (a background remover that struggles with flyaway hair, a scanner without
         OCR), the page says so plainly instead of overselling it.
@@ -101,8 +101,9 @@ export default function AboutPage() {
           <strong>Official sources first.</strong> Rates, slabs, size limits and deadlines are
           taken from the issuing authority — the Ministry of Finance (Department of Economic
           Affairs) for small-savings rates, PFRDA for NPS exit rules, the Income Tax Department
-          for tax and HRA rules, CBIC/PIB for GST, and each exam body&apos;s own notice for
-          upload rules. Coaching, calculator and news sites are never the source for a figure.
+          for tax and HRA rules, CBIC/PIB for GST, the Election Commission of India and Sarathi
+          (Parivahan) for voter ID and driving licence photo rules, WHO/ICMR guidance for
+          health bands, and each exam body&apos;s own notice for upload rules. Coaching, calculator and news sites are never the source for a figure.
         </li>
         <li>
           <strong>Date-stamped.</strong> Every rate or rule that can change carries the period it

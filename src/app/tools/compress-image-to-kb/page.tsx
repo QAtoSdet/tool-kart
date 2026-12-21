@@ -115,7 +115,9 @@ export default function CompressImageToKbPage() {
             <p>
               The form presets above cover the common ones — SSC and RRB signatures, IBPS/SBI
               photo and signature at their exact pixel sizes, UPSC, JEE Main, NEET and CTET
-              photos, and the Protean PAN photo and signature — including the minimum size some
+              photos, the Protean PAN photo and signature, and the Sarathi driving licence photo
+              (420 × 525 pixels, 10–20 KB) and signature (256 × 64 pixels, 10–20 KB) — including
+              the minimum size some
               portals enforce. Indian passport applications have no photo upload (the PSK
               captures it live), so there is deliberately no passport preset. Applying for one of
               these exams? Each{" "}
@@ -147,6 +149,18 @@ export default function CompressImageToKbPage() {
                 white background photo maker
               </a>{" "}
               replaces it on your device, then crops and resizes to the same presets.
+            </p>
+            <p>
+              Applying for a driving licence or voter ID? The{" "}
+              <Link href="/guides/driving-licence-photo-size" className="text-blue-600 underline">
+                driving licence photo size guide
+              </Link>{" "}
+              states the official Sarathi limits the presets above use, and the{" "}
+              <Link href="/guides/voter-id-photo-size" className="text-blue-600 underline">
+                voter ID photo size guide
+              </Link>{" "}
+              explains why there is deliberately no voter ID KB preset — the Election Commission
+              publishes a printed photo size, not an upload KB limit we could verify.
             </p>
             <p>
               Updating your Aadhaar card photo? There is no file to resize: UIDAI captures the

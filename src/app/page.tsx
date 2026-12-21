@@ -24,21 +24,21 @@ const tools = getAvailableTools();
  */
 export const metadata: Metadata = {
   title: {
-    absolute: "Toolkart — Free Online Calculators & Exam Photo Resizer",
+    absolute: "Tool Kart — Free Online Calculators & Exam Photo Resizer",
   },
   description:
-    "Toolkart: free online calculators, image and PDF tools, and exam photo and signature resizers. Runs in your browser, no sign-up, no uploads.",
+    "Tool Kart: free online calculators, image and PDF tools, and exam photo and signature resizers. Runs in your browser, no sign-up, no uploads.",
   alternates: { canonical: SITE.url },
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: "Toolkart — Free Online Calculators & Exam Photo Resizer",
+    title: "Tool Kart — Free Online Calculators & Exam Photo Resizer",
     description: SITE.description,
     url: SITE.url,
   },
   twitter: {
     card: "summary",
-    title: "Toolkart — Free Online Calculators & Exam Photo Resizer",
+    title: "Tool Kart — Free Online Calculators & Exam Photo Resizer",
     description: SITE.description,
   },
 };

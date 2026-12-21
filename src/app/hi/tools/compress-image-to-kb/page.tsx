@@ -128,6 +128,21 @@ export default function HindiCompressImageToKbPage() {
               टूल उस परीक्षा की सीमा पर प्रीसेट किया रहता है।
             </p>
 
+            <p>
+              ड्राइविंग लाइसेंस या मतदाता पहचान पत्र के लिए आवेदन कर रहे हैं? ऊपर दिए प्रीसेट में Sarathi
+              ड्राइविंग लाइसेंस फ़ोटो (420 × 525 पिक्सल, 10–20 KB) और हस्ताक्षर (256 × 64 पिक्सल,
+              10–20 KB) भी हैं — आधिकारिक सीमा{" "}
+              <Link href="/hi/guides/driving-licence-photo-size" className={link}>
+                ड्राइविंग लाइसेंस फ़ोटो साइज़ गाइड
+              </Link>{" "}
+              में है। मतदाता पहचान पत्र के लिए जानबूझकर कोई KB प्रीसेट नहीं है: चुनाव आयोग छपी फ़ोटो का
+              साइज़ देता है, अपलोड KB सीमा हमें सत्यापित रूप से नहीं मिली —{" "}
+              <Link href="/hi/guides/voter-id-photo-size" className={link}>
+                मतदाता पहचान पत्र फ़ोटो गाइड
+              </Link>{" "}
+              देखें।
+            </p>
+
             <h2 className={h2}>Photo ko 50 KB kaise karein?</h2>
             <p>
               Photo choose karein, upar form preset chunein (jaise SSC signature 10–20 KB ya IBPS photo
