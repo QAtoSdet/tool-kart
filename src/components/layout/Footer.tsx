@@ -1,4 +1,8 @@
 import Link from "next/link";
+
+// prefetch={false} on footer links (Batch B Lighthouse pass): the footer
+// lists all 35 tools, and Next.js viewport prefetch otherwise downloads an
+// RSC payload per footer link on slow connections. Header nav keeps prefetch.
 import { Container } from "@/components/ui/Container";
 import { SITE } from "@/lib/site";
 import { getAvailableTools } from "@/lib/tools";
@@ -34,6 +38,7 @@ export function Footer() {
             {tools.map((tool) => (
               <li key={tool.slug}>
                 <Link
+                  prefetch={false}
                   href={`/tools/${tool.slug}`}
                   className="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                 >
@@ -49,6 +54,7 @@ export function Footer() {
             {exploreLinks.map((link) => (
               <li key={link.href}>
                 <Link
+                  prefetch={false}
                   href={link.href}
                   className="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                 >
@@ -64,6 +70,7 @@ export function Footer() {
             {legalLinks.map((link) => (
               <li key={link.href}>
                 <Link
+                  prefetch={false}
                   href={link.href}
                   className="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                 >

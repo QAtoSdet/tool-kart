@@ -6,6 +6,7 @@
  * drafted, NOT native-reviewed — flagged for Vikas.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
 import { Field, Input, Select } from "@/components/ui/Input";
 import { formatBytes } from "@/lib/image-compression";
@@ -283,6 +284,7 @@ export function PdfToJpg({ lang = "en", engine = defaultEngine }: { lang?: "en" 
     a.href = url;
     a.download = name;
     document.body.appendChild(a);
+    trackToolComplete("download");
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 3000);

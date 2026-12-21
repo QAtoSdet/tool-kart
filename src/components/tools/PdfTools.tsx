@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useRef, useState } from "react";
+import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
 import { Field, Input } from "@/components/ui/Input";
 import { formatBytes, reductionPercent } from "@/lib/image-compression";
@@ -209,7 +210,7 @@ export function PdfTools({ fixedMode, lang = "en" }: { fixedMode?: PdfMode; lang
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url; a.download = fileName;
-    document.body.appendChild(a); a.click(); a.remove();
+    document.body.appendChild(a); trackToolComplete("download"); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 3000);
   }, []);
 

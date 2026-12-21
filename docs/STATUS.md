@@ -1,5 +1,31 @@
 # Project status — at a glance
 
+## Update 2026-12-21 (Audit Batch B measurement + CI)
+- Chosen by Vikas 21 Dec 2026 ("Continue with Batch B: measurement and CI").
+- **CI gate:** `.github/workflows/ci.yml` on PRs + pushes to main — Node 22,
+  `npm ci` with cache, lint, `tsc --noEmit`, full tests, production build.
+  No secrets/deploy. Branch protection enforcement is Vikas's GitHub setting.
+- **Lighthouse/CWV lab pass** (mobile, simulated throttling, local prod
+  build — live blocked from build VM by proxy; slow VM inflates TBT):
+  Perf 57–71, A11y 99–100, Best Practices/SEO 100, **CLS 0.000 on all 6
+  pages** (home, compress-to-KB, EMI EN+HI, merge-PDF, GST invoice).
+  Fixed: GST heading order; footer/related-tools prefetch storm off.
+  Deferred with reasons in docs/MEASUREMENT.md (103 kB shared floor, font
+  payload, main-thread processing, homepage DOM).
+- **First-load JS table for all 35 tools** in docs/MEASUREMENT.md:
+  min 121 / median 128 / max 144 kB, shared 103 kB.
+- **GA4 events:** share_click / related_tool_click / tool_complete,
+  allowlisted in src/lib/analytics.ts (slug/language/method-enum only;
+  sensitive params stripped/rejected, test-pinned), wired via ShareButtons,
+  MoreTools, download helpers, CopyButton, GST print. Privacy disclosed.
+  Coverage limits documented honestly in docs/MEASUREMENT.md.
+- **Measurement baseline + AdSense trigger tracker + Monday check
+  procedure:** docs/MEASUREMENT.md. Indexed ~45/132 at last report
+  (2026-12-14), clicks 12/3mo to 2026-12-18, quota exceeded after 2
+  requests 2026-12-21, GA4 live since 2026-12-20 (pageviews need Vikas
+  sign-in). January window unchanged.
+- No env/ads/GA4-ID changes; no Hindi copy touched; sitemap still 132.
+
 ## Update 2026-12-21 (Audit Batch A fix-first)
 - Chosen by Vikas 21 Dec 2026 after the comprehensive audit
   (workspace/tool-kart/audit-2026-12-21.md, application 8.1/10).

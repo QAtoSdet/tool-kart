@@ -21,5 +21,9 @@ export default defineConfig({
     setupFiles: ["./vitest.setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}", "scripts/**/*.test.mjs"],
     css: false,
+    // Canvas/PDF component tests do real image work in jsdom and can exceed
+    // the 5s default on slow/shared runners (observed 2026-12-21 Batch B);
+    // 20s keeps the CI gate meaningful without flaking on load.
+    testTimeout: 20000,
   },
 });

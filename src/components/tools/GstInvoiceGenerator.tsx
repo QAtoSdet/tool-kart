@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { trackToolComplete } from "@/lib/analytics";
 import QRCode from "qrcode";
 import { Field, Input, Select } from "@/components/ui/Input";
 import { formatPaise } from "@/components/tools/GstCalculator";
@@ -705,7 +706,7 @@ export function GstInvoiceGenerator({ labels = ENGLISH_INVOICE_LABELS }: { label
         </div>
 
         <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
-          <h3 className="font-semibold text-slate-900 dark:text-white">{L.checklist}</h3>
+          <h2 className="font-semibold text-slate-900 dark:text-white">{L.checklist}</h2>
           {warnings.length ? (
             <ul className="mt-2 list-disc pl-5 text-sm text-amber-800 dark:text-amber-300">
               {warnings.map((w) => <li key={w}>{w}</li>)}
@@ -717,7 +718,7 @@ export function GstInvoiceGenerator({ labels = ENGLISH_INVOICE_LABELS }: { label
         </div>
 
         <div className="flex flex-wrap gap-3">
-          <button type="button" onClick={() => window.print()} className="rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white hover:bg-blue-700">
+          <button type="button" onClick={() => { trackToolComplete("print"); window.print(); }} className="rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white hover:bg-blue-700">
             {L.printPdf}
           </button>
           <button type="button" onClick={copySummary} className="rounded-lg border border-slate-300 px-5 py-2.5 font-medium dark:border-slate-600">
@@ -739,7 +740,7 @@ export function GstInvoiceGenerator({ labels = ENGLISH_INVOICE_LABELS }: { label
 
         {drafts.length ? (
           <div>
-            <h3 className="font-semibold text-slate-900 dark:text-white">{L.drafts}</h3>
+            <h2 className="font-semibold text-slate-900 dark:text-white">{L.drafts}</h2>
             <ul className="mt-2 flex flex-col gap-2">
               {drafts.map((dr) => (
                 <li key={dr.id} className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-sm dark:border-slate-700">
@@ -757,7 +758,7 @@ export function GstInvoiceGenerator({ labels = ENGLISH_INVOICE_LABELS }: { label
 
       {/* ---------- Printable invoice ---------- */}
       <div>
-        <h3 className="invoice-editor mb-2 font-semibold text-slate-900 dark:text-white">{L.preview}</h3>
+        <h2 className="invoice-editor mb-2 font-semibold text-slate-900 dark:text-white">{L.preview}</h2>
         <article
           className={`invoice-print bg-white text-slate-900 shadow-sm ${d.theme === "classic" ? "border-2 p-6 font-serif" : d.theme === "minimal" ? "p-6" : "rounded-xl border p-6"}`}
           style={d.theme === "classic" ? { borderColor: accent } : undefined}

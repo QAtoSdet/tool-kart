@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
 import {
   generateBulk, generatePassphrase, generatePassword, passphraseEntropyBits,
@@ -72,6 +73,7 @@ export function PasswordGenerator({ labels = ENGLISH_PASSWORD_LABELS }: { labels
   const copyText = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
+      trackToolComplete("copy_result");
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch { /* clipboard may be blocked */ }

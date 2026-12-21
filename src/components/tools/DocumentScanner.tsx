@@ -7,6 +7,7 @@
  * trust point versus scanner apps. No OCR (stated on-page).
  */
 import { useCallback, useEffect, useRef, useState } from "react";
+import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
 import { formatBytes } from "@/lib/image-compression";
 import { isHeicFile, prepareImageFile } from "@/lib/heic";
@@ -450,6 +451,7 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
     a.href = url;
     a.download = name;
     document.body.appendChild(a);
+    trackToolComplete("download");
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 3000);

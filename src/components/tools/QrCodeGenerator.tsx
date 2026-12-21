@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { trackToolComplete } from "@/lib/analytics";
 import QRCode from "qrcode";
 import { Button } from "@/components/ui/Button";
 import { Field, Input, Select } from "@/components/ui/Input";
@@ -390,6 +391,7 @@ function triggerDownload(href: string, filename: string) {
   a.href = href;
   a.download = filename;
   document.body.appendChild(a);
+  trackToolComplete("download");
   a.click();
   a.remove();
 }

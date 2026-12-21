@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
 import { Field, Input, Select } from "@/components/ui/Input";
 import {
@@ -521,6 +522,7 @@ export function ImageToKb({
       const names = dedupeFileNames(done.map(candidateName));
       a.download = names[done.indexOf(item)] ?? candidateName(item);
       document.body.appendChild(a);
+      trackToolComplete("download");
       a.click();
       a.remove();
     },
@@ -539,6 +541,7 @@ export function ImageToKb({
     a.href = url;
     a.download = "compressed-images.zip";
     document.body.appendChild(a);
+    trackToolComplete("download");
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 3000);
