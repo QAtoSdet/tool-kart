@@ -6,6 +6,7 @@ import {
   sanitizeToolEvent,
   toolContextFromPath,
   trackToolEvent,
+  pageContextFromPath,
 } from "./analytics";
 
 describe("analytics URL scrubbing", () => {
@@ -125,5 +126,63 @@ describe("privacy-safe tool events (Batch B)", () => {
     expect(
       trackToolEvent("share_click", { tool_slug: "age-calculator", language: "en", method: "whatsapp" }),
     ).toBe(false);
+  });
+});
+
+describe("retention events (Batch D)", () => {
+  it("allowlists favourite/install/web-share with enum methods only", () => {
+    expect(
+      sanitizeToolEvent("favourite_toggle", {
+        tool_slug: "emi-calculator",
+        language: "hi",
+        method: "add",
+        filename: "payslip.pdf",
+      }),
+    ).toEqual({
+      event: "favourite_toggle",
+      params: { language: "hi", tool_slug: "emi-calculator", method: "add" },
+    });
+    expect(
+      sanitizeToolEvent("install_prompt", { language: "en", method: "dismissed" }),
+    ).toEqual({ event: "install_prompt", params: { language: "en", method: "dismissed" } });
+    expect(
+      sanitizeToolEvent("web_share", {
+        language: "en",
+        page_slug: "how-to-calculate-emi",
+        method: "page",
+        url: "https://www.tool-kart.com/guides/how-to-calculate-emi?amount=500000",
+      }),
+    ).toEqual({
+      event: "web_share",
+      params: { language: "en", page_slug: "how-to-calculate-emi", method: "page" },
+    });
+  });
+
+  it("rejects non-enum methods, filenames and URLs as slugs", () => {
+    expect(
+      sanitizeToolEvent("favourite_toggle", { tool_slug: "emi-calculator", language: "en", method: "star" }),
+    ).toBeNull();
+    expect(sanitizeToolEvent("favourite_toggle", { language: "en", method: "add" })).toBeNull();
+    expect(
+      sanitizeToolEvent("install_prompt", { language: "en", method: "shown", tool_slug: "photo.jpg" }),
+    ).toBeNull();
+    expect(
+      sanitizeToolEvent("web_share", { language: "en", method: "file", page_slug: "https://x/?a=1" }),
+    ).toBeNull();
+    expect(sanitizeToolEvent("install_prompt", { language: "fr", method: "shown" })).toBeNull();
+  });
+});
+
+describe("pageContextFromPath", () => {
+  it("classifies tool vs content paths without leaking query data", () => {
+    expect(pageContextFromPath("/hi/tools/emi-calculator")).toEqual({
+      language: "hi",
+      tool_slug: "emi-calculator",
+    });
+    expect(pageContextFromPath("/guides/how-to-calculate-emi")).toEqual({
+      language: "en",
+      page_slug: "how-to-calculate-emi",
+    });
+    expect(pageContextFromPath("/")).toEqual({ language: "en" });
   });
 });

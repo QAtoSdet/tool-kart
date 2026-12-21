@@ -86,6 +86,7 @@ export function HindiExamPage({ slug }: { slug: string }) {
         inLanguage="hi"
       />
       <HindiToolPage
+        shareHeading="इस पेज को शेयर करें"
         title={copy.title}
         description={copy.summary}
         path={path}

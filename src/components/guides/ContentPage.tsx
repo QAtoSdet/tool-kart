@@ -6,6 +6,7 @@ import type { FaqItem } from "@/components/tools/ToolPage";
 import { getToolBySlug } from "@/lib/tools";
 import { getGuideBySlug, getRelatedGuides, type Guide } from "@/lib/guides";
 import { AffiliatePlacement } from "@/components/affiliate/AffiliatePlacement";
+import { ShareButtons } from "@/components/tools/ShareButtons";
 import { findHindiPage, hindiPath } from "@/lib/hindi";
 
 export interface TocItem {
@@ -168,7 +169,13 @@ export function ContentPage({
           </section>
         ) : null}
 
-        <AdSlot slot="content-bottom" className="mb-10" />
+        <ShareButtons
+          title={title}
+          path={`/guides/${slug}`}
+          labels={{ heading: "Share this guide", copyLink: "Copy link", copied: "Copied!", share: "Share…" }}
+        />
+
+        <AdSlot slot="content-bottom" className="mb-10 mt-10" />
         {/* Cross-linking within the content hub. */}
         <MoreGuides guides={moreGuides} />
       </article>

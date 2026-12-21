@@ -6,6 +6,9 @@ import { ItemListJsonLd } from "@/components/seo/ItemListJsonLd";
 import { getAvailableTools } from "@/lib/tools";
 import { getAvailableGuides } from "@/lib/guides";
 import type { CategoryHub } from "@/lib/categories";
+import { FavouriteButton } from "@/components/retention/FavouriteButton";
+import { RetentionSection } from "@/components/retention/RetentionSection";
+import { ShareButtons } from "@/components/tools/ShareButtons";
 
 /**
  * Shared rendering for a category hub page. Lists the tools in the hub's
@@ -49,25 +52,36 @@ export function CategoryHubView({ hub }: { hub: CategoryHub }) {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {tools.map((tool) => (
-            <Link key={tool.slug} href={`/tools/${tool.slug}`} className="group block h-full">
-              <Card className="h-full transition-shadow group-hover:shadow-md">
-                <div className="flex items-start gap-3">
-                  <span aria-hidden className="text-2xl">
-                    {tool.icon}
-                  </span>
-                  <div>
-                    <h2 className="font-semibold text-slate-900 group-hover:text-blue-600 dark:text-white">
-                      {tool.name}
-                    </h2>
-                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                      {tool.description}
-                    </p>
+            <div key={tool.slug} className="relative h-full">
+              <Link href={`/tools/${tool.slug}`} className="group block h-full">
+                <Card className="h-full transition-shadow group-hover:shadow-md">
+                  <div className="flex items-start gap-3 pr-8">
+                    <span aria-hidden className="text-2xl">
+                      {tool.icon}
+                    </span>
+                    <div>
+                      <h2 className="font-semibold text-slate-900 group-hover:text-blue-600 dark:text-white">
+                        {tool.name}
+                      </h2>
+                      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                        {tool.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </Card>
-            </Link>
+                </Card>
+              </Link>
+              <FavouriteButton
+                slug={tool.slug}
+                toolName={tool.name}
+                className="absolute right-1 top-1"
+              />
+            </div>
           ))}
         </div>
+
+        {/* Local-only favourites/recents for this category; below the grid
+            so its client-only appearance cannot shift the viewport (CLS). */}
+        <RetentionSection category={hub.category} withContainer={false} />
 
         <section aria-labelledby="hub-guidance-heading" className="mt-12 max-w-3xl">
           <h2
@@ -132,6 +146,14 @@ export function CategoryHubView({ hub }: { hub: CategoryHub }) {
             </Link>
           </p>
         </section>
+
+        <div className="max-w-3xl">
+          <ShareButtons
+            title={hub.title}
+            path={hubPath}
+            labels={{ heading: "Share this page", copyLink: "Copy link", copied: "Copied!", share: "Share…" }}
+          />
+        </div>
       </Container>
     </>
   );

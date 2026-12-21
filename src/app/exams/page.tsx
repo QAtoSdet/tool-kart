@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ItemListJsonLd } from "@/components/seo/ItemListJsonLd";
 import { buildMetadata } from "@/components/seo/metadata";
 import { getAvailableExams, getExamsByGroup, sizeRange } from "@/lib/exams";
+import { ShareButtons } from "@/components/tools/ShareButtons";
 
 export const metadata: Metadata = buildMetadata({
   title: "Exam Photo & Signature Sizes: SSC, UPSC, RRB",
@@ -111,6 +112,14 @@ export default function ExamsHub() {
             </li>
           </ol>
         </section>
+
+        <div className="max-w-3xl">
+          <ShareButtons
+            title="Exam Photo & Signature Sizes"
+            path="/exams"
+            labels={{ heading: "Share this page", copyLink: "Copy link", copied: "Copied!", share: "Share…" }}
+          />
+        </div>
       </Container>
     </>
   );

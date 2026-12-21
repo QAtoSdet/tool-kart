@@ -1061,3 +1061,33 @@ Your checklist:
 - Verified locally: 1160/1160 tests (was 1124), lint/tsc clean; engine
   tests build real PDFs and verify rotation flags + stamped text in
   content streams (cover-skip and range honoured).
+
+## Update 2026-12-21 (Audit Batch D — retention: recents, favourites, install prompt, Web Share)
+- Local-only "Your tools" (no account/server): recently used tools recorded
+  on tool-page mount (slug only, deduped, cap 8, clearable) and favourites
+  via star toggles (44px, aria-pressed) on homepage/hub cards and tool
+  pages EN+Hindi (Hindi drafted, not native-reviewed). Section on homepage
+  (below "Popular") and category hubs (below the grid, category-filtered)
+  renders only when non-empty; below-fold placement keeps CLS at the
+  Batch B 0.000 baseline. Copy states "saved only on this device".
+- PWA: manifest verified (name/icons incl. maskable/display/theme/
+  start_url) + 3 shortcuts added (photo-to-KB, exam sizes, EMI). Service
+  worker unchanged (network-first pages, pathname cache keys, update
+  prompt — behaviour test-pinned). Custom install prompt only after
+  engagement (tool completed) or a repeat visit — never first paint/visit;
+  dismissal remembered 90 days; iOS Safari gets Share → Add to Home
+  Screen instructions (no beforeinstallprompt there); fixed-position card
+  (no CLS); never shown when installed/standalone.
+- Web Share: "Share file" beside downloads in image compressor/converter,
+  compress-to-KB, PDF tools/edit, PDF-to-JPG, document scanner, passport
+  photo and white-background (renders only where file sharing is
+  supported; cancel ≠ download; real failure falls back to download).
+  Share buttons added to guides, exam pages and hubs (EN+Hindi) with Web
+  Share API + WhatsApp/Twitter/copy fallback; content shares use clean
+  canonical URLs (no stateful query params); tool share-state unchanged.
+- GA4: favourite_toggle / install_prompt (shown/accepted/dismissed) /
+  web_share (file/page) added to the allowlist in src/lib/analytics.ts —
+  slug + language + enum only, sanitisation test-pinned. Privacy (EN)
+  discloses recents/favourites/install-dismissal local storage; Hindi
+  legal pages still do not exist (deferred with Hindi home/hubs).
+- Sitemap unchanged (140, no new pages). Ads/affiliates/env untouched.

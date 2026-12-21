@@ -20,6 +20,27 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["utilities", "productivity"],
     background_color: "#ffffff",
     theme_color: "#2563eb",
+    // Long-press / right-click shortcuts on the installed app icon.
+    shortcuts: [
+      {
+        name: "Compress image to KB",
+        short_name: "Photo to KB",
+        url: "/tools/compress-image-to-kb",
+        icons: [{ src: "/icons/192", sizes: "192x192", type: "image/png" }],
+      },
+      {
+        name: "Exam photo & signature sizes",
+        short_name: "Exam sizes",
+        url: "/exams",
+        icons: [{ src: "/icons/192", sizes: "192x192", type: "image/png" }],
+      },
+      {
+        name: "EMI calculator",
+        short_name: "EMI",
+        url: "/tools/emi-calculator",
+        icons: [{ src: "/icons/192", sizes: "192x192", type: "image/png" }],
+      },
+    ],
     icons: [
       { src: "/icons/192", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icons/512", sizes: "512x512", type: "image/png", purpose: "any" },

@@ -10,6 +10,8 @@ import { getAvailableGuides } from "@/lib/guides";
 import { getAvailableExams } from "@/lib/exams";
 import { HINDI_PAGES, hindiPath } from "@/lib/hindi";
 import { SITE } from "@/lib/site";
+import { FavouriteButton } from "@/components/retention/FavouriteButton";
+import { RetentionSection } from "@/components/retention/RetentionSection";
 
 const tools = getAvailableTools();
 
@@ -76,9 +78,10 @@ const linkPill =
 
 function ToolCard({ tool }: { tool: Tool }) {
   return (
-    <Link href={`/tools/${tool.slug}`} className="group block h-full">
-      <Card className="h-full transition-shadow group-hover:shadow-md">
-        <div className="flex items-start gap-3">
+    <div className="relative h-full">
+      <Link href={`/tools/${tool.slug}`} className="group block h-full">
+        <Card className="h-full transition-shadow group-hover:shadow-md">
+          <div className="flex items-start gap-3 pr-8">
           <span aria-hidden className="text-2xl">
             {tool.icon}
           </span>
@@ -86,11 +89,13 @@ function ToolCard({ tool }: { tool: Tool }) {
             <h3 className="font-semibold text-slate-900 group-hover:text-blue-600 dark:text-white">
               {tool.name}
             </h3>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{tool.description}</p>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{tool.description}</p>
+            </div>
           </div>
-        </div>
-      </Card>
-    </Link>
+        </Card>
+      </Link>
+      <FavouriteButton slug={tool.slug} toolName={tool.name} className="absolute right-1 top-1" />
+    </div>
   );
 }
 
@@ -152,6 +157,11 @@ export default function Home() {
           </ul>
         </Container>
       </section>
+
+      {/* Local-only favourites/recents (Batch D). Below "Popular" so the
+          client-only section appearing after mount is below the fold and
+          cannot shift viewport content (CLS); renders nothing when empty. */}
+      <RetentionSection />
 
       <section aria-labelledby="categories-heading" className="pt-14">
         <Container>

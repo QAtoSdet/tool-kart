@@ -12,6 +12,7 @@ import { ExamResizer } from "@/components/exams/ExamResizer";
 import { AffiliatePlacement } from "@/components/affiliate/AffiliatePlacement";
 import { getAvailableExams, getExamBySlug, sizeRange } from "@/lib/exams";
 import { findHindiPage, hindiPath } from "@/lib/hindi";
+import { ShareButtons } from "@/components/tools/ShareButtons";
 
 export const dynamicParams = false;
 
@@ -296,6 +297,12 @@ export default async function ExamPage({ params }: Props) {
               .
             </p>
           </section>
+
+          <ShareButtons
+            title={exam.title}
+            path={`/exams/${exam.slug}`}
+            labels={{ heading: "Share this page", copyLink: "Copy link", copied: "Copied!", share: "Share…" }}
+          />
         </article>
       </Container>
     </>

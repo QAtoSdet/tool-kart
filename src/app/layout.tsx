@@ -7,6 +7,7 @@ import { AdSenseScript } from "@/components/ads/AdSenseScript";
 import { Analytics } from "@/components/Analytics";
 import { ConsentDefaults } from "@/components/ConsentDefaults";
 import { ServiceWorker } from "@/components/ServiceWorker";
+import { InstallPrompt } from "@/components/retention/InstallPrompt";
 import { SITE } from "@/lib/site";
 
 const inter = Inter({
@@ -62,6 +63,7 @@ export default function RootLayout({
         <Analytics />
         <SiteShell>{children}</SiteShell>
         <ServiceWorker />
+        <InstallPrompt />
       </body>
     </html>
   );

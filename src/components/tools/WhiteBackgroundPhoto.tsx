@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
+import { ShareFileButton } from "@/components/retention/ShareFileButton";
 import { Field } from "@/components/ui/Input";
 import { validateImageFile, type ImageFileProblem } from "@/lib/image-compression";
 import { FORM_PRESETS } from "@/lib/image-presets";
@@ -376,6 +377,21 @@ export function WhiteBackgroundPhoto({ locale = "en" }: { locale?: "en" | "hi" }
               <Button type="button" onClick={() => download(bg === "transparent" ? "png" : "jpg")}>
                 {bg === "transparent" ? t.downloadPng : t.downloadJpg}
               </Button>
+              <ShareFileButton
+                fileName={bg === "transparent" ? "photo-transparent.png" : "photo-white-background.jpg"}
+                mimeType={bg === "transparent" ? "image/png" : "image/jpeg"}
+                getBlob={() =>
+                  new Promise<Blob | null>((resolve) => {
+                    const canvas = afterRef.current;
+                    if (!canvas) return resolve(null);
+                    canvas.toBlob(
+                      resolve,
+                      bg === "transparent" ? "image/png" : "image/jpeg",
+                      0.95,
+                    );
+                  })
+                }
+              />
               <Button type="button" variant="secondary" onClick={() => void shareSettings()}>{t.shareSettings}</Button>
               <button type="button" onClick={() => inputRef.current?.click()}
                 className="text-sm text-blue-600 underline dark:text-blue-400">{t.different}</button>

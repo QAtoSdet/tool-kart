@@ -47,6 +47,7 @@ export function HindiGuidePage({ slug }: { slug: string }) {
         inLanguage="hi"
       />
       <HindiToolPage
+        shareHeading="इस गाइड को शेयर करें"
         title={copy.title}
         description={copy.description}
         path={path}
