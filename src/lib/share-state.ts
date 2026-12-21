@@ -2,7 +2,8 @@
  * Shareable calculator state (Batch 9 audit + completion).
  *
  * Calculators with URL-param state + opt-in copy-link button:
- * age, EMI, SIP, income tax, interest/FD/RD, CGPA, unit converter
+ * age, EMI, SIP, income tax, interest/FD/RD, CGPA, unit converter,
+ * PPF + Sukanya Samriddhi (overnight Batch 2)
  * (Batches 2/4/5/6), and GST + percentage (Batch 9, via this helper).
  *
  * Deliberately NO URL state, because the inputs are personal or secret:

@@ -36,7 +36,7 @@ describe("curated related tools", () => {
     for (const tool of getAvailableTools()) {
       expect(HINDI_TOOL_DESCRIPTIONS[tool.slug], tool.slug).toBeTruthy();
       for (const link of getRelatedTools(tool.slug, "hi")) {
-        // All 22 tools have Hindi pages, so no English fallback.
+        // All 24 tools have Hindi pages, so no English fallback.
         expect(findHindiPage(`/tools/${link.slug}`)).toBeTruthy();
         expect(link.href).toBe(`/hi/tools/${link.slug}`);
         expect(link.description).toBe(HINDI_TOOL_DESCRIPTIONS[link.slug]);

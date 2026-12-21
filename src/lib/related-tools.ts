@@ -42,9 +42,11 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   // Finance cluster
   "emi-calculator": ["interest-calculator", "sip-calculator", "income-tax-calculator", "gst-calculator", "percentage-calculator", "age-calculator"],
   "gst-calculator": ["percentage-calculator", "income-tax-calculator", "emi-calculator", "unit-converter", "sip-calculator", "interest-calculator"],
-  "sip-calculator": ["interest-calculator", "income-tax-calculator", "emi-calculator", "percentage-calculator", "gst-calculator", "age-calculator"],
-  "income-tax-calculator": ["sip-calculator", "interest-calculator", "emi-calculator", "gst-calculator", "percentage-calculator", "age-calculator"],
-  "interest-calculator": ["sip-calculator", "emi-calculator", "income-tax-calculator", "gst-calculator", "percentage-calculator", "unit-converter"],
+  "sip-calculator": ["ppf-calculator", "interest-calculator", "income-tax-calculator", "emi-calculator", "percentage-calculator", "gst-calculator"],
+  "income-tax-calculator": ["ppf-calculator", "sukanya-samriddhi-calculator", "sip-calculator", "interest-calculator", "emi-calculator", "gst-calculator"],
+  "interest-calculator": ["ppf-calculator", "sukanya-samriddhi-calculator", "sip-calculator", "emi-calculator", "income-tax-calculator", "gst-calculator"],
+  "ppf-calculator": ["sukanya-samriddhi-calculator", "sip-calculator", "income-tax-calculator", "interest-calculator", "emi-calculator", "gst-calculator"],
+  "sukanya-samriddhi-calculator": ["ppf-calculator", "sip-calculator", "income-tax-calculator", "interest-calculator", "percentage-calculator", "age-calculator"],
 };
 
 /**
@@ -74,6 +76,8 @@ export const HINDI_TOOL_DESCRIPTIONS: Record<string, string> = {
   "percentage-calculator": "मार्क्स, डिस्काउंट और प्रतिशत बदलाव निकालें।",
   "cgpa-to-percentage": "CBSE, VTU, GTU, Anna फ़ॉर्मूले से प्रतिशत निकालें।",
   "word-counter": "शब्द, अक्षर और पढ़ने का समय गिनें — हिंदी सही गिनती।",
+  "ppf-calculator": "PPF मैच्योरिटी, ब्याज और 15 साल का हिसाब जानें।",
+  "sukanya-samriddhi-calculator": "सुकन्या समृद्धि में 21 साल पर कितना मिलेगा, जानें।",
   "password-generator": "मज़बूत पासवर्ड और पासफ़्रेज़ ब्राउज़र में बनाएँ।",
 };
 

@@ -21,6 +21,7 @@ import { compareRegimes, hraExemption } from "@/lib/income-tax";
 import { fdMaturity, rdMaturity } from "@/lib/interest";
 import { passphraseEntropyBits, passwordEntropyBits } from "@/lib/password";
 import { analyzeText } from "@/lib/text-stats";
+import { calculateSmallSavings } from "@/lib/small-savings";
 
 export interface HinglishItem {
   question: string;
@@ -396,6 +397,57 @@ export function passportPhotoHinglish(): HinglishItem[] {
       question: "Photo ka background safed kaise kare?",
       answer:
         "Sabse achha tareeka hai saadi halki deewar ke saamne photo lena. Agar background pehle se halka hai to upar \"Whiten a near-white background\" wala option use safed ki taraf kar deta hai. Ye AI background removal nahi hai — rangeen ya bhara hua background isse nahi hatega.",
+    },
+  ];
+}
+
+
+export function ppfHinglish(): HinglishItem[] {
+  const yearly = calculateSmallSavings({
+    scheme: "ppf", amount: 150000, frequency: "yearly",
+    annualRatePercent: 7.1, totalYears: 15, depositYears: 15, timing: "by-5th",
+  });
+  const monthly = calculateSmallSavings({
+    scheme: "ppf", amount: 12500, frequency: "monthly",
+    annualRatePercent: 7.1, totalYears: 15, depositYears: 15, timing: "by-5th",
+  });
+  return [
+    {
+      question: "PPF mein 150000 har saal daalein to 15 saal mein kitna milega?",
+      answer: `Oct–Dec 2026 ke notified rate 7.1% par, har saal 5 April tak 150000 daalne se 15 saal mein kul jama ₹${num(yearly.totalInvested)} aur maturity lagbhag ₹${num(Math.round(yearly.maturityValue))} hogi, yaani byaaj lagbhag ₹${num(Math.round(yearly.interestEarned))}. Rate har quarter badal sakta hai, isliye ye anumaan hai.`,
+    },
+    {
+      question: "PPF mein 12500 mahina daalein to kitna hoga?",
+      answer: `Har mahine 5 taarikh tak 12500 daalne par 7.1% rate se 15 saal mein lagbhag ₹${num(Math.round(monthly.maturityValue))} hoga. 5 taarikh ke baad daalne par us mahine ka byaaj nahi milta, isliye 5 taarikh tak daalna behtar hai.`,
+    },
+    {
+      question: "PPF mein ek saal mein zyada se zyada kitna daal sakte hain?",
+      answer: "Ek financial year mein kam se kam 500 aur zyada se zyada 150000 rupaye. Isse zyada daali gayi rakam par byaaj nahi milta. PPF 15 saal ke liye hota hai aur 5-5 saal badhaya ja sakta hai.",
+    },
+  ];
+}
+
+export function ssyHinglish(): HinglishItem[] {
+  const yearly = calculateSmallSavings({
+    scheme: "ssy", amount: 150000, frequency: "yearly",
+    annualRatePercent: 8.2, totalYears: 21, depositYears: 15, timing: "by-5th",
+  });
+  const monthly = calculateSmallSavings({
+    scheme: "ssy", amount: 1000, frequency: "monthly",
+    annualRatePercent: 8.2, totalYears: 21, depositYears: 15, timing: "by-5th",
+  });
+  return [
+    {
+      question: "Sukanya Samriddhi mein 150000 har saal daalein to kitna milega?",
+      answer: `Oct–Dec 2026 ke notified rate 8.2% par, 15 saal tak har saal 150000 daalne se kul jama ₹${num(yearly.totalInvested)} aur 21 saal par maturity lagbhag ₹${num(Math.round(yearly.maturityValue))} hogi. Rate har quarter review hota hai, isliye ye anumaan hai.`,
+    },
+    {
+      question: "Sukanya Samriddhi mein 1000 mahina daalein to kitna hoga?",
+      answer: `Har mahine 5 taarikh tak 1000 daalne par 8.2% rate se kul jama ₹${num(monthly.totalInvested)} aur 21 saal par lagbhag ₹${num(Math.round(monthly.maturityValue))} milega. Jama sirf 15 saal tak karna hota hai, uske baad byaaj judta rehta hai.`,
+    },
+    {
+      question: "Sukanya Samriddhi khata kab khulta hai aur paisa kab milta hai?",
+      answer: "Beti ke 10 saal ke hone se pehle khata khulta hai. Ek saal mein 250 se 150000 rupaye tak daal sakte hain, jama 15 saal tak hota hai aur maturity khata khulne ke 21 saal baad hoti hai.",
     },
   ];
 }

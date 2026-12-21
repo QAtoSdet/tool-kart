@@ -1,5 +1,26 @@
 # Project status — at a glance
 
+## Update 2026-12-21 (Overnight Batch 2: PPF + Sukanya Samriddhi — standing approval)
+- New 23rd/24th tools `/tools/ppf-calculator` and
+  `/tools/sukanya-samriddhi-calculator` (full-name slug chosen over
+  `ssy-calculator` for search clarity; "ssy calculator" is a keyword) +
+  Hindi twins + Hinglish blocks. **Hindi drafted, NOT native-reviewed.**
+- Rates verified before build: PPF 7.1%, SSY 8.2% as notified for
+  Oct–Dec 2026 (DEA office memorandum F.No.1/4/2019-NS, 30 Sep 2026,
+  unchanged from Jul–Sep; cross-checked ET/Business Standard/India Post
+  reporting). Pages date-stamp the quarter, rate field editable, Jan–Mar
+  2027 announcement (~31 Dec) noted on-page so pages don't go stale.
+- Shared lib `src/lib/small-savings.ts`: monthly interest on lowest
+  balance 5th–month-end modelled honestly (by-5th vs after-5th deposit
+  timing), monthly/yearly/one-time deposits, PPF 15y + 5y extensions
+  (with/without deposits), SSY deposits 15y / maturity 21y, limits
+  ₹500/₹250–₹1.5L enforced, year table, chart, shareable state, 80C/EEE
+  note linking income-tax tool. Educational, not financial advice.
+- Known values pinned in tests (computed independently): PPF ₹1.5L/yr
+  by 5 Apr 15y @7.1% → ₹40,68,209; SSY ₹1.5L/yr 15y @8.2% → ₹71,82,119
+  at 21y. Homepage Popular + finance hub + related links wired.
+  Sitemap 106 → 110 URLs.
+
 ## Update 2026-12-20 (Hindi terminology — Vikas accepted §9 recommendations)
 - Applied backlog §9 terminology site-wide: finance loanwords on tools,
   formal terms + first-use loanword brackets in guides; साइज़/आकार,

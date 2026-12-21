@@ -33,10 +33,10 @@ export const CATEGORY_HUBS: CategoryHub[] = [
   {
     category: "Finance",
     slug: "finance-calculators",
-    title: "Finance Calculators: Income Tax, EMI, GST, SIP",
+    title: "Finance Calculators: Tax, EMI, GST, SIP, PPF",
     shortTitle: "Finance Calculators",
     description:
-      "Free Indian finance calculators: income tax (new vs old regime), loan EMI, GST with CGST/SGST split, SIP returns and compound interest. No sign-up.",
+      "Free Indian finance calculators: income tax (new vs old regime), loan EMI, GST, SIP, PPF and Sukanya Samriddhi maturity at notified rates. No sign-up.",
     intro:
       "Plan loans, taxes and investments with calculators built for Indian users. Each runs in your browser — your numbers never leave your device.",
     whoFor:
@@ -45,9 +45,10 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Comparing a loan offer? Start with the EMI calculator, then check the total interest over the full tenure, not just the monthly payment.",
       "Choosing a tax regime? Run the income-tax calculator with your actual deductions — the old regime only wins when deductions are large enough.",
       "Billing or buying? The GST calculator adds or removes GST and splits CGST/SGST; the GST guides explain which slab applies.",
+      "Saving for the long term or a daughter's future? The PPF and Sukanya Samriddhi calculators use the government-notified small-savings rates, date-stamped on each page, with the 5th-of-month deposit rule modelled.",
       "Every figure is an estimate for planning, not financial advice — verify against your bank, employer or CA before acting.",
     ],
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-21",
   },
   {
     category: "Image",

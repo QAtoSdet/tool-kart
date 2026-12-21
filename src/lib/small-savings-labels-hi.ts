@@ -1,0 +1,52 @@
+import type { SmallSavingsLabels } from "@/components/tools/SmallSavingsCalculator";
+
+/**
+ * Hindi labels for the PPF / Sukanya Samriddhi calculator widget.
+ * Drafted by Muse under Vikas's standing approval (overnight Batch 2,
+ * 21 Dec 2026); NOT native-reviewed. Finance loanword register per PR #23
+ * (मैच्योरिटी, ब्याज, जमा, शेयर लिंक, नतीजा).
+ */
+export const HINDI_SMALL_SAVINGS_LABELS: SmallSavingsLabels = {
+  amountMonthly: "हर महीने जमा (₹)",
+  amountYearly: "हर साल जमा (₹)",
+  amountOneTime: "एक बार जमा (₹)",
+  frequency: "आप कितनी बार जमा करते हैं?",
+  freqMonthly: "हर महीने",
+  freqYearly: "हर साल",
+  freqOneTime: "एक बार",
+  rate: "ब्याज दर (% सालाना)",
+  rateHint: "{quarter} के लिए घोषित दर: {rate}% सालाना। दर हर तिमाही बदल सकती है — नई दर घोषित हो तो यहाँ बदल दें।",
+  timing: "जमा कब करते हैं?",
+  timingBy5th: "5 तारीख़ तक",
+  timingAfter5th: "5 तारीख़ के बाद",
+  timingHint: "ब्याज महीने की 5 तारीख़ से महीने के अंत तक के सबसे कम बैलेंस पर बनता है, इसलिए 5 तारीख़ तक जमा करने पर उस महीने का ब्याज मिलता है। सालाना जमा के लिए इसका मतलब है 5 अप्रैल तक।",
+  totalYears: "अवधि (5-5 साल के विस्तार समेत)",
+  years15: "15 साल (मैच्योरिटी)",
+  yearsExtension: "{years} साल (विस्तारित)",
+  extensionDeposits: "विस्तार में भी जमा जारी रखें",
+  depositYears: "जमा के साल (अधिकतम 15)",
+  depositYearsHint: "जमा खाता खुलने से 15 साल तक होता है; उसके बाद 21 साल पर मैच्योरिटी तक ब्याज जुड़ता रहता है।",
+  maturityValue: "मैच्योरिटी मूल्य",
+  totalInvested: "कुल जमा",
+  interestEarned: "मिला ब्याज",
+  maturityAt: "{years} साल पर",
+  growthOverTime: "समय के साथ बढ़त",
+  amountInvested: "जमा की गई रकम",
+  yearTable: "साल-दर-साल हिसाब",
+  yearCol: "साल",
+  depositCol: "जमा",
+  investedCol: "अब तक जमा",
+  interestCol: "उस साल का ब्याज",
+  balanceCol: "बैलेंस",
+  errAmount: "जमा रकम 0 से ज़्यादा डालें।",
+  errRate: "ब्याज दर 0 या ज़्यादा डालें।",
+  errOverLimit: "यह साल में {annual} बनता है — सालाना सीमा {max} से ज़्यादा। सीमा से ऊपर की जमा पर ब्याज नहीं मिलता, इसलिए रकम कम करें।",
+  errUnderMin: "खाता चालू रखने के लिए एक वित्तीय वर्ष में कम से कम {min} जमा ज़रूरी है।",
+  copyResult: "नतीजा कॉपी करें",
+  copyLink: "शेयर लिंक कॉपी करें",
+  copied: "कॉपी हो गया!",
+  sliderAmount: "जमा रकम स्लाइडर",
+  chartSummary: "बढ़त का चार्ट: {invested} जमा बढ़कर {years} साल पर अनुमानित {value} होगा।",
+  resultLine: "{scheme} अनुमान: {invested} जमा बढ़कर {value} होगा ({interest} ब्याज), {rate}% सालाना दर पर, अगर दर न बदले।",
+  notAdvice: "यह सिर्फ़ शैक्षणिक अनुमान है, वित्तीय सलाह नहीं। माना गया है कि डाली गई ब्याज दर पूरी अवधि में वही रहेगी; छोटी बचत की दरें हर तिमाही घोषित होती हैं और बदल सकती हैं। असली मैच्योरिटी हर तिमाही घोषित दरों और आपकी जमा तारीख़ों पर निर्भर करेगी।",
+};
