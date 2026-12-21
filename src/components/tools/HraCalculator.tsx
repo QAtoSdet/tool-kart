@@ -58,7 +58,7 @@ export const ENGLISH_HRA_LABELS: HraLabels = {
   resultLine:
     "HRA estimate: exemption {exempt}, taxable HRA {taxable} (old regime only, least of the three limits). Educational estimate, not tax advice.",
   notAdvice:
-    "Educational estimate only, not tax advice. HRA exemption is available only in the old tax regime, only if you actually receive HRA, pay rent for a house you do not own, and live there. If annual rent exceeds ₹1,00,000, your employer will ask for the landlord's name, address and PAN. Verify the current rules on incometaxindia.gov.in and check with your employer or CA before filing.",
+    "Educational estimate only, not tax advice. HRA exemption is available only in the old tax regime, only if you actually receive HRA, pay rent for a house you do not own, and live there. If annual rent exceeds ₹1,00,000, you must furnish the landlord's name, address and PAN to your employer. Verify the current rules on incometaxindia.gov.in and check with your employer or CA before filing.",
 };
 
 const fill = (t: string, v: Record<string, string>) =>

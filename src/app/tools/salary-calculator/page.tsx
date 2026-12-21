@@ -35,7 +35,7 @@ const faqs: FaqItem[] = [
   {
     question: "How is PF calculated in this calculator?",
     answer:
-      "Employee and employer PF are each 12% of basic. With the wage-ceiling toggle on, PF wages are capped at ₹25,000 a month — the statutory ceiling from 17 September 2026 (S.O. 5109(E)); older articles still quote ₹15,000 — so each side is ₹3,000 a month (₹36,000 a year) once basic reaches ₹25,000, and 12% of basic below that. With it off, each side is 12% of full basic — on ₹50,000 basic that is ₹6,000 a month. Employers differ, so check your payslip. Part of the employer's share goes to the pension scheme (EPS); that split does not change take-home, so it is shown as one employer PF line.",
+      "By law, employee and employer PF are each 12% of basic + DA (and the wage ceiling applies to those wages); this calculator has no separate DA input, so it works PF out on the basic you enter — if you get DA, fold it into the basic percentage. With the wage-ceiling toggle on, PF wages are capped at ₹25,000 a month — the statutory ceiling from 17 September 2026 (S.O. 5109(E)); older articles still quote ₹15,000 — so each side is ₹3,000 a month (₹36,000 a year) once basic reaches ₹25,000, and 12% of basic below that. With it off, each side is 12% of full basic — on ₹50,000 basic that is ₹6,000 a month. Employers differ, so check your payslip. Part of the employer's share goes to the pension scheme (EPS); that split does not change take-home, so it is shown as one employer PF line.",
   },
   {
     question: "How much professional tax should I enter?",
@@ -45,7 +45,7 @@ const faqs: FaqItem[] = [
   {
     question: "Old regime or new regime — which gives more take-home?",
     answer:
-      "The calculator shows both. The new regime has lower slabs, a ₹75,000 standard deduction and the 87A rebate up to ₹12 lakh taxable income, but no HRA, 80C or most other deductions. The old regime (₹50,000 standard deduction) only wins when deductions are large — typically substantial HRA exemption plus full 80C and home-loan interest. Enter your rent, 80C and other deductions above, then run the detailed comparison in the income tax calculator.",
+      "The calculator shows both. The new regime has lower slab rates, a ₹75,000 standard deduction and the 87A rebate up to ₹12 lakh taxable income, but no HRA, 80C or most other deductions. The old regime (₹50,000 standard deduction) is only worthwhile when deductions are large — typically substantial HRA exemption plus full 80C and home-loan interest. Enter your rent, 80C and other deductions above, then run the detailed comparison in the income tax calculator.",
   },
   {
     question: "Is gratuity part of my monthly salary?",
@@ -106,7 +106,7 @@ export default function SalaryCalculatorPage() {
               FY 2026-27 slabs, ₹75,000 standard deduction and 87A rebate with marginal relief in
               the new regime; ₹50,000 standard deduction plus your HRA exemption, 80C (employee PF
               included, ₹1.5 lakh cap) and other deductions in the old regime. At ₹12 lakh CTC the
-              new regime wins easily (nil tax vs about ₹83,294 old-regime tax even after a
+              new regime is easily worthwhile (nil tax vs about ₹83,294 old-regime tax even after a
               ₹2,40,000 HRA exemption on ₹25,000 rent in Bengaluru). Renting? Work out the exact
               exemption in the{" "}
               <a href="/tools/hra-calculator" className={link}>HRA calculator</a>, then invest the

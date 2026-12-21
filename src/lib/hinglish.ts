@@ -454,7 +454,7 @@ export function ssyHinglish(): HinglishItem[] {
     },
     {
       question: "Sukanya Samriddhi khata kab khulta hai aur paisa kab milta hai?",
-      answer: "Beti ke 10 saal ke hone se pehle khata khulta hai. Ek saal mein 250 se 150000 rupaye tak daal sakte hain, jama 15 saal tak hota hai aur maturity khata khulne ke 21 saal baad hoti hai.",
+      answer: "Beti ke 10 saal ke hone se pehle khata khulta hai. Ek saal mein 250 se 150000 rupaye tak daal sakte hain, jama 15 saal tak hota hai aur maturity khata khulne ke 21 saal baad hoti hai. 21 saal se pehle khata sirf beti ke prastaavit vivaah ke liye band ho sakta hai, agar vivaah ki taarikh par uski umar kam se kam 18 saal ho; aavedan vivaah se 1 mahine se pehle nahi aur 3 mahine baad tak, ghoshna aur umar ke pramaan ke saath.",
     },
   ];
 }
@@ -511,7 +511,7 @@ export function salaryHinglish(): HinglishItem[] {
     {
       question: "PF kitna katta hai salary se?",
       answer:
-        "Employee PF basic ka 12% hota hai. Agar company 25000 rupaye mahina wage ceiling par PF kaatti hai (17 Sep 2026 se nayi ceiling; purani 15000 thi) to basic 25000 ya usse zyada hone par har taraf 3000 rupaye mahina (saal ke 36000) katega; basic 25000 se kam ho to har taraf basic ka 12% katega (employer ke hisse mein se EPS pension wala hissa alag jata hai, kul employer PF wahi rehta hai). Poore basic par PF ho to 50000 basic par 6000 rupaye mahina katega. Upar toggle se dono hisaab dekh sakte hain.",
+        "Kanoonan employee aur employer PF basic + DA ka 12% hota hai; ye calculator DA alag se nahi leta, PF basic par hi nikaalta hai — DA ho to use basic mein jodkar percent milayein. Agar company 25000 rupaye mahina wage ceiling par PF kaatti hai (17 Sep 2026 se nayi ceiling; purani 15000 thi) to basic 25000 ya usse zyada hone par har taraf 3000 rupaye mahina (saal ke 36000) katega; basic 25000 se kam ho to har taraf basic ka 12% katega (employer ke hisse mein se EPS pension wala hissa alag jata hai, kul employer PF wahi rehta hai). Poore basic par PF ho to 50000 basic par 6000 rupaye mahina katega. Upar toggle se dono hisaab dekh sakte hain.",
     },
   ];
 }
@@ -772,7 +772,7 @@ export function loanEligibilityHinglish(): HinglishItem[] {
   return [
     {
       question: "100000 salary par kitna home loan milega?",
-      answer: `Bank FOIR dekhte hain — aam taur par net salary ka lagbhag 50% sab EMI milakar. 100000 net salary, 10000 ki purani EMI ho to nayi EMI ke liye 40000 bachta hai, aur 8.5% par 20 saal mein lagbhag ₹${num(Math.round(ex.maxLoan))} ka loan banta hai. Purani EMI na ho to lagbhag ₹${num(Math.round(noEmi.maxLoan))}. Ye andaza hai, bank ki apni FOIR seema aur credit score se rakam badal sakti hai.`,
+      answer: `Bank FOIR dekhte hain — aam taur par net salary ka lagbhag 50% sab EMI milakar. 100000 net salary, 10000 ki maujooda EMI ho to nayi EMI ke liye 40000 bachta hai, aur 8.5% par 20 saal mein lagbhag ₹${num(Math.round(ex.maxLoan))} ka loan banta hai. Maujooda EMI na ho to lagbhag ₹${num(Math.round(noEmi.maxLoan))}. Ye andaza hai, bank ki apni FOIR seema aur credit score se rakam badal sakti hai.`,
     },
     {
       question: "FOIR kya hota hai, bank kitna FOIR lete hain?",
@@ -782,7 +782,7 @@ export function loanEligibilityHinglish(): HinglishItem[] {
     {
       question: "Co-applicant jodne se loan zyada milega kya?",
       answer:
-        "Aam taur par haan. Kaamkaji jeevansathi ya mata-pita ko co-applicant banane se dono ki income jud jaati hai aur FOIR seema kul income par lagti hai. Unki purani EMI bhi gini jaati hai. Kaunsi income bank jodega, ye bank ki policy par hai — pehle bank se pakka karein.",
+        "Aam taur par haan. Kaamkaji jeevansathi ya mata-pita ko co-applicant banane se dono ki income jud jaati hai aur FOIR seema kul income par lagti hai. Unki maujooda EMI bhi gini jaati hai. Kaunsi income bank jodega, ye bank ki policy par hai — pehle bank se pakka karein.",
     },
   ];
 }

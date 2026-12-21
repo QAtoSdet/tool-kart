@@ -39,7 +39,7 @@ export const ENGLISH_SALARY_LABELS: SalaryLabels = {
   hraPercent: "HRA (% of basic)",
   hraHint: "Commonly 50% of basic in 50%-cap cities, 40% elsewhere. Special allowance is whatever CTC is left after basic, HRA, employer PF and gratuity.",
   pfCeiling: "PF on ₹25,000/month wage ceiling",
-  pfCeilingHint: "On: 12% of basic up to the ₹25,000 ceiling — ₹3,000/month each once basic reaches ₹25,000, less below it (ceiling raised from ₹15,000 on 17 Sep 2026). Off: 12% of full basic each. Check your payslip — employers differ.",
+  pfCeilingHint: "By law PF is 12% of basic + DA; this tool has no separate DA input and works on basic. On: 12% of basic up to the ₹25,000 ceiling — ₹3,000/month each once basic reaches ₹25,000, less below it (ceiling raised from ₹15,000 on 17 Sep 2026). Off: 12% of full basic each. Check your payslip — employers differ.",
   gratuity: "Gratuity provision inside CTC",
   gratuityHint: "About 4.81% of basic (15 days' wages per year of service), the usual CTC provision. It is not monthly cash.",
   professionalTax: "Professional tax (₹/month)",
@@ -80,7 +80,7 @@ export const ENGLISH_SALARY_LABELS: SalaryLabels = {
   honesty:
     "Employer cost vs take-home: on a CTC of {ctc}, in-hand pay is {takeHome} a year — about {percent}% of CTC. The {gap} gap is not all lost: employer PF and gratuity are deferred pay, employee PF is your own savings, and the rest is professional tax and income tax.",
   oldDeductionsNote:
-    "Old-regime deductions used: HRA exemption {hra} + 80C {c80} + other deductions = {total}. The new regime ignores these but has lower slabs and a ₹75,000 standard deduction (old: ₹50,000).",
+    "Old-regime deductions used: HRA exemption {hra} + 80C {c80} + other deductions = {total}. The new regime ignores these but has lower slab rates and a ₹75,000 standard deduction (old: ₹50,000).",
   copyResult: "Copy result",
   copyLink: "Copy shareable link",
   copied: "Copied!",

@@ -48,7 +48,7 @@ const faqs: FaqItem[] = [
   {
     question: "What if my NPS corpus is small?",
     answer:
-      "At normal exit, a corpus up to ₹8 lakh can be withdrawn 100% as a lump sum (or 80:20 if you prefer an annuity). Between ₹8 lakh and ₹12 lakh you can take up to ₹6 lakh as lump sum with the balance as systematic withdrawals over at least 6 years or an annuity — or simply choose 80:20. Above ₹12 lakh, 80:20 is the structure.",
+      "At normal exit, a corpus up to ₹8 lakh can be withdrawn 100% as a lump sum (or 80:20 if you prefer an annuity). Between ₹8 lakh and ₹12 lakh you can take up to ₹6 lakh as lump sum with the balance as SUR (systematic unit redemption — units redeemed in instalments) over at least 6 years or an annuity — or simply choose 80:20. Above ₹12 lakh, 80:20 is the structure.",
   },
   {
     question: "Do the new rules apply to government employees?",
@@ -126,7 +126,7 @@ export default function NpsExitRulesGuidePage() {
         <p>At normal exit, how much choice you have depends on corpus size:</p>
         <ul>
           <li>
-            <strong>Up to ₹8 lakh:</strong> 100% lump sum allowed (or systematic withdrawals), or
+            <strong>Up to ₹8 lakh:</strong> 100% lump sum allowed (or SLW/SUR — systematic lump-sum withdrawal / systematic unit redemption in instalments), or
             80:20 if you want an annuity.
           </li>
           <li>
@@ -155,7 +155,7 @@ export default function NpsExitRulesGuidePage() {
           across financial years where the regulations allow, or accept the tax if you need the
           cash. Annuity pension is taxable every year as income. Contribution-side deductions
           (80CCD(1) within the 80C ceiling, plus ₹50,000 under 80CCD(1B), old regime; employer
-          contribution under 80CCD(2) in both regimes) are unchanged by the exit amendment.
+          contribution under 80CCD(2) in both regimes) are unchanged by the exit amendment. The amount used to buy the annuity in the same year is not taxed at purchase (section 80CCD(5)); the pension is taxed as income each year.
         </p>
 
         <h2 id="not-applicable">Who this does not apply to</h2>

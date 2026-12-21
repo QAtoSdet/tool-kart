@@ -20,17 +20,17 @@ const faqs: FaqItem[] = [
   {
     question: "How is gratuity calculated?",
     answer:
-      "For employees in a covered establishment: gratuity = (last drawn basic + DA) × 15/26 × years of service, where a part-year of more than 6 months counts as a full year. Example: basic + DA of ₹50,000 a month and 10 years of service gives ₹50,000 × 15/26 × 10 = about ₹2,88,462. At 10 years 7 months the counted service becomes 11 years and gratuity about ₹3,17,308. If the establishment is not covered, the common formula is basic + DA × 15/30 × years (₹2,50,000 in the same example).",
+      "For employees in an establishment covered by the gratuity law: gratuity = (last drawn basic + DA) × 15/26 × years of service, where a part-year of more than 6 months counts as a full year. Example: basic + DA of ₹50,000 a month and 10 years of service gives ₹50,000 × 15/26 × 10 = about ₹2,88,462. At 10 years 7 months the counted service becomes 11 years and gratuity about ₹3,17,308. If the establishment is not covered by the law, the common formula is basic + DA × 15/30 × years (₹2,50,000 in the same example).",
   },
   {
     question: "Who is eligible for gratuity? Is 5 years compulsory?",
     answer:
-      "On retirement, resignation or superannuation, gratuity needs at least 5 years of continuous service. The 5-year condition does not apply where employment ends due to death or disablement. Since the Labour Codes took effect on 21 November 2025, fixed-term employees are eligible after 1 year of service, paid pro-rata. Working journalists qualify after 3 years. Continuous-service rules can matter near the boundary, so confirm with your employer or HR.",
+      "On retirement, resignation or superannuation, gratuity needs at least 5 years of continuous service. The 5-year condition does not apply where employment ends due to death or disablement. Since the Labour Codes took effect on 21 November 2025, fixed-term employees are eligible after 1 year of service, with gratuity in proportion to the length of service — the longer they served, the larger the amount. Working journalists qualify after 3 years. Continuous-service rules can matter near the boundary, so confirm with your employer or HR.",
   },
   {
     question: "What is the maximum gratuity? Is it tax-free?",
     answer:
-      "Statutory gratuity is capped at ₹20,00,000 (better terms under a contract or award can pay more). For non-government employees the tax exemption under section 10(10) is the least of the formula amount, ₹20 lakh, and the gratuity received — so gratuity up to ₹20 lakh is typically fully tax-exempt, and anything above is taxed as salary income. For employees not covered by the gratuity law, the exemption uses half a month's average salary (last 10 months) per completed year instead of the formula amount. Government employees' gratuity is fully tax-exempt.",
+      "Statutory gratuity is capped at ₹20,00,000 (better terms under a contract or an award/settlement — e.g. a union settlement or tribunal award — can pay more). For non-government employees the tax exemption under section 10(10) is the least of the formula amount, ₹20 lakh, and the gratuity received — so gratuity up to ₹20 lakh is typically fully tax-exempt, and anything above is taxed as salary income. For employees not covered by the gratuity law, the exemption uses half a month's average salary (last 10 months) per completed year instead of the formula amount. Government employees' gratuity is fully tax-exempt.",
   },
   {
     question: "Did the new Labour Codes change gratuity?",
@@ -61,7 +61,7 @@ const faqs: FaqItem[] = [
 const howToSteps: string[] = [
   "Enter your last drawn basic + DA per month from your payslip (not CTC or gross salary). Optionally add total remuneration to apply the 50%-of-pay wage rule.",
   "Enter years and extra months of service; a part-year over 6 months counts as a full year.",
-  "Choose covered, not-covered or fixed-term, and see gratuity payable, the ₹20 lakh ceiling, and the tax-exempt and taxable parts. Copy the result or a shareable link.",
+  "Choose covered by the gratuity law, not covered, or fixed-term, and see gratuity payable, the ₹20 lakh ceiling, and the tax-exempt and taxable parts. Copy the result or a shareable link.",
 ];
 
 const h2 = "text-xl font-semibold text-slate-900 dark:text-white";
@@ -91,12 +91,13 @@ export default function GratuityCalculatorPage() {
             </p>
             <h3 className={h3}>Formula and rounding</h3>
             <p>
-              Covered establishment: <strong>(basic + DA) × 15/26 × years</strong> — 15 days&apos;
+              Establishment covered by the gratuity law: <strong>(basic + DA) × 15/26 × years</strong> — 15 days&apos;
               wages for every completed year, with a part-year over 6 months counted as a full
               year. Basic + DA of ₹50,000 and 10 years gives about ₹2,88,462; 10 years
-              7 months counts as 11 years and gives about ₹3,17,308. Not-covered employees
-              commonly get basic + DA × 15/30 × years. Statutory gratuity is capped at{" "}
-              <strong>₹20,00,000</strong>, though a contract or award with better terms can pay
+              7 months counts as 11 years and gives about ₹3,17,308. Employees in
+              establishments not covered by the law commonly get basic + DA × 15/30 × years.
+              Statutory gratuity is capped at <strong>₹20,00,000</strong>, though a contract or
+              award/settlement (e.g. a union settlement) with better terms can pay
               more.
             </p>
             <h3 className={h3}>Labour Codes: what actually changed</h3>
@@ -105,8 +106,8 @@ export default function GratuityCalculatorPage() {
               <strong>21 November 2025</strong>. Gratuity now sits in section 53 of the Code on
               Social Security, 2020; the Payment of Gratuity Act, 1972 is repealed with
               savings. Two changes matter here:{" "}
-              <strong>fixed-term employees qualify after 1 year</strong>, paid pro-rata, instead
-              of waiting 5; and the uniform wage definition makes wages at least{" "}
+              <strong>fixed-term employees qualify after 1 year</strong> of service, with gratuity
+              in proportion to how long they served, instead of waiting 5; and the uniform wage definition makes wages at least{" "}
               <strong>50% of total remuneration</strong> — basic + DA below half of total pay
               gets topped up by the excess allowances, raising gratuity. The formula, 5-year
               rule for regular employees, death/disablement exception and ₹20 lakh ceiling are
@@ -117,7 +118,7 @@ export default function GratuityCalculatorPage() {
             <h3 className={h3}>Tax</h3>
             <p>
               For non-government employees, section 10(10) exempts the least of the formula
-              amount, ₹20 lakh and the gratuity received (not-covered: half a month&apos;s
+              amount, ₹20 lakh and the gratuity received (not covered by the law: half a month&apos;s
               average salary of the last 10 months per completed year instead). Government
               gratuity is fully exempt. Anything above the exemption is taxed as salary — run
               the year&apos;s income through the{" "}

@@ -25,12 +25,12 @@ const faqs: FaqItem[] = [
   {
     question: "How much lump sum can I take from NPS at 60?",
     answer:
-      "Since PFRDA's amended exit regulations took effect on 16 December 2025, non-government subscribers (All Citizen and Corporate) can take up to 80% of the corpus as lump sum and must put at least 20% into an annuity — earlier it was 60/40. Government subscribers stay at up to 60% lump sum and at least 40% annuity. If the corpus is ₹8 lakh or less you may withdraw 100%; between ₹8 lakh and ₹12 lakh you may instead take up to ₹6 lakh as lump sum with the balance as systematic unit redemption over at least 6 years or as annuity.",
+      "Since PFRDA's amended exit regulations took effect on 16 December 2025, non-government subscribers (All Citizen and Corporate) can take up to 80% of the corpus as lump sum and must put at least 20% into an annuity — earlier it was 60/40. Government subscribers stay at up to 60% lump sum and at least 40% annuity. If the corpus is ₹8 lakh or less you may withdraw 100% — at once, or in instalments through systematic lump-sum withdrawal (SLW); between ₹8 lakh and ₹12 lakh you may instead take up to ₹6 lakh as lump sum with the balance as systematic unit redemption (SUR) over at least 6 years or as annuity.",
   },
   {
     question: "Is the 80% NPS lump sum tax-free?",
     answer:
-      "No — only 60% of the corpus is exempt from income tax on closure or opting out. PFRDA raised the permitted lump sum to 80% in December 2025, but the tax exemption was not raised to match, so the slice between 60% and 80% is added to your income and taxed at your slab rate, as the law reads in December 2026. Annuity pension is taxable as income each year. This calculator shows the tax-free and taxable parts separately.",
+      "No — only 60% of the corpus is exempt from income tax on closure or opting out. PFRDA raised the permitted lump sum to 80% in December 2025, but the tax exemption was not raised to match, so the slice between 60% and 80% is added to your income and taxed at your slab rate, as the law reads in December 2026. The amount used to buy the annuity is not taxed in the year of purchase: under section 80CCD(5) it is treated as not received that year, and tax applies instead to the pension as you receive it each year. This calculator shows the tax-free and taxable parts separately.",
   },
   {
     question: "What tax benefit do NPS contributions get?",
@@ -97,9 +97,10 @@ export default function NpsCalculatorPage() {
               <strong>16 December 2025</strong>. For non-government subscribers (All Citizen and
               Corporate), normal exit now allows <strong>up to 80% lump sum</strong> with at
               least 20% annuity, replacing the old 60/40 split; government subscribers remain
-              at 60/40. A corpus of ₹8 lakh or less can be withdrawn in full; between ₹8 lakh
-              and ₹12 lakh you may take up to ₹6 lakh as lump sum with the balance drawn down
-              over at least 6 years (SUR) or annuitised. All Citizen normal exit opens after
+              at 60/40. A corpus of ₹8 lakh or less can be withdrawn in full, at once or in
+              instalments (systematic lump-sum withdrawal, SLW); between ₹8 lakh and ₹12 lakh
+              you may take up to ₹6 lakh as lump sum with the balance drawn down in instalments
+              over at least 6 years through systematic unit redemption (SUR), or annuitised. All Citizen normal exit opens after
               15 years of subscription or at 60, whichever is earlier, you may continue to age
               85 automatically, and the old 5-year premature-exit lock-in was removed —
               premature exit is still at most 20% lump sum / at least 80% annuity, or 100% if
@@ -111,7 +112,9 @@ export default function NpsCalculatorPage() {
               The income-tax exemption on closure covers only{" "}
               <strong>60% of the corpus</strong> and was not raised when PFRDA moved to 80%, so
               the slice above 60% is taxable at your slab rate as the law reads in December
-              2026. The calculator splits your lump sum into tax-free and taxable parts so you
+              2026. The amount used to buy the annuity is not taxed in the year of purchase:
+              under section 80CCD(5) it is treated as not received that year, and tax applies
+              instead to the pension as you receive it each year. The calculator splits your lump sum into tax-free and taxable parts so you
               can weigh taking 60% versus 80%. On the way in, the old regime allows up to
               ₹1.5 lakh under 80CCD(1) within the 80C ceiling plus ₹50,000 extra under
               80CCD(1B); the new regime allows nothing for your own contribution, while

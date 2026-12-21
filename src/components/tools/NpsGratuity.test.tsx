@@ -41,5 +41,10 @@ describe("GratuityCalculator", () => {
     render(<GratuityCalculator labels={HINDI_GRATUITY_LABELS} />);
     expect(screen.getAllByText(/आख़िरी बेसिक/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/मिलने वाली ग्रेच्युटी/).length).toBeGreaterThan(0);
+    // Covered/non-covered explained in plain Hindi; fixed-term pro-rata plain.
+    expect(document.body.textContent).toContain("कानून के दायरे में आने वाला संस्थान (covered");
+    expect(document.body.textContent).toContain("कानून के दायरे से बाहर (non-covered");
+    expect(document.body.textContent).toContain("सेवा की अवधि के अनुपात में");
+    expect(document.body.textContent).not.toContain("ठीक सेवा के अनुपात में");
   });
 });
