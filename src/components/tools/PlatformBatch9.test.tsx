@@ -13,7 +13,7 @@ describe("MoreTools curated strip", () => {
     expect(screen.getByRole("heading", { name: "Related free tools" })).toBeInTheDocument();
     const links = screen.getAllByRole("link");
     expect(links).toHaveLength(6);
-    expect(links[0]).toHaveAttribute("href", "/tools/interest-calculator");
+    expect(links[0]).toHaveAttribute("href", "/tools/loan-eligibility-calculator");
     expect(screen.queryByRole("link", { name: /EMI Calculator/ })).not.toBeInTheDocument();
   });
 

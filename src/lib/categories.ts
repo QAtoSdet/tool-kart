@@ -44,7 +44,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     whoFor:
       "Anyone comparing a loan, tax regime, GST amount or investment before committing money — salaried taxpayers, borrowers, small-business owners and first-time investors in India.",
     choosing: [
-      "Comparing a loan offer? Start with the EMI calculator, then check the total interest over the full tenure, not just the monthly payment.",
+      "Comparing a loan offer? Start with the EMI calculator, then check the total interest over the full tenure, not just the monthly payment. Working out how much you can borrow first? The loan eligibility calculator applies the FOIR convention lenders use, with existing EMIs, co-applicant income and RBI home-loan LTV caps.",
       "Choosing a tax regime? Run the income-tax calculator with your actual deductions — the old regime only wins when deductions are large enough.",
       "Comparing a job offer? Run the salary calculator to turn CTC into monthly in-hand pay, then the HRA calculator if you rent — the exemption is old-regime only.",
       "Billing or buying? The GST calculator adds or removes GST and splits CGST/SGST; the GST invoice generator makes a printable tax invoice (or composition bill of supply) with the split worked out; the GST guides explain which slab applies.",
@@ -94,6 +94,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Signature photographed on paper? The signature cleaner whitens the background, darkens the ink and resizes to your exam's exact limits in one flow.",
       "Need printed copies? The passport-size photo maker crops to 35 × 45 mm at 300 DPI and lays out a print sheet for 4 × 6 inch paper or A4 with cut lines.",
       "Photo taken against a coloured wall but the form wants white? The white background photo maker replaces the background on your device — no upload, unlike popular background removers — then crops and resizes to your exam preset.",
+      "Applying for a voter ID or driving licence? The voter ID (Form 6) and driving licence (Sarathi) photo guides state the official sizes we could verify — including where no official KB limit exists — and the Sarathi photo/signature sizes are one-tap presets in Compress Image to KB.",
       "Photos and signatures are processed in your browser only; nothing is uploaded or stored.",
     ],
     faqs: [

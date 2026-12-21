@@ -25,8 +25,8 @@ const NEW_GUIDES = [
 ];
 
 describe("Batch C guides", () => {
-  it("registers 15 guides with real, ordered dates", () => {
-    expect(GUIDES).toHaveLength(15);
+  it("registers 17 guides with real, ordered dates", () => {
+    expect(GUIDES).toHaveLength(17);
     for (const g of GUIDES) {
       expect(g.datePublished <= g.lastModified, g.slug).toBe(true);
       expect(g.lastModified <= "2026-12-21", g.slug).toBe(true);
@@ -54,13 +54,13 @@ describe("Batch C guides", () => {
       expect(urls).toContain(`${SITE.url}/guides/${slug}`);
       expect(urls).toContain(`${SITE.url}/hi/guides/${slug}`);
     }
-    expect(HINDI_GUIDES).toHaveLength(13);
+    expect(HINDI_GUIDES).toHaveLength(15);
   });
 
-  it("sitemap has no duplicates (140 after Batch C, 146 after Batch E tools)", () => {
+  it("sitemap has no duplicates (146 after Batch E, 152 after loan/voter/DL batch)", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(146);
-    expect(new Set(entries.map((e) => e.url)).size).toBe(146);
+    expect(entries).toHaveLength(152);
+    expect(new Set(entries.map((e) => e.url)).size).toBe(152);
   });
 
   it("Hindi guide copy is substantive with FAQs and Hinglish", () => {
@@ -87,12 +87,18 @@ describe("Batch C schema alignment", () => {
 });
 
 describe("Batch C exam re-verification", () => {
-  it("only the three exams actually re-checked carry the 2026-12-21 date", () => {
+  it("only the exams actually re-checked carry the 2026-12-21 date (Batch C three + re-audit four)", () => {
     const fresh = EXAMS.filter((e) => e.lastChecked === "2026-12-21").map((e) => e.slug);
     expect(fresh.sort()).toEqual(
       [
+        // Batch C: SSC CGL, UPSC, JEE Main. Re-audit mini-batch (PR #39):
+        // SSC CHSL, IBPS/SBI, NEET UG wording fixes + CTET confirmed.
+        "ctet-photo-signature-size",
+        "ibps-sbi-photo-signature-size",
         "jee-main-photo-signature-size",
+        "neet-ug-photo-signature-size",
         "ssc-cgl-photo-signature-size",
+        "ssc-chsl-photo-signature-size",
         "upsc-photo-signature-size",
       ].sort(),
     );

@@ -1,5 +1,47 @@
 # Project status — at a glance
 
+## Update 2026-12-21 (Loan eligibility + voter/DL photo guides — tool 39, guides 16–17)
+- Chosen by Vikas 21 Dec 2026 (continuing the backlog). **39 tools
+  EN+Hindi, 17 guides, sitemap 146 → 152.** Hindi copy drafted, NOT
+  native-reviewed. Phone checks still needed (loan slider/tables on a
+  small screen; Sarathi preset download; voter guide print size).
+- **Loan eligibility calculator** (`/tools/loan-eligibility-calculator`
+  + Hindi + Hinglish): FOIR slider (default 50%), existing EMIs,
+  co-applicant pooling, rate/tenure → max EMI → max loan (inverse EMI,
+  round-trip tested vs EMI lib), sensitivity table, age/retirement
+  tenure warning, shareable state, EMI cross-links both ways. FOIR is
+  labelled lender convention, not law (no RBI-mandated FOIR; published
+  guides cluster 40–50% lower incomes, ~50% common, 55–65% higher —
+  checked 21 Dec 2026). Home-loan LTV note from RBI Master Circular –
+  Housing Finance RBI/2024-25/11 para 3(a), read on rbi.org.in 21 Dec
+  2026: 90% ≤₹30L, 80% ₹30–75L, 75% >₹75L by loan size. Not financial
+  advice, no lender affiliation. Default example ₹1L/₹10k/50%/8.5%/20y
+  = ₹46,09,234 pinned in tests EN+Hindi+Hinglish.
+- **Driving licence photo guide + presets** (`/guides/driving-licence-
+  photo-size` + Hindi): Sarathi official PhotoSign.pdf read directly
+  21 Dec 2026 — photo 420 × 525 px preferred (35 × 45 mm), signature
+  256 × 64 px, both JPG 10–20 KB, black pen/white paper, thumb-impression
+  rule, unclear-face rejection/re-upload rule. Both added as
+  compress-to-KB presets (signature also in signature cleaner) with
+  state-variation/RTO-capture honesty: upload screen prevails.
+- **Voter ID photo guide, NO preset** (`/guides/voter-id-photo-size` +
+  Hindi): ECI Form 6 guidelines verified 21 Dec 2026 — recent unsigned
+  colour photo 4.5 × 3.5 cm, white background, eyes open, both face
+  edges visible. ECI publishes no KB/pixel upload limit we could verify
+  on an official page (portal is a JS app; upload label not directly
+  readable), so no KB figure is stated and no preset ships — same
+  refusal as Aadhaar/passport-seva. Guide says follow the upload label
+  on the day; Form 6/8 + BLO/1950 routes covered.
+- Wiring: registry (Finance), finance + image hub copy, homepage
+  Popular (loan), related inbound ≥3, guides index via registry,
+  hreflang/sitemap/schema/FAQ/HowTo, GA4 tool_complete via CopyButton
+  (slug+language+enum only). Ads/affiliates/GA4/env untouched; no
+  workflow files.
+- Also fixed pre-existing red tests from PR #39: exam re-verification
+  bumped lastChecked to 21 Dec for SSC CHSL/IBPS-SBI/NEET UG/CTET
+  without lastModified or the batch-c date list — both aligned.
+- Tests 1324 → 1342.
+
 ## Update 2026-12-21 (Re-audit mini-batch fix-first)
 - Chosen by Vikas 21 Dec 2026 after re-audit (application 8.5/10).
   **38 tools EN+Hindi, sitemap 146 (unchanged).** Hindi copy drafted,

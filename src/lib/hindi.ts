@@ -97,6 +97,10 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/epf-calculator", name: "EPF कैलकुलेटर — PF बैलेंस कितना होगा", lastModified: "2026-12-21" },
   { enPath: "/tools/crop-pdf", name: "PDF क्रॉप करें (Crop PDF)", lastModified: "2026-12-21" },
   { enPath: "/tools/protect-pdf", name: "PDF पर पासवर्ड लगाएँ (Protect PDF)", lastModified: "2026-12-21" },
+  // Loan eligibility + voter/DL photo guides (21 Dec 2026): drafted Hindi, not native-reviewed.
+  { enPath: "/tools/loan-eligibility-calculator", name: "लोन पात्रता कैलकुलेटर — सैलरी पर कितना लोन", lastModified: "2026-12-21" },
+  { enPath: "/guides/voter-id-photo-size", name: "वोटर ID फ़ोटो साइज़ (Form 6) गाइड", lastModified: "2026-12-21" },
+  { enPath: "/guides/driving-licence-photo-size", name: "ड्राइविंग लाइसेंस फ़ोटो साइज़ (Sarathi) गाइड", lastModified: "2026-12-21" },
 ];
 
 export const hindiPath = (enPath: string) => `/hi${enPath}`;

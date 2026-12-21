@@ -24,7 +24,7 @@ describe("Hindi coverage (final batch)", () => {
     for (const guide of GUIDES) {
       expect(findHindiPage(`/guides/${guide.slug}`), guide.slug).toBeDefined();
     }
-    expect(GUIDES).toHaveLength(15);
+    expect(GUIDES).toHaveLength(17);
   });
 
   it("Hindi exam copy covers all exams except bespoke SSC CHSL", () => {
@@ -68,7 +68,7 @@ describe("Hindi coverage (final batch)", () => {
       if (bespoke.has(guide.slug)) continue;
       expect(HINDI_GUIDES.some((g) => g.slug === guide.slug), guide.slug).toBe(true);
     }
-    expect(HINDI_GUIDES).toHaveLength(13);
+    expect(HINDI_GUIDES).toHaveLength(15);
   });
 
   it("Hindi guide figures are computed, not typed (EMI + tax examples)", () => {

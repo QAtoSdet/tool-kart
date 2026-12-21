@@ -27,6 +27,7 @@ import { calculateSmallSavings } from "@/lib/small-savings";
 import { annuityMonthlyPension, npsExitSplit, projectNps } from "@/lib/nps";
 import { calculateGratuity } from "@/lib/gratuity";
 import { calculateEpf } from "@/lib/epf";
+import { calculateLoanEligibility } from "@/lib/loan-eligibility";
 
 export interface HinglishItem {
   question: string;
@@ -754,6 +755,33 @@ export function epfHinglish(): HinglishItem[] {
     {
       question: "VPF mein extra 5000 mahina daalein to kitna hoga?",
       answer: `Upar wale udaharan mein har mahine 5000 VPF extra daalne se 58 ki umar par balance lagbhag ₹${num(withVpf.finalBalance)} ho jayega. Dhyaan dein: ek saal mein aapka apna yogdan (12% + VPF) 250000 se zyada ho to usse upar ki rakam ke byaaj par tax lagta hai.`,
+    },
+  ];
+}
+
+export function loanEligibilityHinglish(): HinglishItem[] {
+  const ex = calculateLoanEligibility({
+    monthlyIncome: 100000, existingEmis: 10000, foirPercent: 50,
+    annualRatePercent: 8.5, months: 240,
+  });
+  const noEmi = calculateLoanEligibility({
+    monthlyIncome: 100000, existingEmis: 0, foirPercent: 50,
+    annualRatePercent: 8.5, months: 240,
+  });
+  return [
+    {
+      question: "100000 salary par kitna home loan milega?",
+      answer: `Bank FOIR dekhte hain — aam taur par net salary ka lagbhag 50% sab EMI milakar. 100000 net salary, 10000 ki purani EMI ho to nayi EMI ke liye 40000 bachta hai, aur 8.5% par 20 saal mein lagbhag ₹${num(Math.round(ex.maxLoan))} ka loan banta hai. Purani EMI na ho to lagbhag ₹${num(Math.round(noEmi.maxLoan))}. Ye andaza hai, bank ki apni FOIR seema aur credit score se rakam badal sakti hai.`,
+    },
+    {
+      question: "FOIR kya hota hai, bank kitna FOIR lete hain?",
+      answer:
+        "FOIR matlab aapki net monthly income ka woh hissa jo bank sab EMI mein jaane deta hai. RBI ne koi FOIR tay nahi kiya — har bank ki apni seema hai: kam income par 40–50%, aam taur par lagbhag 50%, zyada income par 55–65% tak. Upar slider se apne bank ki seema rakhkar hisaab badal sakte hain.",
+    },
+    {
+      question: "Co-applicant jodne se loan zyada milega kya?",
+      answer:
+        "Aam taur par haan. Kaamkaji jeevansathi ya mata-pita ko co-applicant banane se dono ki income jud jaati hai aur FOIR seema kul income par lagti hai. Unki purani EMI bhi gini jaati hai. Kaunsi income bank jodega, ye bank ki policy par hai — pehle bank se pakka karein.",
     },
   ];
 }
