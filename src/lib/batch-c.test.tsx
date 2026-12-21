@@ -1,0 +1,148 @@
+import { describe, it, expect } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { GUIDES, getGuideBySlug } from "./guides";
+import { HINDI_GUIDES, getHindiGuideCopy } from "./hindi-guides";
+import { findHindiPage, languageAlternates } from "./hindi";
+import { EXAMS } from "./exams";
+import { CATEGORY_HUBS } from "./categories";
+import { organizationJsonLd, SITE } from "./site";
+import sitemap from "@/app/sitemap";
+import AboutPage from "@/app/about/page";
+import TermsPage from "@/app/terms/page";
+import { CategoryHubView } from "@/components/hub/CategoryHubView";
+import { getHubBySlug } from "./categories";
+
+/**
+ * Batch C (E-E-A-T/content, 21 Dec 2026): organisation transparency, schema
+ * alignment, four new guides EN+Hindi, hub FAQs, exam re-verification dates.
+ */
+
+const NEW_GUIDES = [
+  "ppf-vs-sukanya-samriddhi",
+  "hra-exemption-and-rent-declaration",
+  "nps-new-exit-rules-80-20",
+  "passport-size-photo-printing-guide",
+];
+
+describe("Batch C guides", () => {
+  it("registers 15 guides with real, ordered dates", () => {
+    expect(GUIDES).toHaveLength(15);
+    for (const g of GUIDES) {
+      expect(g.datePublished <= g.lastModified, g.slug).toBe(true);
+      expect(g.lastModified <= "2026-12-21", g.slug).toBe(true);
+    }
+  });
+
+  it("new guides are dated 2026-12-21 and cluster with real tools", () => {
+    for (const slug of NEW_GUIDES) {
+      const g = getGuideBySlug(slug)!;
+      expect(g, slug).toBeDefined();
+      expect(g.datePublished).toBe("2026-12-21");
+      expect(g.lastModified).toBe("2026-12-21");
+    }
+  });
+
+  it("every new guide has Hindi copy, hreflang pair and sitemap entries", () => {
+    const urls = sitemap().map((e) => e.url);
+    for (const slug of NEW_GUIDES) {
+      expect(getHindiGuideCopy(slug), slug).toBeDefined();
+      expect(findHindiPage(`/guides/${slug}`), slug).toBeDefined();
+      expect(languageAlternates(`/guides/${slug}`)).toMatchObject({
+        en: `/guides/${slug}`,
+        hi: `/hi/guides/${slug}`,
+      });
+      expect(urls).toContain(`${SITE.url}/guides/${slug}`);
+      expect(urls).toContain(`${SITE.url}/hi/guides/${slug}`);
+    }
+    expect(HINDI_GUIDES).toHaveLength(13);
+  });
+
+  it("sitemap grows by exactly the 8 new guide URLs (132 -> 140), no duplicates", () => {
+    const entries = sitemap();
+    expect(entries).toHaveLength(140);
+    expect(new Set(entries.map((e) => e.url)).size).toBe(140);
+  });
+
+  it("Hindi guide copy is substantive with FAQs and Hinglish", () => {
+    for (const slug of NEW_GUIDES) {
+      const copy = getHindiGuideCopy(slug)!;
+      expect(copy.sections.length, slug).toBeGreaterThanOrEqual(4);
+      expect(copy.faqs.length, slug).toBeGreaterThanOrEqual(4);
+      expect(copy.hinglish.length, slug).toBeGreaterThanOrEqual(1);
+      expect(copy.summary.length, slug).toBeGreaterThan(80);
+    }
+  });
+});
+
+describe("Batch C schema alignment", () => {
+  it("organization entity is consistent, with logo and contact, no invented sameAs", () => {
+    const org = organizationJsonLd();
+    expect(org["@type"]).toBe("Organization");
+    expect(org["@id"]).toBe(`${SITE.url}/#organization`);
+    expect(org.name).toBe(SITE.name);
+    expect(org.logo.url).toBe(`${SITE.url}/icons/512`);
+    expect(org.contactPoint.email).toBe(SITE.contactEmail);
+    expect(org).not.toHaveProperty("sameAs");
+  });
+});
+
+describe("Batch C exam re-verification", () => {
+  it("only the three exams actually re-checked carry the 2026-12-21 date", () => {
+    const fresh = EXAMS.filter((e) => e.lastChecked === "2026-12-21").map((e) => e.slug);
+    expect(fresh.sort()).toEqual(
+      [
+        "jee-main-photo-signature-size",
+        "ssc-cgl-photo-signature-size",
+        "upsc-photo-signature-size",
+      ].sort(),
+    );
+    // No exam claims a check date in the future.
+    for (const e of EXAMS) expect(e.lastChecked <= "2026-12-21", e.slug).toBe(true);
+  });
+});
+
+describe("Batch C hubs", () => {
+  it("every hub has FAQs and a real lastModified", () => {
+    for (const hub of CATEGORY_HUBS) {
+      expect(hub.faqs.length, hub.slug).toBeGreaterThanOrEqual(2);
+      for (const f of hub.faqs) {
+        expect(f.question.length, hub.slug).toBeGreaterThan(20);
+        expect(f.answer.length, hub.slug).toBeGreaterThan(60);
+      }
+      expect(hub.lastModified).toBe("2026-12-21");
+    }
+  });
+
+  it("finance hub renders FAQs, guide links and FAQPage schema", () => {
+    const { container } = render(<CategoryHubView hub={getHubBySlug("finance-calculators")!} />);
+    expect(screen.getByRole("heading", { name: /frequently asked questions/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /PPF vs Sukanya/i })).toHaveAttribute(
+      "href",
+      "/guides/ppf-vs-sukanya-samriddhi",
+    );
+    const ld = Array.from(container.querySelectorAll('script[type="application/ld+json"]')).map(
+      (s) => JSON.parse(s.textContent ?? "{}"),
+    );
+    expect(ld.some((x) => x["@type"] === "FAQPage")).toBe(true);
+  });
+});
+
+describe("Batch C About and Terms", () => {
+  it("About states operator, sources, cadence and corrections without a named author", () => {
+    render(<AboutPage />);
+    expect(screen.getByRole("heading", { name: /who runs tool kart/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /sources policy/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /how often pages are re-checked/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /corrections policy/i })).toBeInTheDocument();
+    expect(screen.getByText(/not a government website/i)).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: SITE.contactEmail }).length).toBeGreaterThan(0);
+  });
+
+  it("Terms covers governing law, IP and affiliate disclosure", () => {
+    render(<TermsPage />);
+    expect(screen.getByRole("heading", { name: /governing law/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /advertising and affiliate links/i })).toBeInTheDocument();
+    expect(screen.getByText(/laws of India/i)).toBeInTheDocument();
+    expect(screen.getByText(/not currently enabled/i)).toBeInTheDocument();
+  });
+});

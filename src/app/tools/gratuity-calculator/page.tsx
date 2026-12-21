@@ -127,7 +127,10 @@ export default function GratuityCalculatorPage() {
               <a href="/tools/ppf-calculator" className={link}>PPF calculator</a>.
             </p>
             <p>
-              This is an educational calculator, not legal or tax advice. Eligibility depends
+              Sources: Code on Social Security, 2020, section 53 (gratuity; Labour Codes
+              effective 21 November 2025, central rules notified 8 May 2026) and Income-tax Act
+              section 10(10) for the exemption. This is an educational calculator, not legal or
+              tax advice. Eligibility depends
               on continuous service, establishment coverage, your contract and the applicable
               Centre/state rules — confirm with your employer, HR or a professional.
             </p>

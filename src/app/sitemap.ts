@@ -28,12 +28,12 @@ const STATIC_LASTMOD = "2026-12-20";
  */
 const STATIC_ROUTE_LASTMOD: Record<string, string> = {
   "/": "2026-12-21",
-  "/guides": "2026-12-20",
+  "/guides": "2026-12-21",
   "/exams": "2026-12-20",
-  "/about": "2026-12-20",
-  "/contact": "2026-12-20",
+  "/about": "2026-12-21",
+  "/contact": "2026-12-21",
   "/privacy": "2026-12-21",
-  "/terms": "2026-12-20",
+  "/terms": "2026-12-21",
 };
 
 type Entry = MetadataRoute.Sitemap[number];

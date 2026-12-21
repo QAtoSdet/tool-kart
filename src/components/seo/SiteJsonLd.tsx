@@ -1,8 +1,10 @@
-import { SITE } from "@/lib/site";
+import { SITE, organizationJsonLd } from "@/lib/site";
 
 /**
  * Site-wide WebSite + Organization structured data, injected once in the root
  * layout. Helps search engines show the site name and understand the publisher.
+ * The Organization entity is the shared one from lib/site (author/publisher
+ * everywhere reference its @id).
  */
 export function SiteJsonLd() {
   const base = SITE.url.replace(/\/$/, "");
@@ -19,19 +21,7 @@ export function SiteJsonLd() {
         inLanguage: ["en", "hi"],
         publisher: { "@id": `${base}/#organization` },
       },
-      {
-        "@type": "Organization",
-        "@id": `${base}/#organization`,
-        name: SITE.name,
-        alternateName: SITE.alternateNames,
-        url: base,
-        logo: `${base}/icons/512`,
-        contactPoint: {
-          "@type": "ContactPoint",
-          email: SITE.contactEmail,
-          contactType: "customer support",
-        },
-      },
+      organizationJsonLd(),
     ],
   };
   return (

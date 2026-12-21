@@ -12,7 +12,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Use" updated="December 2026">
+    <LegalPage title="Terms of Use" updated="21 December 2026">
       <p>
         By using {SITE.name} (the &quot;Service&quot;), you agree to these terms. If you do not
         agree, please do not use the Service.
@@ -53,6 +53,39 @@ export default function TermsPage() {
         Google AdSense and Google Analytics 4) when those services are enabled. Their use of
         your data is governed by their own policies; see our{" "}
         <Link href="/privacy">Privacy Policy</Link> for details.
+      </p>
+
+      <h2>Your files and content</h2>
+      <p>
+        Files and values you process with the tools stay on your device and remain yours. We
+        claim no ownership of anything you create with the Service (for example a resized photo,
+        a merged PDF or a GST invoice), and you are responsible for how you use those outputs,
+        including checking that they meet the requirements of any form or authority you submit
+        them to.
+      </p>
+
+      <h2>Our content</h2>
+      <p>
+        The site&apos;s own text, guides, design and code belong to {SITE.name}. You may link to
+        our pages and quote short extracts with attribution; please do not copy whole guides or
+        present our content as your own. Exam names, government scheme names and other trademarks
+        mentioned on the site belong to their respective owners; mentioning them does not imply
+        any affiliation or endorsement.
+      </p>
+
+      <h2>Advertising and affiliate links</h2>
+      <p>
+        Advertising and affiliate links are not currently enabled on {SITE.name}. If they are
+        introduced, advertisements will be distinguishable from tool content, affiliate links
+        will be labelled where they appear, and neither will change a calculator&apos;s result or
+        recommendation. Any product or service you obtain from a third party is governed by that
+        party&apos;s terms, not these.
+      </p>
+
+      <h2>Governing law</h2>
+      <p>
+        These terms are governed by the laws of India. If any part of these terms is held
+        unenforceable, the rest continues to apply.
       </p>
 
       <h2>Changes</h2>

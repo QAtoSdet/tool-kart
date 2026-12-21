@@ -88,6 +88,11 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/guides/merge-and-split-pdf-for-online-forms", name: "PDF जोड़ें और अलग करें हिंदी में", lastModified: "2026-12-20" },
   { enPath: "/guides/compress-image-to-50kb-100kb", name: "फ़ोटो 50 KB / 100 KB कैसे करें हिंदी में", lastModified: "2026-12-20" },
   { enPath: "/guides/jpg-vs-png-vs-webp", name: "JPG बनाम PNG बनाम WebP हिंदी में", lastModified: "2026-12-20" },
+  // Batch C guides (21 Dec 2026): drafted Hindi, not native-reviewed.
+  { enPath: "/guides/ppf-vs-sukanya-samriddhi", name: "PPF बनाम सुकन्या समृद्धि गाइड", lastModified: "2026-12-21" },
+  { enPath: "/guides/hra-exemption-and-rent-declaration", name: "HRA छूट और किराया घोषणा गाइड", lastModified: "2026-12-21" },
+  { enPath: "/guides/nps-new-exit-rules-80-20", name: "NPS नए निकासी नियम (80:20) गाइड", lastModified: "2026-12-21" },
+  { enPath: "/guides/passport-size-photo-printing-guide", name: "पासपोर्ट साइज़ फ़ोटो प्रिंट गाइड", lastModified: "2026-12-21" },
 ];
 
 export const hindiPath = (enPath: string) => `/hi${enPath}`;

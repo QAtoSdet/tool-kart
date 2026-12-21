@@ -1,5 +1,5 @@
 import type { FaqItem } from "@/components/tools/ToolPage";
-import { SITE } from "@/lib/site";
+import { SITE, organizationJsonLd } from "@/lib/site";
 import { getToolBySlug } from "@/lib/tools";
 
 /**
@@ -35,7 +35,7 @@ export function ToolJsonLd({
   // lastmod too), so schema can never claim a fresher date than the sitemap.
   const slug = path.replace(/^\/hi/, "").match(/^\/tools\/([^/]+)$/)?.[1];
   const tool = slug ? getToolBySlug(slug) : undefined;
-  const publisher = { "@type": "Organization", name: SITE.name, url: base };
+  const publisher = organizationJsonLd();
 
   const graph: Record<string, unknown>[] = [
     {

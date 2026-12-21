@@ -1,5 +1,5 @@
 import type { FaqItem } from "@/components/tools/ToolPage";
-import { SITE } from "@/lib/site";
+import { SITE, organizationJsonLd } from "@/lib/site";
 
 /**
  * JSON-LD structured data for a guide (content) page: an `Article` entity and,
@@ -43,16 +43,10 @@ export function ArticleJsonLd({
       url,
       datePublished,
       dateModified,
-      author: {
-        "@type": "Organization",
-        name: SITE.name,
-        url: `${SITE.url.replace(/\/$/, "")}/about`,
-      },
-      publisher: {
-        "@type": "Organization",
-        name: SITE.name,
-        url: SITE.url.replace(/\/$/, ""),
-      },
+      // Organisation author/publisher, identical entity sitewide (lib/site).
+      // No Person byline is claimed until the operator chooses to publish one.
+      author: organizationJsonLd(),
+      publisher: organizationJsonLd(),
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
       inLanguage,
     },

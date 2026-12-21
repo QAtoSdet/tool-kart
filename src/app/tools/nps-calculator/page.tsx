@@ -140,8 +140,15 @@ export default function NpsCalculatorPage() {
               .
             </p>
             <p>
-              This is an educational calculator, not financial advice. Verify current exit and
-              tax rules on pfrda.org.in and npstrust.org.in before contributing or exiting.
+              This is an educational calculator, not financial advice. Exit rules above are from
+              PFRDA&apos;s press release of 19 December 2025 on the amended Exit Regulations
+              (effective 16 December 2025), re-checked 21 December 2026. Verify current exit and
+              tax rules on pfrda.org.in and npstrust.org.in before contributing or exiting. For
+              the full explanation, read the{" "}
+              <a href="/guides/nps-new-exit-rules-80-20" className={link}>
+                NPS 80:20 exit-rules guide
+              </a>
+              .
             </p>
           </>
         }
