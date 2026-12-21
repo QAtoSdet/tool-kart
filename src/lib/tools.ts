@@ -140,7 +140,7 @@ export const TOOLS: Tool[] = [
     slug: "pdf-tools",
     name: "PDF Tools",
     description:
-      "Merge, split, compress to a KB limit, turn images into a PDF, convert PDF pages to JPG, or optimize — without uploading.",
+      "Merge, split, compress, rotate, add page numbers or a watermark, images to PDF, PDF to JPG — without uploading.",
     category: "Documents",
     icon: "📄",
     keywords: [
@@ -240,6 +240,58 @@ export const TOOLS: Tool[] = [
     ],
     available: true,
     lastModified: "2026-12-20",
+  },
+  {
+    slug: "rotate-pdf",
+    name: "Rotate PDF",
+    description:
+      "Rotate PDF pages 90, 180 or 270 degrees — all pages or just the sideways ones. No re-rendering, no upload, quality unchanged.",
+    category: "Documents",
+    icon: "🔄",
+    keywords: [
+      "rotate pdf",
+      "rotate pdf pages",
+      "rotate pdf online",
+      "turn pdf page",
+      "pdf page sideways fix",
+      "rotate scanned pdf",
+    ],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  {
+    slug: "add-page-numbers",
+    name: "Add Page Numbers to PDF",
+    description:
+      "Stamp page numbers on a PDF: 6 positions, 1 / Page 1 / 1 of N / roman formats, start number, skip cover page. No upload.",
+    category: "Documents",
+    icon: "🔢",
+    keywords: [
+      "add page numbers to pdf",
+      "pdf page numbering",
+      "number pdf pages online",
+      "page numbers in pdf",
+      "pdf pagination",
+    ],
+    available: true,
+    lastModified: "2026-12-21",
+  },
+  {
+    slug: "watermark-pdf",
+    name: "Watermark PDF",
+    description:
+      "Add a text or logo watermark to a PDF: DRAFT, COPY, CONFIDENTIAL or your logo, with opacity, angle and tiling. No upload.",
+    category: "Documents",
+    icon: "💧",
+    keywords: [
+      "watermark pdf",
+      "add watermark to pdf",
+      "pdf watermark online",
+      "draft watermark pdf",
+      "logo watermark pdf",
+    ],
+    available: true,
+    lastModified: "2026-12-21",
   },
   {
     slug: "qr-code-generator",

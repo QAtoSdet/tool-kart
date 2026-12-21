@@ -155,6 +155,16 @@ export function hindiPdfMessage(
     case "too-many-pages": return `आपने ${params.selected} पेज चुने हैं, लेकिन एक बार में अधिकतम ${params.max} पेज बदल सकते हैं — ज़्यादा पेज से फ़ोन की मेमोरी खत्म हो सकती है। पहले ${params.max} पेज बदलें, फिर बचे पेज दूसरी बार में।`;
     case "page-too-large": return `पेज ${params.page} बहुत बड़ा है, इसलिए ${params.dpi} DPI पर ${params.width} × ${params.height} पिक्सल की इमेज बनेगी — कई फ़ोन के लिए यह ज़्यादा मेमोरी है। कम DPI चुनें (स्क्रीन और फ़ॉर्म के लिए 150 काफ़ी है) और फिर कोशिश करें।`;
     case "still-above-limit": return `फिर compress करने के बाद भी यह PDF ${params.kb} KB है — आपकी ${params.targetKb} KB सीमा से ऊपर। कम रेज़ोल्यूशन पर फिर स्कैन करें, Split PDF से गैर-ज़रूरी पेज हटाएँ, या JPG से Image to PDF द्वारा फिर बनाएँ।`;
+    case "too-many-pages-edit": return `इस PDF में ${params.pageCount} पेज हैं, लेकिन एक बार में अधिकतम ${params.max} पेज हो सकते हैं — ज़्यादा पेज से फ़ोन की मेमोरी खत्म हो सकती है। पहले इसे अलग करें, हर हिस्से पर काम करें, फिर जोड़ लें।`;
+    case "rotate-none": return "अभी कोई पेज नहीं घुमाया गया। पहले पेज टैप करें (या सभी पेज घुमाएँ), फिर डाउनलोड करें।";
+    case "number-none": return "इन सेटिंग से किसी पेज पर नंबर नहीं लगेगा। पेज रेंज और पहला पेज छोड़ने वाला विकल्प जाँचें।";
+    case "watermark-none": return "वॉटरमार्क के लिए कोई पेज नहीं चुना गया। पेज रेंज जाँचें।";
+    case "watermark-text-empty": return "पहले वॉटरमार्क टेक्स्ट लिखें — उदाहरण DRAFT, COPY या आपका नाम।";
+    case "watermark-text-long": return "वॉटरमार्क टेक्स्ट 60 अक्षर या उससे कम रखें ताकि वह पेज पर आ जाए।";
+    case "watermark-text-charset": return "यह वॉटरमार्क फ़ॉन्ट सिर्फ़ English/Latin अक्षर चलाता है, इसलिए वह टेक्स्ट नहीं बन सकता। English टेक्स्ट इस्तेमाल करें (उदाहरण DRAFT या COPY), या अपने टेक्स्ट वाली लोगो फ़ोटो अपलोड करें।";
+    case "watermark-image-large": return `"${name}" 10 MB से बड़ी है। वॉटरमार्क लोगो छोटा होना चाहिए — पहले उसका साइज़ बदलें (कुछ सौ पिक्सल चौड़ाई काफ़ी है)।`;
+    case "watermark-image-type": return `"${name}" PNG या JPG नहीं है, इसलिए यहाँ वॉटरमार्क नहीं बन सकती। पहले image format converter से बदलें। पारदर्शी पृष्ठभूमि वाला PNG सबसे अच्छा रहता है।`;
+    case "watermark-image-unreadable": return `"${name}" फ़ोटो के रूप में पढ़ी नहीं जा सकी। वह खराब हो सकती है या नाम बदली हुई दूसरी फ़ाइल हो सकती है। उसे PNG या JPG के रूप में फिर सेव करके देखें।`;
     default: return undefined;
   }
 }

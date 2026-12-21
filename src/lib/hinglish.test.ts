@@ -192,3 +192,23 @@ describe("PDF-to-JPG Hinglish (Overnight Batch 3)", () => {
     expect(items[0].answer).toMatch(/upload nahi hoti/);
   });
 });
+
+import { pageNumbersHinglish, rotatePdfHinglish, watermarkPdfHinglish } from "./hinglish";
+
+describe("PDF batch 2 Hinglish (21 Dec 2026)", () => {
+  it("rotate answers carry password honesty and no-upload", () => {
+    const items = rotatePdfHinglish();
+    expect(items[0].answer).toMatch(/upload nahi hoti/);
+    expect(items[2].answer).toMatch(/password nahi hatata/);
+  });
+  it("page-number answers carry computed formats and roman", () => {
+    const items = pageNumbersHinglish();
+    expect(items[0].answer).toContain("1 of 10");
+    expect(items[2].answer).toContain("iv");
+  });
+  it("watermark answers state visual-only honestly", () => {
+    const items = watermarkPdfHinglish();
+    expect(items[1].answer).toMatch(/lock ya encrypt nahi karta/);
+    expect(items[0].answer).toMatch(/upload nahi hoti/);
+  });
+});

@@ -852,3 +852,36 @@ Your checklist:
 - Sources checked 21 Dec 2026: Rule 46 CGST Rules (CBIC), PIB 4 Sep 2025
   rate rationalisation (0/5/18/40 + 3% gold, tobacco 28%+cess transition),
   Notification 10/2023-Central Tax e-invoice threshold.
+
+## Update 2026-12-21 (PDF batch 2 — rotate, page numbers, watermark; tools 29–31)
+- New `/tools/rotate-pdf`, `/tools/add-page-numbers`, `/tools/watermark-pdf`
+  + Hindi twins `/hi/tools/...` (drafted Hindi, NOT native-reviewed —
+  flagged for Vikas) + Hinglish blocks computed from the same lib.
+  28 → 31 tools, sitemap 118 → 124 URLs. Indexing queue gains 6 URLs.
+- Client-side only, nothing uploaded. pdf-lib engine
+  (`src/lib/pdf-edit-engine.ts`) and pdf.js thumbnails (reused pdf-to-jpg
+  engine) are lazy-loaded on file pick — never in first-load JS. Pure logic
+  in `src/lib/pdf-edit.ts`. Caps: PDF 100 MB / 500 pages (sibling-consistent),
+  watermark logo 10 MB; password-protected/corrupt files get coded EN+Hindi
+  errors; signed PDFs warn (rewrite invalidates signature); form fields
+  survive (in-place edit, no page copying). Paste (Ctrl+V) supported.
+- Rotate: thumbnails (first 60) with per-page ↻, tap-select, rotate
+  selected/all 90° either way or 180°, per-page delta badges, reset.
+  Rotation flag only — no re-render, quality/text unchanged.
+- Page numbers: 6 positions, plain / Page N / N of total / roman i / roman
+  I, start number, skip cover page, font size/colour/margin, page range,
+  first-page preview; stamps upright on rotated pages (placement math
+  unit-tested for 0/90/180/270).
+- Watermark: text (presets, size, opacity, angle, colour, single/tile) or
+  logo image PNG/JPG (opacity, scale % of page width, 5 anchors), page
+  range, preview. Honest on-page note: visual only, not security/DRM/
+  removal-proof. Built-in font is Latin-only — Hindi watermark text is
+  rejected with a coded explanation pointing to the logo route.
+- Shareable state: settings only for page numbers + watermark (never file,
+  pages, watermark text or logo); rotate has none (documented in
+  `src/lib/share-state.ts`). Registry/related (inbound ≥3 pinned)/PDF hub
+  EN+Hindi/document hub/homepage Popular (rotate only — Popular not
+  overcrowded)/hreflang/schema/OG wired.
+- Verified locally: 1160/1160 tests (was 1124), lint/tsc clean; engine
+  tests build real PDFs and verify rotation flags + stamped text in
+  content streams (cover-skip and range honoured).
