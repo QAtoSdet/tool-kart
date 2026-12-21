@@ -1,0 +1,46 @@
+name: CI
+
+# Quality gate (Batch B, 2026-12-21): lint, types, full test suite and a
+# production build on every pull request and every push to main. No secrets,
+# no deploy — Vercel handles deployment. Any step failing fails the run.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Matches the repo toolchain (@types/node 20; IndexNow workflow
+          # uses 22 — CI uses the same so local/CI/Vercel stay aligned).
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Test
+        run: npm test
+
+      - name: Production build
+        run: npm run build
