@@ -145,14 +145,13 @@ production build. No secrets, no deploy (Vercel deploys). A red CI run
 blocks merge by convention — branch protection is a GitHub-settings change
 for Vikas if he wants it enforced.
 
-**Status 2026-12-21: workflow file written and verified locally, but not
-yet landed** — the Muse GitHub App lacks the `workflows` permission, so
-GitHub returns 403 on creating `.github/workflows/ci.yml` (the rest of
-Batch B pushed fine). To land it, Vikas either grants the app workflow
-permission (GitHub → Settings → Applications → Muse → repository
-permissions) or creates the file in the GitHub web UI from the copy in the
-Batch B PR description. Until then there is no CI gate; local
-lint/tsc/test/build remain the gate.
+**Status 2026-12-21: landed** via PR #46 (merge `f3717d6`). The Muse
+GitHub App does not offer the `workflows` permission (verified on its
+installation page — metadata + code/issues/PRs only), so Vikas committed
+the Batch B file himself in the web UI (`f4ce167`); the PR CI run passed
+in 2m22s. CI now runs on every pull request and every push to `main`;
+local lint/tsc/test/build remain the pre-push gate. Note: future workflow
+file edits likewise need Vikas to commit them in the web UI.
 
 ## AdSense trigger tracker (window: mid-to-late January 2027)
 
