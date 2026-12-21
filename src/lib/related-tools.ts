@@ -32,7 +32,7 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "pdf-to-jpg": ["compress-image-to-kb", "image-to-pdf", "split-pdf", "compress-pdf", "pdf-tools", "image-format-converter"],
   "compress-pdf": ["merge-pdf", "split-pdf", "image-to-pdf", "compress-image-to-kb", "pdf-tools", "signature-cleaner"],
   // Generators / text
-  "qr-code-generator": ["password-generator", "word-counter", "unit-converter", "percentage-calculator", "gst-calculator", "image-format-converter"],
+  "qr-code-generator": ["gst-invoice-generator", "password-generator", "word-counter", "unit-converter", "percentage-calculator", "gst-calculator"],
   "password-generator": ["qr-code-generator", "word-counter", "unit-converter", "age-calculator", "percentage-calculator", "emi-calculator"],
   "word-counter": ["percentage-calculator", "password-generator", "qr-code-generator", "cgpa-to-percentage", "unit-converter", "age-calculator"],
   // Calculators / students
@@ -42,9 +42,10 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "unit-converter": ["percentage-calculator", "age-calculator", "cgpa-to-percentage", "gst-calculator", "emi-calculator", "qr-code-generator"],
   // Finance cluster
   "emi-calculator": ["interest-calculator", "sip-calculator", "salary-calculator", "income-tax-calculator", "gst-calculator", "percentage-calculator"],
-  "gst-calculator": ["percentage-calculator", "income-tax-calculator", "emi-calculator", "unit-converter", "sip-calculator", "interest-calculator"],
+  "gst-calculator": ["gst-invoice-generator", "percentage-calculator", "income-tax-calculator", "emi-calculator", "unit-converter", "sip-calculator"],
+  "gst-invoice-generator": ["gst-calculator", "qr-code-generator", "income-tax-calculator", "percentage-calculator", "salary-calculator", "emi-calculator"],
   "sip-calculator": ["ppf-calculator", "interest-calculator", "income-tax-calculator", "salary-calculator", "emi-calculator", "percentage-calculator"],
-  "income-tax-calculator": ["salary-calculator", "hra-calculator", "ppf-calculator", "sukanya-samriddhi-calculator", "sip-calculator", "interest-calculator"],
+  "income-tax-calculator": ["salary-calculator", "gst-invoice-generator", "hra-calculator", "sukanya-samriddhi-calculator", "sip-calculator", "interest-calculator"],
   "salary-calculator": ["hra-calculator", "income-tax-calculator", "sip-calculator", "emi-calculator", "interest-calculator", "percentage-calculator"],
   "hra-calculator": ["salary-calculator", "income-tax-calculator", "sip-calculator", "emi-calculator", "interest-calculator", "gst-calculator"],
   "interest-calculator": ["ppf-calculator", "sukanya-samriddhi-calculator", "sip-calculator", "salary-calculator", "hra-calculator", "emi-calculator"],
@@ -74,6 +75,7 @@ export const HINDI_TOOL_DESCRIPTIONS: Record<string, string> = {
   "emi-calculator": "लोन EMI, प्रीपेमेंट और ब्याज निकालें।",
   "unit-converter": "बीघा, कट्ठा, गुंठा, एकड़ समेत यूनिट बदलें।",
   "gst-calculator": "GST जोड़ें या हटाएँ, CGST/SGST या IGST के साथ।",
+  "gst-invoice-generator": "GST टैक्स इनवॉइस बनाएँ — CGST/SGST या IGST, प्रिंट/PDF।",
   "sip-calculator": "SIP, स्टेप-अप और लक्ष्य निकालें।",
   "income-tax-calculator": "नई और पुरानी टैक्स व्यवस्था की तुलना करें।",
   "salary-calculator": "CTC से हर महीने की इन-हैंड सैलरी जानें।",

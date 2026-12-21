@@ -45,7 +45,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Comparing a loan offer? Start with the EMI calculator, then check the total interest over the full tenure, not just the monthly payment.",
       "Choosing a tax regime? Run the income-tax calculator with your actual deductions — the old regime only wins when deductions are large enough.",
       "Comparing a job offer? Run the salary calculator to turn CTC into monthly in-hand pay, then the HRA calculator if you rent — the exemption is old-regime only.",
-      "Billing or buying? The GST calculator adds or removes GST and splits CGST/SGST; the GST guides explain which slab applies.",
+      "Billing or buying? The GST calculator adds or removes GST and splits CGST/SGST; the GST invoice generator makes a printable tax invoice (or composition bill of supply) with the split worked out; the GST guides explain which slab applies.",
       "Saving for the long term or a daughter's future? The PPF and Sukanya Samriddhi calculators use the government-notified small-savings rates, date-stamped on each page, with the 5th-of-month deposit rule modelled.",
       "Every figure is an estimate for planning, not financial advice — verify against your bank, employer or CA before acting.",
     ],

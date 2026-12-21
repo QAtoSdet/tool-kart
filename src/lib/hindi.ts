@@ -28,6 +28,8 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/sukanya-samriddhi-calculator", name: "सुकन्या समृद्धि (SSY) कैलकुलेटर", lastModified: "2026-12-21" },
   { enPath: "/tools/emi-calculator", name: "EMI कैलकुलेटर", lastModified: "2026-12-20" },
   { enPath: "/tools/gst-calculator", name: "GST कैलकुलेटर", lastModified: "2026-12-20" },
+  // 21 Dec 2026: drafted Hindi, not native-reviewed.
+  { enPath: "/tools/gst-invoice-generator", name: "GST इनवॉइस जनरेटर", lastModified: "2026-12-21" },
   { enPath: "/guides/gst-rates-list-by-item", name: "GST दर सूची हिंदी में", lastModified: "2026-12-20" },
   { enPath: "/exams/ssc-chsl-photo-signature-size", name: "SSC हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
   { enPath: "/tools/merge-pdf", name: "PDF जोड़ें (Merge PDF)", lastModified: "2026-12-20" },

@@ -88,7 +88,11 @@ export default function GstCalculatorPage() {
               <Link href="/guides/gst-rates-list-by-item" className="text-blue-600 underline">
                 GST rates list by item
               </Link>{" "}
-              first, then calculate here.
+              first, then calculate here. Making the actual bill? The{" "}
+              <Link href="/tools/gst-invoice-generator" className="text-blue-600 underline">
+                GST invoice generator
+              </Link>{" "}
+              builds a printable tax invoice with the CGST/SGST or IGST split worked out.
             </p>
             <p>
               Same state or another state decides the tax lines, not the total: ₹1,000 at 18% is

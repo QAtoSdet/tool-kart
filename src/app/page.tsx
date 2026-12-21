@@ -50,6 +50,7 @@ const POPULAR_LINKS = [
   { href: "/tools/sip-calculator", label: "SIP Calculator", blurb: "Regular, step-up, lumpsum and target amount" },
   { href: "/tools/emi-calculator", label: "EMI Calculator", blurb: "Home, car and personal loan EMI" },
   { href: "/tools/gst-calculator", label: "GST Calculator", blurb: "Add or remove GST at the current rates" },
+  { href: "/tools/gst-invoice-generator", label: "GST Invoice Generator", blurb: "Free tax invoice with CGST/SGST or IGST split, print/PDF" },
   { href: "/exams", label: "Exam Photo & Signature Sizes", blurb: "Official limits for SSC, RRB, UPSC, IBPS, JEE, NEET and CTET" },
   { href: "/tools/compress-image-to-kb", label: "Compress Image to KB", blurb: "Get a photo under 20, 50 or 100 KB" },
   { href: "/tools/merge-pdf", label: "Merge PDF", blurb: "Combine PDF files without uploading them" },
