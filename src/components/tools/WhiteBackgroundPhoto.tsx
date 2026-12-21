@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Input";
 import { validateImageFile, type ImageFileProblem } from "@/lib/image-compression";
@@ -39,6 +40,7 @@ function downloadBlob(blob: Blob, name: string) {
   const a = document.createElement("a");
   a.href = url;
   a.download = name;
+  trackToolComplete("download");
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }

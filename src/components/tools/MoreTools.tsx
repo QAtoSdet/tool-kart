@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { trackToolEvent } from "@/lib/analytics";
 import { getRelatedTools } from "@/lib/related-tools";
 
 /**
@@ -27,7 +30,15 @@ export function MoreTools({
         {related.map((tool) => (
           <Link
             key={tool.slug}
+            prefetch={false}
             href={tool.href}
+            onClick={() =>
+              trackToolEvent("related_tool_click", {
+                tool_slug: currentSlug,
+                language: lang,
+                target_tool: tool.slug,
+              })
+            }
             className="group flex items-start gap-3 rounded-lg border border-slate-200 p-3 transition-colors hover:border-blue-300 hover:bg-blue-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:hover:border-blue-800 dark:hover:bg-blue-950/20"
           >
             <span aria-hidden className="text-xl">

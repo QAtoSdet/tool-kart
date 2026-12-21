@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
 import { Field, Input, Select } from "@/components/ui/Input";
 import {
@@ -269,6 +270,7 @@ export function ImageCompressor({
     a.href = result.url;
     a.download = outputFileName(file.name, result.format);
     document.body.appendChild(a);
+    trackToolComplete("download");
     a.click();
     a.remove();
   }, [result, file]);

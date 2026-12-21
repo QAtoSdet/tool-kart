@@ -1,0 +1,174 @@
+# Measurement baseline and weekly check
+
+Created 2026-12-21 (audit Batch B). Every figure is dated and sourced;
+nothing here is estimated. Update this file at each Monday check — append a
+dated row, never overwrite history.
+
+## Baseline (as of 2026-12-21)
+
+| Metric | Value | Date / source |
+|---|---|---|
+| Sitemap URLs | 132 | 2026-12-21, repo registry (35 tools EN+Hindi, exams, guides, hubs) |
+| Sitemap discovered by Google | 130 (was 61) | 2026-12-21 Search Console resubmit, Success |
+| Indexed pages | 45 indexed / 23 not indexed | Page-indexing report dated 2026-12-14, checked 2026-12-20 |
+| Indexed share | ~45/132 ≈ 34% | Derived 2026-12-21; numerator predates sitemap doubling, so this understates current indexation — re-measure, do not quote as live |
+| Clicks / impressions / CTR / avg position | 12 / 2,417 / 0.5% / 52.1 | Search Console 3 months to 2026-12-18, checked 2026-12-20 |
+| Brand position | "tool kart" 8.0, "toolkart" 4.4 | Same Search Console check, 2026-12-20 |
+| Indexing-request quota | Exceeded after 2 accepted requests | 2026-12-21 session (NICL AO + RRB Group D accepted; TNPSC Group 4 hit quota). Daily quota is far below the assumed ~10 — spend requests on highest-value URLs only; sitemap discovery is the main channel |
+| GA4 | Live since 2026-12-20 | Property created + `NEXT_PUBLIC_GA_ID` set in Vercel Production 2026-12-20; 2-week clock met ~2027-01-03 |
+| GA4 pageviews/users | Not recorded here | Needs Vikas's GA4 sign-in to read; do not invent |
+| Core Web Vitals (field) | No data | Search Console: insufficient traffic (checked 2026-12-20). Lab data below |
+| Ads / affiliates | Off, no applications | 2026-12-21 |
+
+Search Console data lags ~2–3 days and the indexing report lags more;
+always record the report date, not just the check date.
+
+## Lighthouse lab pass (2026-12-21, Batch B)
+
+Mobile profile, simulated throttling (Slow 4G-class, 4x CPU), Lighthouse
+13.9.1, against the local production build of this commit. Live-site runs
+were blocked from the build VM (proxy scheme unsupported by Chrome:
+`ERR_NO_SUPPORTED_PROXIES`), so these are lab numbers for identical
+code/assets, not live measurements. The VM is slow (Lighthouse benchmark
+index ~690–740 vs ~1500+ typical), which inflates TBT and depresses the
+Performance score; treat TBT/score as pessimistic, CLS/LCP/FCP as
+directional. Re-run against live (PageSpeed Insights) at a Monday check.
+
+| Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT | FCP | Speed Index |
+|---|---|---|---|---|---|---|---|---|---|
+| `/` | 71 | 100 | 100 | 100 | 1.04s | 0.000 | 2.76s | 1.04s | 2.46s |
+| `/tools/compress-image-to-kb` | 70 | 100 | 100 | 100 | 1.86s | 0.000 | 2.12s | 1.86s | 2.19s |
+| `/tools/emi-calculator` | 57–69 (3 runs) | 100 | 100 | 100 | 1.70–4.07s | 0.000 | 3.35–3.97s | 1.58–2.34s | 1.58s |
+| `/hi/tools/emi-calculator` | 70 | 100 | 100 | 100 | 1.27s | 0.000 | 4.60s | 1.27s | 1.70s |
+| `/tools/merge-pdf` | 70 | 100 | 100 | 100 | 1.70s | 0.000 | 2.45s | 1.70s | 1.70s |
+| `/tools/gst-invoice-generator` | 69 | 99 | 100 | 100 | 1.56s | 0.000 | 4.75s | 1.56s | 1.74s |
+
+Findings and actions:
+
+- **CLS 0.000 on every page** — layout stability evidenced, including the
+  AdSlot reserve. No unsized-image or font-display failures.
+- **Fixed in Batch B:** GST invoice heading order (h3 before any h2,
+  a11y 99 → expected 100); footer (all 35 tool links) and related-tools
+  links no longer viewport-prefetch RSC payloads — the EMI page was firing
+  54 requests, mostly prefetches, which wastes data on slow connections.
+  Header navigation keeps prefetch.
+- **Deferred, with reasons:** shared 103 kB first-load floor (React/Next
+  runtime; reducing it means framework-level work, not a quick fix);
+  Inter font payload (~130 KiB across subsets; trimming needs a self-hosted
+  subset build and visual re-check); main-thread canvas/PDF/HEIC work (INP
+  risk on low-end Android; needs worker offload per tool, Batch E+);
+  homepage DOM size (~118 links; equity/UX question, Batch C/D).
+- No field CWV exists yet; lab LCP ≤1.9s on 5/6 pages (EMI variance is
+  host noise) suggests field LCP should pass once traffic exists — verify,
+  don't assume.
+
+## First-load JS per tool (2026-12-21 production build)
+
+Shared by all routes: 103 kB. Tools: min 121 kB, median 128 kB, max 144 kB.
+Heaviest: white-background-photo 144, gst-invoice-generator 143,
+signature-cleaner 141, add-page-numbers / rotate-pdf / watermark-pdf 140.
+Lightest: gst-calculator 121, password-generator / word-counter 122.
+Heavy libraries (pdf.js, pdf-lib, heic2any) stay lazy-loaded on file pick
+and are not in first load.
+
+| Tool | First load JS |
+|---|---|
+| `/tools/add-page-numbers` | 140 kB |
+| `/tools/age-calculator` | 124 kB |
+| `/tools/cgpa-to-percentage` | 123 kB |
+| `/tools/compress-image-to-kb` | 134 kB |
+| `/tools/compress-pdf` | 134 kB |
+| `/tools/document-scanner` | 134 kB |
+| `/tools/emi-calculator` | 126 kB |
+| `/tools/gratuity-calculator` | 124 kB |
+| `/tools/gst-calculator` | 121 kB |
+| `/tools/gst-invoice-generator` | 143 kB |
+| `/tools/hra-calculator` | 125 kB |
+| `/tools/image-compressor` | 132 kB |
+| `/tools/image-format-converter` | 128 kB |
+| `/tools/image-to-pdf` | 134 kB |
+| `/tools/income-tax-calculator` | 125 kB |
+| `/tools/interest-calculator` | 124 kB |
+| `/tools/merge-pdf` | 134 kB |
+| `/tools/nps-calculator` | 126 kB |
+| `/tools/passport-size-photo` | 137 kB |
+| `/tools/password-generator` | 122 kB |
+| `/tools/pdf-to-jpg` | 136 kB |
+| `/tools/pdf-tools` | 134 kB |
+| `/tools/percentage-calculator` | 123 kB |
+| `/tools/ppf-calculator` | 125 kB |
+| `/tools/qr-code-generator` | 132 kB |
+| `/tools/rotate-pdf` | 140 kB |
+| `/tools/salary-calculator` | 126 kB |
+| `/tools/signature-cleaner` | 141 kB |
+| `/tools/sip-calculator` | 128 kB |
+| `/tools/split-pdf` | 134 kB |
+| `/tools/sukanya-samriddhi-calculator` | 125 kB |
+| `/tools/unit-converter` | 123 kB |
+| `/tools/watermark-pdf` | 140 kB |
+| `/tools/white-background-photo` | 144 kB |
+| `/tools/word-counter` | 122 kB |
+## GA4 events (from 2026-12-21, Batch B)
+
+Category-level only, allowlisted in `src/lib/analytics.ts`
+(`sanitizeToolEvent`): unknown keys stripped, non-enum methods and
+non-slug values rejected. No input values, query strings, filenames or
+free text can be attached. Same gtag as page_views, so Consent Mode
+defaults apply (EEA/UK/CH analytics denied, no banner yet).
+
+| Event | Params | Coverage |
+|---|---|---|
+| `share_click` | tool_slug, language, method (whatsapp/twitter/copy_link) | ShareButtons on all 35 tool pages EN+Hindi. Calculator "copy share link" buttons inside tools are not counted |
+| `related_tool_click` | tool_slug, language, target_tool | MoreTools strip on all 35 tool pages EN+Hindi |
+| `tool_complete` | tool_slug, language, method (download/copy_result/print) | Download helpers in image/PDF/QR/passport/scanner/white-background tools (signature cleaner via the image pipeline); CopyButton result-copy on 14 calculators; password/word-counter copy; GST invoice print. Not counted: calculators without a copy action, exam-resizer embedded flow |
+
+Privacy Policy discloses these three counts in plain language.
+
+## CI gate (from 2026-12-21, Batch B)
+
+`.github/workflows/ci.yml`: pull requests + pushes to `main` run
+`npm ci` (Node 22, npm cache), lint, `tsc --noEmit`, full test suite and
+production build. No secrets, no deploy (Vercel deploys). A red CI run
+blocks merge by convention — branch protection is a GitHub-settings change
+for Vikas if he wants it enforced.
+
+**Status 2026-12-21: workflow file written and verified locally, but not
+yet landed** — the Muse GitHub App lacks the `workflows` permission, so
+GitHub returns 403 on creating `.github/workflows/ci.yml` (the rest of
+Batch B pushed fine). To land it, Vikas either grants the app workflow
+permission (GitHub → Settings → Applications → Muse → repository
+permissions) or creates the file in the GitHub web UI from the copy in the
+Batch B PR description. Until then there is no CI gate; local
+lint/tsc/test/build remain the gate.
+
+## AdSense trigger tracker (window: mid-to-late January 2027)
+
+Source: adsense-readiness plan 2026-12-20. Apply only when all hold;
+February otherwise is not failure.
+
+| Trigger | Status 2026-12-21 |
+|---|---|
+| Indexed pages ≥ ~55 of then-61 sitemap, or share clearly rising week on week | Unmeasured since sitemap doubled: 45 indexed (2026-12-14 report) vs 132 URLs now; 130 discovered 2026-12-21. KPI: ≥90% indexed by 2027-01-31 |
+| ~10–20 clicks in latest 28 days and rising | Not met on last data: 12 clicks in 3 months to 2026-12-18. Needs fresh Search Console export |
+| GA4 live ≥ 2 weeks | In progress: live 2026-12-20, met ~2027-01-03 |
+| Privacy copy aligned, CLS reserve shipped | Done (Batch A privacy; AdSlot reserve earlier; CLS 0.000 lab 2026-12-21) |
+| Contact inbox monitored | Unverified — Vikas |
+| Hindi native review of drafted copy | Pending — Vikas |
+| No major site changes during review | Plan batches around the application window |
+
+## Weekly Monday check (proposed; not yet scheduled)
+
+Needs Vikas's Search Console + GA4 sign-in (no connectors). ~15 minutes:
+
+1. Search Console → Page indexing: record indexed / not-indexed counts and
+   report date; compute indexed share vs current sitemap count.
+2. Search Console → Performance (28 days): clicks, impressions, CTR, avg
+   position; note top queries/pages and brand position.
+3. Sitemap status: last read date, discovered pages; resubmit only if the
+   sitemap changed materially since last read.
+4. Spend indexing requests (expect ~2/day quota) on the highest-value
+   unindexed URLs from the queue; log which were accepted.
+5. GA4: users, sessions, pageviews (7/28 days), top tools, and
+   share_click / related_tool_click / tool_complete counts by tool.
+6. Append a dated row to the baseline table above; update the trigger
+   tracker; decide: keep building, or freeze for AdSense review.

@@ -73,7 +73,10 @@ export default function PrivacyPage() {
           page views and helps us understand which tools are popular. It collects usage data such
           as page path, referrer, approximate location and device type. We strip query strings
           and fragments from the page address before sending it, so calculator inputs in shared
-          links are not sent to Google Analytics. In the EEA, UK and Switzerland, analytics
+          links are not sent to Google Analytics. We also count three category-level actions —
+          sharing a tool, clicking a related tool, and completing a tool (download, copy result
+          or print) — sending only the tool name, language and action type, never anything you
+          typed, uploaded or downloaded. In the EEA, UK and Switzerland, analytics
           storage is denied by default; there is currently no consent banner on this site to
           change that, so analytics cookies are not set for visitors in those regions.
         </li>

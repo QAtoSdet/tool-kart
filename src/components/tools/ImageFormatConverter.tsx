@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
 import { Field, Select } from "@/components/ui/Input";
 import {
@@ -204,6 +205,7 @@ export function ImageFormatConverter({
     anchor.href = result.url;
     anchor.download = convertedFileName(file.name, result.format);
     document.body.appendChild(anchor);
+    trackToolComplete("download");
     anchor.click();
     anchor.remove();
   }, [file, result]);

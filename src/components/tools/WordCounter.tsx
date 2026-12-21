@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
 import {
   analyzeText, convertCase, findReplace, keywordDensity, PLATFORM_LIMITS,
@@ -87,6 +88,7 @@ export function WordCounter({ labels = ENGLISH_WORD_LABELS }: { labels?: WordLab
   const copyText = async () => {
     try {
       await navigator.clipboard.writeText(text);
+      trackToolComplete("copy_result");
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch { /* clipboard may be blocked */ }

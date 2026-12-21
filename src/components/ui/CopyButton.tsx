@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button, type ButtonProps } from "@/components/ui/Button";
+import { trackToolComplete } from "@/lib/analytics";
 
 export interface CopyButtonProps
   extends Omit<ButtonProps, "onClick" | "children" | "value"> {
@@ -36,6 +37,8 @@ export function CopyButton({
     if (!value) return;
     try {
       await navigator.clipboard.writeText(value);
+      // Category-level only (slug/language/method) — the copied value is never sent.
+      trackToolComplete("copy_result");
       setCopied(true);
       onCopied?.();
       setTimeout(() => setCopied(false), 1500);

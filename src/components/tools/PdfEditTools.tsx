@@ -7,6 +7,7 @@
  * Hindi copy is drafted, NOT native-reviewed — flagged for Vikas.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
 import { Field, Input, Select } from "@/components/ui/Input";
 import { formatBytes } from "@/lib/image-compression";
@@ -277,6 +278,7 @@ function ResultBox({ lang, result }: { lang: Lang; result: EditResult }) {
     a.href = url;
     a.download = result.fileName;
     document.body.appendChild(a);
+    trackToolComplete("download");
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 3000);
