@@ -37,6 +37,10 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/image-to-pdf", name: "Image से PDF बनाएँ", lastModified: "2026-12-20" },
   // Overnight Batch 3 (21 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/tools/pdf-to-jpg", name: "PDF से JPG बनाएँ", lastModified: "2026-12-21" },
+  // PDF batch 2 (21 Dec 2026): drafted Hindi, not native-reviewed.
+  { enPath: "/tools/rotate-pdf", name: "PDF पेज घुमाएँ (Rotate PDF)", lastModified: "2026-12-21" },
+  { enPath: "/tools/add-page-numbers", name: "PDF में पेज नंबर लगाएँ", lastModified: "2026-12-21" },
+  { enPath: "/tools/watermark-pdf", name: "PDF पर वॉटरमार्क लगाएँ", lastModified: "2026-12-21" },
   { enPath: "/tools/compress-pdf", name: "PDF को KB तक छोटा करें", lastModified: "2026-12-20" },
   { enPath: "/guides/aadhaar-photo-update", name: "आधार फ़ोटो अपडेट: ऑनलाइन अपलोड क्यों नहीं होता", lastModified: "2026-12-20" },
   { enPath: "/tools/sip-calculator", name: "SIP कैलकुलेटर", lastModified: "2026-12-20" },
@@ -54,7 +58,7 @@ export const HINDI_PAGES: HindiPage[] = [
   // Drafted Hindi, not native-reviewed — flagged for Vikas's review on return.
   { enPath: "/tools/image-compressor", name: "इमेज छोटी करें और साइज़ बदलें", lastModified: "2026-12-20" },
   { enPath: "/tools/image-format-converter", name: "PNG, JPG, WebP फ़ॉर्मेट बदलें", lastModified: "2026-12-20" },
-  { enPath: "/tools/pdf-tools", name: "PDF टूल — जोड़ें, अलग करें, छोटा करें", lastModified: "2026-12-20" },
+  { enPath: "/tools/pdf-tools", name: "PDF टूल — जोड़ें, अलग करें, छोटा करें", lastModified: "2026-12-21" },
   { enPath: "/exams/ssc-cgl-photo-signature-size", name: "SSC CGL फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
   { enPath: "/exams/rrb-ntpc-photo-signature-size", name: "RRB NTPC फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },
   { enPath: "/exams/rrb-group-d-photo-signature-size", name: "RRB Group D फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-20" },

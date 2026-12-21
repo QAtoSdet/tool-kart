@@ -110,6 +110,24 @@ export default function HindiPdfToolsPage() {
                 (Word, Excel या ब्राउज़र से export) के लिए optimize।
               </li>
               <li>
+                <strong>टेढ़े पेज:</strong>{" "}
+                <Link href="/hi/tools/rotate-pdf" className={link}>
+                  PDF पेज घुमाएँ
+                </Link>{" "}
+                सिर्फ़ गलत पेजों को 90° या 180° घुमाता है, क्वालिटी छुए बिना।
+              </li>
+              <li>
+                <strong>रिपोर्ट पूरी करना:</strong>{" "}
+                <Link href="/hi/tools/add-page-numbers" className={link}>
+                  पेज नंबर लगाएँ
+                </Link>{" "}
+                (कवर पेज छोड़कर, रोमन नंबर के साथ) और{" "}
+                <Link href="/hi/tools/watermark-pdf" className={link}>
+                  DRAFT वॉटरमार्क
+                </Link>{" "}
+                लगाएँ — सिर्फ़ दिखने के लिए, सुरक्षा के लिए नहीं।
+              </li>
+              <li>
                 <strong>सिर्फ़ फ़ोटो:</strong>{" "}
                 <Link href="/hi/tools/image-to-pdf" className={link}>
                   Image से PDF बनाएँ

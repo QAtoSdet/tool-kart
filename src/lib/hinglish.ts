@@ -578,3 +578,63 @@ export function gstInvoiceHinglish(): HinglishItem[] {
     },
   ];
 }
+
+import { formatPageNumber, toRoman } from "@/lib/pdf-edit";
+
+export function rotatePdfHinglish(): HinglishItem[] {
+  return [
+    {
+      question: "PDF ko rotate kaise kare?",
+      answer:
+        "Upar PDF chunein, jo page ulta ya tedha (sideways) hai use tap karke chunein, phir 90 degree ghumayein — ya ek page par ↻ dabayein. Saare page ghumane hon to 'Rotate all pages' dabayein. Phir rotated PDF download karein. PDF upload nahi hoti, sab browser mein hota hai.",
+    },
+    {
+      question: "Scan ki hui PDF ulta aa gaya, seedha kaise kare?",
+      answer:
+        "Agar poora document ulta hai to saare page 180 degree ghumayein. Sirf kuch page tedhe hain to sirf unhi ko 90 degree ghumayein. Rotation se quality kharab nahi hoti kyunki page dobara banta nahi, sirf uski disha badalti hai.",
+    },
+    {
+      question: "Password wali PDF rotate ho sakti hai kya?",
+      answer:
+        "Nahi, ye tool password nahi hatata. PDF ko apne reader mein password daal kar kholein, bina password wali copy save karein (ya Print to PDF karein), phir us copy ko yahan ghumayein.",
+    },
+  ];
+}
+
+export function pageNumbersHinglish(): HinglishItem[] {
+  return [
+    {
+      question: "PDF me page number kaise lagaye?",
+      answer: `Upar PDF chunein, number ki jagah (neeche beech mein sabse aam hai) aur format chunein — sirf ${formatPageNumber(1, 10, "plain")}, ${formatPageNumber(1, 10, "page")}, ya ${formatPageNumber(1, 10, "of-total")} — phir 'Add page numbers' dabayein aur download karein. PDF upload nahi hoti.`,
+    },
+    {
+      question: "Pehle page (cover) par number na lage to kya kare?",
+      answer:
+        "'Skip the first page' wala option tick karein. Cover page par number nahi lagega aur numbering dusre page se shuru hogi — chahein to start number bhi badal sakte hain, jaise report ke beech se shuru karna ho.",
+    },
+    {
+      question: "Roman number (i, ii, iii) me page number kaise lagaye?",
+      answer: `Format mein roman chunein: pehle page par ${toRoman(1)}, dusre par ${toRoman(2)}, chauthe par ${toRoman(4)} lagega. Thesis aur report ke shuru ke page (preface, contents) mein yehi style chalta hai.`,
+    },
+  ];
+}
+
+export function watermarkPdfHinglish(): HinglishItem[] {
+  return [
+    {
+      question: "PDF par watermark kaise lagaye?",
+      answer:
+        "Upar PDF chunein, watermark text likhein (jaise DRAFT ya COPY), size, halka-gehra (opacity) aur tedha angle set karein, phir 'Add watermark' dabakar download karein. Logo lagana ho to PNG logo chunein — transparent background wala sabse saaf lagta hai. PDF upload nahi hoti.",
+    },
+    {
+      question: "Watermark lagane se PDF surakshit ho jayegi kya?",
+      answer:
+        "Nahi. Watermark sirf dikhne ke liye hota hai — ye PDF ko lock ya encrypt nahi karta, aur koi bhi doosre software se ise hata ya dhak sakta hai. Draft aur copy par nishan lagane ke liye theek hai, security ke liye is par bharosa na karein.",
+    },
+    {
+      question: "Har page par watermark lagega ya sirf kuch page par?",
+      answer:
+        "Default mein har page par lagta hai. Sirf kuch page chahiye hon to page range likhein, jaise 1-3, 5. Poore page par baar-baar watermark chahiye to layout mein 'Tiled' chunein.",
+    },
+  ];
+}

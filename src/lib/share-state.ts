@@ -7,9 +7,12 @@
  * PPF + Sukanya Samriddhi (overnight Batch 2), and salary + HRA
  * (overnight Batch 4, via this helper).
  *
- * Settings-only URL state (no file, no page choices): passport-size photo
- * and PDF-to-JPG (DPI/format/quality — generic settings that reveal nothing
- * about the document).
+ * Settings-only URL state (no file, no page choices): passport-size photo,
+ * PDF-to-JPG (DPI/format/quality), add-page-numbers (position/format/start/
+ * size/colour/margin) and watermark-PDF (mode/size/opacity/angle/layout/
+ * colour or logo scale/anchor — never the watermark text or logo, which can
+ * be a name/brand). Rotate-PDF has none: its only state is which pages of
+ * your document are sideways.
  *
  * GST invoice generator (21 Dec 2026): deliberately NO share link at all.
  * Seller/buyer names, GSTINs, addresses and amounts are business data and

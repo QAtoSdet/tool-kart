@@ -10,9 +10,9 @@ const tool = getToolBySlug("pdf-tools")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "PDF Tools: Merge, Split, Compress, Image to PDF",
+  title: "PDF Tools: Merge, Split, Rotate, Watermark",
   description:
-    "Merge, split, compress to a KB limit, turn images into a PDF, or optimize — free, in your browser, documents never uploaded.",
+    "Merge, split, compress, rotate, page numbers, watermark, images to PDF — free, in your browser, documents never uploaded.",
   path,
   keywords: tool.keywords,
 });
@@ -63,7 +63,7 @@ export default function PdfToolsPage() {
       <ToolPage
         slug={tool.slug}
         title="PDF Tools"
-        description="Merge, split, compress to KB, image to PDF and optimize — privately, in your browser."
+        description="Merge, split, compress, rotate, page numbers, watermark, image to PDF — privately, in your browser."
         howToSteps={howToSteps}
         explainer={
           <>
@@ -112,6 +112,24 @@ export default function PdfToolsPage() {
                 </Link>{" "}
                 renders the pages you tap as JPG/PNG images (150 DPI for forms, 300 for print),
                 singly or as a ZIP — for forms that want an image, not a PDF.
+              </li>
+              <li>
+                <strong>Sideways pages:</strong>{" "}
+                <Link href="/tools/rotate-pdf" className="text-blue-600 underline dark:text-blue-400">
+                  rotate PDF
+                </Link>{" "}
+                turns just the wrong pages 90° or 180° without touching quality.
+              </li>
+              <li>
+                <strong>Report finishing:</strong>{" "}
+                <Link href="/tools/add-page-numbers" className="text-blue-600 underline dark:text-blue-400">
+                  add page numbers
+                </Link>{" "}
+                (skip the cover, roman numerals) and stamp a{" "}
+                <Link href="/tools/watermark-pdf" className="text-blue-600 underline dark:text-blue-400">
+                  DRAFT watermark
+                </Link>{" "}
+                — visual only, not security.
               </li>
               <li>
                 <strong>Only photos:</strong>{" "}
