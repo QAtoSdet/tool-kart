@@ -1,5 +1,28 @@
 # Project status — at a glance
 
+## Update 2026-12-21 evening (audit fix-first mini-batch)
+- Evening re-audit scored application 8.5/10 (8.1 incl. discoverability),
+  flat vs re-audit; breadth stopped raising the score. This batch closes
+  its fix-first list. State: **44 tools EN+Hindi, 17 guides, 8 hubs,
+  sitemap 164, tests 1395+.** Ads/affiliates off; Hindi drafted, not
+  native-reviewed; CI workflow still blocked on GitHub App Workflows
+  permission; AdSense **February 2027 base case** (3 clicks/28d,
+  indexed share unmeasured vs 164).
+- **Hub links root cause: text-extractor artifact, not SSR.** Hub grid
+  is a server component; built HTML contains every tool card link.
+  Pinned by CategoryHubView.test.tsx (static markup, all 8 hubs).
+- BMR page no longer carries BMI age/disclaimer copy (EN+Hindi split
+  labels); privacy/About refreshed for developer/health clusters,
+  settings-only share links, ECI/Sarathi/WHO-ICMR sources, test count;
+  compress-to-KB explainer now names Sarathi DL presets + DL/voter
+  guides EN+Hindi; terminology test auto-discovers every
+  Devanagari-bearing source file (was a stale hand list missing 6+
+  label files); MEASUREMENT baseline corrected (164 URLs, 146
+  discovered, quota variable ~13 accepted 2026-12-21, 28-day
+  performance 3/1,481/0.2%/43.5); homepage brand "Tool Kart"
+  consistent; schema Offer price numeric; Converters hub copy honest
+  about one converter.
+
 ## Update 2026-12-21 (Health tools — BMI + BMR/TDEE; tools 43–44; backlog complete)
 - Chosen by Vikas 21 Dec 2026 ("Build BMI and BMR calculators — finish
   the backlog"). **44 tools EN+Hindi, 17 guides, sitemap 159 → 164.**

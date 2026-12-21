@@ -8,16 +8,17 @@ import { join } from "node:path";
  * Hindi copy. SEO keyword arrays, Hinglish blocks, comments and code
  * identifiers are excluded — search-term variants there are intentional.
  */
-const ROOTS = ["src/app/hi", "src/components/hi"];
-const LIB_FILES = [
-  "src/lib/hindi.ts",
-  "src/lib/hindi-exams.ts",
-  "src/lib/hindi-guides.ts",
-  "src/lib/image-labels-hi.ts",
-  "src/lib/image-to-kb-labels-hi.ts",
-  "src/lib/pdf-labels.ts",
-  "src/lib/related-tools.ts",
-];
+/**
+ * Corpus is auto-discovered: every source file containing Devanagari,
+ * wherever Hindi copy lives (hi routes, label libs such as
+ * dev-labels-hi / salary-labels-hi / small-savings-labels-hi /
+ * nps-gratuity-labels-hi / gst-invoice-labels-hi / gst-items-hi, and
+ * bilingual components such as HealthCalculators). A hand-maintained
+ * list went stale as new clusters shipped (evening audit 2026-12-21).
+ * Hinglish blocks are excluded: Roman-script search phrasing there is
+ * intentional and copyLines only keeps Devanagari lines anyway.
+ */
+const EXCLUDED = new Set(["src/lib/hinglish.ts"]);
 
 function collect(dir: string): string[] {
   const out: string[] = [];
@@ -42,7 +43,11 @@ function copyLines(file: string): string[] {
     });
 }
 
-const FILES = [...ROOTS.flatMap(collect), ...LIB_FILES];
+const FILES = collect("src").filter(
+  (file) =>
+    !EXCLUDED.has(file) &&
+    /[\u0900-\u097F]/.test(readFileSync(join(process.cwd(), file), "utf8")),
+);
 
 /** Banned variants -> accepted term (backlog §9). */
 const BANNED: Array<[string, string]> = [
@@ -61,7 +66,7 @@ const BANNED: Array<[string, string]> = [
 
 describe("Hindi terminology consistency", () => {
   it("scans a meaningful corpus", () => {
-    expect(FILES.length).toBeGreaterThan(40);
+    expect(FILES.length).toBeGreaterThan(80);
   });
 
   for (const [banned, accepted] of BANNED) {

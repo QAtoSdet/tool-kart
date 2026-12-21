@@ -22,7 +22,7 @@ export default function PrivacyPage() {
 
       <h2>The content you process stays on your device</h2>
       <p>
-        All of our tools — image and PDF tools, calculators, converters and generators — run
+        All of our tools — image, PDF, developer and health tools, calculators, converters and generators — run
         entirely in your web browser. The files you select and the values
         you type are processed locally and are <strong>never uploaded to or stored on our
         servers</strong>. We have no database of your files or inputs because that data never
@@ -47,11 +47,14 @@ export default function PrivacyPage() {
       <p>
         Some calculators offer an opt-in &quot;copy link&quot; button that puts the numbers you
         typed (for example a date of birth or salary) into the link&apos;s URL so the result can
-        be shared. Anyone with that link can see those numbers, and the link may remain in
+        be shared; other share links carry only settings (for example a chosen preset or page
+        range), never your content. Anyone with that link can see those numbers, and the link may remain in
         browser history. We scrub query strings from analytics (below), so those values are not
         sent to Google Analytics, but only share such links with people you trust. Tools with
-        secrets or files — password and QR generators, image and PDF tools, the GST invoice
-        generator — deliberately have no such link.
+        secrets, files or body data — password and QR generators, image and PDF tools, the GST
+        invoice generator, the developer tools (JSON, Base64 and URL encode/decode, where pasted
+        content is never uploaded or put in a link) and the BMI/BMR health calculators (height,
+        weight and age are never put in a link) — deliberately have no such link.
       </p>
 
       <h2>Data collected by third-party services</h2>

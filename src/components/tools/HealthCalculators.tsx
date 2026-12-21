@@ -38,7 +38,7 @@ import {
 
 export interface HealthLabels {
   sex: string; male: string; female: string;
-  age: string; ageHint: string;
+  age: string; ageHint: string; bmrAgeHint: string;
   height: string; heightCm: string; feet: string; inches: string;
   weight: string;
   waist: string; waistHint: string;
@@ -55,7 +55,7 @@ export interface HealthLabels {
   copyResult: string; copied: string;
   bmiResultLine: string; // {bmi} {who} {indian}
   bmrLink: string; bmiLink: string; ageLink: string;
-  notAdvice: string;
+  notAdvice: string; bmrNotAdvice: string;
   activity: string;
   activities: Record<ActivityLevel, string>;
   bmrTitle: string; bmrSub: string;
@@ -75,6 +75,7 @@ export interface HealthLabels {
 export const ENGLISH_HEALTH_LABELS: HealthLabels = {
   sex: "Sex", male: "Male", female: "Female",
   age: "Age (years)", ageHint: "Adult bands only (18+). BMI categories do not apply to children, pregnancy, or very muscular/older adults the same way — see limitations below.",
+  bmrAgeHint: "Adults only (18+). BMR equations are adult estimates and do not apply to children, pregnancy, or very muscular/older adults the same way — see limitations below.",
   height: "Height", heightCm: "Height (cm)", feet: "Feet", inches: "Inches",
   weight: "Weight (kg)",
   waist: "Waist (cm, optional)", waistHint: "Measure around the navel, relaxed. Adds waist-to-height ratio and the Indian waist cut-off (90 cm men, 80 cm women).",
@@ -103,6 +104,7 @@ export const ENGLISH_HEALTH_LABELS: HealthLabels = {
   bmiLink: "Check your BMI on WHO and Indian bands in the BMI calculator →",
   ageLink: "Need exact age from date of birth? Age calculator →",
   notAdvice: "Educational estimate only — not medical advice, diagnosis or a diet plan. BMI cannot tell muscle from fat and misreads pregnancy, athletes, older adults and some conditions. If you are concerned about your weight or health, talk to a doctor or registered dietitian. Nothing you type is uploaded or put in a share link.",
+  bmrNotAdvice: "Educational estimate only — not medical advice, diagnosis or a diet plan. BMR/TDEE equations estimate average burn and can be off by 10% or more for an individual; they misread pregnancy, athletes, older adults and some conditions. If you are concerned about your weight or health, talk to a doctor or registered dietitian. Nothing you type is uploaded or put in a share link.",
   activity: "Activity level",
   activities: {
     sedentary: "Sedentary — desk job, little exercise (×1.2)",
@@ -138,6 +140,7 @@ export const ENGLISH_HEALTH_LABELS: HealthLabels = {
 export const HINDI_HEALTH_LABELS: HealthLabels = {
   sex: "लिंग", male: "पुरुष", female: "महिला",
   age: "उम्र (साल)", ageHint: "सिर्फ़ वयस्कों (18+) के बैंड। बच्चों, गर्भावस्था, बहुत मांसपेशियों वाले या बुज़ुर्गों पर BMI श्रेणियाँ उसी तरह लागू नहीं होतीं — नीचे सीमाएँ देखें।",
+  bmrAgeHint: "सिर्फ़ वयस्क (18+)। BMR फ़ॉर्मूले वयस्कों के अनुमान हैं और बच्चों, गर्भावस्था, बहुत मांसपेशियों वाले या बुज़ुर्गों पर उसी तरह लागू नहीं होते — नीचे सीमाएँ देखें।",
   height: "ऊँचाई", heightCm: "ऊँचाई (cm)", feet: "फ़ीट", inches: "इंच",
   weight: "वज़न (kg)",
   waist: "कमर (cm, वैकल्पिक)", waistHint: "नाभि के आस-पास, ढीला नापें। इससे waist-to-height ratio और भारतीय कमर सीमा (पुरुष 90 cm, महिला 80 cm) भी दिखेगी।",
@@ -166,6 +169,7 @@ export const HINDI_HEALTH_LABELS: HealthLabels = {
   bmiLink: "WHO और भारतीय बैंड में अपना BMI देखें — BMI कैलकुलेटर →",
   ageLink: "जन्मतिथि से सही उम्र चाहिए? उम्र कैलकुलेटर →",
   notAdvice: "यह सिर्फ़ शैक्षणिक अनुमान है — चिकित्सा सलाह, निदान या diet plan नहीं। BMI मांसपेशी और चर्बी में फ़र्क़ नहीं कर सकता और गर्भावस्था, खिलाड़ियों, बुज़ुर्गों व कुछ स्थितियों में ग़लत पढ़ता है। वज़न या सेहत की चिंता हो तो डॉक्टर या registered dietitian से बात करें। आप जो डालते हैं वह कहीं upload नहीं होता और share link में भी नहीं जाता।",
+  bmrNotAdvice: "यह सिर्फ़ शैक्षणिक अनुमान है — चिकित्सा सलाह, निदान या diet plan नहीं। BMR/TDEE फ़ॉर्मूले औसत खर्च का अनुमान देते हैं और किसी व्यक्ति के लिए 10% या ज़्यादा ग़लत हो सकते हैं; गर्भावस्था, खिलाड़ियों, बुज़ुर्गों व कुछ स्थितियों में ये ग़लत पढ़ते हैं। वज़न या सेहत की चिंता हो तो डॉक्टर या registered dietitian से बात करें। आप जो डालते हैं वह कहीं upload नहीं होता और share link में भी नहीं जाता।",
   activity: "गतिविधि स्तर (activity level)",
   activities: {
     sedentary: "बैठा काम — desk job, बहुत कम exercise (×1.2)",
@@ -238,7 +242,7 @@ function useBody(): BodyState {
   };
 }
 
-function BodyFields({ t, b, idPrefix, withAge = true }: { t: HealthLabels; b: BodyState; idPrefix: string; withAge?: boolean }) {
+function BodyFields({ t, b, idPrefix, withAge = true, ageHint }: { t: HealthLabels; b: BodyState; idPrefix: string; withAge?: boolean; ageHint?: string }) {
   const switchUnit = (u: "cm" | "ft") => {
     if (u === b.unit) return;
     if (u === "ft" && Number(b.heightCm) > 0) {
@@ -262,7 +266,7 @@ function BodyFields({ t, b, idPrefix, withAge = true }: { t: HealthLabels; b: Bo
         </div>
       </Field>
       {withAge ? (
-        <Field label={t.age} htmlFor={`${idPrefix}-age`} hint={t.ageHint}>
+        <Field label={t.age} htmlFor={`${idPrefix}-age`} hint={ageHint ?? t.ageHint}>
           <Input id={`${idPrefix}-age`} type="number" min={18} max={100} inputMode="numeric" value={b.age} onChange={(e) => b.setAge(e.target.value)} />
         </Field>
       ) : null}
@@ -433,7 +437,7 @@ export function BmrCalculator({
   return (
     <div className="space-y-6">
       <Card>
-        <BodyFields t={t} b={b} idPrefix="bmr" />
+        <BodyFields t={t} b={b} idPrefix="bmr" ageHint={t.bmrAgeHint} />
         <div className="mt-4">
           <Field label={t.activity} htmlFor="bmr-activity">
             <select
@@ -516,7 +520,7 @@ export function BmrCalculator({
             <a href={bmiHref} className="text-sm text-blue-600 underline dark:text-blue-400">{t.bmiLink}</a>
             <a href={ageHref} className="text-sm text-blue-600 underline dark:text-blue-400">{t.ageLink}</a>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">{t.notAdvice}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{t.bmrNotAdvice}</p>
         </>
       ) : null}
     </div>

@@ -159,12 +159,12 @@ export const CATEGORY_HUBS: CategoryHub[] = [
   {
     category: "Converters",
     slug: "converters",
-    title: "Unit Converters: Length, Weight & Area",
+    title: "Unit Converter: Length, Weight & Area",
     shortTitle: "Converters",
     description:
-      "Free online unit converters for length, weight, area and temperature, including sq ft to sq m and Celsius to Fahrenheit. Instant and private.",
+      "Free online unit converter for length, weight, area and temperature, including sq ft to sq m, Indian land units and Celsius to Fahrenheit. Instant and private.",
     intro:
-      "Convert between common units instantly — length, weight, area and temperature — all in your browser.",
+      "One converter covering length, weight, area (including Indian land units) and temperature — convert both ways instantly, all in your browser.",
     whoFor:
       "Home buyers and renters comparing flat sizes, cooks following recipes in unfamiliar units, and anyone converting length, weight, area or temperature quickly and privately.",
     choosing: [

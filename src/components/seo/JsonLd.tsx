@@ -45,7 +45,7 @@ export function ToolJsonLd({
       url,
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Any (web browser)",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+      offers: { "@type": "Offer", price: 0, priceCurrency: "INR" },
       isAccessibleForFree: true,
       inLanguage,
       author: publisher,
