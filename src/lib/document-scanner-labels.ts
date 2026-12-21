@@ -175,7 +175,7 @@ export const HINDI_SCANNER_LABELS: ScannerLabels = {
   pageSize: "PDF पेज साइज़",
   pageSizes: { a4: "A4", letter: "Letter", original: "असली अनुपात" },
   dpi: "रेज़ोल्यूशन",
-  margin: "किनारा (mm)",
+  margin: "मार्जिन (mm)",
   targetKb: "PDF साइज़ टारगेट",
   noTarget: "सबसे अच्छी क्वालिटी",
   makePdf: "PDF बनाएँ",

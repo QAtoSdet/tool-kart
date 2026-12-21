@@ -20,7 +20,7 @@ const path = `/tools/${tool.slug}`;
 export const metadata: Metadata = buildMetadata({
   title: "BMI Calculator for India: WHO & Indian Cut-Offs",
   description:
-    "BMI calculator with Indian cut-offs (overweight 23, obesity 25) beside WHO bands (25/30), healthy weight range and waist-to-height. Free, private.",
+    "BMI calculator with WHO bands (25/30) beside Indian cut-offs: healthy below 23, overweight from 23; obesity from 25 (ICMR-NIN: above 27.5). Free, private.",
   path,
   keywords: tool.keywords,
 });

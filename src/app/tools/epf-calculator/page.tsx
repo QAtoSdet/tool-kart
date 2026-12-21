@@ -60,7 +60,7 @@ const faqs: FaqItem[] = [
 ];
 
 const howToSteps: string[] = [
-  "Enter your monthly basic + DA from your payslip, and whether PF is calculated on the ₹25,000 wage ceiling or your full basic + DA (a ₹3,000 PF deduction means the ceiling).",
+  "Enter your monthly basic + DA from your payslip, and whether PF is calculated on the ₹25,000 wage ceiling or your full basic + DA (if basic + DA is above ₹25,000, a ₹3,000 PF deduction means PF is restricted to the ceiling).",
   "Add your current EPF balance, age, retirement age, expected yearly hike and any extra VPF. Check the interest rate — 8.25% declared for FY2025-26 — and edit it when a new rate is announced.",
   "See the monthly split (you / employer EPF / EPS pension), your estimated balance at retirement, the year-by-year table and any tax-threshold warning. Copy the result or a shareable link.",
 ];
@@ -85,7 +85,7 @@ export default function EpfCalculatorPage() {
               The Employees&apos; Provident Fund (EPF) is the retirement savings scheme run by
               EPFO for salaried employees. You contribute 12% of basic pay + dearness allowance
               and your employer contributes another 12% — but the employer&apos;s share is split:
-              8.33% of wages goes to the EPS pension scheme and only the balance reaches your PF
+              8.33% of wages (up to the ₹25,000 ceiling, at most ₹2,083) goes to the EPS pension scheme and only the balance reaches your PF
               account. Interest is declared every year: <strong>8.25% for FY2025-26</strong>{" "}
               (Central Board of Trustees, 2 March 2026, PIB; ratified June 2026), the same as
               FY2024-25. The FY2026-27 rate is not declared yet, which is why the rate above is

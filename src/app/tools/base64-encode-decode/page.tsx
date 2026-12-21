@@ -41,7 +41,7 @@ const faqs: FaqItem[] = [
   {
     question: "Is anything uploaded?",
     answer:
-      "No. Encoding and decoding run in your browser, including files. That is the safe way to inspect a token or payload; pasting it into a server-side decoder hands it to someone else.",
+      "No. Encoding and decoding run in your browser, including files, and share links never contain what you pasted. That is the safe way to inspect a token or payload; pasting it into a server-side decoder hands it to someone else.",
   },
 ];
 

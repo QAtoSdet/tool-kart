@@ -41,7 +41,7 @@ const faqs: FaqItem[] = [
   {
     question: "Is my URL sent anywhere?",
     answer:
-      "No. Encoding, decoding and query editing happen in your browser. Links often carry tokens and personal data in the query string, so they should not be pasted into server-side tools either.",
+      "No. Encoding, decoding and query editing happen in your browser, and share links for this page never contain the link you pasted. Links often carry tokens and personal data in the query string, so they should not be pasted into server-side tools either.",
   },
 ];
 

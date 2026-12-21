@@ -59,7 +59,7 @@ export default function HindiBase64Page() {
         path={path}
         englishPath={englishPath}
         hub={{ name: "Developer Tools", href: "/developer-tools" }}
-        privacyText="Encode और decode आपके ब्राउज़र में होता है। Text, token या फ़ाइल कहीं upload नहीं होती।"
+        privacyText="Encode और decode आपके ब्राउज़र में होता है। Text, token या फ़ाइल कहीं upload नहीं होती, और किसी share link में भी नहीं जाती।"
         faqs={faqs}
         explainer={
           <>

@@ -59,7 +59,7 @@ export default function HindiUrlPage() {
         path={path}
         englishPath={englishPath}
         hub={{ name: "Developer Tools", href: "/developer-tools" }}
-        privacyText="Encode, decode और query बदलाव आपके ब्राउज़र में होता है। Link कहीं upload नहीं होता।"
+        privacyText="Encode, decode और query बदलाव आपके ब्राउज़र में होता है। Paste किया link कहीं upload नहीं होता, और page के share link में भी नहीं जाता।"
         faqs={faqs}
         explainer={
           <>

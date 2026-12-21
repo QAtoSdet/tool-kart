@@ -15,7 +15,7 @@ const englishPath = "/tools/bmi-calculator";
 const path = `/hi${englishPath}`;
 const title = "BMI कैलकुलेटर";
 const metaDescription =
-  "BMI भारतीय कट-ऑफ़ (overweight 23, obesity 25) और WHO बैंड (25/30) दोनों में देखें — स्वस्थ वज़न सीमा और waist-to-height के साथ। मुफ़्त, निजी।";
+  "BMI WHO बैंड (25/30) और भारतीय कट-ऑफ़ दोनों में देखें: स्वस्थ 23 से नीचे, overweight 23 से; obesity 25 से (ICMR-NIN: 27.5 से ऊपर)। मुफ़्त, निजी।";
 
 export const metadata: Metadata = buildMetadata({
   title: "BMI कैलकुलेटर — भारतीय कट-ऑफ़ के साथ",

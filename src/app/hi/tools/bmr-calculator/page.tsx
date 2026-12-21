@@ -14,7 +14,7 @@ const englishPath = "/tools/bmr-calculator";
 const path = `/hi${englishPath}`;
 const title = "BMR और TDEE कैलकुलेटर";
 const metaDescription =
-  "BMR (Mifflin–St Jeor) और activity के हिसाब से TDEE — वज़न बनाए रखने, घटाने और बढ़ाने के सुरक्षित calorie लक्ष्य और macro बँटवारा। मुफ़्त, निजी।";
+  "BMR (Mifflin–St Jeor) और activity के हिसाब से TDEE — वज़न बनाए रखने, घटाने और बढ़ाने के calorie लक्ष्य का अनुमान और macro बँटवारा। मुफ़्त, निजी।";
 
 export const metadata: Metadata = buildMetadata({
   title: "BMR और TDEE कैलकुलेटर — रोज़ की calorie",

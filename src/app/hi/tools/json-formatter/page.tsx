@@ -59,7 +59,7 @@ export default function HindiJsonFormatterPage() {
         path={path}
         englishPath={englishPath}
         hub={{ name: "Developer Tools", href: "/developer-tools" }}
-        privacyText="JSON की सारी processing आपके ब्राउज़र में होती है। Paste किया JSON कहीं upload या सेव नहीं होता।"
+        privacyText="JSON की सारी processing आपके ब्राउज़र में होती है। Paste किया JSON कहीं upload या सेव नहीं होता, और किसी share link में भी नहीं जाता।"
         faqs={faqs}
         explainer={
           <>

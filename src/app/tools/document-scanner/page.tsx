@@ -12,7 +12,7 @@ const path = `/tools/${tool.slug}`;
 export const metadata: Metadata = buildMetadata({
   title: "Document Scanner: Scan to PDF in Browser, Free",
   description:
-    "Scan documents with your phone camera in the browser: auto corners, straighten, black & white or colour, multi-page PDF under 100/200/500 KB. No upload.",
+    "Scan documents in the browser: auto corners (adjust by hand on white-on-white), straighten, B&W or colour, multi-page PDF under 100/200/500 KB. No upload.",
   path,
   keywords: tool.keywords,
 });

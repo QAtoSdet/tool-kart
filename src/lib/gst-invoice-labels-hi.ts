@@ -4,7 +4,7 @@ import type { InvoiceLabels } from "@/components/tools/GstInvoiceGenerator";
  * Hindi labels for the GST invoice generator widget.
  * Drafted by Muse under Vikas's standing approval (21 Dec 2026); NOT
  * native-reviewed. Finance/business loanword register per PR #23
- * (इनवॉइस, बिल, टैक्स, ड्राफ़्ट, प्रिंट, डाउनलोड, चेकलिस्ट).
+ * (इनवॉइस, बिल, टैक्स, ड्राफ़्ट, प्रिंट, डाउनलोड, जाँच-सूची).
  */
 export const HINDI_INVOICE_LABELS: InvoiceLabels = {
   docType: "दस्तावेज़ का प्रकार",
@@ -91,7 +91,9 @@ export const HINDI_INVOICE_LABELS: InvoiceLabels = {
     "ड्राफ़्ट सिर्फ़ इसी ब्राउज़र (localStorage) में रहते हैं — इस डिवाइस/ब्राउज़र का कोई भी उपयोगकर्ता उन्हें खोल सकता है। लोगो और हस्ताक्षर की इमेज सेव नहीं होतीं।",
   noShareLink:
     "इनवॉइस के लिए शेयर लिंक नहीं दिया जाता: बिज़नेस नाम, GSTIN और रकम कभी URL में नहीं होनी चाहिए। प्रिंट/PDF इनवॉइस भेजें।",
-  checklist: "Rule 46 चेकलिस्ट",
+  checklist: "Rule 46 जाँच-सूची",
+  warnCompositionInterState:
+    "⚠ कंपोज़िशन डीलर दूसरे राज्य की सप्लाई नहीं कर सकता: place of supply विक्रेता के राज्य से अलग है, इसलिए इस सप्लाई के लिए यह bill of supply जारी नहीं हो सकता। कंपोज़िशन सप्लाई अपने ही राज्य के अंदर होनी चाहिए।",
   warnSellerName: "विक्रेता का नाम और पता डालें (Rule 46(a))।",
   warnSellerGstin: "Tax invoice के लिए सही विक्रेता GSTIN डालें (Rule 46(a))।",
   warnInvoiceNo: "इनवॉइस नंबर 16 अक्षर तक: अक्षर, अंक, “-”, “/” (Rule 46(b))।",
