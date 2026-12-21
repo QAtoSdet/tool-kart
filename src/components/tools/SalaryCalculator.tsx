@@ -39,7 +39,7 @@ export const ENGLISH_SALARY_LABELS: SalaryLabels = {
   hraPercent: "HRA (% of basic)",
   hraHint: "Commonly 50% of basic in 50%-cap cities, 40% elsewhere. Special allowance is whatever CTC is left after basic, HRA, employer PF and gratuity.",
   pfCeiling: "PF on ₹25,000/month wage ceiling",
-  pfCeilingHint: "On: employee and employer PF are ₹3,000/month each (ceiling raised from ₹15,000 on 17 Sep 2026). Off: 12% of full basic each. Check your payslip — employers differ.",
+  pfCeilingHint: "On: 12% of basic up to the ₹25,000 ceiling — ₹3,000/month each once basic reaches ₹25,000, less below it (ceiling raised from ₹15,000 on 17 Sep 2026). Off: 12% of full basic each. Check your payslip — employers differ.",
   gratuity: "Gratuity provision inside CTC",
   gratuityHint: "About 4.81% of basic (15 days' wages per year of service), the usual CTC provision. It is not monthly cash.",
   professionalTax: "Professional tax (₹/month)",

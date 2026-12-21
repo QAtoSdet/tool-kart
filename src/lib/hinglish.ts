@@ -389,7 +389,7 @@ export function passportPhotoHinglish(): HinglishItem[] {
   return [
     {
       question: "Passport size photo kaise banaye?",
-      answer: `Upar apni photo chunein ya camera se lein, chehra oval guide ke andar frame karein, phir "Make photo + print sheet" dabayein. Ek photo ${passport.width} × ${passport.height} pixel (300 DPI) ki JPG milegi aur saath mein print sheet bhi. Photo upload nahi hoti — sab browser mein hota hai.`,
+      answer: `Upar apni photo chunein ya camera se lein, chehra oval guide ke andar frame karein, phir "फ़ोटो + प्रिंट शीट बनाएँ" dabayein. Ek photo ${passport.width} × ${passport.height} pixel (300 DPI) ki JPG milegi aur saath mein print sheet bhi. Photo upload nahi hoti — sab browser mein hota hai.`,
     },
     {
       question: "Passport size photo ka size kitna hota hai?",
@@ -403,7 +403,7 @@ export function passportPhotoHinglish(): HinglishItem[] {
     {
       question: "Photo ka background safed kaise kare?",
       answer:
-        "Sabse achha tareeka hai saadi halki deewar ke saamne photo lena. Agar background pehle se halka hai to upar \"Whiten a near-white background\" wala option use safed ki taraf kar deta hai. Ye AI background removal nahi hai — rangeen ya bhara hua background isse nahi hatega.",
+        "Sabse achha tareeka hai saadi halki deewar ke saamne photo lena. Agar background pehle se halka hai to upar \"लगभग सफ़ेद पृष्ठभूमि को सफ़ेद करें\" wala option use safed ki taraf kar deta hai. Ye AI background removal nahi hai — rangeen ya bhara hua background isse nahi hatega.",
     },
   ];
 }
@@ -511,7 +511,7 @@ export function salaryHinglish(): HinglishItem[] {
     {
       question: "PF kitna katta hai salary se?",
       answer:
-        "Employee PF basic ka 12% hota hai. Agar company 25000 rupaye mahina wage ceiling par PF kaatti hai (17 Sep 2026 se nayi ceiling; purani 15000 thi) to har taraf 3000 rupaye mahina (saal ke 36000) katega, basic chahe kitna bhi ho. Poore basic par PF ho to 50000 basic par 6000 rupaye mahina katega. Upar toggle se dono hisaab dekh sakte hain.",
+        "Employee PF basic ka 12% hota hai. Agar company 25000 rupaye mahina wage ceiling par PF kaatti hai (17 Sep 2026 se nayi ceiling; purani 15000 thi) to basic 25000 ya usse zyada hone par har taraf 3000 rupaye mahina (saal ke 36000) katega; basic 25000 se kam ho to har taraf basic ka 12% katega (employer ke hisse mein se EPS pension wala hissa alag jata hai, kul employer PF wahi rehta hai). Poore basic par PF ho to 50000 basic par 6000 rupaye mahina katega. Upar toggle se dono hisaab dekh sakte hain.",
     },
   ];
 }
@@ -678,7 +678,7 @@ export function gratuityHinglish(): HinglishItem[] {
     },
     {
       question: "Gratuity par tax lagta hai kya?",
-      answer: "Gair-sarkari karmchari ke liye 2000000 rupaye tak gratuity aam taur par poori tax-free hai; usse zyada par salary aay ke roop mein tax lagta hai. Sarkari karmchari ki gratuity poori tax-mukt hai.",
+      answer: "Gair-sarkari karmchari ke liye tax chhoot teen rakam mein sabse kam tak hai: formula se bani rakam, 2000000 rupaye, aur mili hui gratuity (not-covered mein formula ki jagah aakhiri 10 mahine ki ausat salary ka aadha x poore saal). Chhoot se zyada hisse par salary aay ke roop mein tax lagta hai. Sarkari karmchari ki gratuity poori tax-mukt hai.",
     },
   ];
 }
@@ -698,7 +698,7 @@ export function documentScannerHinglish(): HinglishItem[] {
     {
       question: "Photo tedhi aayi hai, scan seedha kaise hoga?",
       answer:
-        "Corner kagaz ke asal kinaron par rakhein — tool perspective theek karke kagaz ko seedha A4 page bana deta hai. Kagaz ko gehri rang ki mez par rakhein to corner apne-aap milne ke chance badh jaate hain. Safed kagaz safed mez par ho to corner haath se khinchne pad sakte hain.",
+        "Corner kagaz ke asal kinaron par rakhein — tool perspective theek karke kagaz ko seedha page bana deta hai — output page size A4, Letter ya kagaz ka asli anupaat (original ratio), jo aap chunein. Kagaz ko gehri rang ki mez par rakhein to corner apne-aap milne ke chance badh jaate hain. Safed kagaz safed mez par ho to corner haath se khinchne pad sakte hain.",
     },
     {
       question: "Kya ye scanner text padhta hai (OCR)?",
@@ -718,7 +718,7 @@ export function whiteBackgroundHinglish(): HinglishItem[] {
     {
       question: "Passport photo ka background change karna safe hai kya?",
       answer:
-        "Sirf background badalna aam taur par theek hai, lekin chehra badalna, sundar banana ya reshape karna risky hai — edited photo reject ho sakti hai. Ye tool sirf background badalta hai, chehra nahi chhoota. Phir bhi apna notice zaroor padhein: kuch exam (SSC, RRB) upload ki jagah live photo lete hain.",
+        "Sirf background badalna aam taur par theek hai, lekin chehra badalna, sundar banana ya reshape karna risky hai — edited photo reject ho sakti hai. Ye tool sirf background badalta hai, chehra nahi chhoota. Phir bhi apna notice zaroor padhein: kuch exam (SSC, RRB) upload ki jagah portal mein live photo lete hain aur ID se milaan karte hain, isliye puraani ya edited lagne wali photo wahan risky hai.",
     },
     {
       question: "Background hatane par baal kat rahe hain, kya karun?",
@@ -838,7 +838,7 @@ export function bmiHinglish(): HinglishItem[] {
   return [
     {
       question: "BMI kaise nikale, 170 cm aur 70 kg ka BMI kitna hoga?",
-      answer: `BMI = wazan (kg) ÷ (height metre mein × height metre mein). 70 kg aur 170 cm (1.70 m) ka BMI = 70 ÷ (1.70 × 1.70) = lagbhag ${num(Math.round(ex * 10) / 10)}. WHO ke hisaab se ye normal hai (18.5–24.9), lekin Bharatiya/Eshiyai cut-off mein 23 se upar overweight maana jata hai, isliye yahi number India mein overweight dikhega. 170 cm ke liye Bharatiya swasth wazan lagbhag ${num(Math.round(range.minKg * 10) / 10)}–${num(Math.round(range.maxKg * 10) / 10)} kg hai.`,
+      answer: `BMI = wazan (kg) ÷ (height metre mein × height metre mein). 70 kg aur 170 cm (1.70 m) ka BMI = 70 ÷ (1.70 × 1.70) = lagbhag ${num(Math.round(ex * 10) / 10)}. WHO ke hisaab se ye normal hai (18.5–24.9), lekin Bharatiya/Eshiyai cut-off mein 23 ya usse upar overweight maana jata hai, isliye yahi number India mein overweight dikhega. 170 cm ke liye Bharatiya swasth wazan lagbhag ${num(Math.round(range.minKg * 10) / 10)}–${num(Math.round(range.maxKg * 10) / 10)} kg hai.`,
     },
     {
       question: "Bharat mein normal BMI kitna hota hai?",

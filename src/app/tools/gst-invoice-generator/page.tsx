@@ -30,7 +30,7 @@ const faqs: FaqItem[] = [
   {
     question: "What must a GST tax invoice contain (Rule 46)?",
     answer:
-      "Rule 46 of the CGST Rules lists the particulars: supplier name, address and GSTIN; a consecutive serial number of at most 16 characters (letters, numbers, hyphen, slash) unique for the financial year; date; recipient name, address and GSTIN if registered (for unregistered buyers, name/address/state details are mandatory at ₹50,000 or more); HSN/SAC code; description; quantity and unit for goods; total and taxable value after discount; rate and amount of each tax (CGST, SGST/UTGST, IGST, cess); place of supply with state name for inter-state supplies; delivery address where different; whether tax is payable on reverse charge; and the supplier's signature. The checklist above the preview flags anything missing.",
+      "Rule 46 of the CGST Rules lists the particulars: supplier name, address and GSTIN; a consecutive serial number of at most 16 characters (letters, numbers, hyphen, slash) unique for the financial year; date; recipient name, address and GSTIN if registered (for unregistered buyers, name/address/state details are mandatory at ₹50,000 or more); HSN/SAC code; description; quantity and unit for goods; total and taxable value after discount; rate and amount of each tax (CGST, SGST/UTGST, IGST, cess); place of supply with state name for inter-state supplies; delivery address where different; whether tax is payable on reverse charge; and the supplier's signature. For the Tax Invoice document type, the checklist above the preview flags anything missing.",
   },
   {
     question: "Which GST rates can I use after the 2025 rate changes?",
@@ -45,7 +45,7 @@ const faqs: FaqItem[] = [
   {
     question: "I am under the composition scheme. Can I use this?",
     answer:
-      "Yes — choose “Bill of Supply (composition)”. Composition dealers must not collect GST from the buyer, so the generator charges no tax and prints the required words “composition taxable person, not eligible to collect tax on supplies”. Do not issue a tax invoice or show GST separately.",
+      "Yes — choose “Bill of Supply (composition)”. Composition dealers must not collect GST from the buyer, so the generator charges no tax and prints the required words “composition taxable person, not eligible to collect tax on supplies”. Do not issue a tax invoice or show GST separately. Composition dealers also cannot make inter-state supplies, so the place of supply must be in your own state.",
   },
   {
     question: "Does the GSTIN check prove a GSTIN is genuine?",
@@ -63,7 +63,7 @@ const howToSteps: string[] = [
   "Enter seller and buyer details. Typing a GSTIN checks its format/checksum and fills the state automatically.",
   "Set invoice number (max 16 characters), date, place of supply and reverse-charge status; the CGST+SGST vs IGST split is explained live.",
   "Add items with HSN/SAC, quantity, unit, rate, discount and GST slab (cess only for notified goods); choose tax-inclusive or exclusive rates.",
-  "Pick a design, add logo, bank details or a UPI payment QR if you want, check the Rule 46 checklist, then Print / Save as PDF.",
+  "Pick a design, add logo, bank details or a UPI payment QR if you want, check the Rule 46 checklist (Tax Invoice type), then Print / Save as PDF.",
 ];
 
 const h2 = "text-xl font-semibold text-slate-900 dark:text-white";
@@ -110,7 +110,7 @@ export default function GstInvoiceGeneratorPage() {
               GST law does not prescribe an invoice design; Rule 46 of the CGST Rules prescribes
               the particulars (supplier/recipient details, serial number up to 16 characters,
               HSN/SAC, taxable value, each tax rate and amount, place of supply for inter-state
-              supplies, reverse-charge status, signature). The checklist above the preview checks
+              supplies, reverse-charge status, signature). For a Tax Invoice, the checklist above the preview checks
               those fields. This generator is <strong>not</strong> government-approved, does not
               file e-invoices and cannot create an IRN: if your aggregate turnover exceeded ₹5
               crore in any financial year from 2017-18, B2B invoices must be reported to an

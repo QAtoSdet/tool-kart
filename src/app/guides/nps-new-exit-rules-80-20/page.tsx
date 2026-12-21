@@ -10,7 +10,8 @@ import { getGuideBySlug } from "@/lib/guides";
  * NPS 80:20 exit-rules guide. Verified 21 Dec 2026 against PFRDA's press
  * release of 19 Dec 2025 (Exit Regulations amendment, effective 16 Dec 2025):
  * non-government normal exit up to 80% lump sum / at least 20% annuity,
- * corpus bands ₹8L/₹12L, 15-year vesting, premature exit 20:80 unchanged.
+ * corpus bands ₹8L/₹12L, 15-year vesting (All Citizen only; corporate/
+ * government at retirement), premature exit 20:80 unchanged.
  * Tax: only 60% exempt on closure — matches NPS calculator page.
  */
 
@@ -37,7 +38,7 @@ const faqs: FaqItem[] = [
   {
     question: "What are the new NPS withdrawal rules (80:20)?",
     answer:
-      "Since PFRDA's December 2025 amendment, non-government NPS subscribers (All Citizen and Corporate) can take up to 80% of the corpus as a lump sum at normal exit, with at least 20% used to buy an annuity — replacing the old 60:40 split. Normal exit is now after 15 years of subscription or age 60, whichever is earlier.",
+      "Since PFRDA's December 2025 amendment, non-government NPS subscribers (All Citizen and Corporate) can take up to 80% of the corpus as a lump sum at normal exit, with at least 20% used to buy an annuity — replacing the old 60:40 split. For All Citizen subscribers, normal exit is now after 15 years of subscription or age 60, whichever is earlier; corporate and government subscribers exit at retirement/superannuation.",
   },
   {
     question: "Is the 80% NPS lump sum tax-free?",
@@ -57,7 +58,7 @@ const faqs: FaqItem[] = [
   {
     question: "Can I exit NPS early under the new rules?",
     answer:
-      "Premature exit is unchanged in structure: up to 20% lump sum and at least 80% annuity, with 100% lump sum allowed only if the corpus is up to ₹5 lakh. The flexibility in the new rules is at normal exit (15 years or age 60), not an early-exit loosening.",
+      "Premature exit is unchanged in structure: up to 20% lump sum and at least 80% annuity, with 100% lump sum allowed only if the corpus is up to ₹5 lakh. The flexibility in the new rules is at normal exit (for All Citizen, 15 years or age 60), not an early-exit loosening.",
   },
 ];
 
@@ -85,8 +86,10 @@ export default function NpsExitRulesGuidePage() {
           PFRDA&apos;s December 2025 amendment lets{" "}
           <strong>non-government NPS subscribers take up to 80% as a lump sum</strong> at normal
           exit, with <strong>at least 20% buying an annuity</strong> — down from the old
-          compulsory 40% annuity. Normal exit itself moved earlier:{" "}
-          <strong>15 years of subscription or age 60, whichever is earlier</strong>. The catch
+          compulsory 40% annuity (government subscribers stay at 60/40). For All Citizen
+          subscribers, normal exit itself moved earlier:{" "}
+          <strong>15 years of subscription or age 60, whichever is earlier</strong>;
+          corporate and government subscribers exit at retirement/superannuation. The catch
           most headlines skip: <strong>only 60% is tax-free</strong>, so the extra 20% slice is
           taxable. Model your corpus, lump sum, pension and taxable slice in the{" "}
           <Link href="/tools/nps-calculator">NPS calculator</Link>, which uses these rules.
@@ -105,8 +108,9 @@ export default function NpsExitRulesGuidePage() {
             60:40).
           </li>
           <li>
-            <strong>Vesting:</strong> normal exit after 15 years of subscription or at 60,
-            whichever is earlier (was: till age 60 for All Citizen).
+            <strong>Vesting (All Citizen only):</strong> normal exit after 15 years of subscription
+            or at 60, whichever is earlier (was: till age 60). Corporate and government
+            subscribers exit at retirement/superannuation.
           </li>
           <li>
             <strong>Lock-in for premature exit</strong> (All Citizen) removed; premature-exit

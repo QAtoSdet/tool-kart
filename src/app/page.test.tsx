@@ -24,9 +24,9 @@ describe("Homepage", () => {
     }
   });
 
-  it("uses the one-word brand spelling people search for, within snippet limits", () => {
+  it("uses the consistent brand spelling, within snippet limits", () => {
     const title = (metadata.title as { absolute: string }).absolute;
-    expect(title).toMatch(/^Toolkart/);
+    expect(title).toMatch(/^Tool Kart/);
     expect(title.length).toBeLessThanOrEqual(60);
     expect((metadata.description as string).length).toBeLessThanOrEqual(160);
   });

@@ -35,7 +35,7 @@ const faqs: FaqItem[] = [
   {
     question: "How is PF calculated in this calculator?",
     answer:
-      "Employee and employer PF are each 12% of basic. With the wage-ceiling toggle on, PF wages are capped at ₹25,000 a month — the statutory ceiling from 17 September 2026 (S.O. 5109(E)); older articles still quote ₹15,000 — so each side is ₹3,000 a month (₹36,000 a year) however high basic is. With it off, each side is 12% of full basic — on ₹50,000 basic that is ₹6,000 a month. Employers differ, so check your payslip. Part of the employer's share goes to the pension scheme (EPS); that split does not change take-home, so it is shown as one employer PF line.",
+      "Employee and employer PF are each 12% of basic. With the wage-ceiling toggle on, PF wages are capped at ₹25,000 a month — the statutory ceiling from 17 September 2026 (S.O. 5109(E)); older articles still quote ₹15,000 — so each side is ₹3,000 a month (₹36,000 a year) once basic reaches ₹25,000, and 12% of basic below that. With it off, each side is 12% of full basic — on ₹50,000 basic that is ₹6,000 a month. Employers differ, so check your payslip. Part of the employer's share goes to the pension scheme (EPS); that split does not change take-home, so it is shown as one employer PF line.",
   },
   {
     question: "How much professional tax should I enter?",

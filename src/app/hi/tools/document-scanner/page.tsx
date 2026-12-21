@@ -13,7 +13,7 @@ const englishPath = "/tools/document-scanner";
 const path = `/hi${englishPath}`;
 const title = "डॉक्यूमेंट स्कैनर — फ़ोन से PDF स्कैन करें";
 const metaDescription =
-  "कैमरे से दस्तावेज़ स्कैन करके PDF बनाएँ: कॉर्नर अपने-आप, पेज सीधा, ब्लैक एंड व्हाइट या कलर, 100/200/500 KB से नीचे। अपलोड नहीं होता।";
+  "कैमरे से दस्तावेज़ स्कैन कर PDF बनाएँ: कॉर्नर अपने-आप खोजने की कोशिश (सफ़ेद पर सफ़ेद हो तो हाथ से ठीक करें), B&W या कलर, 100/200/500 KB से नीचे। अपलोड नहीं।";
 
 export const metadata: Metadata = buildMetadata({
   title,

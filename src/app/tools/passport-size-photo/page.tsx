@@ -26,7 +26,7 @@ const faqs: FaqItem[] = [
   {
     question: "Can I use this photo for my Indian passport application?",
     answer:
-      "There is nothing to upload. At a Passport Seva Kendra or Post Office Passport Seva Kendra your photograph is captured live, and passportindia.gov.in publishes no online photo-upload KB or pixel size — so no website can honestly sell you a “passport upload size”. Only minors below 4 carry a printed 4.5 × 3.5 cm photo with a white background, and manual/other-centre applications affix the same printed size; this tool makes exactly that print size. Checked on passportindia.gov.in on 20 December 2026.",
+      "There is nothing to upload. At a Passport Seva Kendra or Post Office Passport Seva Kendra your photograph is captured live, and passportindia.gov.in publishes no online photo-upload KB or pixel size — so no website can honestly sell you a “passport upload size”. Only minors below 4 carry a printed 4.5 × 3.5 cm photo with a white background, and manual/other-centre applications affix the same printed size. Note the order there is height × width — 3.5 cm wide × 4.5 cm tall, a portrait photo, which is exactly this tool's 35 × 45 mm preset; do not print it landscape. This tool makes exactly that print size. Checked on passportindia.gov.in on 20 December 2026.",
   },
   {
     question: "How many passport-size photos fit on a 4 × 6 inch sheet?",
@@ -99,7 +99,9 @@ export default function PassportSizePhotoPage() {
               guarantee — always check your form or visa instructions. And for an actual Indian
               passport: the Passport Seva Kendra captures your photo live, there is no photo to
               upload, and only under-4s and manual applications carry the printed 4.5 × 3.5 cm
-              copy this tool makes.
+              copy this tool makes — that order is height × width, i.e. 3.5 cm wide × 4.5 cm
+              tall in portrait, the same as the 35 × 45 mm preset here; do not print it
+              landscape.
             </p>
             <p>
               For a photo that passes: plain light wall, daylight from the front, no cap or

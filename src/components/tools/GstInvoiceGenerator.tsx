@@ -102,6 +102,7 @@ export interface InvoiceLabels {
   draftPrivacy: string;
   noShareLink: string;
   checklist: string;
+  warnCompositionInterState: string;
   warnSellerName: string;
   warnSellerGstin: string;
   warnInvoiceNo: string;
@@ -211,6 +212,8 @@ export const ENGLISH_INVOICE_LABELS: InvoiceLabels = {
   noShareLink:
     "No shareable link is offered for invoices: business names, GSTINs and amounts must never sit in a URL. Send the printed/PDF invoice instead.",
   checklist: "Rule 46 checklist",
+  warnCompositionInterState:
+    "⚠ Composition dealers cannot make inter-state supplies: the place of supply is in a different state from the seller, so this bill of supply cannot be issued for this supply. Composition supplies must stay within your own state.",
   warnSellerName: "Add the seller name and address (Rule 46(a)).",
   warnSellerGstin: "Add a valid seller GSTIN for a tax invoice (Rule 46(a)).",
   warnInvoiceNo: "Invoice number must be ≤16 characters: letters, numbers, “-”, “/” (Rule 46(b)).",
@@ -580,6 +583,11 @@ export function GstInvoiceGenerator({ labels = ENGLISH_INVOICE_LABELS }: { label
             : L.supplyInter}{" "}
           ({stateByCode(d.sellerState)?.name ?? d.sellerState} → {stateByCode(d.placeOfSupply)?.name ?? d.placeOfSupply})
         </p>
+        {d.docType === "bill-of-supply" && d.placeOfSupply !== d.sellerState ? (
+          <p className="rounded-lg bg-red-50 p-3 text-sm text-red-900 dark:bg-red-950/40 dark:text-red-200" role="alert">
+            {L.warnCompositionInterState}
+          </p>
+        ) : null}
         <Field label={L.irn} htmlFor="irn" hint={L.irnHint}>
           <Input id="irn" value={d.irn} onChange={(e) => set("irn", e.target.value.trim())} autoComplete="off" />
         </Field>
@@ -705,17 +713,19 @@ export function GstInvoiceGenerator({ labels = ENGLISH_INVOICE_LABELS }: { label
           </Field>
         </div>
 
-        <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
-          <h2 className="font-semibold text-slate-900 dark:text-white">{L.checklist}</h2>
-          {warnings.length ? (
-            <ul className="mt-2 list-disc pl-5 text-sm text-amber-800 dark:text-amber-300">
-              {warnings.map((w) => <li key={w}>{w}</li>)}
-            </ul>
-          ) : (
-            <p className="mt-2 text-sm text-green-700 dark:text-green-400">{L.allGood}</p>
-          )}
-          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{L.eInvoiceNote}</p>
-        </div>
+        {d.docType === "tax-invoice" ? (
+          <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+            <h2 className="font-semibold text-slate-900 dark:text-white">{L.checklist}</h2>
+            {warnings.length ? (
+              <ul className="mt-2 list-disc pl-5 text-sm text-amber-800 dark:text-amber-300">
+                {warnings.map((w) => <li key={w}>{w}</li>)}
+              </ul>
+            ) : (
+              <p className="mt-2 text-sm text-green-700 dark:text-green-400">{L.allGood}</p>
+            )}
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{L.eInvoiceNote}</p>
+          </div>
+        ) : null}
 
         <div className="flex flex-wrap gap-3">
           <button type="button" onClick={() => { trackToolComplete("print"); window.print(); }} className="rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white hover:bg-blue-700">

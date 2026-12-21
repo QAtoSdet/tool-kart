@@ -270,7 +270,7 @@ export const GUIDES: Guide[] = [
     title: "NPS New Exit Rules: 80% Lump Sum, 20% Annuity — and the Tax Gap",
     metaTitle: "NPS New Exit Rules: 80:20 Explained",
     description:
-      "PFRDA's December 2025 NPS exit rules: 80% lump sum, 20% annuity, ₹8/₹12 lakh corpus bands, 15-year vesting — and why only 60% is tax-free.",
+      "PFRDA Dec 2025 NPS exit rules: non-government 80% lump sum, 20% annuity (government 60/40), ₹8/₹12 lakh bands, All Citizen 15-year vesting; only 60% tax-free.",
     category: "Finance",
     relatedToolSlug: "nps-calculator",
     keywords: [

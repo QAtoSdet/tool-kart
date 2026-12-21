@@ -21,7 +21,7 @@ const path = `/tools/${tool.slug}`;
 export const metadata: Metadata = buildMetadata({
   title: "BMR & TDEE Calculator: Daily Calorie Needs",
   description:
-    "BMR by Mifflin–St Jeor and TDEE by activity level, with maintain, lose and gain calorie targets at safe rates and macro split. Free, private.",
+    "BMR by Mifflin–St Jeor and TDEE by activity level, with maintain, lose and gain calorie target estimates and macro split. Free, private.",
   path,
   keywords: tool.keywords,
 });

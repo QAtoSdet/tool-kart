@@ -11,7 +11,7 @@ const path = `/tools/${tool.slug}`;
 export const metadata: Metadata = buildMetadata({
   title: "NPS Calculator: Corpus, Lump Sum & Pension",
   description:
-    "Free NPS calculator: monthly contribution to corpus at 60, 80% lump sum and 20% annuity split, pension estimate and tax. Market-linked, in your browser.",
+    "Free NPS calculator: corpus at 60, non-government 80% lump sum / 20% annuity (government 60/40), pension estimate and tax. Market-linked, not guaranteed.",
   path,
   keywords: tool.keywords,
 });
@@ -75,7 +75,7 @@ export default function NpsCalculatorPage() {
       <ToolPage
         slug={tool.slug}
         title="NPS Calculator"
-        description="National Pension System corpus at 60 with the December 2025 exit rules: up to 80% lump sum, at least 20% annuity, pension and tax split."
+        description="National Pension System corpus at 60 with the December 2025 exit rules: non-government subscribers up to 80% lump sum, at least 20% annuity (government 60/40), pension and tax split."
         howToSteps={howToSteps}
         explainer={
           <>

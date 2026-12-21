@@ -1,5 +1,21 @@
 # Project status — at a glance
 
+## Update 2026-12-21 night (Hindi A0 correctness fixes)
+- All 15 A0 fix-first items from the Hindi backlog addendum fixed
+  (correctness only; register decisions व्यवस्था/रिजीम, कर-योग्य/टैक्स योग्य
+  etc. left for Vikas). Salary/EPF PF ₹3,000 qualified by basic ≥
+  ₹25,000 ceiling; SSY maturity 21 years from opening; NPS All-Citizen
+  15-year + non-government 80/20 qualifiers; EPS ₹2,083 cap in labels;
+  gratuity Hinglish least-of-three; मान्यता→धारणा/अनुमान (choice flagged
+  for Vikas to confirm); passport Hinglish button names + child size
+  order; white-bg edited-photo warning restored; scanner meta/margin
+  honesty; BMI/BMR snippet overclaims removed; HRA पुनः जाँचा + wage
+  definition; GST Rule 46 checklist Tax-Invoice-only + composition
+  inter-state warning; dev-tools share-link assurance; crop
+  hides-not-redacts + redaction gloss; चेकलिस्ट→जाँच-सूची. EN fixed
+  wherever it carried the same flaw. Pinned by src/lib/hindi-a0.test.ts.
+  Hindi still drafted, not native-reviewed. Sitemap unchanged 164.
+
 ## Update 2026-12-21 evening (audit fix-first mini-batch)
 - Evening re-audit scored application 8.5/10 (8.1 incl. discoverability),
   flat vs re-audit; breadth stopped raising the score. This batch closes

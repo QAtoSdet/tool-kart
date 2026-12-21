@@ -113,7 +113,7 @@ export default function PpfVsSsyGuidePage() {
           <li>
             <strong>Term:</strong> PPF 15 years from the end of the opening financial year,
             extendable in 5-year blocks with or without deposits. SSY deposits run 15 years from
-            opening; the account matures when the girl turns 21 (earlier closure on marriage
+            opening; the account matures 21 years after opening (earlier closure on marriage
             after 18, per scheme rules).
           </li>
           <li>
