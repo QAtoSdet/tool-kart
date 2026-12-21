@@ -39,6 +39,8 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/pdf-to-jpg", name: "PDF से JPG बनाएँ", lastModified: "2026-12-21" },
   // Document scanner (21 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/tools/document-scanner", name: "डॉक्यूमेंट स्कैनर — फ़ोन से PDF स्कैन", lastModified: "2026-12-21" },
+  // White-background photo (21 Dec 2026): drafted Hindi, not native-reviewed.
+  { enPath: "/tools/white-background-photo", name: "सफ़ेद पृष्ठभूमि फ़ोटो बनाएँ", lastModified: "2026-12-21" },
   // PDF batch 2 (21 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/tools/rotate-pdf", name: "PDF पेज घुमाएँ (Rotate PDF)", lastModified: "2026-12-21" },
   { enPath: "/tools/add-page-numbers", name: "PDF में पेज नंबर लगाएँ", lastModified: "2026-12-21" },

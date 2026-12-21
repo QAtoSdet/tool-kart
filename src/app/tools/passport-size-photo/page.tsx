@@ -106,7 +106,11 @@ export default function PassportSizePhotoPage() {
               sunglasses, neutral expression, eyes open and looking at the camera, head and
               shoulders filling most of the frame with a little space above your hair. If the wall
               came out grey, the whitening option flattens a near-white background — a threshold,
-              not AI removal, so a coloured background still needs a retake. Brightness and
+              not AI removal. For a coloured wall or curtain, run the photo through the{" "}
+              <Link href="/tools/white-background-photo" className="text-blue-600 underline">
+                white background photo maker
+              </Link>{" "}
+              first, then come back here for the print sheet. Brightness and
               contrast fix a dull phone photo; go gently, because over-edited ID photos get
               rejected.
             </p>

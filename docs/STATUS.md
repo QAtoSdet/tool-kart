@@ -1,5 +1,34 @@
 # Project status — at a glance
 
+## Update 2026-12-21 (White-background photo — tool 35)
+- New `/tools/white-background-photo` + Hindi twin + Hinglish block, chosen
+  by Vikas 21 Dec 2026 ("Build the white-background photo tool next").
+  **Hindi drafted, NOT native-reviewed** (loanword register per PR #23).
+  Real-photo / phone check still needed from Vikas (hair, glasses, busy bg).
+- Segmentation decision, with evidence: BRIA RMBG-1.4/2.0 weights are
+  non-commercial (CC BY-NC / BRIA licence; commercial use needs a paid
+  agreement) — rejected for an AdSense site. ISNet (DIS) and MODNet
+  weights are Apache-2.0, but quantised ONNX is ~26–44 MB plus
+  onnxruntime-web: heavy download/inference on low-end phones and would
+  need third-party model hosting, weakening "nothing uploads". Shipped
+  hybrid classical instead, no new dependency: border-seeded flood fill by
+  colour distance to sampled border colours (enclosed white shirt stays
+  subject), distance-ramp feather + mask blur, manual erase/restore brush
+  with size + undo, before/after slider. Honest limits on-page (busy
+  background, flyaway hair, glasses, white-on-white); face never retouched,
+  edited-face rejection + live-photo (SSC/RRB) warnings, check-your-notice.
+- Backgrounds: white default (exam notices), light grey/blue labelled
+  general-use only (no invented notice allowance), transparent PNG.
+  Upload/camera/paste/drag-drop, HEIC lazy decode reuse, working size
+  capped 1600px. Handoff to exact-KB pipeline: photo presets only,
+  face-guide crop, checklist, preset filenames (CTET preset = 35×45mm
+  passport size; print sheet stays in passport maker). Settings-only
+  share link (bg/strength/feather, never the photo).
+- Registry (Image), image hub, homepage Popular, related inbound ≥3
+  pinned, inbound links from passport + compress-to-KB pages,
+  schema/FAQ/HowTo/OG. Sitemap 130 → 132 URLs. Tests 1209 → 1224.
+  Ads/affiliates/GA4/env untouched.
+
 ## Update 2026-12-21 (Document scanner — tool 34)
 - New `/tools/document-scanner` + Hindi twin + Hinglish block, chosen by
   Vikas 21 Dec 2026 ("Build the document scanner next"). **Hindi drafted,
