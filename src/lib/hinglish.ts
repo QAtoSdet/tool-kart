@@ -18,6 +18,7 @@ import { convert } from "@/lib/unit-convert";
 import { calculateAge, checkEligibility } from "@/lib/date-math";
 import { calculateReverseSip, calculateSip, estimateEquityTax } from "@/lib/sip";
 import { compareRegimes, hraExemption } from "@/lib/income-tax";
+import { calculateHra, calculateSalary } from "@/lib/salary";
 import { fdMaturity, rdMaturity } from "@/lib/interest";
 import { passphraseEntropyBits, passwordEntropyBits } from "@/lib/password";
 import { analyzeText } from "@/lib/text-stats";
@@ -475,6 +476,66 @@ export function pdfToJpgHinglish(): HinglishItem[] {
       question: "JPG ka size KB me kaise kam kare?",
       answer:
         "150 DPI aur 70–85% quality par convert karein, phir Compress Image to KB tool mein apne form ki sahi limit (jaise 100 KB) daal dein — woh khud sahi setting dhoondh lega.",
+    },
+  ];
+}
+
+export function salaryHinglish(): HinglishItem[] {
+  const base = {
+    basicPercentOfCtc: 50, hraPercentOfBasic: 50, pfCeiling: true,
+    gratuityInCtc: true, professionalTaxMonthly: 200, rentMonthly: 25000,
+    city: "Bengaluru", other80C: 0, otherDeductions: 0,
+  };
+  const lakh12 = calculateSalary({ ...base, ctc: 1200000 });
+  const lakh6 = calculateSalary({ ...base, ctc: 600000, rentMonthly: 0, city: "Other", professionalTaxMonthly: 0 });
+  return [
+    {
+      question: "12 lakh CTC par in-hand salary kitni hogi?",
+      answer: `Aam structure par (basic CTC ka 50%, HRA basic ka 50%, PF 15000 wage ceiling par, gratuity CTC mein, professional tax 200 rupaye mahina) 12 lakh CTC par gross cash salary lagbhag ${formatINR(lakh12.grossCash)} saal hogi aur naye regime mein in-hand lagbhag ${formatINR(lakh12.newRegime.takeHomeMonthly)} mahina (${formatINR(lakh12.newRegime.takeHomeAnnual)} saal) hoga. Tax nil hoga kyunki 75000 standard deduction ke baad taxable income 12 lakh se kam hai aur 87A rebate milti hai. Apne offer letter ka breakup upar daalein — asal rakam usi par nirbhar hai.`,
+    },
+    {
+      question: "CTC aur in-hand salary mein kya farak hai?",
+      answer:
+        "CTC company ka kul kharch hai — usmein employer PF aur gratuity provision bhi hota hai, jo har mahine haath mein nahi milta. Gross salary basic + HRA + special allowance hai. Usmein se employee PF, professional tax aur income tax katne ke baad jo bachta hai wahi in-hand ya take-home salary hai, jo bank account mein aati hai.",
+    },
+    {
+      question: "6 lakh CTC par mahina kitna milega?",
+      answer: `Upar wale structure par, bina kiraye aur bina professional tax ke, 6 lakh CTC par in-hand lagbhag ${formatINR(lakh6.newRegime.takeHomeMonthly)} mahina hoga aur dono regime mein tax nil hoga. Professional tax lagta ho to apni payslip wali rakam upar daalein.`,
+    },
+    {
+      question: "PF kitna katta hai salary se?",
+      answer:
+        "Employee PF basic ka 12% hota hai. Agar company 15000 rupaye mahina wage ceiling par PF kaatti hai to har taraf 1800 rupaye mahina (saal ke 21600) katega, basic chahe kitna bhi ho. Poore basic par PF ho to 50000 basic par 6000 rupaye mahina katega. Upar toggle se dono hisaab dekh sakte hain.",
+    },
+  ];
+}
+
+export function hraHinglish(): HinglishItem[] {
+  const blr = calculateHra({
+    basicPlusDaMonthly: 50000, hraMonthly: 25000, rentMonthly: 25000,
+    months: 12, city: "Bengaluru", period: "ty2026-27",
+  });
+  const blrBefore = calculateHra({
+    basicPlusDaMonthly: 50000, hraMonthly: 25000, rentMonthly: 30000,
+    months: 12, city: "Bengaluru", period: "fy2025-26",
+  });
+  const blrAfter = calculateHra({
+    basicPlusDaMonthly: 50000, hraMonthly: 25000, rentMonthly: 30000,
+    months: 12, city: "Bengaluru", period: "ty2026-27",
+  });
+  return [
+    {
+      question: "HRA exemption kaise nikale?",
+      answer: `Teen rakam mein se sabse kam wali tax-free hoti hai: asal HRA, kiraya minus (basic + DA) ka 10%, aur sheher ke hisaab se (basic + DA) ka 50% ya 40%. Example: basic + DA 50000 mahina, HRA 25000, kiraya 25000, Bengaluru — seemayein ${formatINR(blr.limits.actualHra)}, ${formatINR(blr.limits.rentMinus10PercentBasic)} aur ${formatINR(blr.limits.percentOfBasic)} hain, isliye exemption ${formatINR(blr.exemption)} hogi aur ${formatINR(blr.taxableHra)} HRA par tax lagega. HRA sirf purane regime mein milta hai.`,
+    },
+    {
+      question: "Bengaluru metro hai kya HRA ke liye?",
+      answer: `1 April 2026 se haan. Tax Year 2026-27 se aath sheheron mein 50% seema hai: Delhi, Mumbai, Kolkata, Chennai, Hyderabad, Pune, Ahmedabad aur Bengaluru. FY 2025-26 tak Bengaluru mein 40% seema thi. Example: basic + DA 50000, HRA 25000, kiraya 30000 par exemption pehle ${formatINR(blrBefore.exemption)} thi, ab ${formatINR(blrAfter.exemption)} hai. Upar period badalkar dono hisaab dekh sakte hain.`,
+    },
+    {
+      question: "Kiraya na dein to HRA par tax lagega kya?",
+      answer:
+        "Haan. Agar aap kiraya nahi dete ya apne ghar mein rehte hain to poora HRA tax yogya hoga — exemption sirf tab milti hai jab aap sach mein kiraya dekar aise ghar mein rehte hon jo aapka apna na ho. Kiraya (basic + DA) ke 10% ya usse kam ho tab bhi exemption nil hoti hai.",
     },
   ];
 }

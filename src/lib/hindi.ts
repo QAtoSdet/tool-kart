@@ -39,6 +39,9 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/guides/aadhaar-photo-update", name: "आधार फ़ोटो अपडेट: ऑनलाइन अपलोड क्यों नहीं होता", lastModified: "2026-12-20" },
   { enPath: "/tools/sip-calculator", name: "SIP कैलकुलेटर", lastModified: "2026-12-20" },
   { enPath: "/tools/income-tax-calculator", name: "आयकर कैलकुलेटर", lastModified: "2026-12-20" },
+  // Overnight Batch 4 (21 Dec 2026): drafted Hindi, not native-reviewed.
+  { enPath: "/tools/salary-calculator", name: "सैलरी कैलकुलेटर — CTC से इन-हैंड", lastModified: "2026-12-21" },
+  { enPath: "/tools/hra-calculator", name: "HRA कैलकुलेटर", lastModified: "2026-12-21" },
   { enPath: "/tools/interest-calculator", name: "FD, RD और ब्याज कैलकुलेटर", lastModified: "2026-12-20" },
   { enPath: "/tools/cgpa-to-percentage", name: "CGPA से प्रतिशत कैलकुलेटर", lastModified: "2026-12-20" },
   { enPath: "/tools/unit-converter", name: "यूनिट कन्वर्टर — बीघा, कट्ठा, गुंठा", lastModified: "2026-12-20" },

@@ -759,13 +759,16 @@ Your checklist:
 - Registry/related-tools/image-hub/homepage Popular/sitemap/hreflang wired;
   sitemap 104 → 106 URLs. Indexing queue gains both URLs.
 
-## Update 2026-12-21 (overnight Batch 3 — PDF to JPG, merged after PR #25)
+## Update 2026-12-21 (overnight Batch 3 — PDF to JPG, merged PR #26)
+- Merged 21 Dec 2026 as PR #26, squash merge `43c315c`; 25 tools,
+  sitemap 112 URLs in build.
 - New 25th tool (built as 23rd on the pre-PPF/SSY base, integrated on top of
-  PR #25 `569c3d4` by three-way merge keeping both batches; 25 tools total) `/tools/pdf-to-jpg` + Hindi `/hi/tools/pdf-to-jpg` (drafted
-  Hindi, not native-reviewed — flagged for Vikas) with a Hinglish block.
-  pdf.js spike succeeded, so the rotate/page-numbers/watermark fallback was
-  not needed: `pdfjs-dist` 6.5.438 is dynamic-imported only when a PDF is
-  picked (like the HEIC decoder), worker emitted as a separate asset via
+  PR #25 `569c3d4` by three-way merge keeping both batches; 25 tools total)
+  `/tools/pdf-to-jpg` + Hindi `/hi/tools/pdf-to-jpg` (drafted Hindi, not
+  native-reviewed — flagged for Vikas) with a Hinglish block. pdf.js spike
+  succeeded, so the rotate/page-numbers/watermark fallback was not needed:
+  `pdfjs-dist` 6.5.438 is dynamic-imported only when a PDF is picked (like
+  the HEIC decoder), worker emitted as a separate asset via
   `new URL(..., import.meta.url)`. First-load JS 126 kB (≈ PDF hub 124 kB);
   lazy payload fetched on first PDF only: pdf.js chunk 449 kB raw / 134 kB
   gzip + worker 1.19 MB raw / 367 kB gzip.
@@ -782,12 +785,41 @@ Your checklist:
 - Known limits: no cMap/standard-font assets bundled (embedded-font PDFs —
   the norm for certificates/statements — render fine; a PDF relying on
   non-embedded CJK cMaps may miss glyphs); real-phone check still Vikas's.
-- Verified locally: 1036/1036 tests (17 new), lint/tsc/build clean, plus a
-  headless-Chromium smoke test rendering a real 2-page PDF to JPGs + ZIP.
 - Built overnight in `repo-overnight-pdf-jpg` from main `459a5d5` (manifest
-  `overnight-batch3-paths.txt`); push waited for Vikas's morning approval.
-  Integrated 21 Dec on top of PPF/SSY (PR #25, `569c3d4`) in
-  `repo-merge-pdf-jpg` by three-way merge of the shared files (`tools.ts`,
-  `hindi.ts`, `hinglish.ts`, `related-tools.ts`, `categories.ts`,
-  `src/app/page.tsx`, `hindi-pages.test.tsx`, `share-state.ts`, this file),
-  counts bumped to 25 tools / 112 sitemap URLs, both batches kept.
+  `overnight-batch3-paths.txt`); integrated 21 Dec on top of PPF/SSY
+  (PR #25, `569c3d4`) in `repo-merge-pdf-jpg` by three-way merge, counts
+  bumped to 25 tools / 112 sitemap URLs, both batches kept; merged as
+  PR #26 (`43c315c`) after Vikas's morning approval.
+
+## Update 2026-12-21 (overnight Batch 4 — salary take-home + HRA)
+- Final overnight batch: built locally from main `459a5d5` (PR #24) as
+  23rd/24th tools, integrated 21 Dec on top of PR #26 (`43c315c`, 25 tools)
+  in `repo-merge-salary-hra` by three-way merge of the shared files
+  (tools/hindi/hinglish/related-tools/categories/homepage/share-state/
+  hindi-pages count pin 27/27/this file), keeping PPF, Sukanya Samriddhi
+  and PDF-to-JPG. Now 26th/27th tools; 27 tools total, sitemap 112 → 116
+  URLs. Indexing queue gains 4 URLs (EN+Hindi salary + HRA).
+- New `/tools/salary-calculator` (CTC → in-hand: editable basic/HRA %
+  breakup, special allowance balancing figure, PF employee + employer with
+  ₹15,000 wage-ceiling toggle, gratuity provision ≈4.81% toggle,
+  professional tax as user-typed monthly amount — deliberately NO state
+  table, income tax old vs new via the income-tax lib incl. 87A + marginal
+  relief, monthly/annual in-hand both regimes, employer-cost vs take-home
+  honesty line; ₹12L CTC defaults → ₹93,796/mo in-hand new regime) and
+  `/tools/hra-calculator` (least-of-three, part-year months, city + period
+  selectors) + Hindi twins (drafted, NOT native-reviewed — flagged for
+  Vikas) + Hinglish blocks computed from the same lib (`src/lib/salary.ts`).
+  Educational, not tax advice; both link the income-tax tool. Removed
+  "hra exemption calculator" keyword from the income-tax registry entry
+  (now on the HRA tool).
+- HRA metro list VERIFIED official: Income Tax Department site
+  (incometaxindia.gov.in, "Employees – Benefits allowable" [TY 2026-27],
+  Schedule III Table Sl. No. 11 & Rule 279, Income-tax Rules 2026) lists
+  eight 50% cities from 1 Apr 2026 — Delhi, Mumbai, Kolkata, Chennai,
+  Hyderabad, Pune, Ahmedabad, Bengaluru; 40% elsewhere. FY 2025-26 keeps
+  the classic four (s.10(13A)/Rule 2A); period selector ships both.
+  Old-regime-only + landlord PAN >₹1L notes on-page.
+- Registry/related (inbound ≥3 pinned)/finance hub/homepage Popular/
+  hreflang/schema/OG/shareable state wired.
+- Verified locally after integration: 1089/1089 tests, lint/tsc/build
+  clean, sitemap 116 URLs in build (salary 116 kB, HRA 115 kB first load).

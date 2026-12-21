@@ -1,0 +1,113 @@
+import type { Metadata } from "next";
+import { HindiToolPage } from "@/components/hi/HindiToolPage";
+import { HinglishQuickAnswers } from "@/components/hi/HinglishQuickAnswers";
+import { hraHinglish } from "@/lib/hinglish";
+import { HraCalculator } from "@/components/tools/HraCalculator";
+import { HINDI_HRA_LABELS } from "@/lib/salary-labels-hi";
+import type { FaqItem } from "@/components/tools/ToolPage";
+import { ToolJsonLd } from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/components/seo/metadata";
+
+// Hindi copy drafted by Muse under Vikas's standing approval (overnight Batch 4,
+// 21 Dec 2026); not native-reviewed.
+const englishPath = "/tools/hra-calculator";
+const path = `/hi${englishPath}`;
+const title = "HRA कैलकुलेटर";
+const metaDescription =
+  "मुफ़्त HRA कैलकुलेटर हिंदी में: तीन सीमाओं में सबसे कम वाला कर-मुक्त हिस्सा, 1 अप्रैल 2026 से आठ शहरों में 50% सीमा के साथ।";
+
+export const metadata: Metadata = buildMetadata({
+  title: "HRA कैलकुलेटर — कर-मुक्त हिस्सा कितना होगा",
+  description: metaDescription,
+  path,
+  keywords: ["hra कैलकुलेटर", "hra calculator in hindi", "hra exemption kaise nikale", "bengaluru metro hra"],
+});
+
+const faqs: FaqItem[] = [
+  {
+    question: "HRA का कर-मुक्त हिस्सा कैसे निकलता है?",
+    answer:
+      "कर-मुक्त हिस्सा किराए की अवधि के लिए तीन रकमों में सबसे कम होता है: (1) मिला असली HRA, (2) किराया घटा वेतन (बेसिक + सेवानिवृत्ति लाभों वाला DA, और टर्नओवर कमीशन) का 10%, और (3) सूचीबद्ध शहर में उस वेतन का 50%, बाकी जगह 40%। बाकी HRA कर-योग्य है। उदाहरण: बेसिक + DA ₹50,000 महीना, HRA ₹25,000, बेंगलुरु में किराया ₹25,000 — सीमाएँ साल में ₹3,00,000, ₹2,40,000 और ₹3,00,000 हैं, इसलिए कर-मुक्त हिस्सा ₹2,40,000 और कर-योग्य HRA ₹60,000 है।",
+  },
+  {
+    question: "किन शहरों में 50% सीमा है?",
+    answer:
+      "Tax Year 2026-27 से (1 अप्रैल 2026 की सैलरी से) आठ शहरों में: दिल्ली, मुंबई, कोलकाता, चेन्नई, हैदराबाद, पुणे, अहमदाबाद और बेंगलुरु — आयकर नियम, 2026, नियम 279, जैसा आयकर विभाग की आधिकारिक साइट (incometaxindia.gov.in) पर दिया है। FY 2025-26 तक सिर्फ़ दिल्ली, मुंबई, कोलकाता और चेन्नई में 50% सीमा थी; बेंगलुरु, हैदराबाद, पुणे और अहमदाबाद में 40% थी। बाकी हर जगह दोनों अवधियों में 40% है। जिस साल के लिए घोषणा या फ़ाइल कर रहे हैं, ऊपर वही अवधि चुनें।",
+  },
+  {
+    question: "क्या नई टैक्स व्यवस्था में HRA छूट मिलती है?",
+    answer:
+      "नहीं। HRA छूट सिर्फ़ पुरानी व्यवस्था में है; डिफ़ॉल्ट नई व्यवस्था में पूरा HRA कर-योग्य है। इसलिए सिर्फ़ HRA देखकर व्यवस्था न चुनें — आयकर कैलकुलेटर या सैलरी कैलकुलेटर में किराए और छूटों समेत दोनों का कुल टैक्स तुलना करें।",
+  },
+  {
+    question: "अपने घर में रहते हैं या किराया नहीं देते तो?",
+    answer:
+      "तब कोई छूट नहीं — पूरा HRA कर-योग्य है। छूट तभी मिलती है जब सच में HRA मिलता हो, आप ऐसे घर का किराया देते हों जो आपका अपना न हो, और वहीं रहते हों। किराया बेसिक + DA के 10% या उससे कम हो तो दूसरी सीमा शून्य होती है और HRA कितना भी बड़ा हो, छूट नहीं मिलती।",
+  },
+  {
+    question: "नियोक्ता कौन से कागज़ माँगेगा?",
+    answer:
+      "आमतौर पर घोषणा के लिए किराया अनुबंध और किराए की रसीदें (Tax Year 2026-27 से Form 124, पहले Form 12BB)। सालाना किराया ₹1,00,000 से ज़्यादा हो तो मकान मालिक का नाम, पता और PAN नियोक्ता को देना ज़रूरी है। अनुबंध और भुगतान का प्रमाण (बैंक ट्रांसफ़र सबसे आसान) संभालकर रखें।",
+  },
+];
+
+const h2 = "text-xl font-semibold text-slate-900 dark:text-white";
+
+export default function HindiHraCalculatorPage() {
+  return (
+    <>
+      <ToolJsonLd name={title} description={metaDescription} path={path} faqs={faqs} inLanguage="hi" />
+      <HindiToolPage
+        title={title}
+        description="तीन सीमाओं में सबसे कम वाले नियम से HRA कर-मुक्त हिस्सा — 1 अप्रैल 2026 से लागू आठ 50%-सीमा वाले शहरों के साथ।"
+        path={path}
+        englishPath={englishPath}
+        hub={{ name: "फ़ाइनेंस कैलकुलेटर", href: "/finance-calculators" }}
+        faqs={faqs}
+        explainer={
+          <>
+            <h2 className={h2}>तीन सीमाओं में सबसे कम वाला नियम</h2>
+            <p>
+              स्लिप पर HRA लिखा होने से पूरा HRA कर-मुक्त नहीं हो जाता। कर-मुक्त हिस्सा इन
+              तीन में <strong>सबसे कम</strong> होता है: मिला असली HRA; किराया घटा वेतन
+              (बेसिक + सेवानिवृत्ति लाभों वाला DA) का 10%; और सूचीबद्ध शहर में उस वेतन का
+              50% या बाकी जगह 40%। बेसिक + DA ₹50,000 महीना, HRA ₹25,000 और बेंगलुरु में
+              किराया ₹25,000 हो तो सीमाएँ ₹3,00,000, ₹2,40,000 और ₹3,00,000 हैं — यानी
+              ₹2,40,000 कर-मुक्त और ₹60,000 कर-योग्य सैलरी।
+            </p>
+            <h2 className={h2}>शहरों की सूची 1 अप्रैल 2026 को बदली — जाँची हुई</h2>
+            <p>
+              FY 2025-26 तक सिर्फ़ दिल्ली, मुंबई, कोलकाता और चेन्नई में 50% सीमा थी (आयकर
+              अधिनियम, 1961, धारा 10(13A), नियम 2A)। Tax Year 2026-27 से आयकर नियम, 2026
+              (नियम 279) में <strong>हैदराबाद, पुणे, अहमदाबाद और बेंगलुरु</strong> जुड़ गए —
+              यह आयकर विभाग की आधिकारिक साइट (incometaxindia.gov.in, TY 2026-27 के लिए
+              &quot;Employees – Benefits allowable&quot;) पर जाँचा गया है, सिर्फ़ समाचारों पर
+              नहीं। ऊपर अवधि चुनने से सही सूची लगती है: ₹50,000 बेसिक + DA और ₹30,000
+              किराए पर बेंगलुरु में कर-मुक्त हिस्सा ₹2,40,000 से बढ़कर ₹3,00,000 हो जाता है।
+            </p>
+            <p>
+              HRA छूट सिर्फ़ पुरानी व्यवस्था में है। कर-मुक्त हिस्सा{" "}
+              <a href="/hi/tools/income-tax-calculator" className="text-blue-600 underline">
+                आयकर कैलकुलेटर
+              </a>{" "}
+              में 80C समेत डालकर तुलना करें, या{" "}
+              <a href="/hi/tools/salary-calculator" className="text-blue-600 underline">
+                सैलरी कैलकुलेटर
+              </a>{" "}
+              में दोनों व्यवस्थाओं की इन-हैंड सैलरी देखें। यह शैक्षणिक कैलकुलेटर है, टैक्स
+              सलाह नहीं।
+            </p>
+            <HinglishQuickAnswers
+              id="hinglish-hra"
+              heading="HRA exemption kaise nikale: Hinglish mein jawab"
+              intro="Roman script mein likhe aasaan jawab. Har jawab upar ke calculator se mel khaata hai."
+              items={hraHinglish()}
+            />
+          </>
+        }
+      >
+        <HraCalculator labels={HINDI_HRA_LABELS} />
+      </HindiToolPage>
+    </>
+  );
+}
