@@ -130,10 +130,10 @@ export const CATEGORY_HUBS: CategoryHub[] = [
   {
     category: "Documents",
     slug: "document-tools",
-    title: "Document Tools — Merge, Split, Rotate PDFs",
+    title: "Document Tools — Scan, Merge, Split PDFs",
     shortTitle: "Document Tools",
     description:
-      "Free PDF tools in your browser: merge, split, compress, rotate, page numbers, watermark, images to PDF, PDF to JPG. Never uploaded.",
+      "Free PDF tools in your browser: document scanner, merge, split, compress, rotate, page numbers, watermark, images to PDF, PDF to JPG. Never uploaded.",
     intro:
       "Work with PDFs privately. Bank statements, ID scans and forms stay on your device, because everything happens in your browser.",
     whoFor:
@@ -142,6 +142,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Form wants one file? Merge PDFs in the order the form lists the documents, then check the page count before submitting.",
       "Form wants one page? Split/extract just that page instead of sending the whole document.",
       "Scan too large for a form limit? Compress PDF to KB recompresses scan images toward 100/200/500 KB; optimize suits text PDFs. Note merge/split cannot preserve fillable form fields.",
+      "Paper document in hand? The document scanner finds the corners, straightens and cleans each page, and builds one PDF — optionally under a 100/200/500 KB form limit, without uploading.",
       "Only have photos of documents? Image to PDF puts JPG/PNG scans into one A4 PDF in the order you choose.",
       "Form wants a JPG but the document is a PDF? PDF to JPG turns the pages you tap into JPG/PNG images at 150 or 300 DPI, singly or as a ZIP.",
       "Page sideways? Rotate PDF turns just those pages. Assembling a report? Add page numbers (skip the cover, roman numerals if needed) or stamp a DRAFT/COPY watermark — visual only, not security.",

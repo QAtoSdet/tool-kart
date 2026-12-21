@@ -679,3 +679,28 @@ export function gratuityHinglish(): HinglishItem[] {
     },
   ];
 }
+
+export function documentScannerHinglish(): HinglishItem[] {
+  return [
+    {
+      question: "Mobile se document scan kaise kare bina app ke?",
+      answer:
+        "Upar camera se photo lein ya photo chunein. Document ke corner apne-aap milne ki koshish hoti hai; na milein to chaaron corner kagaz ke kinaron par khinch dein. Phir mode chunein (kala-safed sabse saaf aur chhota banta hai) aur PDF banayein dabayein. Koi app install nahi karna, aur photo upload bhi nahi hoti — sab browser mein hota hai.",
+    },
+    {
+      question: "Scan PDF 100 KB se kam kaise banaye?",
+      answer:
+        "Output mein 100 KB target chunein aur black and white mode rakhein. Tool quality aur size khud ghata kar target ke neeche laane ki koshish karta hai, aur agar na ho sake to saaf bata deta hai ki sabse chhota size kitna bana. Zyada page hon to har file mein kam page rakhein.",
+    },
+    {
+      question: "Photo tedhi aayi hai, scan seedha kaise hoga?",
+      answer:
+        "Corner kagaz ke asal kinaron par rakhein — tool perspective theek karke kagaz ko seedha A4 page bana deta hai. Kagaz ko gehri rang ki mez par rakhein to corner apne-aap milne ke chance badh jaate hain. Safed kagaz safed mez par ho to corner haath se khinchne pad sakte hain.",
+    },
+    {
+      question: "Kya ye scanner text padhta hai (OCR)?",
+      answer:
+        "Nahi. Ye tool sirf photo ko seedha aur saaf karke PDF ya JPG banata hai; text nahi padhta aur Word file nahi banata. Form upload, certificate aur marksheet bhejne ke liye yehi chahiye hota hai.",
+    },
+  ];
+}

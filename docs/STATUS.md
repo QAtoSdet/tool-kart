@@ -1,5 +1,31 @@
 # Project status — at a glance
 
+## Update 2026-12-21 (Document scanner — tool 34)
+- New `/tools/document-scanner` + Hindi twin + Hinglish block, chosen by
+  Vikas 21 Dec 2026 ("Build the document scanner next"). **Hindi drafted,
+  NOT native-reviewed** (loanword register per PR #23). Real-camera /
+  real-document phone check still needed from Vikas.
+- Client-side only, no new dependency, no OCR (rejected: heavy model,
+  stated on-page). Capture: getUserMedia camera + file-capture fallback,
+  upload, drag-drop, paste; multi-page queue (20 max) with reorder,
+  delete, retake/replace, rotate.
+- Corner detection: lightweight classical CV on a ~360px downscale —
+  Otsu threshold both polarities, largest connected component, convex
+  hull extremes; honest inset-corner fallback (white-on-white needs
+  manual drag). Draggable handles + loupe + keyboard arrows.
+  Perspective warp: homography inverse mapping, bilinear sampling.
+- Enhance: colour / greyscale / black-and-white (adaptive threshold via
+  integral image) / Magic whitening (paper-percentile stretch, signature-
+  cleaner family), brightness/contrast, apply-to-all. Blur/glare/dark
+  hints from Laplacian variance + clipping.
+- Output: multi-page PDF (A4/Letter/original ratio, margins, 150/200/300
+  DPI), JPG per page, ZIP of pages, KB targets 100/200/500/custom via
+  quality-then-scale ladder with honest miss reporting. pdf-lib lazy.
+  Settings-only share link (never pages/corners).
+- Registry (Documents), document hub, homepage Popular, related inbound
+  ≥3 pinned, schema/FAQ/HowTo/OG. Sitemap 128 → 130 URLs.
+  Tests 1185 → 1209. Ads/affiliates/GA4/env untouched.
+
 ## Update 2026-12-21 (NPS + gratuity calculators — tools 32–33)
 - New `/tools/nps-calculator` and `/tools/gratuity-calculator` + Hindi twins
   + Hinglish blocks, chosen by Vikas 21 Dec 2026. **Hindi drafted, NOT
