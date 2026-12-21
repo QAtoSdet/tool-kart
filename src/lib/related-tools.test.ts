@@ -45,7 +45,7 @@ describe("curated related tools", () => {
   });
 
   it("resolves English links and tolerates unknown slugs", () => {
-    expect(getRelatedTools("emi-calculator")[0].href).toBe("/tools/interest-calculator");
+    expect(getRelatedTools("emi-calculator")[0].href).toBe("/tools/loan-eligibility-calculator");
     expect(getRelatedTools("no-such-tool")).toEqual([]);
   });
 });

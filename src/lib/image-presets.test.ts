@@ -77,4 +77,29 @@ describe("FORM_PRESETS", () => {
       expect(p.examSlug).toBeUndefined();
     }
   });
+
+  it("Sarathi DL presets match the official PhotoSign guideline (checked 2026-12-21)", () => {
+    // sarathi.parivahan.gov.in/sarathiservice/pdf/PhotoSign.pdf: photo
+    // 420 × 525 px preferred, signature 256 × 64 px, both JPG 10–20 KB.
+    const photo = getFormPreset("sarathi-dl-photo")!;
+    expect(photo).toMatchObject({ minKb: 10, maxKb: 20, exactWidth: 420, exactHeight: 525 });
+    const sig = getFormPreset("sarathi-dl-signature")!;
+    expect(sig).toMatchObject({ minKb: 10, maxKb: 20, exactWidth: 256, exactHeight: 64 });
+    for (const p of [photo, sig]) {
+      expect(p.sourceUrl).toContain("sarathi.parivahan.gov.in");
+      expect(p.examSlug).toBeUndefined();
+      // State-variation honesty in both languages.
+      expect(p.note).toContain("upload screen prevails");
+      expect(p.noteHi).toContain("अपलोड स्क्रीन ही अंतिम है");
+    }
+  });
+
+  it("does not invent a voter ID preset (no verified ECI KB/pixel upload limit)", () => {
+    // ECI Form 6 guidelines state the printed size (4.5 × 3.5 cm, white
+    // background) but publish no KB/pixel upload limit we could verify on
+    // an official page (checked 21 Dec 2026) — guide only, no preset.
+    for (const p of FORM_PRESETS) {
+      expect(p.id).not.toMatch(/voter|epic|form-?6/);
+    }
+  });
 });

@@ -51,6 +51,7 @@ const POPULAR_LINKS = [
   { href: "/tools/cgpa-to-percentage", label: "CGPA to Percentage", blurb: "CBSE, VTU, GTU and Anna University formulas" },
   { href: "/tools/sip-calculator", label: "SIP Calculator", blurb: "Regular, step-up, lumpsum and target amount" },
   { href: "/tools/emi-calculator", label: "EMI Calculator", blurb: "Home, car and personal loan EMI" },
+  { href: "/tools/loan-eligibility-calculator", label: "Loan Eligibility Calculator", blurb: "How much home loan your salary supports (FOIR)" },
   { href: "/tools/gst-calculator", label: "GST Calculator", blurb: "Add or remove GST at the current rates" },
   { href: "/tools/gst-invoice-generator", label: "GST Invoice Generator", blurb: "Free tax invoice with CGST/SGST or IGST split, print/PDF" },
   { href: "/exams", label: "Exam Photo & Signature Sizes", blurb: "Official limits for SSC, RRB, UPSC, IBPS, JEE, NEET and CTET" },

@@ -157,7 +157,7 @@ export const EXAMS: Exam[] = [
     group: "SSC & Railways",
     related: ["ssc-cgl-photo-signature-size", "rrb-ntpc-photo-signature-size", "ctet-photo-signature-size"],
     cycleNote: "Applications for CHSL 2026 closed on 7 October 2026, so these are the closed cycle's rules. Check the next CHSL notice when it is published \u2014 the limits may change.",
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-21",
     summary:
       "For CHSL 2026 you don't upload a photo. The portal captures a live photo through your webcam or the SSC mobile app. The only image you upload is your signature, a JPG between 10 KB and 20 KB.",
     uploads: [
@@ -431,7 +431,7 @@ export const EXAMS: Exam[] = [
     conductingBody: "Institute of Banking Personnel Selection (IBPS); SBI's 2026 recruitment form uses the same IBPS-hosted portal",
     group: "Banking & insurance",
     related: ["nicl-ao-photo-signature-size", "upsc-photo-signature-size", "tnpsc-group-4-photo-signature-size"],
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-21",
     summary:
       "IBPS bank applications and SBI's Junior Associates 2026 form (on the same IBPS-hosted portal) ask for four scanned images: photo, signature, left thumb impression and a handwritten declaration. You also capture a live photo. The portal won't let you continue until every file meets its size.",
     uploads: [
@@ -650,7 +650,7 @@ export const EXAMS: Exam[] = [
     group: "Entrance exams",
     related: ["jee-main-photo-signature-size", "keam-photo-signature-size", "ctet-photo-signature-size"],
     cycleNote: "The NEET UG 2026 cycle has finished, so the figures below are from the 2026 bulletin. NTA publishes a new bulletin each year (usually around February) \u2014 check the NEET 2027 bulletin before applying.",
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-21",
     summary:
       "The NEET UG 2026 application needed a live photo, a recent passport-size photo, a signature, and left and right hand finger and thumb impressions, all as JPG files.",
     uploads: [
@@ -736,7 +736,7 @@ export const EXAMS: Exam[] = [
     group: "Civil services & teaching",
     related: ["tnpsc-group-4-photo-signature-size", "neet-ug-photo-signature-size", "keam-photo-signature-size"],
     cycleNote: "These rules are from the CTET September 2026 bulletin, whose application windows have closed. CBSE publishes a new bulletin for each edition \u2014 check the next one when it is out.",
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-21",
     summary:
       "CTET asks for two scanned images, both mandatory and both JPG: your latest photo (10–100 KB) and your signature (3–30 KB). There's no live photo capture.",
     uploads: [

@@ -11,7 +11,14 @@
  * at a centre; no upload exists) and no passport-seva preset (Passport Seva
  * captures the photo live at the PSK/POPSK; passportindia.gov.in publishes no
  * online photo-upload KB/pixel spec — only a 4.5 × 3.5 cm printed photo for
- * minors below 4 and manual/other-centre applications).
+ * minors below 4 and manual/other-centre applications). The driving-licence
+ * (Sarathi) presets are from Sarathi's official "Photo and Signature Scan &
+ * Upload Process" PDF (sarathi.parivahan.gov.in, read 21 December 2026).
+ * No voter ID preset: ECI's Form 6 guidelines state the printed photo size
+ * (4.5 × 3.5 cm, white background) but publish no KB/pixel upload limit we
+ * could verify on an official page (checked 21 December 2026), so inventing
+ * a KB range would be exactly the made-up spec this file refuses — see the
+ * voter-id-photo-size guide.
  *
  * `labelHi`/`noteHi` are drafted Hindi for the /hi page and need native review
  * before merge, like any new Hindi copy.
@@ -261,6 +268,32 @@ export const FORM_PRESETS: FormPreset[] = [
     sourceUrl: "https://tin.tin.proteantech.in/pan/form49Adsc.html",
     note: "Protean's scanned-upload spec: colour JPEG, 4.5 × 2 cm at 200 DPI, max 10 KB (its e-Sign guide allows 50 KB, so 10 KB passes both). Sign on white paper; the Aadhaar e-KYC route needs no signature upload. UTIITSL publishes no equivalent upload spec we could verify — check its upload screen.",
     noteHi: "Protean का स्कैन-अपलोड नियम: रंगीन JPEG, 200 DPI पर 4.5 × 2 cm, ज़्यादा से ज़्यादा 10 KB (e-Sign गाइड में 50 KB तक है, इसलिए 10 KB दोनों में चलेगा)। सफ़ेद कागज़ पर हस्ताक्षर करें; Aadhaar e-KYC तरीके में हस्ताक्षर अपलोड नहीं होता। UTIITSL का समकक्ष अपलोड नियम हमें सत्यापित रूप से नहीं मिला — उसकी अपलोड स्क्रीन देखें।",
+  },
+  {
+    id: "sarathi-dl-photo",
+    label: "Driving licence (Sarathi) photo — 10–20 KB, 420 × 525 px",
+    labelHi: "ड्राइविंग लाइसेंस (Sarathi) फ़ोटो — 10–20 KB, 420 × 525 पिक्सल",
+    minKb: 10,
+    maxKb: 20,
+    exactWidth: 420,
+    exactHeight: 525,
+    uploadId: "photo",
+    sourceUrl: "https://sarathi.parivahan.gov.in/sarathiservice/pdf/PhotoSign.pdf",
+    note: "Sarathi's official upload spec (checked 21 Dec 2026): recent colour photo, light/white background, 35 × 45 mm — 420 × 525 px preferred — JPG between 10 and 20 KB. Some states take the photo at the RTO or show different limits; your upload screen prevails. Full guide: /guides/driving-licence-photo-size.",
+    noteHi: "Sarathi का आधिकारिक अपलोड नियम (21 दिसंबर 2026 को जाँचा गया): हाल की रंगीन फ़ोटो, हल्की/सफ़ेद पृष्ठभूमि, 35 × 45 mm — 420 × 525 पिक्सल पसंदीदा — JPG 10 से 20 KB के बीच। कुछ राज्यों में फ़ोटो RTO पर ली जाती है या सीमा अलग दिखती है; आपकी अपलोड स्क्रीन ही अंतिम है। पूरी गाइड: /hi/guides/driving-licence-photo-size।",
+  },
+  {
+    id: "sarathi-dl-signature",
+    label: "Driving licence (Sarathi) signature — 10–20 KB, 256 × 64 px",
+    labelHi: "ड्राइविंग लाइसेंस (Sarathi) हस्ताक्षर — 10–20 KB, 256 × 64 पिक्सल",
+    minKb: 10,
+    maxKb: 20,
+    exactWidth: 256,
+    exactHeight: 64,
+    uploadId: "signature",
+    sourceUrl: "https://sarathi.parivahan.gov.in/sarathiservice/pdf/PhotoSign.pdf",
+    note: "Sarathi's official upload spec (checked 21 Dec 2026): sign on white paper with a black pen, 256 × 64 px preferred, JPG between 10 and 20 KB. Thumb impression instead if you cannot sign (right thumb for women, left for men, per the same guideline). Your state upload screen prevails if it differs.",
+    noteHi: "Sarathi का आधिकारिक अपलोड नियम (21 दिसंबर 2026 को जाँचा गया): सफ़ेद कागज़ पर काले पेन से हस्ताक्षर, 256 × 64 पिक्सल पसंदीदा, JPG 10 से 20 KB के बीच। हस्ताक्षर न कर सकें तो अँगूठे का निशान (उसी गाइडलाइन के अनुसार महिलाओं का दायाँ, पुरुषों का बायाँ)। आपकी अपलोड स्क्रीन ही अंतिम है, राज्य की स्क्रीन अलग हो तो वही मानें।",
   },
 ];
 

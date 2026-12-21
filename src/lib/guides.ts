@@ -299,6 +299,42 @@ export const GUIDES: Guide[] = [
     datePublished: "2026-12-21",
     lastModified: "2026-12-21",
   },
+  {
+    slug: "voter-id-photo-size",
+    title: "Voter ID Photo Size for Form 6: 4.5 × 3.5 cm, White Background",
+    metaTitle: "Voter ID Photo Size (Form 6): 4.5 × 3.5 cm",
+    description:
+      "ECI Form 6 photo rules checked 21 Dec 2026: unsigned colour photo 4.5 × 3.5 cm on white. No official KB/pixel upload limit is published.",
+    category: "Image",
+    relatedToolSlug: "passport-size-photo",
+    keywords: [
+      "voter id photo size",
+      "form 6 photo size",
+      "voter id photo size in kb",
+      "epic card photo size",
+      "voter registration photo size",
+    ],
+    datePublished: "2026-12-21",
+    lastModified: "2026-12-21",
+  },
+  {
+    slug: "driving-licence-photo-size",
+    title: "Driving Licence Photo Size (Sarathi): 420 × 525 px, 10–20 KB",
+    metaTitle: "Driving Licence Photo Size: 420 × 525, 10–20 KB",
+    description:
+      "Sarathi's official upload spec checked 21 Dec 2026: photo 420 × 525 px, signature 256 × 64 px, each JPG 10–20 KB. State variations and RTO capture explained.",
+    category: "Image",
+    relatedToolSlug: "compress-image-to-kb",
+    keywords: [
+      "driving licence photo size",
+      "sarathi photo size kb",
+      "driving license photo size in kb",
+      "learner licence photo signature size",
+      "parivahan photo upload size",
+    ],
+    datePublished: "2026-12-21",
+    lastModified: "2026-12-21",
+  },
 ];
 
 /** All published guides. */

@@ -121,7 +121,12 @@ export default function EmiCalculatorPage() {
               <Link href="/tools/interest-calculator" className="text-blue-600 underline">
                 interest calculator
               </Link>{" "}
-              for deposits. This page is an estimate for planning, not financial advice.
+              for deposits. Still working out how much you can borrow? The{" "}
+              <Link href="/tools/loan-eligibility-calculator" className="text-blue-600 underline">
+                loan eligibility calculator
+              </Link>{" "}
+              sizes it from your salary the way lenders do (FOIR, existing EMIs, co-applicant
+              income, RBI LTV caps). This page is an estimate for planning, not financial advice.
             </p>
             <p lang="hi">
               यह कैलकुलेटर{" "}

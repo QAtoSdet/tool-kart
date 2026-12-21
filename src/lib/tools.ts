@@ -759,7 +759,24 @@ export const TOOLS: Tool[] = [
     available: true,
     lastModified: "2026-12-21",
   },
-
+  {
+    slug: "loan-eligibility-calculator",
+    name: "Loan Eligibility Calculator",
+    description:
+      "How much loan can you get on your salary? FOIR-based eligibility with existing EMIs, co-applicant income, RBI home-loan LTV caps and sensitivity table.",
+    category: "Finance",
+    icon: "🏦",
+    keywords: [
+      "loan eligibility calculator",
+      "home loan eligibility calculator",
+      "how much home loan can i get",
+      "foir calculator",
+      "loan eligibility on salary",
+      "home loan eligibility india",
+    ],
+    available: true,
+    lastModified: "2026-12-21",
+  },
 ];
 
 /** Tools that are implemented and should be shown/indexed. */

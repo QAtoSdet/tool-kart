@@ -46,14 +46,14 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "cgpa-to-percentage": ["percentage-calculator", "age-calculator", "unit-converter", "word-counter", "compress-image-to-kb", "sip-calculator"],
   "unit-converter": ["percentage-calculator", "age-calculator", "cgpa-to-percentage", "gst-calculator", "emi-calculator", "qr-code-generator"],
   // Finance cluster
-  "emi-calculator": ["interest-calculator", "sip-calculator", "salary-calculator", "income-tax-calculator", "gst-calculator", "percentage-calculator"],
+  "emi-calculator": ["loan-eligibility-calculator", "interest-calculator", "sip-calculator", "salary-calculator", "income-tax-calculator", "gst-calculator"],
   "gst-calculator": ["gst-invoice-generator", "percentage-calculator", "income-tax-calculator", "emi-calculator", "unit-converter", "sip-calculator"],
   "gst-invoice-generator": ["gst-calculator", "qr-code-generator", "income-tax-calculator", "percentage-calculator", "salary-calculator", "watermark-pdf"],
   "sip-calculator": ["ppf-calculator", "nps-calculator", "income-tax-calculator", "salary-calculator", "emi-calculator", "percentage-calculator"],
   "income-tax-calculator": ["salary-calculator", "gst-invoice-generator", "hra-calculator", "sukanya-samriddhi-calculator", "sip-calculator", "interest-calculator"],
-  "salary-calculator": ["epf-calculator", "hra-calculator", "gratuity-calculator", "income-tax-calculator", "sip-calculator", "emi-calculator"],
+  "salary-calculator": ["epf-calculator", "hra-calculator", "gratuity-calculator", "income-tax-calculator", "loan-eligibility-calculator", "emi-calculator"],
   "hra-calculator": ["salary-calculator", "gratuity-calculator", "income-tax-calculator", "sip-calculator", "emi-calculator", "gst-calculator"],
-  "interest-calculator": ["ppf-calculator", "sukanya-samriddhi-calculator", "sip-calculator", "salary-calculator", "hra-calculator", "emi-calculator"],
+  "interest-calculator": ["ppf-calculator", "sukanya-samriddhi-calculator", "sip-calculator", "salary-calculator", "loan-eligibility-calculator", "emi-calculator"],
   "ppf-calculator": ["epf-calculator", "sukanya-samriddhi-calculator", "nps-calculator", "sip-calculator", "income-tax-calculator", "interest-calculator"],
   "sukanya-samriddhi-calculator": ["ppf-calculator", "nps-calculator", "income-tax-calculator", "interest-calculator", "percentage-calculator", "age-calculator"],
   "nps-calculator": ["epf-calculator", "ppf-calculator", "sip-calculator", "income-tax-calculator", "salary-calculator", "gratuity-calculator"],
@@ -62,6 +62,8 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "epf-calculator": ["salary-calculator", "ppf-calculator", "nps-calculator", "gratuity-calculator", "income-tax-calculator", "sip-calculator"],
   "crop-pdf": ["rotate-pdf", "split-pdf", "compress-pdf", "pdf-tools", "protect-pdf", "add-page-numbers"],
   "protect-pdf": ["crop-pdf", "watermark-pdf", "merge-pdf", "pdf-tools", "split-pdf", "password-generator"],
+  // Loan eligibility + ID-photo guides (21 Dec 2026)
+  "loan-eligibility-calculator": ["emi-calculator", "salary-calculator", "interest-calculator", "income-tax-calculator", "sip-calculator", "percentage-calculator"],
 };
 
 /**
@@ -108,6 +110,7 @@ export const HINDI_TOOL_DESCRIPTIONS: Record<string, string> = {
   "epf-calculator": "EPF बैलेंस, EPS हिस्सा और VPF का हिसाब जानें।",
   "crop-pdf": "PDF के पेजों के किनारे काटें — बिना अपलोड।",
   "protect-pdf": "PDF पर पासवर्ड लगाएँ या पता पासवर्ड हटाएँ।",
+  "loan-eligibility-calculator": "सैलरी पर कितना लोन मिलेगा — FOIR से पात्रता जानें।",
 };
 
 export interface RelatedToolLink {
