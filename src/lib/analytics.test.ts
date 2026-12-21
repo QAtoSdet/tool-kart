@@ -186,3 +186,22 @@ describe("pageContextFromPath", () => {
     expect(pageContextFromPath("/")).toEqual({ language: "en" });
   });
 });
+
+describe("Batch E event counting", () => {
+  it("tool_complete accepts a page_slug (exam resizer) but still needs a slug", () => {
+    expect(
+      sanitizeToolEvent("tool_complete", { language: "en", page_slug: "ssc-cgl-photo-signature-size", method: "download" }),
+    ).toEqual({
+      event: "tool_complete",
+      params: { language: "en", page_slug: "ssc-cgl-photo-signature-size", method: "download" },
+    });
+    expect(sanitizeToolEvent("tool_complete", { language: "en", method: "download" })).toBeNull();
+  });
+
+  it("share_click copy_link accepts tool or page slug, rejects values", () => {
+    expect(
+      sanitizeToolEvent("share_click", { language: "hi", tool_slug: "epf-calculator", method: "copy_link", salary: 50000 }),
+    ).toEqual({ event: "share_click", params: { language: "hi", tool_slug: "epf-calculator", method: "copy_link" } });
+    expect(sanitizeToolEvent("share_click", { language: "en", method: "copy_link" })).toBeNull();
+  });
+});

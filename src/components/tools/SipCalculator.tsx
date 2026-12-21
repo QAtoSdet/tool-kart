@@ -1,5 +1,6 @@
 "use client";
 
+import { trackShareLinkCopy } from "@/lib/analytics";
 import { useEffect, useMemo, useState } from "react";
 import { Field, Input, Select } from "@/components/ui/Input";
 import {
@@ -366,6 +367,7 @@ function CopyShare({ labels, copyText, params }: { labels: SipLabels; copyText: 
     const q = new URLSearchParams(params);
     try {
       await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?${q}`);
+      trackShareLinkCopy();
       setLinkCopied(true);
       setTimeout(() => setLinkCopied(false), 1500);
     } catch {

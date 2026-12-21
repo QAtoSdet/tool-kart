@@ -1,5 +1,43 @@
 # Project status — at a glance
 
+## Update 2026-12-21 (Audit Batch E functionality)
+- Chosen by Vikas 21 Dec 2026 (Batch E after A–D). **38 tools EN+Hindi,
+  sitemap 140 → 146.** Hindi copy drafted, NOT native-reviewed.
+- **EPF calculator** (`/tools/epf-calculator` + Hindi + Hinglish): declared
+  8.25% FY2025-26 (CBT 2 Mar 2026 PIB, ratified Jun 2026; FY2024-25 also
+  8.25%; FY2026-27 not declared, rate editable/date-stamped). **Wage ceiling
+  is ₹25,000 from 17 Sep 2026** (S.O. 5109(E), Code on Social Security) —
+  not the ₹15,000 older articles quote; EPS max ₹2,083, employer EPF ₹917
+  at ceiling. Employee 12%, employer split, non-EPS toggle, EDLI/admin
+  notes, VPF, ₹2.5L/₹5L taxable-interest flag (Rule 9D estimate labelled),
+  withdrawal summary (75%/25% unified rules, pension at 58), monthly
+  running-balance interest, year table/chart, share state.
+- **Batch image compress/convert**: panel embedded in the existing
+  compressor + converter pages (no cannibalising new page) — up to 20
+  images, sequential, per-file status and honest failures, format/quality/
+  max-dimension presets, individual + ZIP download. EN+Hindi.
+- **Exam photo advisory checks** in the compress-to-KB/exam flow (photo
+  presets only, not signatures): background uniformity/whiteness, blur
+  (Laplacian variance), brightness, contrast from on-device pixels; face
+  presence/size via the browser FaceDetector where it exists, manual
+  framing guide where it does not. Warnings with fixes; portal decides —
+  no acceptance promise. Tested on synthetic images.
+- **PDF crop + protect/unlock** (`/tools/crop-pdf`, `/tools/protect-pdf`
+  + Hindi): crop margins %/presets, all/selected pages, preview frame,
+  rotation-aware crop box; honest "hides, not deletes — not redaction".
+  Protect = AES-256 via **@cantoo/pdf-lib 2.11.1 (MIT fork of pdf-lib)**,
+  lazy-loaded only on protect/unlock (not in first load; ~614 kB min chunk
+  on demand); unlock removes a known password only, wrong password is a
+  clear error. Stale "does not remove passwords" copy updated sitewide.
+- **Small gaps closed**: white-bg brush keyboard support (focus ring,
+  arrows/Shift, Space paint, +/- size); exam-page tool_complete counted
+  via page_slug; in-tool copy-share-link counted as share_click/copy_link
+  (slug+method only). Privacy already disclosed these counts generically.
+- No env/ads/affiliate changes; no workflow files (CI still blocked on
+  GitHub App `workflows` permission). Real-device checks still Vikas's:
+  batch on phone, FaceDetector on his Chrome, protect/unlock round-trip
+  in his PDF reader, Hindi native review.
+
 ## Update 2026-12-21 (Audit Batch C E-E-A-T/content)
 - Chosen by Vikas 21 Dec 2026 (Batch C after A/B). **Named-author decision
   still pending with Vikas** — nothing personal published; options are

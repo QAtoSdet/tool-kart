@@ -38,6 +38,11 @@ const faqs: FaqItem[] = [
       "Yes. For JPG and WebP output, the quality slider trades file size against sharpness: 85–92% usually looks identical to the original at a much smaller size, while lower values shrink the file further. PNG is lossless, so quality does not apply. The result shows the new size before you download, and your original dimensions never change.",
   },
   {
+    question: "Can I convert many images at once?",
+    answer:
+      "Yes — use the batch panel below the single-image tool: choose up to 20 images, pick one output format (and optionally a max dimension) for all of them, and download the results individually or as one ZIP. They are processed one by one on your device; any file that fails is listed with the reason and the rest still finish.",
+  },
+  {
     question: "Are my images uploaded?",
     answer:
       "No. Conversion uses your browser's Canvas API. Your images stay on your device and are not sent to a server.",

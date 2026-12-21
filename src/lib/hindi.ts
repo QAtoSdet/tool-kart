@@ -93,6 +93,10 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/guides/hra-exemption-and-rent-declaration", name: "HRA छूट और किराया घोषणा गाइड", lastModified: "2026-12-21" },
   { enPath: "/guides/nps-new-exit-rules-80-20", name: "NPS नए निकासी नियम (80:20) गाइड", lastModified: "2026-12-21" },
   { enPath: "/guides/passport-size-photo-printing-guide", name: "पासपोर्ट साइज़ फ़ोटो प्रिंट गाइड", lastModified: "2026-12-21" },
+  // Batch E (21 Dec 2026): drafted Hindi, not native-reviewed.
+  { enPath: "/tools/epf-calculator", name: "EPF कैलकुलेटर — PF बैलेंस कितना होगा", lastModified: "2026-12-21" },
+  { enPath: "/tools/crop-pdf", name: "PDF क्रॉप करें (Crop PDF)", lastModified: "2026-12-21" },
+  { enPath: "/tools/protect-pdf", name: "PDF पर पासवर्ड लगाएँ (Protect PDF)", lastModified: "2026-12-21" },
 ];
 
 export const hindiPath = (enPath: string) => `/hi${enPath}`;

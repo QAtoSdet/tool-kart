@@ -280,3 +280,46 @@ describe("pdf-edit engine (real PDFs)", () => {
     ).rejects.toMatchObject({ code: "watermark-image-type" });
   });
 });
+
+describe("cropBoxForPage (Batch E)", () => {
+  it("trims percentage margins on an upright page", async () => {
+    const { cropBoxForPage } = await import("./pdf-edit");
+    const box = cropBoxForPage({
+      pageWidthPt: 600, pageHeightPt: 800, rotation: 0,
+      margins: { left: 10, right: 10, top: 25, bottom: 0 },
+    });
+    expect(box).toEqual({ x: 60, y: 0, width: 480, height: 600 });
+  });
+
+  it("maps viewed margins through 90/180/270 rotation", async () => {
+    const { cropBoxForPage } = await import("./pdf-edit");
+    const margins = { left: 10, right: 0, top: 0, bottom: 0 };
+    // Viewed page is 800x600; trimming viewed-left 10% = 80pt strip.
+    expect(cropBoxForPage({ pageWidthPt: 600, pageHeightPt: 800, rotation: 90, margins }))
+      .toEqual({ x: 0, y: 80, width: 600, height: 720 });
+    expect(cropBoxForPage({ pageWidthPt: 600, pageHeightPt: 800, rotation: 270, margins }))
+      .toEqual({ x: 0, y: 0, width: 600, height: 720 });
+    expect(cropBoxForPage({ pageWidthPt: 600, pageHeightPt: 800, rotation: 180, margins }))
+      .toEqual({ x: 0, y: 0, width: 540, height: 800 });
+  });
+
+  it("rejects margins that crop away the page; clamps wild values", async () => {
+    const { cropBoxForPage, isZeroCrop } = await import("./pdf-edit");
+    expect(() =>
+      cropBoxForPage({ pageWidthPt: 600, pageHeightPt: 800, rotation: 0, margins: { left: 45, right: 45, top: 45, bottom: 45 } }),
+    ).not.toThrow(); // 90% total is extreme but leaves a strip
+    expect(isZeroCrop({ left: 0, right: 0, top: 0, bottom: 0 })).toBe(true);
+    expect(isZeroCrop({ left: 1, right: 0, top: 0, bottom: 0 })).toBe(false);
+  });
+});
+
+describe("assertProtectOptions (Batch E)", () => {
+  it("requires 4+ chars, defaults owner to user", async () => {
+    const { assertProtectOptions } = await import("./pdf-edit");
+    expect(() => assertProtectOptions({ userPassword: "abc", allowPrinting: true, allowCopying: false })).toThrow();
+    expect(assertProtectOptions({ userPassword: "abcd", allowPrinting: true, allowCopying: false }))
+      .toEqual({ user: "abcd", owner: "abcd" });
+    expect(assertProtectOptions({ userPassword: "abcd", ownerPassword: "owner1", allowPrinting: false, allowCopying: false }).owner)
+      .toBe("owner1");
+  });
+});

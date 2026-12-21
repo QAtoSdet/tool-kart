@@ -26,6 +26,7 @@ export interface WhiteBgLabels {
   brushOff: string;
   brushSize: string;
   brushHint: string;
+  brushKeyboard: string;
   undo: string;
   resetMask: string;
   compare: string;
@@ -76,6 +77,7 @@ export const ENGLISH_WHITE_BG_LABELS: WhiteBgLabels = {
   brushOff: "Brush off — compare",
   brushSize: "Brush size",
   brushHint: "Paint on the photo: erase leftover background, or restore hair/clothes the tool removed. Undo steps back.",
+  brushKeyboard: "Keyboard: focus the photo, move the brush ring with arrow keys (Shift for fine steps), press Space to paint, + / − for brush size.",
   undo: "Undo",
   resetMask: "Reset removal",
   compare: "Before / after — drag to compare",
@@ -135,6 +137,7 @@ export const HINDI_WHITE_BG_LABELS: WhiteBgLabels = {
   brushOff: "ब्रश बंद — तुलना करें",
   brushSize: "ब्रश साइज़",
   brushHint: "फ़ोटो पर पेंट करें: बची हुई पृष्ठभूमि मिटाएँ, या कटे बाल/कपड़े वापस लाएँ। Undo से एक कदम पीछे जाएँ।",
+  brushKeyboard: "कीबोर्ड: फ़ोटो पर फ़ोकस करें, तीर कुंजियों से ब्रश घेरा घुमाएँ (छोटे कदम के लिए Shift), पेंट के लिए Space दबाएँ, ब्रश आकार के लिए + / −।",
   undo: "Undo (वापस)",
   resetMask: "हटाना रीसेट करें",
   compare: "पहले / बाद — खींचकर तुलना करें",

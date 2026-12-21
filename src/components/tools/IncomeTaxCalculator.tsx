@@ -1,5 +1,6 @@
 "use client";
 
+import { trackShareLinkCopy } from "@/lib/analytics";
 import { useEffect, useMemo, useState } from "react";
 import { Field, Input, Select } from "@/components/ui/Input";
 import { CopyButton } from "@/components/ui/CopyButton";
@@ -237,6 +238,7 @@ export function IncomeTaxCalculator({ labels = ENGLISH_INCOME_TAX_LABELS }: { la
     add("rent", rentPaid);
     try {
       await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?${q}`);
+      trackShareLinkCopy();
       setLinkCopied(true);
       setTimeout(() => setLinkCopied(false), 1500);
     } catch {

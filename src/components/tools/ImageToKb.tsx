@@ -24,6 +24,7 @@ import { prepareImageFile, HeicDecodeError } from "@/lib/heic";
 import { createZipBlob, dedupeFileNames } from "@/lib/zip";
 import { useImagePaste } from "./useImagePaste";
 import { ImageCropper, ENGLISH_CROP_LABELS, type CropLabels } from "./ImageCropper";
+import { PhotoChecks } from "./PhotoChecks";
 import type { CropSelection } from "@/lib/image-compression";
 
 /** Common limits on Indian exam, job and government forms. */
@@ -772,6 +773,14 @@ export function ImageToKb({
           labels={t.crop}
           onChange={setCropSelection}
         />
+      ) : null}
+
+      {single &&
+      cropKind !== "signature" &&
+      preset?.uploadId !== "signature" &&
+      !downloadBaseName?.endsWith("signature") &&
+      (preset || downloadBaseName || effectiveExact || cropKind === "photo") ? (
+        <PhotoChecks file={single.file} lang={locale} />
       ) : null}
 
       {items.length > 0 ? (

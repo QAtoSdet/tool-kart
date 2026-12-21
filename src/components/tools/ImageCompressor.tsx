@@ -21,6 +21,7 @@ import {
   type PhysicalUnit,
 } from "@/lib/image-compression";
 import { useImagePaste } from "./useImagePaste";
+import { BatchImages } from "./BatchImages";
 import { prepareImageFile } from "@/lib/heic";
 import { ImageCropper, ENGLISH_CROP_LABELS, type CropLabels } from "./ImageCropper";
 import { HINDI_COMPRESSOR_LABELS } from "@/lib/image-labels-hi";
@@ -620,6 +621,7 @@ export function ImageCompressor({
           </div>
         </div>
       ) : null}
+      <BatchImages variant="compress" lang={lang} />
     </div>
   );
 }

@@ -25,6 +25,9 @@ function fakeEngine(pages = 3): PdfEditEngine & Record<string, ReturnType<typeof
     addNumbers: vi.fn(async () => result("doc-numbered.pdf")),
     watermarkText: vi.fn(async () => result("doc-watermarked.pdf")),
     watermarkImage: vi.fn(async () => result("doc-watermarked.pdf")),
+    crop: vi.fn(async () => result("doc-cropped.pdf")),
+    protect: vi.fn(async () => result("doc-protected.pdf")),
+    unlock: vi.fn(async () => result("doc-unlocked.pdf")),
     thumbs: vi.fn(async (_file: File, max: number) =>
       Array.from({ length: Math.min(pages, max) }, (_, i) => ({ page: i + 1, url: `blob:thumb-${i + 1}` })),
     ),

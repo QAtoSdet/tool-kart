@@ -26,6 +26,7 @@ import { analyzeText } from "@/lib/text-stats";
 import { calculateSmallSavings } from "@/lib/small-savings";
 import { annuityMonthlyPension, npsExitSplit, projectNps } from "@/lib/nps";
 import { calculateGratuity } from "@/lib/gratuity";
+import { calculateEpf } from "@/lib/epf";
 
 export interface HinglishItem {
   question: string;
@@ -726,6 +727,33 @@ export function whiteBackgroundHinglish(): HinglishItem[] {
       question: "Kya photo kisi server par upload hoti hai?",
       answer:
         "Nahi. Mashhoor background remover photo apne server par bhejte hain, lekin ye tool background aapke phone par hi badalta hai. Aapke chehre ki photo device se bahar nahi jaati.",
+    },
+  ];
+}
+
+export function epfHinglish(): HinglishItem[] {
+  const ceiling = calculateEpf({
+    monthlyBasicDa: 40000, basis: "ceiling", epsMember: true, vpfMonthly: 0,
+    currentBalance: 200000, currentAge: 30, retirementAge: 58,
+    annualHikePercent: 5, annualRatePercent: 8.25,
+  });
+  const withVpf = calculateEpf({
+    monthlyBasicDa: 40000, basis: "ceiling", epsMember: true, vpfMonthly: 5000,
+    currentBalance: 200000, currentAge: 30, retirementAge: 58,
+    annualHikePercent: 5, annualRatePercent: 8.25,
+  });
+  return [
+    {
+      question: "EPF mein retirement par kitna milega?",
+      answer: `Udaharan: basic+DA 40000, PF 25000 ki wage ceiling par (17 Sep 2026 se ceiling 15000 se badhkar 25000 hui), abhi balance 200000, umar 30 se 58 tak, rate 8.25% (FY2025-26 ka declared rate) rahe to EPF balance lagbhag ₹${num(ceiling.finalBalance)} hoga. Har mahine aapke 3000 aur employer ke EPF hisse 917 milakar 3917 jama hota hai; employer ka 2083 EPS pension mein jata hai.`,
+    },
+    {
+      question: "PF mein 12% kat-ta hai, employer ka paisa kahan jata hai?",
+      answer: "Aapka 12% poora EPF mein jata hai. Employer bhi 12% deta hai, lekin usmein se 8.33% (25000 ceiling par zyada se zyada 2083) EPS pension mein jata hai aur bacha hua hissa (ceiling par 917) aapke EPF mein. EDLI beema aur admin charges employer alag se deta hai, aapki salary se nahi kat-te.",
+    },
+    {
+      question: "VPF mein extra 5000 mahina daalein to kitna hoga?",
+      answer: `Upar wale udaharan mein har mahine 5000 VPF extra daalne se 58 ki umar par balance lagbhag ₹${num(withVpf.finalBalance)} ho jayega. Dhyaan dein: ek saal mein aapka apna yogdan (12% + VPF) 250000 se zyada ho to usse upar ki rakam ke byaaj par tax lagta hai.`,
     },
   ];
 }

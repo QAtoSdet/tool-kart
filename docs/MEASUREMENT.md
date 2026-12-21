@@ -118,9 +118,9 @@ defaults apply (EEA/UK/CH analytics denied, no banner yet).
 
 | Event | Params | Coverage |
 |---|---|---|
-| `share_click` | tool_slug, language, method (whatsapp/twitter/copy_link) | ShareButtons on all 35 tool pages EN+Hindi. Calculator "copy share link" buttons inside tools are not counted |
+| `share_click` | tool_slug (or page_slug), language, method (whatsapp/twitter/copy_link) | ShareButtons on all tool pages EN+Hindi. From Batch E (21 Dec), in-tool "copy shareable link" buttons are also counted as copy_link (centrally in share-state copyText + direct-clipboard calculators); slug + method only, never the URL |
 | `related_tool_click` | tool_slug, language, target_tool | MoreTools strip on all 35 tool pages EN+Hindi |
-| `tool_complete` | tool_slug, language, method (download/copy_result/print) | Download helpers in image/PDF/QR/passport/scanner/white-background tools (signature cleaner via the image pipeline); CopyButton result-copy on 14 calculators; password/word-counter copy; GST invoice print. Not counted: calculators without a copy action, exam-resizer embedded flow |
+| `tool_complete` | tool_slug, language, method (download/copy_result/print) | Download helpers in image/PDF/QR/passport/scanner/white-background tools (signature cleaner via the image pipeline); CopyButton result-copy on 14 calculators; password/word-counter copy; GST invoice print. From Batch E, the exam-resizer embedded flow counts tool_complete against the exam page_slug. Not counted: calculators without a copy action |
 | `favourite_toggle` | tool_slug, language, method (add/remove) | Star toggles on cards + tool pages EN+Hindi (Batch D) |
 | `install_prompt` | language, method (shown/accepted/dismissed), tool_slug/page_slug when on such a page | Engagement/repeat-visit install prompt (Batch D); shown counted once per page load |
 | `web_share` | language, method (file/page), tool_slug or page_slug | Share-file buttons on download tools; share buttons on guides/exams/hubs (Batch D). Tool-page link shares stay `share_click` (method web_share added) |

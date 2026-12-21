@@ -1,5 +1,6 @@
 "use client";
 
+import { trackShareLinkCopy } from "@/lib/analytics";
 import { useEffect, useMemo, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Field, Input } from "@/components/ui/Input";
@@ -283,6 +284,7 @@ export function EmiCalculator({ labels = ENGLISH_EMI_LABELS }: { labels?: EmiLab
     if (strategy === "reduce-emi") q.set("s", "emi");
     try {
       await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?${q}`);
+      trackShareLinkCopy();
       setLinkCopied(true);
       setTimeout(() => setLinkCopied(false), 1500);
     } catch {

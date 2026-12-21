@@ -1,5 +1,6 @@
 "use client";
 
+import { trackShareLinkCopy } from "@/lib/analytics";
 import { useEffect, useMemo, useState } from "react";
 import { Field, Input, Select } from "@/components/ui/Input";
 import { CopyButton } from "@/components/ui/CopyButton";
@@ -191,6 +192,7 @@ export function InterestCalculator({ labels = ENGLISH_INTEREST_LABELS }: { label
     const q = new URLSearchParams({ mode, p: principal, dep: monthlyDeposit, r: rate, y: years, m: months });
     try {
       await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?${q}`);
+      trackShareLinkCopy();
       setLinkCopied(true);
       setTimeout(() => setLinkCopied(false), 1500);
     } catch {

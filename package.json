@@ -13,6 +13,7 @@
     "gsc-index": "node scripts/gsc-index.mjs"
   },
   "dependencies": {
+    "@cantoo/pdf-lib": "^2.11.1",
     "heic2any": "^0.0.4",
     "next": "15.5.28",
     "pdf-lib": "^1.17.1",
@@ -42,4 +43,3 @@
     "vitest": "^2.1.9"
   }
 }
-

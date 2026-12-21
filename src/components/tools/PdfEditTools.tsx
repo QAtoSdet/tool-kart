@@ -16,6 +16,9 @@ import { formatPageSelection, parsePageRanges, PdfToolError } from "@/lib/pdf-pa
 import { hindiPdfMessage } from "@/lib/pdf-labels";
 import {
   applyRotation,
+  DEFAULT_CROP_MARGINS,
+  type CropMargins,
+  type ProtectOptions,
   clamp,
   DEFAULT_IMAGE_WATERMARK,
   DEFAULT_PAGE_NUMBER_OPTIONS,
@@ -40,6 +43,9 @@ export interface PdfEditEngine {
   addNumbers(file: File, options: PageNumberOptions): Promise<EditResult>;
   watermarkText(file: File, options: TextWatermarkOptions): Promise<EditResult>;
   watermarkImage(file: File, image: File, options: ImageWatermarkOptions): Promise<EditResult>;
+  crop(file: File, margins: CropMargins, pages: number[]): Promise<EditResult>;
+  protect(file: File, options: ProtectOptions): Promise<EditResult>;
+  unlock(file: File, password: string): Promise<EditResult>;
   /** Best-effort page thumbnails (pdf.js); may return fewer than pageCount. */
   thumbs(file: File, maxPages: number): Promise<{ page: number; url: string }[]>;
 }
@@ -64,6 +70,18 @@ const defaultEngine: PdfEditEngine = {
   async watermarkImage(file, image, options) {
     const engine = await import("@/lib/pdf-edit-engine");
     return engine.watermarkPdfImage(file, image, options);
+  },
+  async crop(file, margins, pages) {
+    const engine = await import("@/lib/pdf-edit-engine");
+    return engine.cropPdfFile(file, margins, pages);
+  },
+  async protect(file, options) {
+    const engine = await import("@/lib/pdf-edit-engine");
+    return engine.protectPdfFile(file, options);
+  },
+  async unlock(file, password) {
+    const engine = await import("@/lib/pdf-edit-engine");
+    return engine.unlockPdfFile(file, password);
   },
   async thumbs(file, maxPages) {
     const { createPdfEngine } = await import("@/lib/pdf-to-jpg");
@@ -966,3 +984,354 @@ export function WatermarkPdf({ lang = "en", engine = defaultEngine }: { lang?: L
 
 // Re-exported for tests / page copy that formats a selection.
 export { formatPageSelection };
+
+/* ------------------------------------------------------------------ */
+/* Crop PDF (Batch E)                                                  */
+/* ------------------------------------------------------------------ */
+
+const CROP_STR = {
+  en: {
+    margins: "Trim margins (% of page)",
+    left: "Left", right: "Right", top: "Top", bottom: "Bottom",
+    preset: "Preset", presetCustom: "Custom",
+    presets: { none: "No trim", small: "Trim 5% all sides", scan: "Scan borders (8%)", header: "Remove header/footer (12% top/bottom)" } as Record<string, string>,
+    apply: "Create cropped PDF",
+    honesty: "Cropping hides the trimmed area; it does not delete it. The hidden content can still be present in the file, so do not use crop to hide secrets — that needs redaction, which this tool does not do.",
+    previewNote: "The shaded area will be trimmed. Preview is the first page, approximate.",
+  },
+  hi: {
+    margins: "किनारे काटें (पेज का %)",
+    left: "बाएँ", right: "दाएँ", top: "ऊपर", bottom: "नीचे",
+    preset: "प्रीसेट", presetCustom: "अपना तय करें",
+    presets: { none: "कुछ न काटें", small: "सभी ओर 5% काटें", scan: "स्कैन किनारे (8%)", header: "हेडर/फ़ुटर हटाएँ (ऊपर-नीचे 12%)" } as Record<string, string>,
+    apply: "क्रॉप की गई PDF बनाएँ",
+    honesty: "क्रॉप कटा हिस्सा छिपाता है; उसे मिटाता नहीं। छिपा हिस्सा फ़ाइल में फिर भी हो सकता है, इसलिए गुप्त जानकारी छिपाने के लिए क्रॉप न इस्तेमाल करें — उसके लिए redaction चाहिए, जो यह टूल नहीं करता।",
+    previewNote: "छायांकित हिस्सा कटेगा। झलक पहला पेज है, अंदाज़ा।",
+  },
+} as const;
+
+const CROP_PRESETS: Record<string, CropMargins> = {
+  none: { left: 0, right: 0, top: 0, bottom: 0 },
+  small: { left: 5, right: 5, top: 5, bottom: 5 },
+  scan: { left: 8, right: 8, top: 8, bottom: 8 },
+  header: { left: 0, right: 0, top: 12, bottom: 12 },
+};
+
+export function CropPdf({ lang = "en", engine = defaultEngine }: { lang?: Lang; engine?: PdfEditEngine }) {
+  const t = STR[lang];
+  const c = CROP_STR[lang];
+  const { loaded, busy, error, setError, result, setResult, openFile, runAction, localise } = usePdfFile(engine, lang, 1);
+  const [margins, setMargins] = useState<CropMargins>(DEFAULT_CROP_MARGINS);
+  const [rangeText, setRangeText] = useState("");
+
+  const update = (patch: Partial<CropMargins>) => {
+    setMargins((prev) => ({ ...prev, ...patch }));
+    setResult(null);
+  };
+
+  const apply = () => {
+    if (!loaded) return;
+    let pages: number[];
+    try {
+      pages = parseOptionalRange(rangeText, loaded.info.pageCount);
+    } catch (e) {
+      setError(localise(e));
+      return;
+    }
+    void runAction(() => engine.crop(loaded.file, margins, pages));
+  };
+
+  const slider = (key: keyof CropMargins, label: string) => (
+    <Field label={`${label}: ${margins[key]}%`} htmlFor={`crop-${key}`}>
+      <input
+        id={`crop-${key}`} type="range" min={0} max={45} step={1} value={margins[key]}
+        onChange={(e) => update({ [key]: Number(e.target.value) })} className="w-full accent-blue-600"
+      />
+    </Field>
+  );
+
+  return (
+    <div className="space-y-6">
+      <FilePicker lang={lang} loaded={loaded} busy={busy} onFile={(f) => void openFile(f)} />
+      {error ? <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p> : null}
+      <div className="grid gap-6 md:grid-cols-[1fr_220px]">
+        <div className="space-y-4">
+          <Field label={c.preset} htmlFor="crop-preset">
+            <Select
+              id="crop-preset" value=""
+              onChange={(e) => {
+                const preset = CROP_PRESETS[e.target.value];
+                if (preset) update(preset);
+              }}
+            >
+              <option value="">{c.presetCustom}</option>
+              {Object.keys(CROP_PRESETS).map((k) => (
+                <option key={k} value={k}>{c.presets[k]}</option>
+              ))}
+            </Select>
+          </Field>
+          <fieldset>
+            <legend className="mb-2 text-sm font-medium text-slate-700 dark:text-slate-200">{c.margins}</legend>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {slider("left", c.left)}
+              {slider("right", c.right)}
+              {slider("top", c.top)}
+              {slider("bottom", c.bottom)}
+            </div>
+          </fieldset>
+          <Field label={t.pagesRange} htmlFor="crop-pages" hint={t.pagesHint}>
+            <Input
+              id="crop-pages" value={rangeText} placeholder="1-3, 5"
+              onChange={(e) => { setRangeText(e.target.value); setResult(null); }}
+            />
+          </Field>
+          <Button type="button" disabled={!loaded || busy} onClick={apply}>
+            {busy && loaded ? t.processing : c.apply}
+          </Button>
+          <ShareRow
+            lang={lang}
+            params={{ l: String(margins.left), r: String(margins.right), t: String(margins.top), b: String(margins.bottom) }}
+          />
+          <p className="text-xs text-amber-700 dark:text-amber-300">⚠ {c.honesty}</p>
+        </div>
+        <div>
+          <p className="mb-2 text-sm font-medium text-slate-700 dark:text-slate-200">{t.preview}</p>
+          <div className="relative mx-auto aspect-[1/1.414] w-full max-w-[220px] overflow-hidden rounded-md border border-slate-300 bg-white dark:border-slate-600">
+            {loaded?.thumbs[0] ? (
+              // eslint-disable-next-line @next/next/no-img-element -- local blob thumbnail
+              <img src={loaded.thumbs[0].url} alt="" className="absolute inset-0 h-full w-full object-contain" />
+            ) : (
+              <div className="absolute inset-4 space-y-2" aria-hidden>
+                {Array.from({ length: 10 }).map((_, i) => (
+                  <div key={i} className="h-1.5 rounded bg-slate-200" style={{ width: `${92 - (i % 4) * 12}%` }} />
+                ))}
+              </div>
+            )}
+            <div
+              aria-hidden
+              className="absolute border-2 border-blue-600 bg-blue-600/10"
+              style={{
+                left: `${margins.left}%`, right: `${margins.right}%`,
+                top: `${margins.top}%`, bottom: `${margins.bottom}%`,
+              }}
+            />
+          </div>
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{c.previewNote}</p>
+        </div>
+      </div>
+      {result ? <ResultBox lang={lang} result={result} /> : null}
+      <p className="text-sm text-slate-500 dark:text-slate-400">🔒 {t.privacy}</p>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Protect / unlock PDF (Batch E)                                      */
+/* ------------------------------------------------------------------ */
+
+const PROTECT_STR = {
+  en: {
+    mode: "What do you want to do?",
+    modeProtect: "Add a password",
+    modeUnlock: "Remove a password I know",
+    password: "Password to open the PDF",
+    passwordHint: "At least 4 characters; a memorable phrase is stronger. Anyone opening the PDF will need this. If you forget it, the PDF cannot be opened — we cannot recover it.",
+    confirm: "Type the password again",
+    confirmError: "The two passwords don't match. Type them again carefully.",
+    owner: "Owner password (optional)",
+    ownerHint: "Controls printing/copying permissions in readers that honour them. Leave blank to use the same password. Permissions are requests to the reader, not a guarantee.",
+    allowPrinting: "Allow printing",
+    allowCopying: "Allow copying text",
+    currentPassword: "Current password",
+    currentHint: "Only a password you know can be removed. This tool cannot crack an unknown password.",
+    applyProtect: "Protect PDF",
+    applyUnlock: "Remove password",
+    strength: (label: string) => `Password strength: ${label}`,
+    weak: "weak", fair: "fair", strong: "strong",
+    show: "Show password",
+    aes: "Encryption is AES-256, done entirely in your browser. The password and file never leave this device.",
+  },
+  hi: {
+    mode: "आप क्या करना चाहते हैं?",
+    modeProtect: "पासवर्ड लगाएँ",
+    modeUnlock: "मुझे पता पासवर्ड हटाएँ",
+    password: "PDF खोलने का पासवर्ड",
+    passwordHint: "कम से कम 4 अक्षर; याद रहने वाला वाक्यांश मज़बूत होता है। PDF खोलने वाले को यह चाहिए होगा। भूल गए तो PDF नहीं खुलेगी — हम उसे वापस नहीं ला सकते।",
+    confirm: "पासवर्ड फिर से लिखें",
+    confirmError: "दोनों पासवर्ड मेल नहीं खाते। ध्यान से फिर लिखें।",
+    owner: "Owner पासवर्ड (वैकल्पिक)",
+    ownerHint: "उन रीडरों में प्रिंट/कॉपी अनुमति तय करता है जो उसे मानते हैं। खाली छोड़ें तो वही पासवर्ड रहेगा। अनुमतियाँ रीडर से अनुरोध हैं, गारंटी नहीं।",
+    allowPrinting: "प्रिंट की अनुमति दें",
+    allowCopying: "टेक्स्ट कॉपी की अनुमति दें",
+    currentPassword: "मौजूदा पासवर्ड",
+    currentHint: "सिर्फ़ वही पासवर्ड हट सकता है जो आपको पता हो। यह टूल अनजान पासवर्ड नहीं तोड़ सकता।",
+    applyProtect: "PDF सुरक्षित करें",
+    applyUnlock: "पासवर्ड हटाएँ",
+    strength: (label: string) => `पासवर्ड मज़बूती: ${label}`,
+    weak: "कमज़ोर", fair: "ठीक", strong: "मज़बूत",
+    show: "पासवर्ड दिखाएँ",
+    aes: "एन्क्रिप्शन AES-256 है, पूरी तरह आपके ब्राउज़र में होता है। पासवर्ड और फ़ाइल इस डिवाइस से बाहर नहीं जाते।",
+  },
+} as const;
+
+function passwordStrength(pw: string): 0 | 1 | 2 {
+  let score = 0;
+  if (pw.length >= 8) score++;
+  if (pw.length >= 12) score++;
+  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score++;
+  if (/\d/.test(pw)) score++;
+  if (/[^A-Za-z0-9]/.test(pw)) score++;
+  return score >= 4 ? 2 : score >= 2 ? 1 : 0;
+}
+
+export function ProtectPdf({ lang = "en", engine = defaultEngine }: { lang?: Lang; engine?: PdfEditEngine }) {
+  const t = STR[lang];
+  const p = PROTECT_STR[lang];
+  const localise = useLocalise(lang);
+  const [mode, setMode] = useState<"protect" | "unlock">("protect");
+  const [file, setFile] = useState<File | null>(null);
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [owner, setOwner] = useState("");
+  const [allowPrinting, setAllowPrinting] = useState(true);
+  const [allowCopying, setAllowCopying] = useState(false);
+  const [show, setShow] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<EditResult | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [dragOver, setDragOver] = useState(false);
+
+  const pick = (f: File | undefined) => {
+    if (!f) return;
+    setFile(f);
+    setResult(null);
+    setError(null);
+  };
+
+  const apply = async () => {
+    if (!file || busy) return;
+    if (mode === "protect" && password !== confirm) {
+      setError(p.confirmError);
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    setResult(null);
+    try {
+      const out =
+        mode === "protect"
+          ? await engine.protect(file, {
+              userPassword: password,
+              ownerPassword: owner || undefined,
+              allowPrinting,
+              allowCopying,
+            })
+          : await engine.unlock(file, password);
+      setResult(out);
+    } catch (e) {
+      setError(localise(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const strength = passwordStrength(password);
+  const strengthLabel = [p.weak, p.fair, p.strong][strength];
+
+  return (
+    <div className="space-y-6">
+      <div
+        onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+        onDragLeave={() => setDragOver(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragOver(false);
+          pick(e.dataTransfer.files?.[0]);
+        }}
+        className={
+          "rounded-lg border-2 border-dashed p-6 text-center " +
+          (dragOver ? "border-blue-500 bg-blue-50 dark:bg-blue-950/40" : "border-slate-300 dark:border-slate-600")
+        }
+      >
+        <input
+          ref={inputRef} type="file" accept="application/pdf,.pdf" className="sr-only"
+          aria-label={t.choose}
+          onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }}
+        />
+        <Button type="button" onClick={() => inputRef.current?.click()} disabled={busy}>
+          {file ? t.change : t.choose}
+        </Button>
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{t.dropHint}</p>
+        {file ? (
+          <p role="status" className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-200">
+            {file.name} · {formatBytes(file.size)}
+          </p>
+        ) : null}
+      </div>
+      {error ? <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p> : null}
+
+      <Field label={p.mode} htmlFor="protect-mode">
+        <Select id="protect-mode" value={mode} onChange={(e) => { setMode(e.target.value as "protect" | "unlock"); setResult(null); setError(null); }}>
+          <option value="protect">{p.modeProtect}</option>
+          <option value="unlock">{p.modeUnlock}</option>
+        </Select>
+      </Field>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field
+          label={mode === "protect" ? p.password : p.currentPassword}
+          htmlFor="protect-password"
+          hint={mode === "protect" ? p.passwordHint : p.currentHint}
+        >
+          <Input
+            id="protect-password" type={show ? "text" : "password"} autoComplete="new-password"
+            value={password} onChange={(e) => setPassword(e.target.value)}
+          />
+          {mode === "protect" && password ? (
+            <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">
+              {p.strength(strengthLabel)}
+            </span>
+          ) : null}
+        </Field>
+        {mode === "protect" ? (
+          <>
+            <Field label={p.confirm} htmlFor="protect-confirm">
+              <Input
+                id="protect-confirm" type={show ? "text" : "password"} autoComplete="new-password"
+                value={confirm} onChange={(e) => setConfirm(e.target.value)}
+              />
+            </Field>
+            <Field label={p.owner} htmlFor="protect-owner" hint={p.ownerHint}>
+              <Input
+                id="protect-owner" type={show ? "text" : "password"} autoComplete="new-password"
+                value={owner} onChange={(e) => setOwner(e.target.value)}
+              />
+            </Field>
+            <div className="space-y-2 self-end pb-1">
+              <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
+                <input type="checkbox" checked={allowPrinting} onChange={(e) => setAllowPrinting(e.target.checked)} className="h-4 w-4 accent-blue-600" />
+                {p.allowPrinting}
+              </label>
+              <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
+                <input type="checkbox" checked={allowCopying} onChange={(e) => setAllowCopying(e.target.checked)} className="h-4 w-4 accent-blue-600" />
+                {p.allowCopying}
+              </label>
+            </div>
+          </>
+        ) : null}
+      </div>
+      <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
+        <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} className="h-4 w-4 accent-blue-600" />
+        {p.show}
+      </label>
+
+      <Button type="button" disabled={!file || busy || !password} onClick={() => void apply()}>
+        {busy ? t.processing : mode === "protect" ? p.applyProtect : p.applyUnlock}
+      </Button>
+      <p className="text-xs text-slate-500 dark:text-slate-400">{p.aes}</p>
+      {result ? <ResultBox lang={lang} result={result} /> : null}
+      <p className="text-sm text-slate-500 dark:text-slate-400">🔒 {t.privacy}</p>
+    </div>
+  );
+}

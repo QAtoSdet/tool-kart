@@ -47,6 +47,11 @@ const faqs: FaqItem[] = [
       "Yes. Choose Exact pixels (with an aspect-ratio lock), Percentage, or Centimetres/millimetres at a DPI you set — for example a 3.5 × 4.5 cm passport photo at 300 DPI becomes 413 × 531 pixels. If the shape you ask for differs from your photo, frame it with the crop tool or the centre is used — never stretched. The optional crop shapes (passport, square, 16:9, signature strip) lock the framing shape before resizing.",
   },
   {
+    question: "Can I compress many images at once?",
+    answer:
+      "Yes — use the batch panel below the single-image tool: choose up to 20 images, pick one output format, quality and max dimension for all of them, and download the results individually or as one ZIP. They are processed one by one on your device; any file that fails is listed with the reason and the rest still finish.",
+  },
+  {
     question: "Will this work on my phone?",
     answer:
       "Yes. It runs in any modern mobile or desktop browser with no app to install, which is handy for resizing a photo for a form while you are on your phone.",

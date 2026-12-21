@@ -74,6 +74,11 @@ const faqs: FaqItem[] = [
       "Some portals reject files that are too small, and a tiny signature can't reach the minimum even at top quality. If that happens, the tool offers optional padding: harmless filler data added inside the JPG so its size reaches the minimum, with the image itself completely unchanged. It is clearly labelled, only happens when you tap the button, and the checklist then shows Pass. Starting from a larger, sharper scan is still the better fix where you can.",
   },
   {
+    question: "Will the portal accept my photo? What are the photo checks?",
+    answer:
+      "Nobody can promise acceptance — the portal decides, and your notice's rules win. When you pick an exam preset, the tool also runs advisory checks on your original photo for the common rejection reasons: plain light background, blur, brightness, contrast, and face presence/size where your browser supports face detection (otherwise a manual framing guide). Warnings come with plain-language fixes, and everything runs on your device.",
+  },
+  {
     question: "Is my photo uploaded anywhere?",
     answer:
       "No. The resizing happens entirely in your browser, so your photo, signature or ID never leaves your device.",

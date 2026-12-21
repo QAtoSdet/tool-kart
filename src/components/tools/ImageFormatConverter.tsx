@@ -19,6 +19,7 @@ import {
   type OutputFormat,
 } from "@/lib/image-compression";
 import { useImagePaste } from "./useImagePaste";
+import { BatchImages } from "./BatchImages";
 import { isHeicFile, prepareImageFile } from "@/lib/heic";
 import { HINDI_CONVERTER_LABELS } from "@/lib/image-labels-hi";
 
@@ -376,6 +377,7 @@ export function ImageFormatConverter({
           </div>
         </div>
       ) : null}
+      <BatchImages variant="convert" lang={lang} />
     </div>
   );
 }

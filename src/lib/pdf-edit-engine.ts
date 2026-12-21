@@ -23,8 +23,13 @@ import {
   planPageNumbers,
   rotatedAngle,
   stampPlacement,
+  assertProtectOptions,
+  cropBoxForPage,
+  isZeroCrop,
   tileCentres,
   viewedSize,
+  type CropMargins,
+  type ProtectOptions,
   type ImageWatermarkOptions,
   type PageNumberOptions,
   type TextWatermarkOptions,
@@ -69,7 +74,7 @@ async function loadPdf(file: File): Promise<PDFDocument> {
   }
   if (doc.isEncrypted) {
     throw new PdfToolError(
-      `"${file.name}" is password-protected. Open it in your PDF reader, remove the password (or "Print to PDF"), then try again. This tool does not remove passwords.`,
+      `"${file.name}" is password-protected. If you know the password, remove it first with the Protect PDF tool, then try again.`,
       "password-protected",
       { name: file.name },
     );
@@ -283,4 +288,125 @@ export async function watermarkPdfImage(
     throw new PdfToolError("No pages are selected for the watermark. Check the page range.", "watermark-none");
   }
   return finish(file, doc, "watermarked");
+}
+
+/**
+ * Crop pages by setting CropBox/MediaBox (Batch E). Content outside the box
+ * is hidden, not deleted — it can still be present in the file, so this is
+ * not redaction. The UI says so.
+ */
+export async function cropPdfFile(
+  file: File,
+  margins: CropMargins,
+  pages: number[],
+): Promise<EditResult> {
+  if (isZeroCrop(margins)) {
+    throw new PdfToolError("All margins are zero, so nothing would be cropped. Set at least one margin above zero.", "crop-none");
+  }
+  const doc = await loadPdf(file);
+  const selected = pages.length > 0 ? new Set(pages) : null;
+  let cropped = 0;
+  doc.getPages().forEach((page, i) => {
+    if (selected && !selected.has(i + 1)) return;
+    const box = cropBoxForPage({
+      pageWidthPt: page.getWidth(),
+      pageHeightPt: page.getHeight(),
+      rotation: page.getRotation().angle,
+      margins,
+    });
+    page.setCropBox(box.x, box.y, box.width, box.height);
+    page.setMediaBox(box.x, box.y, box.width, box.height);
+    cropped++;
+  });
+  if (cropped === 0) {
+    throw new PdfToolError("No pages are selected for cropping. Check the page range.", "crop-no-pages");
+  }
+  return finish(file, doc, "cropped");
+}
+
+/**
+ * Password-protect (Batch E). Encryption needs a library pdf-lib does not
+ * provide, so this lazy-loads @cantoo/pdf-lib (MIT fork of pdf-lib,
+ * AES-256 revision 6) only when the user actually protects/unlocks a file.
+ * The password never leaves the device.
+ */
+export async function protectPdfFile(file: File, options: ProtectOptions): Promise<EditResult> {
+  const { user, owner } = assertProtectOptions(options);
+  assertEditablePdf(file);
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const { PDFDocument: CantooDocument } = await import("@cantoo/pdf-lib");
+  let doc;
+  try {
+    doc = await CantooDocument.load(bytes, { updateMetadata: false });
+  } catch {
+    throw new PdfToolError(
+      `"${file.name}" couldn't be opened for protecting. It may already be password-protected, or damaged. Unlock it first (below) if you know its password.`,
+      "protect-unreadable",
+      { name: file.name },
+    );
+  }
+  assertPageCount(doc.getPageCount());
+  doc.encrypt({
+    userPassword: user,
+    ownerPassword: owner,
+    permissions: {
+      printing: options.allowPrinting ? "highResolution" : false,
+      copying: options.allowCopying,
+      modifying: false,
+      annotating: false,
+      fillingForms: true,
+      contentAccessibility: true,
+      documentAssembly: false,
+    },
+  });
+  const out = await doc.save({ useObjectStreams: true });
+  return {
+    fileName: toFileName(file.name, "protected"),
+    blob: new Blob([new Uint8Array(out)], { type: "application/pdf" }),
+    pageCount: doc.getPageCount(),
+    warnings: [],
+    warningDetails: [],
+  };
+}
+
+/**
+ * Remove a password the user knows (Batch E): decrypt with @cantoo/pdf-lib
+ * and save an unencrypted copy. A wrong password is a clear error; this
+ * cannot and does not crack unknown passwords.
+ */
+export async function unlockPdfFile(file: File, password: string): Promise<EditResult> {
+  assertEditablePdf(file);
+  if (!password) {
+    throw new PdfToolError("Enter the PDF's current password to remove it.", "unlock-no-password");
+  }
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const { PDFDocument: CantooDocument } = await import("@cantoo/pdf-lib");
+  // Check encryption first: after a decrypting load, isEncrypted reads false.
+  let probe;
+  try {
+    probe = await CantooDocument.load(bytes, { updateMetadata: false, ignoreEncryption: true });
+  } catch {
+    throw new PdfToolError(`"${file.name}" couldn't be read. The file may be damaged or incomplete.`, "file-unreadable", { name: file.name });
+  }
+  if (!probe.isEncrypted) {
+    throw new PdfToolError(`"${file.name}" has no password, so there is nothing to remove.`, "unlock-not-protected", { name: file.name });
+  }
+  let doc;
+  try {
+    doc = await CantooDocument.load(bytes, { updateMetadata: false, password });
+  } catch {
+    throw new PdfToolError(
+      "That password didn't open this PDF. Check it and try again — this tool can only remove a password you know; it cannot crack one.",
+      "unlock-wrong-password",
+    );
+  }
+  assertPageCount(doc.getPageCount());
+  const out = await doc.save({ useObjectStreams: true });
+  return {
+    fileName: toFileName(file.name, "unlocked"),
+    blob: new Blob([new Uint8Array(out)], { type: "application/pdf" }),
+    pageCount: doc.getPageCount(),
+    warnings: [],
+    warningDetails: [],
+  };
 }

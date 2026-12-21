@@ -121,6 +121,20 @@ export default function PdfToolsPage() {
                 turns just the wrong pages 90° or 180° without touching quality.
               </li>
               <li>
+                <strong>Wide scan borders:</strong>{" "}
+                <Link href="/tools/crop-pdf" className="text-blue-600 underline dark:text-blue-400">
+                  crop PDF
+                </Link>{" "}
+                trims margins from all or selected pages (it hides, not deletes, the trimmed area).
+              </li>
+              <li>
+                <strong>Sensitive document:</strong>{" "}
+                <Link href="/tools/protect-pdf" className="text-blue-600 underline dark:text-blue-400">
+                  protect PDF
+                </Link>{" "}
+                adds an AES-256 password in your browser, or removes one you know.
+              </li>
+              <li>
                 <strong>Report finishing:</strong>{" "}
                 <Link href="/tools/add-page-numbers" className="text-blue-600 underline dark:text-blue-400">
                   add page numbers

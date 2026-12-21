@@ -137,7 +137,7 @@ export function classifyPdfError(error: unknown, name: string): PdfToolError {
   const message = error instanceof Error ? error.message : "";
   if (errName === "PasswordException" || /password/i.test(message)) {
     return new PdfToolError(
-      `"${name}" is password-protected, so its pages can't be converted here. Open it in your PDF reader with the password, save an unlocked copy (or Print to PDF), then convert that copy. This tool does not remove passwords.`,
+      `"${name}" is password-protected, so its pages can't be converted here. If you know the password, remove it first with the Protect PDF tool, then convert that copy.`,
       "password-protected",
       { name },
     );

@@ -1,5 +1,6 @@
 "use client";
 
+import { trackShareLinkCopy } from "@/lib/analytics";
 import { useEffect, useMemo, useState } from "react";
 import { Field, Input, Select } from "@/components/ui/Input";
 import { CopyButton } from "@/components/ui/CopyButton";
@@ -80,6 +81,7 @@ export function UnitConverter({ labels = ENGLISH_UNIT_LABELS }: { labels?: UnitL
     const q = new URLSearchParams({ cat: categoryId, from: fromUnit, to: toUnit, v: value });
     try {
       await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?${q}`);
+      trackShareLinkCopy();
       setLinkCopied(true);
       setTimeout(() => setLinkCopied(false), 1500);
     } catch { /* clipboard may be blocked */ }

@@ -36,7 +36,7 @@ const faqs: FaqItem[] = [
   {
     question: "Can I rotate a password-protected PDF?",
     answer:
-      "Not directly, and this tool does not remove passwords. Open the PDF in your reader with the password, save an unlocked copy (or Print to PDF), and rotate that copy.",
+      "Not directly. If you know the password, remove it first with the Protect PDF tool on this site (or open it in your reader and save an unlocked copy), then rotate that copy.",
   },
   {
     question: "Is there a page or file-size limit?",

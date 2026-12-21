@@ -41,7 +41,7 @@ const faqs: FaqItem[] = [
   {
     question: "Can I number a password-protected PDF?",
     answer:
-      "Not directly, and this tool does not remove passwords. Open it in your reader with the password, save an unlocked copy (or Print to PDF), and number that copy. Limits: 100 MB and 500 pages per run.",
+      "Not directly. If you know the password, remove it first with the Protect PDF tool on this site (or open it in your reader and save an unlocked copy), then number that copy. Limits: 100 MB and 500 pages per run.",
   },
   {
     question: "Are my documents uploaded?",
