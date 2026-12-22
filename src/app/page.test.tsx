@@ -61,3 +61,48 @@ describe("Homepage internal links to pages Google has not crawled yet", () => {
     expect(section).toHaveAttribute("lang", "hi");
   });
 });
+
+describe("Homepage restructure (UI/UX audit item 8)", () => {
+  it("shows three intent paths whose links all resolve to real pages", () => {
+    render(<Home />);
+    const section = screen
+      .getByRole("heading", { name: "Start with what you came to do" })
+      .closest("section")!;
+    for (const title of ["Exam forms", "Money & salary", "PDF & photos"]) {
+      expect(within(section).getByRole("heading", { name: title })).toBeInTheDocument();
+    }
+    const hrefs = within(section)
+      .getAllByRole("link")
+      .map((a) => a.getAttribute("href")!);
+    expect(hrefs).toContain("/exams");
+    expect(hrefs).toContain("/finance-calculators");
+    expect(hrefs).toContain("/document-tools");
+    for (const href of hrefs) {
+      const tool = href.match(/^\/tools\/(.+)$/);
+      if (tool) expect(getToolBySlug(tool[1]), `${href} is not a tool`).toBeDefined();
+    }
+  });
+
+  it("trims Popular to 12 cards", () => {
+    render(<Home />);
+    const section = screen.getByRole("heading", { name: "Popular right now" }).closest("section")!;
+    expect(within(section).getAllByRole("link")).toHaveLength(12);
+  });
+
+  it("keeps every tool link in static markup inside grouped <details>", () => {
+    const { container } = render(<Home />);
+    const groups = container.querySelectorAll("details");
+    expect(groups.length).toBeGreaterThanOrEqual(8);
+    // Collapsed groups still carry their links in the DOM (crawler-visible),
+    // the same guarantee pinned for hub pages after the extractor artifact.
+    for (const tool of getAvailableTools()) {
+      const link = container.querySelector(`details a[href="/tools/${tool.slug}"]`);
+      expect(link, `${tool.slug} missing from grouped all-tools list`).toBeTruthy();
+    }
+  });
+
+  it("keeps the hero search as the primary entry point", () => {
+    render(<Home />);
+    expect(screen.getByRole("combobox")).toBeInTheDocument();
+  });
+});

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
 import { ScrollToButton } from "@/components/ScrollToButton";
 import { ItemListJsonLd } from "@/components/seo/ItemListJsonLd";
-import { getAvailableTools, type Tool } from "@/lib/tools";
-import { getAvailableHubs } from "@/lib/categories";
+import { getAvailableTools, type Tool, type ToolCategory } from "@/lib/tools";
+import { getAvailableHubs, getHubByCategory } from "@/lib/categories";
 import { getAvailableGuides } from "@/lib/guides";
 import { getAvailableExams } from "@/lib/exams";
 import { HINDI_PAGES, hindiPath } from "@/lib/hindi";
@@ -48,58 +47,108 @@ export const metadata: Metadata = {
  * Pages we want crawled and ranked, linked from the best-crawled page on the site. The exam, guide
  * and Hindi lists below come from their registries, so new pages are linked here automatically.
  */
-const POPULAR_LINKS = [
-  { href: "/tools/cgpa-to-percentage", label: "CGPA to Percentage", blurb: "CBSE, VTU, GTU and Anna University formulas" },
-  { href: "/tools/sip-calculator", label: "SIP Calculator", blurb: "Regular, step-up, lumpsum and target amount" },
-  { href: "/tools/emi-calculator", label: "EMI Calculator", blurb: "Home, car and personal loan EMI" },
-  { href: "/tools/loan-eligibility-calculator", label: "Loan Eligibility Calculator", blurb: "How much home loan your salary supports (FOIR)" },
-  { href: "/tools/gst-calculator", label: "GST Calculator", blurb: "Add or remove GST at the current rates" },
-  { href: "/tools/gst-invoice-generator", label: "GST Invoice Generator", blurb: "Free tax invoice with CGST/SGST or IGST split, print/PDF" },
-  { href: "/exams", label: "Exam Photo & Signature Sizes", blurb: "Official limits for SSC, RRB, UPSC, IBPS, JEE, NEET and CTET" },
-  { href: "/tools/compress-image-to-kb", label: "Compress Image to KB", blurb: "Get a photo under 20, 50 or 100 KB" },
-  { href: "/tools/merge-pdf", label: "Merge PDF", blurb: "Combine PDF files without uploading them" },
-  { href: "/tools/pdf-tools", label: "PDF Tools", blurb: "Merge, split, compress to KB and image to PDF" },
-  { href: "/tools/compress-pdf", label: "Compress PDF to KB", blurb: "Fit a scan under a 100, 200 or 500 KB form limit" },
-  { href: "/tools/document-scanner", label: "Document Scanner", blurb: "Scan paper to a clean PDF, corners auto-found, no upload" },
-  { href: "/tools/image-to-pdf", label: "Image to PDF", blurb: "Turn document photos into one A4 PDF" },
-  { href: "/tools/pdf-to-jpg", label: "PDF to JPG", blurb: "Turn PDF pages into JPG images, no upload" },
-  { href: "/tools/rotate-pdf", label: "Rotate PDF", blurb: "Fix sideways PDF pages, no upload" },
-  { href: "/tools/signature-cleaner", label: "Signature Cleaner & Resizer", blurb: "Clean a paper signature to your exam's exact KB" },
-  { href: "/tools/ppf-calculator", label: "PPF Calculator", blurb: "Maturity at the notified 7.1% rate, 15 years and extensions" },
-  { href: "/tools/sukanya-samriddhi-calculator", label: "Sukanya Samriddhi Calculator", blurb: "SSY maturity at 21 years at the notified 8.2% rate" },
-  { href: "/tools/passport-size-photo", label: "Passport-Size Photo Maker", blurb: "35 × 45 mm photo at 300 DPI plus a print sheet" },
-  { href: "/tools/white-background-photo", label: "White Background Photo", blurb: "Exam-ready white background, brush fix, no upload" },
-  { href: "/tools/salary-calculator", label: "Salary Calculator", blurb: "CTC to monthly in-hand pay, both tax regimes" },
-  { href: "/tools/hra-calculator", label: "HRA Calculator", blurb: "Tax-free HRA by the least-of-three rule" },
-  { href: "/tools/nps-calculator", label: "NPS Calculator", blurb: "Corpus at 60, 80% lump sum and pension estimate" },
-  { href: "/tools/gratuity-calculator", label: "Gratuity Calculator", blurb: "15/26 formula, 5-year rule and tax-free limit" },
-  { href: "/tools/bmi-calculator", label: "BMI Calculator", blurb: "WHO and Indian 23/25 cut-offs side by side" },
-  { href: "/tools/bmr-calculator", label: "BMR & TDEE Calculator", blurb: "Daily calorie burn and safe targets" },
+/**
+ * Intent paths (UI/UX audit item 8): three jobs most visitors arrive with,
+ * each linking a curated set plus its hub. Presentation only — every link
+ * here already exists elsewhere on the page; nothing is removed.
+ */
+const INTENT_PATHS = [
+  {
+    title: "Exam forms",
+    blurb: "Photo and signature at your exam's exact size and KB limit.",
+    hub: { href: "/exams", label: "All exam sizes" },
+    links: [
+      { href: "/tools/compress-image-to-kb", label: "Compress photo to KB" },
+      { href: "/tools/signature-cleaner", label: "Signature cleaner" },
+      { href: "/tools/passport-size-photo", label: "Passport-size photo" },
+      { href: "/tools/white-background-photo", label: "White background photo" },
+    ],
+  },
+  {
+    title: "Money & salary",
+    blurb: "In-hand pay, HRA, tax and rent receipts for proof season.",
+    hub: { href: "/finance-calculators", label: "All finance calculators" },
+    links: [
+      { href: "/tools/salary-calculator", label: "Salary calculator" },
+      { href: "/tools/hra-calculator", label: "HRA calculator" },
+      { href: "/tools/rent-receipt-generator", label: "Rent receipt generator" },
+      { href: "/tools/income-tax-calculator", label: "Income tax calculator" },
+    ],
+  },
+  {
+    title: "PDF & photos",
+    blurb: "Merge, split, compress and scan — without uploading anything.",
+    hub: { href: "/document-tools", label: "All document tools" },
+    links: [
+      { href: "/tools/merge-pdf", label: "Merge PDF" },
+      { href: "/tools/compress-pdf", label: "Compress PDF to KB" },
+      { href: "/tools/document-scanner", label: "Document scanner" },
+      { href: "/tools/image-to-pdf", label: "Image to PDF" },
+    ],
+  },
 ] as const;
 
-const linkPill =
-  "inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-800 dark:hover:bg-blue-950/30";
+/**
+ * Popular trimmed 26 -> 12 (UI/UX audit item 8). Links dropped from this
+ * block remain on the page in intent paths, categories and the grouped
+ * all-tools list, so internal-link coverage is unchanged.
+ */
+const POPULAR_LINKS = [
+  { href: "/tools/cgpa-to-percentage", label: "CGPA to Percentage", blurb: "CBSE, VTU, GTU and Anna University formulas" },
+  { href: "/tools/emi-calculator", label: "EMI Calculator", blurb: "Home, car and personal loan EMI" },
+  { href: "/tools/gst-calculator", label: "GST Calculator", blurb: "Add or remove GST at the current rates" },
+  { href: "/exams", label: "Exam Photo & Signature Sizes", blurb: "Official limits for SSC, RRB, UPSC, IBPS, JEE, NEET and CTET" },
+  { href: "/tools/compress-image-to-kb", label: "Compress Image to KB", blurb: "Get a photo under 20, 50 or 100 KB" },
+  { href: "/tools/signature-cleaner", label: "Signature Cleaner & Resizer", blurb: "Clean a paper signature to your exam's exact KB" },
+  { href: "/tools/pdf-tools", label: "PDF Tools", blurb: "Merge, split, compress to KB and image to PDF" },
+  { href: "/tools/merge-pdf", label: "Merge PDF", blurb: "Combine PDF files without uploading them" },
+  { href: "/tools/document-scanner", label: "Document Scanner", blurb: "Scan paper to a clean PDF, corners auto-found, no upload" },
+  { href: "/tools/salary-calculator", label: "Salary Calculator", blurb: "CTC to monthly in-hand pay, both tax regimes" },
+  { href: "/tools/rent-receipt-generator", label: "Rent Receipt Generator", blurb: "HRA rent receipts with PAN and stamp guidance" },
+  { href: "/tools/sip-calculator", label: "SIP Calculator", blurb: "Regular, step-up, lumpsum and target amount" },
+] as const;
 
-function ToolCard({ tool }: { tool: Tool }) {
+/** Display order for the grouped all-tools list. */
+const CATEGORY_ORDER: ToolCategory[] = [
+  "Finance",
+  "Documents",
+  "Image",
+  "Calculators",
+  "Health",
+  "Developer",
+  "Generators",
+  "Converters",
+];
+
+const linkPill =
+  "inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-800 dark:hover:bg-blue-950/30";
+
+/**
+ * Compact row for the grouped all-tools list. Name + one-line description
+ * stay in static HTML inside <details>, so crawlers see every tool link
+ * exactly as before; only the presentation is collapsed.
+ */
+function ToolRow({ tool }: { tool: Tool }) {
   return (
-    <div className="relative h-full">
-      <Link href={`/tools/${tool.slug}`} className="group block h-full">
-        <Card className="h-full transition-shadow group-hover:shadow-md">
-          <div className="flex items-start gap-3 pr-8">
-          <span aria-hidden className="text-2xl">
-            {tool.icon}
+    <li className="relative">
+      <Link
+        href={`/tools/${tool.slug}`}
+        className="group flex min-h-11 items-start gap-3 rounded-lg px-3 py-2.5 pr-12 transition-colors hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-blue-950/30"
+      >
+        <span aria-hidden className="text-xl leading-6">
+          {tool.icon}
+        </span>
+        <span>
+          <span className="block font-medium text-slate-900 group-hover:text-blue-600 dark:text-white">
+            {tool.name}
           </span>
-          <div>
-            <h3 className="font-semibold text-slate-900 group-hover:text-blue-600 dark:text-white">
-              {tool.name}
-            </h3>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{tool.description}</p>
-            </div>
-          </div>
-        </Card>
+          <span className="mt-0.5 block text-sm text-slate-600 dark:text-slate-400">
+            {tool.description}
+          </span>
+        </span>
       </Link>
-      <FavouriteButton slug={tool.slug} toolName={tool.name} className="absolute right-1 top-1" />
-    </div>
+      <FavouriteButton slug={tool.slug} toolName={tool.name} className="absolute right-0 top-0" />
+    </li>
   );
 }
 
@@ -110,7 +159,7 @@ export default function Home() {
           engines and is eligible for richer listing representations. */}
       <ItemListJsonLd items={tools.map((t) => ({ name: t.name, path: `/tools/${t.slug}` }))} />
 
-      <section className="border-b border-slate-200 bg-gradient-to-b from-blue-50 to-white py-16 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950">
+      <section className="border-b border-slate-200 bg-gradient-to-b from-blue-50 to-white py-12 sm:py-16 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950">
         <Container className="text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-medium text-green-800 dark:border-green-900/50 dark:bg-green-950/40 dark:text-green-300">
             🔒 Private by design — nothing leaves your device
@@ -127,10 +176,10 @@ export default function Home() {
           </div>
           <div className="mt-6">
             <ScrollToButton
-              targetId="tools"
+              targetId="start"
               className="inline-flex h-12 cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-6 text-base font-medium text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
-              Browse tools
+              Start with a task
             </ScrollToButton>
           </div>
           <ul className="mx-auto mt-8 flex max-w-lg flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-400">
@@ -141,7 +190,47 @@ export default function Home() {
         </Container>
       </section>
 
-      <section aria-labelledby="popular-heading" className="pt-14">
+      <section id="start" aria-labelledby="intent-heading" className="pt-12">
+        <Container>
+          <h2 id="intent-heading" className="mb-2 text-2xl font-semibold text-slate-900 dark:text-white">
+            Start with what you came to do
+          </h2>
+          <p className="mb-6 text-slate-600 dark:text-slate-400">
+            The three jobs most people open Tool Kart for.
+          </p>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {INTENT_PATHS.map((path) => (
+              <li
+                key={path.title}
+                className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900"
+              >
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{path.title}</h3>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{path.blurb}</p>
+                <ul className="mt-4 space-y-1">
+                  {path.links.map((l) => (
+                    <li key={l.href}>
+                      <Link
+                        href={l.href}
+                        className="flex min-h-11 items-center font-medium text-blue-600 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-400"
+                      >
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={path.hub.href}
+                  className="mt-2 flex min-h-11 items-center text-sm font-semibold text-slate-700 underline-offset-2 hover:text-blue-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200"
+                >
+                  {path.hub.label} →
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section aria-labelledby="popular-heading" className="pt-12">
         <Container>
           <h2
             id="popular-heading"
@@ -170,7 +259,7 @@ export default function Home() {
           cannot shift viewport content (CLS); renders nothing when empty. */}
       <RetentionSection />
 
-      <section aria-labelledby="categories-heading" className="pt-14">
+      <section aria-labelledby="categories-heading" className="pt-12">
         <Container>
           <h2
             id="categories-heading"
@@ -178,34 +267,81 @@ export default function Home() {
           >
             Browse by category
           </h2>
-          <ul className="flex flex-wrap gap-3">
-            {getAvailableHubs().map((hub) => (
-              <li key={hub.slug}>
-                <Link href={`/${hub.slug}`} className={linkPill}>
-                  {hub.shortTitle}
-                </Link>
-              </li>
-            ))}
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {getAvailableHubs().map((hub) => {
+              const count = tools.filter((t) => t.category === hub.category).length;
+              return (
+                <li key={hub.slug}>
+                  <Link
+                    href={`/${hub.slug}`}
+                    className="block h-full rounded-lg border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300 hover:bg-blue-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-blue-800 dark:hover:bg-blue-950/20"
+                  >
+                    <span className="block font-semibold text-slate-900 dark:text-white">
+                      {hub.shortTitle}
+                    </span>
+                    <span className="mt-1 block text-sm text-slate-600 dark:text-slate-400">
+                      {count} {count === 1 ? "tool" : "tools"}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </Container>
       </section>
 
-      <section id="tools" className="py-14">
+      <section id="tools" className="py-12">
         <Container>
-          <h2 className="mb-6 text-2xl font-semibold text-slate-900 dark:text-white">
-            All tools
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {tools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
-            ))}
+          <h2 className="mb-2 text-2xl font-semibold text-slate-900 dark:text-white">All tools</h2>
+          <p className="mb-6 text-slate-600 dark:text-slate-400">
+            Every tool, grouped by category. Open a group to browse it.
+          </p>
+          <div className="space-y-3">
+            {CATEGORY_ORDER.map((category) => {
+              const group = tools.filter((t) => t.category === category);
+              if (group.length === 0) return null;
+              const hub = getHubByCategory(category);
+              return (
+                <details
+                  key={category}
+                  className="group rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"
+                >
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-5 py-3 font-semibold text-slate-900 marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-white [&::-webkit-details-marker]:hidden">
+                    <span>
+                      {hub?.shortTitle ?? category}
+                      <span className="ml-2 text-sm font-normal text-slate-500 dark:text-slate-400">
+                        {group.length} {group.length === 1 ? "tool" : "tools"}
+                      </span>
+                    </span>
+                    <span aria-hidden className="text-slate-500 transition-transform group-open:rotate-180 dark:text-slate-400">
+                      ▾
+                    </span>
+                  </summary>
+                  <ul className="grid gap-1 border-t border-slate-100 px-2 py-3 sm:grid-cols-2 dark:border-slate-800">
+                    {group.map((tool) => (
+                      <ToolRow key={tool.slug} tool={tool} />
+                    ))}
+                  </ul>
+                  {hub && (
+                    <p className="border-t border-slate-100 px-5 py-2 dark:border-slate-800">
+                      <Link
+                        href={`/${hub.slug}`}
+                        className="flex min-h-11 items-center text-sm font-semibold text-blue-600 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-400"
+                      >
+                        {hub.shortTitle} hub →
+                      </Link>
+                    </p>
+                  )}
+                </details>
+              );
+            })}
           </div>
         </Container>
       </section>
 
-      <section aria-labelledby="exams-heading" className="border-t border-slate-200 py-14 dark:border-slate-800">
+      <section aria-labelledby="exams-heading" className="border-t border-slate-200 bg-slate-50 py-10 dark:border-slate-800 dark:bg-slate-900/40">
         <Container>
-          <h2 id="exams-heading" className="mb-2 text-2xl font-semibold text-slate-900 dark:text-white">
+          <h2 id="exams-heading" className="mb-2 text-xl font-semibold text-slate-900 dark:text-white">
             Exam photo and signature sizes
           </h2>
           <p className="mb-6 text-slate-600 dark:text-slate-400">
@@ -223,9 +359,9 @@ export default function Home() {
         </Container>
       </section>
 
-      <section aria-labelledby="guides-heading" className="border-t border-slate-200 py-14 dark:border-slate-800">
+      <section aria-labelledby="guides-heading" className="border-t border-slate-200 py-10 dark:border-slate-800">
         <Container>
-          <h2 id="guides-heading" className="mb-6 text-2xl font-semibold text-slate-900 dark:text-white">
+          <h2 id="guides-heading" className="mb-4 text-xl font-semibold text-slate-900 dark:text-white">
             <Link href="/guides" className="hover:text-blue-600 dark:hover:text-blue-400">
               Guides
             </Link>
@@ -235,7 +371,7 @@ export default function Home() {
               <li key={guide.slug}>
                 <Link
                   href={`/guides/${guide.slug}`}
-                  className="text-blue-600 underline-offset-2 hover:underline dark:text-blue-400"
+                  className="flex min-h-11 items-center text-blue-600 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-400"
                 >
                   {guide.title}
                 </Link>
@@ -248,10 +384,10 @@ export default function Home() {
       <section
         aria-labelledby="hindi-heading"
         lang="hi"
-        className="border-t border-slate-200 py-14 dark:border-slate-800"
+        className="border-t border-slate-200 bg-slate-50 py-10 dark:border-slate-800 dark:bg-slate-900/40"
       >
         <Container>
-          <h2 id="hindi-heading" className="mb-6 text-2xl font-semibold text-slate-900 dark:text-white">
+          <h2 id="hindi-heading" className="mb-4 text-xl font-semibold text-slate-900 dark:text-white">
             हिंदी में उपलब्ध
           </h2>
           <ul className="flex flex-wrap gap-3">
@@ -266,10 +402,10 @@ export default function Home() {
         </Container>
       </section>
 
-      <section className="border-t border-slate-200 py-14 dark:border-slate-800">
+      <section className="border-t border-slate-200 py-10 dark:border-slate-800">
         <Container>
           <div className="mx-auto max-w-2xl space-y-4 text-slate-600 dark:text-slate-300">
-            <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
               Free tools that respect your privacy
             </h2>
             <p>

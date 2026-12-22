@@ -1,5 +1,16 @@
 # Project status — at a glance
 
+## Update 2026-12-22 night (Homepage restructure, UI/UX audit item 8)
+- Search hero stays primary; three intent paths added (Exam forms /
+  Money & salary / PDF & photos, curated links + hub each); Popular
+  trimmed 26 → 12; categories are count cards; All tools grouped by
+  category in <details> (links remain in static HTML, pinned by test);
+  exams/guides/Hindi sections compacted with visual breaks.
+- Presentation only: every homepage internal link kept (link coverage
+  verified before/after), sitemap unchanged 169, 45 tools. No Hindi
+  homepage exists; none created in this batch.
+- Next UI/UX: icon/brand identity, progress states, favourite hint.
+
 ## Update 2026-12-22 night (UI/UX Fix Batch 2)
 - Vikas chose Fix Batch 2 from the UI/UX audit (7.6/10,
   `ui-ux-audit-2026-12-22.md` fix-first 4–6, +7 tokens): Hindi
