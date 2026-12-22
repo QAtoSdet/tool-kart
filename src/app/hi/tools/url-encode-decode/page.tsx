@@ -73,13 +73,13 @@ export default function HindiUrlPage() {
             <p>
               URL में &amp;, =, ? और / ढाँचे के निशान हैं। जब ये किसी value के अंदर आएँ — “fish
               &amp; chips” की search, हिंदी नाम, redirect का पता — तो इन्हें percent-encode (%26,
-              %3D) करना पड़ता है वरना link बिखर जाता है। एक value के लिए Component mode, पूरे
-              link के लिए Full URL mode. संदर्भ तालिका में हर खास अक्षर का code दिया है।
+              %3D) करना पड़ता है वरना link टूट जाता है। एक value के लिए Component mode, पूरे
+              link के लिए Full URL mode। संदर्भ तालिका में हर खास अक्षर का code दिया है।
             </p>
             <h2 className={h2}>Query string, तालिका में बदलें</h2>
             <p>
               लंबा tracking या search link paste करके query तालिका खोलें: parameter पढ़ने योग्य
-              रूप में दिखेंगे, हिंदी फिर से पढ़ी जा सकेगी। Value बदलें, utm वाला कचरा हटाएँ, नया
+              रूप में दिखेंगे, हिंदी फिर से पढ़ी जा सकेगी। Value बदलें, utm वाले tracking parameter हटाएँ, नया
               URL copy करें। API के साथ काम है तो response{" "}
               <Link href="/hi/tools/json-formatter" className={link}>JSON formatter</Link> में
               देखें और token{" "}

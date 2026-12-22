@@ -91,14 +91,14 @@ export const HINDI_PDF_LABELS: PdfLabels = {
   rangesLabel: "रेंज, हर एक की अलग फ़ाइल", rangesHint: "रेंज को सेमीकोलन से अलग करें: 1-3; 4-6; 8 से तीन PDF बनेंगे।",
   everyLabel: "प्रति फ़ाइल पेज", everyHint: "उदाहरण: 2 लिखने से 5-पेज PDF 2, 2 और 1 पेज की फ़ाइलों में बँटेगा।",
   keepTogether: "चुने गए पेज एक ही PDF में रखें (हर पेज की अलग फ़ाइल की जगह)",
-  selectAll: "सभी चुनें", clearSelection: "साफ़ करें", selectedCount: (n) => `${n} पेज चुने गए`,
+  selectAll: "सभी चुनें", clearSelection: "चुनाव हटाएँ", selectedCount: (n) => (n === 1 ? "1 पेज चुना गया" : `${n} पेज चुने गए`),
   targetLabel: "साइज़ सीमा", customKb: "अपनी सीमा (KB)", targetHint: "आम फ़ॉर्म सीमाएँ दिखाई गई हैं; हमेशा अपने नोटिस की सही सीमा इस्तेमाल करें। यहाँ 1 KB = 1000 बाइट माना जाता है, इसलिए नतीजा सीमा के अंदर रहता है।",
   pageSize: "पेज साइज़", orientation: "दिशा (Orientation)", margin: "मार्जिन (Margin)",
   sizeA4: "A4", sizeLetter: "Letter", sizeFit: "फ़ोटो के अनुसार",
   orientAuto: "Auto", orientPortrait: "Portrait (खड़ा)", orientLandscape: "Landscape (आड़ा)", noMargin: "कोई नहीं",
   processing: "प्रोसेस हो रहा है…", download: "डाउनलोड करें",
   downloadZip: (n) => `सभी ${n} ZIP में डाउनलोड करें`,
-  genericError: "इस PDF को प्रोसेस करते समय कुछ गड़बड़ हुई। कृपया दूसरी फ़ाइल आज़माएँ।",
+  genericError: "इस PDF को प्रोसेस करते समय कुछ गड़बड़ हुई। दूसरी फ़ाइल आज़माएँ।",
   notPdf: (n) => `"${n}" PDF नहीं है, इसलिए नहीं जोड़ी गई। यहाँ PDF फ़ाइलें जोड़ें; फ़ोटो के लिए Image से PDF इस्तेमाल करें।`,
   notImage: (n) => `"${n}" JPG, PNG या HEIC फ़ोटो नहीं है, इसलिए नहीं जोड़ी गई। WebP को पहले image format converter से बदलें।`,
   heicError: (n) => `"${n}" HEIC फ़ोटो है जो इस डिवाइस पर नहीं खुल सकी, इसलिए नहीं जोड़ी गई। पहले इसे JPG में बदलकर देखें।`,
@@ -134,7 +134,7 @@ export function hindiPdfMessage(
     case "file-too-large": return `"${name}" 100 MB से बड़ी है। प्रोसेसिंग आपके ब्राउज़र में होती है, इसलिए इतनी बड़ी फ़ाइल फ़ोन पर टैब क्रैश कर सकती है। पहले इसे अलग करें या कम रेज़ोल्यूशन पर स्कैन करें।`;
     case "not-pdf": return `"${name}" असली PDF नहीं है। शायद यह किसी और तरह की फ़ाइल है जिसका नाम बदल दिया गया है। इसे खोलकर PDF के रूप में सेव या एक्सपोर्ट करें, फिर कोशिश करें।`;
     case "file-unreadable": return `"${name}" पढ़ी नहीं जा सकी। फ़ाइल खराब या अधूरी हो सकती है।`;
-    case "password-protected": return `"${name}" पासवर्ड से सुरक्षित है। पासवर्ड पता हो तो पहले Protect PDF टूल से उसे हटाएँ, फिर कोशिश करें।`;
+    case "password-protected": return `"${name}" पासवर्ड से सुरक्षित है। पासवर्ड पता हो तो पहले PDF पर पासवर्ड लगाएँ टूल से उसे हटाएँ, फिर कोशिश करें।`;
     case "need-two-pdfs": return "जोड़ने के लिए कम से कम दो PDF फ़ाइलें चुनें।";
     case "all-pages-removed": return "सारे पेज हटा दिए गए, इसलिए जोड़ने को कुछ नहीं बचा। कम से कम एक पेज रखें।";
     case "split-every-invalid": return "हर कितने पेज पर अलग करें? 1 या उससे बड़ा पूरा नंबर डालें।";
@@ -161,7 +161,7 @@ export function hindiPdfMessage(
     case "watermark-none": return "वॉटरमार्क के लिए कोई पेज नहीं चुना गया। पेज रेंज जाँचें।";
     case "watermark-text-empty": return "पहले वॉटरमार्क टेक्स्ट लिखें — उदाहरण DRAFT, COPY या आपका नाम।";
     case "watermark-text-long": return "वॉटरमार्क टेक्स्ट 60 अक्षर या उससे कम रखें ताकि वह पेज पर आ जाए।";
-    case "watermark-text-charset": return "यह वॉटरमार्क फ़ॉन्ट सिर्फ़ English/Latin अक्षर चलाता है, इसलिए वह टेक्स्ट नहीं बन सकता। English टेक्स्ट इस्तेमाल करें (उदाहरण DRAFT या COPY), या अपने टेक्स्ट वाली लोगो फ़ोटो अपलोड करें।";
+    case "watermark-text-charset": return "यह वॉटरमार्क फ़ॉन्ट सिर्फ़ English/Latin अक्षरों के लिए है, इसलिए वह टेक्स्ट नहीं बन सकता। English टेक्स्ट इस्तेमाल करें (उदाहरण DRAFT या COPY), या अपने टेक्स्ट वाली लोगो फ़ोटो अपलोड करें।";
     case "watermark-image-large": return `"${name}" 10 MB से बड़ी है। वॉटरमार्क लोगो छोटा होना चाहिए — पहले उसका साइज़ बदलें (कुछ सौ पिक्सल चौड़ाई काफ़ी है)।`;
     case "watermark-image-type": return `"${name}" PNG या JPG नहीं है, इसलिए यहाँ वॉटरमार्क नहीं बन सकती। पहले image format converter से बदलें। पारदर्शी पृष्ठभूमि वाला PNG सबसे अच्छा रहता है।`;
     case "watermark-image-unreadable": return `"${name}" फ़ोटो के रूप में पढ़ी नहीं जा सकी। वह खराब हो सकती है या नाम बदली हुई दूसरी फ़ाइल हो सकती है। उसे PNG या JPG के रूप में फिर सेव करके देखें।`;

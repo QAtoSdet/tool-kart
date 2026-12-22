@@ -148,7 +148,7 @@ export function InstallPrompt() {
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
         {mode === "ios"
           ? hindi
-            ? "Safari में शेयर बटन दबाएँ, फिर “Add to Home Screen” चुनें। टूल ऑफ़लाइन भी खुलेंगे।"
+            ? "Safari में शेयर बटन दबाएँ, फिर “Add to Home Screen” चुनें। पहले खोले गए टूल ऑफ़लाइन भी खुलेंगे।"
             : "In Safari, tap the Share button, then “Add to Home Screen”. Tools you have opened will also work offline."
           : hindi
             ? "एक टैप में टूल खोलें — पहले खोले गए टूल ऑफ़लाइन भी काम करेंगे।"

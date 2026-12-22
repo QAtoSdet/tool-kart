@@ -12,7 +12,7 @@ import { buildMetadata } from "@/components/seo/metadata";
 // Hindi copy drafted by Muse under Vikas's standing approval (21 Dec 2026); not native-reviewed.
 const englishPath = "/tools/json-formatter";
 const path = `/hi${englishPath}`;
-const title = "JSON Formatter — JSON सही करें और जाँचें";
+const title = "JSON Formatter — JSON format करें और जाँचें";
 const metaDescription =
   "मुफ़्त JSON formatter हिंदी में: JSON format, validate और minify करें, गलती की exact पंक्ति और कॉलम के साथ। कुछ upload नहीं होता, सब ब्राउज़र में।";
 
@@ -32,7 +32,7 @@ const faqs: FaqItem[] = [
   {
     question: "मेरा JSON invalid क्यों बता रहा है?",
     answer:
-      "आम वजहें: आख़िरी item के बाद extra comma, single quote (' ') की जगह double quote चाहिए, key पर quote न लगाना, comment, या बंद न हुआ bracket. ऊपर गलती की exact पंक्ति और कॉलम दिखता है — वही जगह ठीक करें।",
+      "आम वजहें: आख़िरी item के बाद extra comma, single quote (' ') की जगह double quote चाहिए, key पर quote न लगाना, comment, या बंद न हुआ bracket। ऊपर गलती की exact पंक्ति और कॉलम दिखता है — वही जगह ठीक करें।",
   },
   {
     question: "Minify और sort keys से क्या होता है?",
@@ -42,7 +42,7 @@ const faqs: FaqItem[] = [
   {
     question: "कितना बड़ा JSON चलेगा?",
     answer:
-      "लगभग 2 MB तक का text. यह सीमा फ़ोन पर page को अटकने से बचाती है; उससे बड़ी फ़ाइल desktop editor में खोलें।",
+      "लगभग 2 MB तक का text। यह सीमा फ़ोन पर page को अटकने से बचाती है; उससे बड़ी फ़ाइल desktop editor में खोलें।",
   },
 ];
 
@@ -72,7 +72,7 @@ export default function HindiJsonFormatterPage() {
             <h2 className={h2}>Server पर JSON paste करना जोखिम भरा क्यों है</h2>
             <p>
               जो JSON लोग formatter में paste करते हैं वह अक्सर हानिरहित नहीं होता — API response
-              में token, webhook में customer का email, config में key. Server वाला formatter यह सब
+              में token, webhook में customer का email, config में key। Server वाला formatter यह सब
               अपने पास लेता है। यह टूल आपके ब्राउज़र में चलता है, इसलिए paste आपके डिवाइस से
               बाहर नहीं जाता। यही नियम हमारे{" "}
               <Link href="/hi/tools/base64-encode-decode" className={link}>Base64 टूल</Link> और{" "}
@@ -83,7 +83,7 @@ export default function HindiJsonFormatterPage() {
             <p>
               ज़्यादातर validator सिर्फ़ “invalid JSON” कहकर छोड़ देते हैं। यहाँ पहली गलती की
               पंक्ति, कॉलम और आसान भाषा में वजह मिलती है — trailing comma, single quote, बिना
-              quote की key या बंद न हुआ bracket. वह जगह ठीक करें, नतीजा तुरंत बदलता है। Tree view
+              quote की key या बंद न हुआ bracket। वह जगह ठीक करें, नतीजा तुरंत बदलता है। Tree view
               और JSONPath lookup ($.user.name) से बड़े response में एक value जल्दी मिल जाती है।
             </p>
           </>

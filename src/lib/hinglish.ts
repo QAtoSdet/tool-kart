@@ -468,7 +468,7 @@ export function pdfToJpgHinglish(): HinglishItem[] {
     {
       question: "PDF ko JPG me kaise badle?",
       answer:
-        "Upar PDF chunein ya khinch kar chhodein, jo page chahiye unki jhalak tap karein (ya 1-3, 5 jaise page likhein), phir Convert dabayein. Har page alag JPG banega; ek-ek karke ya saare ZIP mein download karein. PDF upload nahi hoti — sab browser mein hota hai.",
+        "Upar PDF chunein ya khinch kar chhodein, jo page chahiye unki jhalak tap karein (ya 1-3, 5 jaise page likhein), phir 'बदलें' dabayein. Har page alag JPG banega; ek-ek karke ya saare ZIP mein download karein. PDF upload nahi hoti — sab browser mein hota hai.",
     },
     {
       question: "PDF ka ek page photo kaise banaye?",
@@ -592,7 +592,7 @@ export function rotatePdfHinglish(): HinglishItem[] {
     {
       question: "PDF ko rotate kaise kare?",
       answer:
-        "Upar PDF chunein, jo page ulta ya tedha (sideways) hai use tap karke chunein, phir 90 degree ghumayein — ya ek page par ↻ dabayein. Saare page ghumane hon to 'Rotate all pages' dabayein. Phir rotated PDF download karein. PDF upload nahi hoti, sab browser mein hota hai.",
+        "Upar PDF chunein, jo page ulta ya tedha (sideways) hai use tap karke chunein, phir 90 degree ghumayein — ya ek page par ↻ dabayein. Saare page ghumane hon to 'सभी पेज 90° घुमाएँ' dabayein. Phir rotated PDF download karein. PDF upload nahi hoti, sab browser mein hota hai.",
     },
     {
       question: "Scan ki hui PDF ulta aa gaya, seedha kaise kare?",
@@ -611,12 +611,12 @@ export function pageNumbersHinglish(): HinglishItem[] {
   return [
     {
       question: "PDF me page number kaise lagaye?",
-      answer: `Upar PDF chunein, number ki jagah (neeche beech mein sabse aam hai) aur format chunein — sirf ${formatPageNumber(1, 10, "plain")}, ${formatPageNumber(1, 10, "page")}, ya ${formatPageNumber(1, 10, "of-total")} — phir 'Add page numbers' dabayein aur download karein. PDF upload nahi hoti.`,
+      answer: `Upar PDF chunein, number ki jagah (neeche beech mein sabse aam hai) aur format chunein — sirf ${formatPageNumber(1, 10, "plain")}, ${formatPageNumber(1, 10, "page")}, ya ${formatPageNumber(1, 10, "of-total")} — phir 'पेज नंबर लगाएँ' dabayein aur download karein. PDF upload nahi hoti.`,
     },
     {
       question: "Pehle page (cover) par number na lage to kya kare?",
       answer:
-        "'Skip the first page' wala option tick karein. Cover page par number nahi lagega aur numbering dusre page se shuru hogi — chahein to start number bhi badal sakte hain, jaise report ke beech se shuru karna ho.",
+        "'पहला पेज छोड़ें' wala option chunein. Cover page par number nahi lagega aur numbering dusre page se shuru hogi — chahein to start number bhi badal sakte hain, jaise report ke beech se shuru karna ho.",
     },
     {
       question: "Roman number (i, ii, iii) me page number kaise lagaye?",
@@ -630,7 +630,7 @@ export function watermarkPdfHinglish(): HinglishItem[] {
     {
       question: "PDF par watermark kaise lagaye?",
       answer:
-        "Upar PDF chunein, watermark text likhein (jaise DRAFT ya COPY), size, halka-gehra (opacity) aur tedha angle set karein, phir 'Add watermark' dabakar download karein. Logo lagana ho to PNG logo chunein — transparent background wala sabse saaf lagta hai. PDF upload nahi hoti.",
+        "Upar PDF chunein, watermark text likhein (jaise DRAFT ya COPY), size, halka-gehra (opacity) aur tedha angle set karein, phir 'वॉटरमार्क लगाएँ' dabakar download karein. Logo lagana ho to PNG logo chunein — transparent background wala sabse saaf lagta hai. PDF upload nahi hoti.",
     },
     {
       question: "Watermark lagane se PDF surakshit ho jayegi kya?",
@@ -640,7 +640,7 @@ export function watermarkPdfHinglish(): HinglishItem[] {
     {
       question: "Har page par watermark lagega ya sirf kuch page par?",
       answer:
-        "Default mein har page par lagta hai. Sirf kuch page chahiye hon to page range likhein, jaise 1-3, 5. Poore page par baar-baar watermark chahiye to layout mein 'Tiled' chunein.",
+        "Default mein har page par lagta hai. Sirf kuch page chahiye hon to page range likhein, jaise 1-3, 5. Poore page par baar-baar watermark chahiye to layout mein 'पूरे पेज पर दोहराया हुआ (Tile)' chunein.",
     },
   ];
 }

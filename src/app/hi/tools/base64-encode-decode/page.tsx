@@ -30,9 +30,9 @@ const faqs: FaqItem[] = [
       "हाँ। पहले text को UTF-8 bytes में बदला जाता है, फिर Base64 — यही कदम छोड़ने से दूसरे टूल देवनागरी बिगाड़ देते हैं। Decode पर असली text बिल्कुल वैसा ही वापस मिलता है, और bytes सही UTF-8 न हों तो बताया जाता है कि यह शायद फ़ाइल है।",
   },
   {
-    question: "क्या Base64 encryption है? Password छिपा सकते हैं?",
+    question: "क्या Base64 encryption है? क्या इससे password छिपेगा?",
     answer:
-      "नहीं। Base64 सिर्फ़ एक encoding है जिसे कोई भी तुरंत वापस बदल सके। Password, token या आधार नंबर को Base64 करके सुरक्षित बिल्कुल न समझें।",
+      "नहीं। Base64 सिर्फ़ एक encoding है जिसे तुरंत वापस बदला जा सकता है। Password, token या आधार नंबर को Base64 करके सुरक्षित बिल्कुल न समझें।",
   },
   {
     question: "URL-safe Base64 क्या है?",
@@ -59,7 +59,7 @@ export default function HindiBase64Page() {
         path={path}
         englishPath={englishPath}
         hub={{ name: "Developer Tools", href: "/developer-tools" }}
-        privacyText="Encode और decode आपके ब्राउज़र में होता है। Text, token या फ़ाइल कहीं upload नहीं होती, और किसी share link में भी नहीं जाती।"
+        privacyText="Encode और decode आपके ब्राउज़र में होता है। Text, token या फ़ाइल — कुछ upload नहीं होता, और किसी share link में भी नहीं जाता।"
         faqs={faqs}
         explainer={
           <>
