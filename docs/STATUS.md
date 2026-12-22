@@ -1,5 +1,25 @@
 # Project status — at a glance
 
+## Update 2026-12-22 (Hindi A3 health wording)
+- Vikas accepted all 12 A3 health wording recommendations (packet
+  22 Dec 2026); applied Hindi+Hinglish across BMI/BMR pages and health
+  labels: दो पैमाने not दो पढ़त, खिलाड़ियों का BMI ऊँचा आता है,
+  पेट का मोटापा (abdominal obesity) + visceral-fat gloss,
+  Bharatiya/Asian Hinglish, खर्च masculine uniformly,
+  ज़्यादातर बैठकर काम for sedentary, बिना डॉक्टर/dietitian की निगरानी,
+  softened below-floor warning, Harris–Benedict ऊँचा नतीजा देता है,
+  FAQ question drops the सुरक्षित claim. Activity labels verified
+  already glossed with days/example at every level.
+- Wording only — WHO/Indian bands, ICMR-NIN disagreement, formulas,
+  ±10% honesty, 1,200/1,500 caution floors, adult-only and
+  not-a-diet-plan framing unchanged. Terminology test extended
+  (पढ़त/पढ़ता result-calques, बैठा काम, पेट-मोटापा, बिना देखरेख
+  banned; पढ़ता for reading text stays legitimate);
+  `src/lib/hindi-a3.test.ts` pins corrected phrasings.
+- Hindi remains drafted, not native-reviewed; remaining A3 strings
+  still need Vikas's native pass. Next group A4 PDF/dev. Sitemap
+  unchanged 169, 45 tools.
+
 ## Update 2026-12-22 (Hindi A2 exam/document wording)
 - Vikas accepted all 29 A2 exam/document wording recommendations
   (packet 22 Dec 2026); applied Hindi+Hinglish across passport-size
