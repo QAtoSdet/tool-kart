@@ -42,7 +42,8 @@ describe("AdSlot", () => {
     const { container } = render(<AdSlot slot="tool-top" className="mb-6" />);
     const reserve = container.querySelector('[data-ad-reserve="tool-top"]');
     expect(reserve).toBeTruthy();
-    expect(reserve?.className).toContain("min-h-[250px]");
+    expect(reserve?.className).toContain("min-h-[100px]");
+    expect(reserve?.className).not.toContain("min-h-[250px]");
     expect(reserve?.className).toContain("sm:min-h-[90px]");
     expect(reserve?.className).toContain("mb-6");
     expect(reserve?.querySelector("ins.adsbygoogle")).toBeTruthy();

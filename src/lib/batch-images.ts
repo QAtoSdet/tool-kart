@@ -26,7 +26,7 @@ export function planBatch(files: File[], cap = MAX_BATCH_IMAGES): BatchPlanItem[
   }));
 }
 
-export type BatchStatus = "ready" | "working" | "done" | "error" | "skipped";
+export type BatchStatus = "ready" | "working" | "done" | "error" | "skipped" | "cancelled";
 
 export interface BatchOutcome<T> {
   file: File;
@@ -45,6 +45,9 @@ export async function processBatchSequentially<T>(
   process: (file: File) => Promise<T>,
   onUpdate?: (outcomes: BatchOutcome<T>[]) => void,
   problemMessage?: (item: BatchPlanItem) => string,
+  /** Cooperative cancel: checked between files; the file already
+   *  processing finishes, the rest are marked "cancelled". */
+  cancelFlag?: { cancelled: boolean },
 ): Promise<BatchOutcome<T>[]> {
   const outcomes: BatchOutcome<T>[] = plan.map((item) => ({
     file: item.file,
@@ -55,6 +58,11 @@ export async function processBatchSequentially<T>(
   emit();
   for (let i = 0; i < plan.length; i++) {
     if (plan[i].problem) continue;
+    if (cancelFlag?.cancelled) {
+      outcomes[i] = { ...outcomes[i], status: "cancelled" };
+      emit();
+      continue;
+    }
     outcomes[i] = { ...outcomes[i], status: "working" };
     emit();
     try {

@@ -96,14 +96,15 @@ export function HindiToolPage({
           <PrivacyBadge lang="hi" hindiText={privacyText} />
         </div>
 
-        <AdSlot slot="tool-top" className="mb-3 sm:mb-6" />
-
         <section
           aria-label={title}
           className="mb-10 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900"
         >
           {children}
         </section>
+
+        {/* Ad slot below the tool panel (see ToolPage note). */}
+        <AdSlot slot="tool-top" className="mb-10" />
 
         {toolSlug ? (
           <>

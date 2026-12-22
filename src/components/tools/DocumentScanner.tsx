@@ -14,6 +14,8 @@ import { formatBytes } from "@/lib/image-compression";
 import { isHeicFile, prepareImageFile } from "@/lib/heic";
 import { createZipBlob } from "@/lib/zip";
 import { copyText, enumParam, numericParam, shareUrl } from "@/lib/share-state";
+import { OperationProgress } from "@/components/ui/OperationProgress";
+import { PROGRESS_LABELS, type ProgressInfo } from "@/lib/progress-labels";
 import {
   MAX_SCAN_FILE_BYTES,
   MAX_SCAN_PAGES,
@@ -118,6 +120,9 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState<ProgressInfo | null>(null);
+  const [adding, setAdding] = useState<ProgressInfo | null>(null);
+  const cancelRef = useRef({ cancelled: false });
   const [cameraOn, setCameraOn] = useState(false);
   const [dragCorner, setDragCorner] = useState<number | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -241,10 +246,19 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
       setResult(null);
       const errors: string[] = [];
       const accepted: ScanPage[] = [];
+      cancelRef.current = { cancelled: false };
+      setAdding({ done: 0, total: incoming.length });
+      let processed = 0;
       for (const file of incoming) {
-        if (file.size > MAX_SCAN_FILE_BYTES) { errors.push(labels.fileTooBig(file.name)); continue; }
+        if (cancelRef.current.cancelled) break;
+        if (file.size > MAX_SCAN_FILE_BYTES) {
+          errors.push(labels.fileTooBig(file.name));
+          setAdding({ done: ++processed, total: incoming.length });
+          continue;
+        }
         if (!file.type.startsWith("image/") && !isHeicFile(file)) {
           errors.push(labels.notImage(file.name));
+          setAdding({ done: ++processed, total: incoming.length });
           continue;
         }
         try {
@@ -252,7 +266,9 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
         } catch {
           errors.push(isHeicFile(file) ? labels.heicError(file.name) : labels.genericError);
         }
+        setAdding({ done: ++processed, total: incoming.length });
       }
+      setAdding(null);
       if (errors.length) setError(errors.join(" "));
       if (!accepted.length) return;
       if (replaceId != null) {
@@ -408,6 +424,8 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
 
   const makePdf = useCallback(async () => {
     if (!pages.length) return;
+    cancelRef.current = { cancelled: false };
+    setProgress(null);
     setBusy(true);
     setError(null);
     setResult(null);
@@ -419,10 +437,15 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
           : null;
       const attempts = target ? kbTargetLadder() : [{ scale: 1, quality: 0.88 }];
       let best: ScanResult | null = null;
+      let unitsDone = 0;
+      const totalUnits = attempts.length * pages.length;
+      setProgress({ done: 0, total: totalUnits });
       for (const attempt of attempts) {
+        if (cancelRef.current.cancelled) break;
         const jpgBlobs: Blob[] = [];
         const pdfPages = [];
         for (const page of pages) {
+          if (cancelRef.current.cancelled) break;
           const canvas = renderPage(page, pageSize, dpi, attempt.scale);
           const blob = await canvasToBlob(canvas, attempt.quality);
           jpgBlobs.push(blob);
@@ -431,20 +454,24 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
             width: canvas.width,
             height: canvas.height,
           });
+          setProgress({ done: ++unitsDone, total: totalUnits });
         }
+        if (cancelRef.current.cancelled) break;
         const pdfBytes = await buildScanPdf(pdfPages, pageSize, marginMm);
         const pdfBlob = new Blob([pdfBytes as BlobPart], { type: "application/pdf" });
         const met = target ? pdfBlob.size <= target * 1000 : null;
         best = { pdfBlob, jpgBlobs, targetKb: target, targetMet: met };
         if (!target || met) break;
       }
-      setResult(best);
+      if (cancelRef.current.cancelled) setError(PROGRESS_LABELS[lang].cancelled);
+      else setResult(best);
     } catch {
       setError(labels.genericError);
     } finally {
       setBusy(false);
+      setProgress(null);
     }
-  }, [pages, pageSize, dpi, marginMm, effectiveTarget, labels.genericError]);
+  }, [pages, pageSize, dpi, marginMm, effectiveTarget, labels.genericError, lang]);
 
   const download = useCallback((blob: Blob, name: string) => {
     const url = URL.createObjectURL(blob);
@@ -476,6 +503,16 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
 
   return (
     <div className="space-y-6">
+      {adding ? (
+        <OperationProgress
+          label={labels.working}
+          lang={lang}
+          done={adding.done}
+          total={adding.total}
+          onCancel={() => { cancelRef.current.cancelled = true; }}
+          cancelLabel={PROGRESS_LABELS[lang].cancelRemaining}
+        />
+      ) : null}
       <div
         className="rounded-xl border border-dashed border-slate-300 p-6 text-center dark:border-slate-600"
         onDragOver={(e) => e.preventDefault()}
@@ -957,6 +994,16 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
           {labels.shareSettings}
         </Button>
       </div>
+      {busy ? (
+        <OperationProgress
+          label={labels.working}
+          lang={lang}
+          done={progress?.done}
+          total={progress?.total}
+          onCancel={() => { cancelRef.current.cancelled = true; }}
+          cancelLabel={PROGRESS_LABELS[lang].cancelRemaining}
+        />
+      ) : null}
 
       {result ? (
         <section className="space-y-3 rounded-xl border border-green-200 bg-green-50 p-4 dark:border-green-900/50 dark:bg-green-950/30">

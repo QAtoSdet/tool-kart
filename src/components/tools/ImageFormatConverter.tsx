@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
+import { OperationProgress } from "@/components/ui/OperationProgress";
+import { PROGRESS_LABELS } from "@/lib/progress-labels";
 import { ShareFileButton } from "@/components/retention/ShareFileButton";
 import { Field, Select } from "@/components/ui/Input";
 import {
@@ -312,6 +314,14 @@ export function ImageFormatConverter({
           <Button type="button" onClick={convert} disabled={busy}>
             {busy ? t.converting : t.convert}
           </Button>
+          {busy ? (
+            <OperationProgress
+              label={t.converting}
+              lang={lang}
+              onCancel={() => { runIdRef.current++; activeRunRef.current = runIdRef.current; setBusy(false); setError(PROGRESS_LABELS[lang].cancelled); }}
+              note={PROGRESS_LABELS[lang].discardNote}
+            />
+          ) : null}
         </div>
       ) : null}
 

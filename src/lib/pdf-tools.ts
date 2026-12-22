@@ -12,6 +12,26 @@
 import { formatPageSelection, parsePageRanges, PdfToolError } from "./pdf-pages";
 export { formatPageSelection, parsePageRanges, PdfToolError };
 import { degrees, PDFArray, PDFDict, PDFDocument, PDFName, PDFNumber, PDFRawStream } from "pdf-lib";
+import type { CancelFlag, ProgressCallback } from "./progress-labels";
+
+/**
+ * Progress + cooperative cancellation for heavy PDF operations
+ * (Overnight Batch 1). `onProgress` fires after each completed unit
+ * (file / output / image / compress step) with a real done/total;
+ * `cancelFlag` is checked between units and aborts with code
+ * "cancelled" before the next unit starts. A unit already running
+ * (one pdf-lib load/save) cannot be interrupted.
+ */
+export interface PdfProgressOptions {
+  onProgress?: ProgressCallback;
+  cancelFlag?: CancelFlag;
+}
+
+function checkCancelled(opts?: PdfProgressOptions) {
+  if (opts?.cancelFlag?.cancelled) {
+    throw new PdfToolError("Cancelled — nothing was downloaded.", "cancelled");
+  }
+}
 
 export type PdfMode = "merge" | "split" | "optimize" | "compress" | "images";
 
@@ -146,11 +166,13 @@ async function toOutput(doc: PDFDocument, fileName: string): Promise<PdfOutput> 
   };
 }
 
-export async function mergePdfFiles(files: File[]): Promise<PdfResult> {
+export async function mergePdfFiles(files: File[], opts?: PdfProgressOptions): Promise<PdfResult> {
   if (files.length < 2) throw new PdfToolError("Choose at least two PDF files to merge.", "need-two-pdfs");
   const merged = await PDFDocument.create();
   const warnings = warningCollector();
+  let filesDone = 0;
   for (const file of files) {
+    checkCancelled(opts);
     const source = await loadPdf(file);
     if (hasFormFields(source)) {
       warnings.push(
@@ -162,6 +184,7 @@ export async function mergePdfFiles(files: File[]): Promise<PdfResult> {
     if (isSigned(source)) warnings.push(signatureWarning(file.name), "signed", { name: file.name });
     const pages = await merged.copyPages(source, source.getPageIndices());
     pages.forEach((page) => merged.addPage(page));
+    opts?.onProgress?.({ done: ++filesDone, total: files.length });
   }
   return { outputs: [await toOutput(merged, "merged.pdf")], ...resultWarnings(warnings) };
 }
@@ -170,7 +193,7 @@ export async function mergePdfFiles(files: File[]): Promise<PdfResult> {
  * Extract the requested pages. By default each page becomes its own single-page PDF; with
  * `together` the requested pages are kept, in page order, in one new PDF.
  */
-export async function splitPdfFile(file: File, range: string, together = false): Promise<PdfResult> {
+export async function splitPdfFile(file: File, range: string, together = false, opts?: PdfProgressOptions): Promise<PdfResult> {
   const source = await loadPdf(file);
   const pages = parsePageRanges(range, source.getPageCount());
   const warnings = warningCollector();
@@ -191,10 +214,12 @@ export async function splitPdfFile(file: File, range: string, together = false):
 
   const outputs: PdfOutput[] = [];
   for (const pageNumber of pages) {
+    checkCancelled(opts);
     const doc = await PDFDocument.create();
     const [page] = await doc.copyPages(source, [pageNumber - 1]);
     doc.addPage(page);
     outputs.push(await toOutput(doc, toPdfFileName(file.name, `page-${pageNumber}`)));
+    opts?.onProgress?.({ done: outputs.length, total: pages.length });
   }
   return { outputs, ...resultWarnings(warnings) };
 }
@@ -242,12 +267,14 @@ export interface MergeItem {
  * Merge in list order, honouring per-file page removal and rotation. This is also the
  * "organise" path: removing/rotating pages of the inputs before they are joined.
  */
-export async function mergePdfItems(items: MergeItem[]): Promise<PdfResult> {
+export async function mergePdfItems(items: MergeItem[], opts?: PdfProgressOptions): Promise<PdfResult> {
   if (items.length < 2) throw new PdfToolError("Choose at least two PDF files to merge.", "need-two-pdfs");
   const merged = await PDFDocument.create();
   const warnings = warningCollector();
   let kept = 0;
+  let itemsDone = 0;
   for (const item of items) {
+    checkCancelled(opts);
     const source = await loadPdf(item.file);
     if (hasFormFields(source)) {
       warnings.push(
@@ -261,6 +288,7 @@ export async function mergePdfItems(items: MergeItem[]): Promise<PdfResult> {
     const indices = source.getPageIndices().filter((i) => !removed.has(i + 1));
     if (indices.length === 0) {
       warnings.push(`Every page of "${item.file.name}" was removed, so it adds nothing to the merged PDF.`, "file-all-removed", { name: item.file.name });
+      opts?.onProgress?.({ done: ++itemsDone, total: items.length });
       continue;
     }
     const pages = await merged.copyPages(source, indices);
@@ -272,6 +300,7 @@ export async function mergePdfItems(items: MergeItem[]): Promise<PdfResult> {
       merged.addPage(page);
       kept++;
     });
+    opts?.onProgress?.({ done: ++itemsDone, total: items.length });
   }
   if (kept === 0) throw new PdfToolError("Every page was removed, so there is nothing to merge. Keep at least one page.", "all-pages-removed");
   return { outputs: [await toOutput(merged, "merged.pdf")], ...resultWarnings(warnings) };
@@ -298,33 +327,35 @@ export function parseSplitGroups(input: string, totalPages: number): number[][] 
   return segments.map((segment) => parsePageRanges(segment, totalPages));
 }
 
-async function extractGroups(file: File, groups: number[][], suffix: (g: number[], i: number) => string): Promise<PdfResult> {
+async function extractGroups(file: File, groups: number[][], suffix: (g: number[], i: number) => string, opts?: PdfProgressOptions): Promise<PdfResult> {
   const source = await loadPdf(file);
   const warnings = warningCollector();
   if (hasFormFields(source)) warnings.push(`"${file.name}" has fillable form fields. They won't stay fillable in the extracted pages.`, "form-fields-extract", { name: file.name });
   if (isSigned(source)) warnings.push(signatureWarning(file.name), "signed", { name: file.name });
   const outputs: PdfOutput[] = [];
   for (let i = 0; i < groups.length; i++) {
+    checkCancelled(opts);
     const doc = await PDFDocument.create();
     const copied = await doc.copyPages(source, groups[i].map((n) => n - 1));
     copied.forEach((page) => doc.addPage(page));
     outputs.push(await toOutput(doc, toPdfFileName(file.name, suffix(groups[i], i))));
+    opts?.onProgress?.({ done: outputs.length, total: groups.length });
   }
   return { outputs, ...resultWarnings(warnings) };
 }
 
 /** Split into one PDF per range group, e.g. "1-3; 4-6". */
-export async function splitPdfRanges(file: File, input: string): Promise<PdfResult> {
+export async function splitPdfRanges(file: File, input: string, opts?: PdfProgressOptions): Promise<PdfResult> {
   const info = await inspectPdfFile(file);
   const groups = parseSplitGroups(input, info.pageCount);
-  return extractGroups(file, groups, (g) => `pages-${g[0]}-${g[g.length - 1]}`);
+  return extractGroups(file, groups, (g) => `pages-${g[0]}-${g[g.length - 1]}`, opts);
 }
 
 /** Split into chunks of N pages each (last chunk may be smaller). */
-export async function splitPdfEveryN(file: File, every: number): Promise<PdfResult> {
+export async function splitPdfEveryN(file: File, every: number, opts?: PdfProgressOptions): Promise<PdfResult> {
   const info = await inspectPdfFile(file);
   const groups = chunkPages(info.pageCount, every);
-  return extractGroups(file, groups, (g) => (g.length === 1 ? `page-${g[0]}` : `pages-${g[0]}-${g[g.length - 1]}`));
+  return extractGroups(file, groups, (g) => (g.length === 1 ? `page-${g[0]}` : `pages-${g[0]}-${g[g.length - 1]}`), opts);
 }
 
 // ---------- image -> PDF ----------
@@ -414,10 +445,12 @@ function imageKind(bytes: Uint8Array): "jpeg" | "png" | null {
 }
 
 /** Build one PDF from JPG/PNG photos or scans, one image per page, in list order. */
-export async function imagesToPdf(items: ImageItem[], options: ImageToPdfOptions): Promise<PdfResult> {
+export async function imagesToPdf(items: ImageItem[], options: ImageToPdfOptions, opts?: PdfProgressOptions): Promise<PdfResult> {
   if (items.length === 0) throw new PdfToolError("Choose at least one JPG or PNG image.", "need-image");
   const doc = await PDFDocument.create();
+  let imagesDone = 0;
   for (const item of items) {
+    checkCancelled(opts);
     if (item.file.size === 0) throw new PdfToolError(`"${item.file.name}" is empty (0 bytes).`, "image-empty", { name: item.file.name });
     const bytes = new Uint8Array(await item.file.arrayBuffer());
     const kind = imageKind(bytes);
@@ -443,6 +476,7 @@ export async function imagesToPdf(items: ImageItem[], options: ImageToPdfOptions
       height: layout.height,
       rotate: degrees(layout.rotate),
     });
+    opts?.onProgress?.({ done: ++imagesDone, total: items.length });
   }
   return { outputs: [await toOutput(doc, "images.pdf")], warnings: [] };
 }
@@ -531,6 +565,7 @@ export async function compressPdfToKb(
   file: File,
   targetKb: number,
   recompress: JpegRecompressor = browserRecompressJpeg,
+  opts?: PdfProgressOptions,
 ): Promise<PdfResult> {
   if (!Number.isFinite(targetKb) || targetKb < 10 || targetKb > 10240) {
     throw new PdfToolError("Enter a size limit between 10 KB and 10240 KB (10 MB).", "target-range");
@@ -557,7 +592,9 @@ export async function compressPdfToKb(
   }
 
   let recompressed = false;
+  let stepsDone = 0;
   for (const step of COMPRESS_LADDER) {
+    checkCancelled(opts);
     const doc = await loadPdf(file);
     let changed = false;
     for (const image of embeddedJpegs(doc)) {
@@ -575,6 +612,7 @@ export async function compressPdfToKb(
       doc.context.assign(image.ref, PDFRawStream.of(dict, smaller.bytes));
       changed = true;
     }
+    opts?.onProgress?.({ done: ++stepsDone, total: COMPRESS_LADDER.length });
     if (!changed) break;
     recompressed = true;
     const candidate = await toOutput(doc, toPdfFileName(file.name, "compressed"));

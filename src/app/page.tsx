@@ -30,7 +30,14 @@ export const metadata: Metadata = {
   },
   description:
     "Tool Kart: free online calculators, image and PDF tools, and exam photo and signature resizers. Runs in your browser, no sign-up, no uploads.",
-  alternates: { canonical: SITE.url },
+  alternates: {
+    canonical: SITE.url,
+    languages: {
+      en: SITE.url,
+      hi: `${SITE.url.replace(/\/$/, "")}/hi`,
+      "x-default": SITE.url,
+    },
+  },
   openGraph: {
     type: "website",
     siteName: SITE.name,
@@ -405,7 +412,9 @@ export default function Home() {
       >
         <Container>
           <h2 id="hindi-heading" className="mb-4 text-xl font-semibold text-slate-900 dark:text-white">
-            हिंदी में उपलब्ध
+            <Link href="/hi" hrefLang="hi" className="hover:text-blue-600 dark:hover:text-blue-400">
+              हिंदी में उपलब्ध — हिंदी होमपेज
+            </Link>
           </h2>
           <ul className="flex flex-wrap gap-3">
             {HINDI_PAGES.map((p) => (

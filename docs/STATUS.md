@@ -24,6 +24,32 @@
   remaining A4/A5/A6 strings still need Vikas's native pass.
   Sitemap unchanged 169, 45 tools, ads/affiliates off.
 
+## Update 2026-12-23 (Overnight Batch 1: progress states + Hindi homepage + 404 + ad slot)
+- Progress states for heavy on-device ops: one shared OperationProgress
+  component (aria progressbar, reduced-motion safe). Determinate real
+  counts where units are known — PDF merge/split/compress steps/image-
+  to-PDF (lib onProgress), PDF-to-JPG pages + thumbnails, image batch,
+  compress-to-KB batch, scanner page export + add-files. Honest
+  indeterminate (no fake %) for single-call ops: PDF edit/protect,
+  optimize, single image compress/convert. Cancel where feasible:
+  cooperative between units (PDF lib cancelFlag, batch, scanner,
+  PDF-to-JPG); single-call cancel discards the result and says so.
+- Hindi homepage /hi (drafted Hindi, NOT native-reviewed): search hero,
+  intent paths, popular 12, categories, all 45 Hindi tools grouped,
+  12 Hindi exams, 17 Hindi guides, Hindi legal links; English-only
+  hubs/indexes labelled "(अंग्रेज़ी में)". hreflang EN↔HI home both ways,
+  ItemList schema, registry entry (78 Hindi pages), sitemap 169 → 170
+  (/hi priority 0.9). Resubmit sitemap + request indexing for /hi at
+  next Search Console session (queue updated outside repo).
+- 404 trimmed: site search + 8 popular tools + Hindi homepage link
+  (was all 45 cards, no search); decorative numeral contrast fixed.
+- Ad slot: tool slot moved BELOW the tool panel (EN+Hindi shells),
+  mobile reserve capped 250px → 100px. Logical name/env unchanged,
+  ads remain OFF, slots render nothing in production.
+- 45 tools unchanged. Remaining: Hindi native review (incl. this
+  homepage + progress strings), Hindi hubs/indexes/contact, phone
+  checks, indexing queue.
+
 ## Update 2026-12-22 night (Retention batch)
 - Post-success save prompt: inline card below the tool panel after a
   download/copy/print moment (never a popup/modal/fixed bar), EN+Hindi

@@ -133,9 +133,6 @@ export function ToolPage({
           <PrivacyBadge processedInBrowser={processedInBrowser} />
         </div>
 
-        {/* Top ad slot (above the fold but below the tool header). */}
-        <AdSlot slot="tool-top" className="mb-3 sm:mb-6" />
-
         {/* The interactive tool — elevated panel so it reads as the focal point. */}
         <section
           aria-label={`${title} tool`}
@@ -143,6 +140,12 @@ export function ToolPage({
         >
           {children}
         </section>
+
+        {/* Ad slot BELOW the tool panel (overnight audit 22 Dec 2026):
+            never above the tool or adjacent to the header/star. The
+            logical name/env var stay "tool-top" so no env change is
+            needed; ads remain off and this renders nothing in prod. */}
+        <AdSlot slot="tool-top" className="mb-10" />
 
         {/* Retention batch: inline post-success save prompt (never a
             popup) + curated next-step workflow cards. */}

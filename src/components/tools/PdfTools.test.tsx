@@ -131,7 +131,7 @@ describe("PdfTools", () => {
     await user.clear(range);
     await user.type(range, "2");
     await user.click(actionButton("Split PDF"));
-    await waitFor(() => expect(splitPdfFile).toHaveBeenCalledWith(expect.any(File), "2", false));
+    await waitFor(() => expect(splitPdfFile).toHaveBeenCalledWith(expect.any(File), "2", false, expect.objectContaining({ onProgress: expect.any(Function), cancelFlag: expect.any(Object) })));
     expect(await screen.findByRole("status")).toHaveTextContent("Extracted 1 page, one PDF each.");
   });
 
@@ -169,11 +169,11 @@ describe("PdfTools — keep split pages together", () => {
     render(<PdfTools fixedMode="split" />);
     await user.upload(input(), pdfFile("x.pdf"));
     await user.click(actionButton("Split PDF"));
-    await waitFor(() => expect(splitPdfFile).toHaveBeenLastCalledWith(expect.any(File), "1-3, 5", false));
+    await waitFor(() => expect(splitPdfFile).toHaveBeenLastCalledWith(expect.any(File), "1-3, 5", false, expect.objectContaining({ onProgress: expect.any(Function) })));
 
     await user.click(screen.getByLabelText(/Keep the selected pages together/));
     await user.click(actionButton("Split PDF"));
-    await waitFor(() => expect(splitPdfFile).toHaveBeenLastCalledWith(expect.any(File), "1-3, 5", true));
+    await waitFor(() => expect(splitPdfFile).toHaveBeenLastCalledWith(expect.any(File), "1-3, 5", true, expect.objectContaining({ onProgress: expect.any(Function) })));
     expect(await screen.findByRole("status")).toHaveTextContent("Extracted 3 pages into one PDF.");
   });
 
@@ -225,7 +225,7 @@ describe("PdfTools — Batch 3 modes", () => {
     await user.upload(input(), pdfFile("x.pdf"));
     await user.click(screen.getByRole("button", { name: "Every N pages" }));
     await user.click(actionButton("Split PDF"));
-    await waitFor(() => expect(splitPdfEveryN).toHaveBeenCalledWith(expect.any(File), 2));
+    await waitFor(() => expect(splitPdfEveryN).toHaveBeenCalledWith(expect.any(File), 2, expect.objectContaining({ onProgress: expect.any(Function), cancelFlag: expect.any(Object) })));
     expect(await screen.findByRole("status")).toHaveTextContent("Split into 2 PDF files.");
 
     // One ZIP for all split outputs.
@@ -252,7 +252,7 @@ describe("PdfTools — Batch 3 modes", () => {
     await user.upload(input(), pdfFile("scan.pdf", 400000));
     await user.click(screen.getByRole("button", { name: "100 KB" }));
     await user.click(actionButton("Compress PDF"));
-    await waitFor(() => expect(compressPdfToKb).toHaveBeenCalledWith(expect.any(File), 100));
+    await waitFor(() => expect(compressPdfToKb).toHaveBeenCalledWith(expect.any(File), 100, undefined, expect.objectContaining({ onProgress: expect.any(Function), cancelFlag: expect.any(Object) })));
     expect(await screen.findByRole("status")).toHaveTextContent(/under your 100 KB limit/);
   });
 
@@ -270,6 +270,7 @@ describe("PdfTools — Batch 3 modes", () => {
       expect(imagesToPdf).toHaveBeenCalledWith(
         [expect.objectContaining({ rotation: 0 }), expect.objectContaining({ rotation: 0 })],
         { pageSize: "a4", orientation: "auto", marginMm: 10 },
+        expect.objectContaining({ onProgress: expect.any(Function), cancelFlag: expect.any(Object) }),
       ),
     );
     expect(await screen.findByRole("status")).toHaveTextContent(/Made a 2-page PDF/);
