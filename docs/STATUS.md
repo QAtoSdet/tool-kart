@@ -1,5 +1,29 @@
 # Project status — at a glance
 
+## Update 2026-12-23 night (Hindi A4/A5/A6 + FAQ parity, overnight batch 2)
+- A4 PDF/developer packet items 1–16 applied (पता पासवर्ड हटाएँ,
+  झलक सिर्फ़ अंदाज़ा, मार्जिन, चुनाव/सब हटाएँ, साइज़ feminine, neutral
+  imperatives, watermark/Base64 honesty grammar unchanged in strength,
+  Hindi tool names, Hinglish naming actual Hindi buttons, JSON
+  format-not-fix title, Format करें, danda in dev prose, upload
+  agreement, tracking-parameter wording).
+- A5 guides: first-use brackets (payroll/payslip/All Citizen/
+  landscape/portrait/डिफ़ॉल्ट), raw compress slug replaced with the
+  Hindi tool name, 5-तारीख़ money phrasing clarified, प्रतिद्वंद्वी
+  tone softened. चेकलिस्ट already settled to जाँच-सूची earlier.
+- A6 UI/retention: Your-tools note now says only tool names are
+  saved, clear-recents label completed, iOS install offline claim
+  scoped to opened tools. Footer localised on Hindi pages (headings,
+  tagline, Hindi tool names linking Hindi URLs, English-only
+  guides/exams/hubs labelled); English footer unchanged.
+- FAQ parity for audit-flagged thin Hindi pages, mirroring English
+  meaning/figures: merge/split 3→6, CGPA 4→9, SIP 5→10 (EN 13),
+  NPS/PPF/salary/HRA 5→8/9/8/8. No figure/spec/formula changed.
+- Terminology bans extended; `src/lib/hindi-a4a5a6.test.ts` pins
+  wording + FAQ counts. Hindi remains drafted, not native-reviewed;
+  remaining A4/A5/A6 strings still need Vikas's native pass.
+  Sitemap unchanged 169, 45 tools, ads/affiliates off.
+
 ## Update 2026-12-22 night (Retention batch)
 - Post-success save prompt: inline card below the tool panel after a
   download/copy/print moment (never a popup/modal/fixed bar), EN+Hindi

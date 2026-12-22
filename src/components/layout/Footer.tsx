@@ -1,4 +1,3 @@
-import Link from "next/link";
 
 // prefetch={false} on footer links (Batch B Lighthouse pass): the footer
 // lists all 35 tools, and Next.js viewport prefetch otherwise downloads an
@@ -8,6 +7,13 @@ import { SITE } from "@/lib/site";
 import { getAvailableTools } from "@/lib/tools";
 import { getAvailableHubs } from "@/lib/categories";
 import { FooterLegalLinks } from "./LegalLinks";
+import {
+  FooterCopyright,
+  FooterExploreNav,
+  FooterSiteHeading,
+  FooterTagline,
+  FooterToolsNav,
+} from "./FooterNav";
 import { Logo } from "@/components/ui/Logo";
 
 export function Footer() {
@@ -23,52 +29,18 @@ export function Footer() {
       <Container className="grid gap-8 py-10 sm:grid-cols-2 md:grid-cols-4">
         <div>
           <p className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white"><Logo className="h-6 w-6" />{SITE.name}</p>
-          <p className="mt-2 max-w-xs text-sm text-slate-600 dark:text-slate-400">
-            {SITE.tagline}. Everything runs in your browser — your files never leave your device. Pages you have visited can reopen offline.
-          </p>
+          <FooterTagline tagline={SITE.tagline} />
         </div>
-        <nav aria-label="Tools">
-          <p className="text-sm font-semibold text-slate-900 dark:text-white">Tools</p>
-          <ul className="mt-3 space-y-2">
-            {tools.map((tool) => (
-              <li key={tool.slug}>
-                <Link
-                  prefetch={false}
-                  href={`/tools/${tool.slug}`}
-                  className="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-                >
-                  {tool.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="Explore">
-          <p className="text-sm font-semibold text-slate-900 dark:text-white">Explore</p>
-          <ul className="mt-3 space-y-2">
-            {exploreLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  prefetch={false}
-                  href={link.href}
-                  className="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <FooterToolsNav tools={tools.map((t) => ({ slug: t.slug, name: t.name }))} />
+        <FooterExploreNav links={exploreLinks} />
         <nav aria-label="Site">
-          <p className="text-sm font-semibold text-slate-900 dark:text-white">Site</p>
+          <FooterSiteHeading />
           <FooterLegalLinks />
         </nav>
       </Container>
       <div className="border-t border-slate-200 py-4 dark:border-slate-700">
         <Container>
-          <p className="text-center text-xs text-slate-500 dark:text-slate-400">
-            © {new Date().getFullYear()} {SITE.name}. All tools are free to use.
-          </p>
+          <FooterCopyright siteName={SITE.name} />
         </Container>
       </div>
     </footer>

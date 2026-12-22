@@ -12,7 +12,7 @@ const src = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 describe("Hindi A1 money/rules pins", () => {
   it("PPF/SSY 5th-date rule uses one phrasing; deposit by the 5th counts", () => {
     const phrase =
-      "ब्याज हर महीने 5 तारीख़ के समापन से महीने के अंत तक के सबसे कम बैलेंस पर बनता है";
+      "ब्याज हर महीने 5 तारीख़ का दिन ख़त्म होने के बाद से महीने के अंत तक के सबसे कम बैलेंस पर बनता है";
     expect(src("src/app/hi/tools/ppf-calculator/page.tsx")).toContain(phrase);
     expect(src("src/lib/small-savings-labels-hi.ts")).toContain(phrase);
     expect(src("src/app/hi/tools/ppf-calculator/page.tsx")).toContain(
