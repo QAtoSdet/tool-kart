@@ -67,6 +67,13 @@ const BANNED: Array<[string, string]> = [
   ["पेस्लिप", "सैलरी स्लिप"],
   ["मान्यता", "धारणा/अनुमान (assumption)"],
   ["चेकलिस्ट", "जाँच-सूची"],
+  // A2 exam/document decisions (22 Dec 2026):
+  ["सही/गलत", "पास/फ़ेल for Pass/Fail"],
+  ["विषय लौटाएँ", "व्यक्ति लौटाएँ (subject = person)"],
+  ["किनारा (Margin)", "मार्जिन"],
+  ["सफ़ेद की ओर समतल", "एकसार सफ़ेद कर"],
+  ["सिर-ढकना", "सिर ढका हो तो"],
+  ["गुणवत्ता खोजता", "गुणवत्ता की जाँच करता"],
 ];
 
 /**
@@ -111,7 +118,7 @@ const PATTERN_BANS: Array<{
   { name: "व्यवस्था for tax regime on tools (use रिजीम)", files: TOOL_FILES, pattern: /व्यवस्था/, allow: ["रिटायरमेंट बचत व्यवस्था"] },
   { name: "कर-योग्य/कर-मुक्त on tools (use टैक्स-योग्य/टैक्स-मुक्त)", files: TOOL_FILES, pattern: /(?<!आय)कर[- ]योग्य|(?<!आय)कर[- ]मुक्त/ },
   { name: "टैक्स-योग्य/टैक्स-मुक्त in guides (use कर-योग्य/कर-मुक्त)", files: GUIDE_FILES, pattern: /टैक्स[- ]योग्य|टैक्स[- ]मुक्त/ },
-  { name: "वोटर ID in guides (use मतदाता पहचान पत्र)", files: GUIDE_FILES, pattern: /वोटर ID/, allow: ["(वोटर ID)"] },
+  { name: "वोटर ID in guide body (headings/questions + first-use bracket allowed, A2 22 Dec 2026)", files: GUIDE_FILES, pattern: /वोटर ID/, allow: ["(वोटर ID)", "title:", "metaTitle:", "question:"] },
   { name: "मतदाता पहचान पत्र on tools (use वोटर ID)", files: TOOL_FILES, pattern: /मतदाता पहचान पत्र/ },
   { name: "प्रीपे without मेंट (use प्रीपेमेंट)", files: FILES, pattern: /प्रीपे(?!मेंट)/ },
   { name: "कीमत for value (use मूल्य; कीमत = price stays)", files: FILES, pattern: /संपत्ति की कीमत|रुपयों में कीमत|अब कीमत/ },

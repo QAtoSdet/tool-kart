@@ -293,7 +293,7 @@ export const FORM_PRESETS: FormPreset[] = [
     uploadId: "signature",
     sourceUrl: "https://sarathi.parivahan.gov.in/sarathiservice/pdf/PhotoSign.pdf",
     note: "Sarathi's official upload spec (checked 21 Dec 2026): sign on white paper with a black pen, 256 × 64 px preferred, JPG between 10 and 20 KB. Thumb impression instead if you cannot sign (right thumb for women, left for men, per the same guideline). Your state upload screen prevails if it differs.",
-    noteHi: "Sarathi का आधिकारिक अपलोड नियम (21 दिसंबर 2026 को जाँचा गया): सफ़ेद कागज़ पर काले पेन से हस्ताक्षर, 256 × 64 पिक्सल पसंदीदा, JPG 10 से 20 KB के बीच। हस्ताक्षर न कर सकें तो अँगूठे का निशान (उसी गाइडलाइन के अनुसार महिलाओं का दायाँ, पुरुषों का बायाँ)। आपकी अपलोड स्क्रीन ही अंतिम है, राज्य की स्क्रीन अलग हो तो वही मानें।",
+    noteHi: "Sarathi का आधिकारिक अपलोड नियम (21 दिसंबर 2026 को जाँचा गया): सफ़ेद कागज़ पर काले पेन से हस्ताक्षर, 256 × 64 पिक्सल पसंदीदा, JPG 10 से 20 KB के बीच। हस्ताक्षर न कर सकें तो अँगूठे का निशान (उसी दिशानिर्देश के अनुसार महिलाओं का दायाँ, पुरुषों का बायाँ)। आपकी अपलोड स्क्रीन ही अंतिम है, राज्य की स्क्रीन अलग हो तो वही मानें।",
   },
 ];
 

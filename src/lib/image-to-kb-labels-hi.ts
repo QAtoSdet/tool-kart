@@ -56,8 +56,8 @@ export const HINDI_IMAGE_TO_KB_LABELS: ImageToKbLabels = {
   checkSizeNoMin: "फ़ाइल साइज़ {size} ({max} KB तक)",
   checkDimensions: "पिक्सल साइज़ {w} × {h} (ज़रूरी {ew} × {eh} पिक्सल)",
   checkFormat: "फ़ॉर्मेट JPG",
-  pass: "सही",
-  fail: "गलत",
+  pass: "पास",
+  fail: "फ़ेल",
   padButton: "फ़ाइल को {min} KB न्यूनतम तक बढ़ाएँ (पैडिंग)",
   padDisclosure:
     "पैडिंग JPG के अंदर खाली डेटा जोड़ती है ताकि पोर्टल साइज़ स्वीकार कर ले। असली फ़ोटो — पिक्सल, साइज़ और क्वालिटी — बिल्कुल नहीं बदलती। यह आपकी पसंद है और सिर्फ़ बटन दबाने पर होता है।",
