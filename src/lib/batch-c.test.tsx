@@ -115,7 +115,8 @@ describe("Batch C hubs", () => {
         expect(f.question.length, hub.slug).toBeGreaterThan(20);
         expect(f.answer.length, hub.slug).toBeGreaterThan(60);
       }
-      expect(hub.lastModified).toBe("2026-12-21");
+      // Converters hub deepened in Overnight Batch 3 (2026-12-23).
+      expect(["2026-12-21", "2026-12-23"], hub.slug).toContain(hub.lastModified);
     }
   });
 
