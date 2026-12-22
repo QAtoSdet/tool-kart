@@ -40,7 +40,9 @@ export default function PrivacyPage() {
         tools you recently opened and tools you marked as favourites (tool names only, never
         anything you typed or processed) in local storage so you can find them again; you can
         clear the recent list on the homepage, un-star favourites, or clear site data to remove
-        both. If you dismiss the &quot;add to home screen&quot; suggestion, that choice and a
+        both. If you dismiss the &quot;save this tool&quot; suggestion after finishing a tool, or
+        the one-time star hint, those choices are remembered the same way. If you dismiss the
+        &quot;add to home screen&quot; suggestion, that choice and a
         simple visit count are also remembered in local storage so we do not keep asking. None
         of this is sent to us or used to identify you.
       </p>
@@ -85,7 +87,9 @@ export default function PrivacyPage() {
           links are not sent to Google Analytics, including on those action counts.
           We also count a few category-level actions —
           sharing a tool or page, clicking a related tool, completing a tool (download, copy
-          result or print), marking a favourite, and whether the &quot;add to home screen&quot;
+          result or print), marking a favourite, clicking a &quot;Your tools&quot; or
+          &quot;next step&quot; link, whether the &quot;save this tool&quot; suggestion was shown,
+          accepted or dismissed, and whether the &quot;add to home screen&quot;
           suggestion was shown, accepted or dismissed, and clicks on labelled affiliate
           links if any are live — sending only the tool or page name,
           language and action type, never anything you typed, uploaded or downloaded, and never

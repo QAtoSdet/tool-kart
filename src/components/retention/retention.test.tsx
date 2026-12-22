@@ -111,3 +111,76 @@ describe("ShareFileButton", () => {
     Object.defineProperty(window.navigator, "canShare", { value: undefined, configurable: true });
   });
 });
+
+describe("SaveToolPrompt / StarHint / NextStepCards (retention batch)", () => {
+  it("save prompt appears inline only after a success moment, saves on accept", async () => {
+    const { SaveToolPrompt } = await import("./SaveToolPrompt");
+    const { ENGAGED_EVENT } = await import("@/lib/retention");
+    const { container } = render(<SaveToolPrompt slug="emi-calculator" toolName="EMI Calculator" />);
+    expect(screen.queryByText(/save this tool for next time/i)).toBeNull();
+    fireEvent(window, new CustomEvent(ENGAGED_EVENT));
+    expect(await screen.findByText(/save this tool for next time/i)).toBeInTheDocument();
+    // No popup mechanics: no dialog role, no fixed positioning.
+    expect(container.querySelector("[role='dialog']")).toBeNull();
+    expect(container.innerHTML).not.toMatch(/fixed|inset-0|z-50/);
+    fireEvent.click(screen.getByRole("button", { name: /save tool: emi calculator/i }));
+    expect(await screen.findByText(/saved — find it under/i)).toBeInTheDocument();
+    expect(JSON.parse(window.localStorage.getItem(FAVOURITES_KEY)!)).toEqual(["emi-calculator"]);
+  });
+
+  it("save prompt dismissal is remembered and suppresses re-show", async () => {
+    const { SaveToolPrompt } = await import("./SaveToolPrompt");
+    const { ENGAGED_EVENT, SAVE_PROMPT_KEY } = await import("@/lib/retention");
+    render(<SaveToolPrompt slug="gst-calculator" toolName="GST Calculator" />);
+    fireEvent(window, new CustomEvent(ENGAGED_EVENT));
+    fireEvent.click(await screen.findByRole("button", { name: /not now/i }));
+    expect(screen.queryByText(/save this tool for next time/i)).toBeNull();
+    const state = JSON.parse(window.localStorage.getItem(SAVE_PROMPT_KEY)!);
+    expect(state["gst-calculator"].dismissedAt).toBeGreaterThan(0);
+    fireEvent(window, new CustomEvent(ENGAGED_EVENT));
+    expect(screen.queryByText(/save this tool for next time/i)).toBeNull();
+  });
+
+  it("save prompt never shows for an existing favourite", async () => {
+    const { SaveToolPrompt } = await import("./SaveToolPrompt");
+    const { ENGAGED_EVENT } = await import("@/lib/retention");
+    window.localStorage.setItem(FAVOURITES_KEY, JSON.stringify(["emi-calculator"]));
+    render(<SaveToolPrompt slug="emi-calculator" toolName="EMI Calculator" />);
+    fireEvent(window, new CustomEvent(ENGAGED_EVENT));
+    expect(screen.queryByText(/save this tool for next time/i)).toBeNull();
+  });
+
+  it("star hint shows once, dismisses permanently, hides after first favourite", async () => {
+    const { StarHint } = await import("./StarHint");
+    const { STAR_HINT_SEEN_KEY } = await import("@/lib/retention");
+    const { unmount } = render(<StarHint />);
+    expect(await screen.findByText(/tap the star to save/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /dismiss hint/i }));
+    expect(screen.queryByText(/tap the star to save/i)).toBeNull();
+    expect(window.localStorage.getItem(STAR_HINT_SEEN_KEY)).toBe("1");
+    unmount();
+    render(<StarHint />);
+    expect(screen.queryByText(/tap the star to save/i)).toBeNull();
+  });
+
+  it("next-step cards link the workflow chain with reasons, Hindi aware", async () => {
+    const { NextStepCards } = await import("./NextStepCards");
+    render(<NextStepCards currentSlug="salary-calculator" />);
+    expect(screen.getByRole("heading", { name: "Next step" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /rent receipt/i })).toHaveAttribute(
+      "href",
+      "/tools/rent-receipt-generator",
+    );
+    expect(screen.getByText(/rent receipts for hra proof/i)).toBeInTheDocument();
+  });
+
+  it("compact Your tools on a tool page excludes the current tool", () => {
+    window.localStorage.setItem(FAVOURITES_KEY, JSON.stringify(["emi-calculator", "sip-calculator"]));
+    window.localStorage.setItem(RECENT_KEY, JSON.stringify(["emi-calculator", "gst-calculator"]));
+    render(<RetentionSection excludeSlug="emi-calculator" compact withContainer={false} />);
+    expect(screen.getByRole("heading", { name: "Your tools" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /emi calculator/i })).toBeNull();
+    expect(screen.getByRole("link", { name: /sip calculator/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /gst calculator/i })).toBeInTheDocument();
+  });
+});

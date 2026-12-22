@@ -6,6 +6,7 @@ import { INTENT_ICONS } from "@/lib/tool-icons";
 import {
   RETENTION_EVENT,
   isFavourite,
+  markStarHintSeen,
   toggleFavourite,
 } from "@/lib/retention";
 import { trackToolEvent } from "@/lib/analytics";
@@ -60,6 +61,7 @@ export function FavouriteButton({
         e.preventDefault();
         e.stopPropagation();
         const nowFav = toggleFavourite(slug);
+        if (nowFav) markStarHintSeen(); // hint retired once star is used
         setFav(nowFav);
         trackToolEvent("favourite_toggle", {
           tool_slug: slug,

@@ -7,6 +7,10 @@ import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { ShareButtons } from "@/components/tools/ShareButtons";
 import { FavouriteButton } from "@/components/retention/FavouriteButton";
 import { RecordRecentTool } from "@/components/retention/RecordRecentTool";
+import { SaveToolPrompt } from "@/components/retention/SaveToolPrompt";
+import { StarHint } from "@/components/retention/StarHint";
+import { NextStepCards } from "@/components/retention/NextStepCards";
+import { RetentionSection } from "@/components/retention/RetentionSection";
 import { AffiliatePlacement } from "@/components/affiliate/AffiliatePlacement";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import Link from "next/link";
@@ -123,6 +127,8 @@ export function ToolPage({
           </p>
         </header>
 
+        <StarHint />
+
         <div className="mb-3 sm:mb-6">
           <PrivacyBadge processedInBrowser={processedInBrowser} />
         </div>
@@ -137,6 +143,11 @@ export function ToolPage({
         >
           {children}
         </section>
+
+        {/* Retention batch: inline post-success save prompt (never a
+            popup) + curated next-step workflow cards. */}
+        <SaveToolPrompt slug={slug} toolName={title} />
+        <NextStepCards currentSlug={slug} />
 
         {/* Original explainer content — important for SEO and AdSense. */}
         <section className="prose-tool mb-10 space-y-4 text-slate-700 dark:text-slate-300">
@@ -182,6 +193,10 @@ export function ToolPage({
             </dl>
           </section>
         ) : null}
+
+        {/* Your tools (favourites + recents, this device only); renders
+            nothing for first-time visitors. */}
+        <RetentionSection excludeSlug={slug} compact withContainer={false} />
 
         {/* Share buttons — free distribution, especially via WhatsApp in India. */}
         <ShareButtons title={title} path={toolPath} />

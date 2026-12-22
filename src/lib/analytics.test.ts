@@ -241,6 +241,9 @@ describe("custom-event location scrub (re-audit mini-batch)", () => {
       install_prompt: { language: "en", method: "shown" },
       web_share: { language: "en", page_slug: "salary-calculator", method: "page" },
       affiliate_click: { language: "en", page_slug: "salary-calculator", method: "finance" },
+      save_prompt: { tool_slug: "salary-calculator", language: "en", method: "shown" },
+      your_tools_click: { tool_slug: "salary-calculator", language: "en", method: "recent" },
+      next_step_click: { tool_slug: "salary-calculator", language: "en", target_tool: "rent-receipt-generator" },
     };
     for (const event of ANALYTICS_EVENTS) {
       expect(trackToolEvent(event, samples[event]), event).toBe(true);
@@ -273,6 +276,29 @@ describe("custom-event location scrub (re-audit mini-batch)", () => {
     });
     expect(
       sanitizeToolEvent("affiliate_click", { language: "en", page_slug: "x", method: "https://x" }),
+    ).toBeNull();
+  });
+});
+
+
+describe("retention batch events (2026-12-22)", () => {
+  it("save_prompt / your_tools_click / next_step_click allowlist slug+enum only", () => {
+    expect(
+      sanitizeToolEvent("save_prompt", { tool_slug: "emi-calculator", language: "hi", method: "accepted", amount: 100000 }),
+    ).toEqual({ event: "save_prompt", params: { language: "hi", tool_slug: "emi-calculator", method: "accepted" } });
+    expect(sanitizeToolEvent("save_prompt", { tool_slug: "emi-calculator", language: "en", method: "nag" })).toBeNull();
+    expect(sanitizeToolEvent("save_prompt", { language: "en", method: "shown" })).toBeNull();
+    expect(
+      sanitizeToolEvent("your_tools_click", { tool_slug: "sip-calculator", language: "en", method: "favourite" }),
+    ).toEqual({ event: "your_tools_click", params: { language: "en", tool_slug: "sip-calculator", method: "favourite" } });
+    expect(
+      sanitizeToolEvent("next_step_click", { tool_slug: "salary-calculator", language: "en", target_tool: "rent-receipt-generator" }),
+    ).toEqual({
+      event: "next_step_click",
+      params: { language: "en", tool_slug: "salary-calculator", target_tool: "rent-receipt-generator" },
+    });
+    expect(
+      sanitizeToolEvent("next_step_click", { tool_slug: "salary-calculator", language: "en", target_tool: "https://evil.example" }),
     ).toBeNull();
   });
 });

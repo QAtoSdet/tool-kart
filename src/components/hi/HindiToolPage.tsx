@@ -9,6 +9,10 @@ import { FavouriteButton } from "@/components/retention/FavouriteButton";
 import { PrivacyBadge } from "@/components/PrivacyBadge";
 import { formatDisplayDate } from "@/lib/display-date";
 import { RecordRecentTool } from "@/components/retention/RecordRecentTool";
+import { SaveToolPrompt } from "@/components/retention/SaveToolPrompt";
+import { StarHint } from "@/components/retention/StarHint";
+import { NextStepCards } from "@/components/retention/NextStepCards";
+import { RetentionSection } from "@/components/retention/RetentionSection";
 import { getToolBySlug } from "@/lib/tools";
 import { getGuideBySlug } from "@/lib/guides";
 import { AffiliatePlacement } from "@/components/affiliate/AffiliatePlacement";
@@ -48,6 +52,7 @@ export function HindiToolPage({
   explainer: React.ReactNode;
   faqs: FaqItem[];
 }) {
+  const toolSlug = path.startsWith("/hi/tools/") ? path.replace("/hi/tools/", "") : null;
   return (
     <Container className="py-4 sm:py-8">
       <article lang="hi" className="mx-auto max-w-3xl">
@@ -85,6 +90,8 @@ export function HindiToolPage({
           </p>
         </header>
 
+        {toolSlug ? <StarHint lang="hi" /> : null}
+
         <div className="mb-3 sm:mb-6">
           <PrivacyBadge lang="hi" hindiText={privacyText} />
         </div>
@@ -97,6 +104,13 @@ export function HindiToolPage({
         >
           {children}
         </section>
+
+        {toolSlug ? (
+          <>
+            <SaveToolPrompt slug={toolSlug} toolName={title} lang="hi" />
+            <NextStepCards currentSlug={toolSlug} lang="hi" />
+          </>
+        ) : null}
 
         <section className="prose-tool mb-10 space-y-4 text-slate-700 dark:text-slate-300">{explainer}</section>
 
@@ -125,6 +139,10 @@ export function HindiToolPage({
             ))}
           </dl>
         </section>
+
+        {toolSlug ? (
+          <RetentionSection lang="hi" excludeSlug={toolSlug} compact withContainer={false} />
+        ) : null}
 
         <ShareButtons
           title={title}
