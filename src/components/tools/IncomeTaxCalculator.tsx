@@ -285,7 +285,7 @@ export function IncomeTaxCalculator({ labels = ENGLISH_INCOME_TAX_LABELS }: { la
     hint?: string,
   ) => (
     <Field label={label} htmlFor={id} hint={hint}>
-      <Input id={id} type="number" min={0} inputMode="numeric" placeholder="0" value={value} onChange={(e) => onChange(e.target.value)} />
+      <Input money id={id} min={0} inputMode="numeric" placeholder="0" value={value} onChange={(e) => onChange(e.target.value)} />
     </Field>
   );
 
@@ -327,7 +327,7 @@ export function IncomeTaxCalculator({ labels = ENGLISH_INCOME_TAX_LABELS }: { la
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={labels.income} htmlFor="it-income" hint={labels.incomeHint}>
-          <Input id="it-income" type="number" min={0} inputMode="numeric" value={income} onChange={(e) => setIncome(e.target.value)} />
+          <Input money id="it-income" type="number" min={0} inputMode="numeric" value={income} onChange={(e) => setIncome(e.target.value)} />
           <input
             type="range"
             min={0}

@@ -10,7 +10,7 @@ import Link from "next/link";
  */
 export function PrivacyBadge({ processedInBrowser = true }: { processedInBrowser?: boolean }) {
   return (
-    <div className="flex items-start gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-900 dark:border-green-900/50 dark:bg-green-950/40 dark:text-green-200">
+    <div className="flex items-start gap-2 rounded-lg border border-green-200 bg-green-50 px-2.5 py-1.5 text-xs sm:px-3 sm:py-2 sm:text-sm text-green-900 dark:border-green-900/50 dark:bg-green-950/40 dark:text-green-200">
       <span aria-hidden className="mt-0.5">
         🔒
       </span>

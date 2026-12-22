@@ -32,7 +32,7 @@ describe("SipCalculator — step-up mode", () => {
     const user = userEvent.setup();
     render(<SipCalculator />);
     await user.click(screen.getByRole("tab", { name: "Step-up SIP" }));
-    expect(screen.getByLabelText(/Starting monthly investment/)).toHaveValue(5000);
+    expect(screen.getByLabelText(/Starting monthly investment/)).toHaveValue("5,000");
     expect(screen.getByLabelText(/Annual step-up/)).toHaveValue(10);
 
     const expected = calculateStepUpSip({ monthlyInvestment: 5000, stepUpPercent: 10, annualRatePercent: 12, years: 10 });
@@ -60,7 +60,7 @@ describe("SipCalculator — lumpsum mode", () => {
     const user = userEvent.setup();
     render(<SipCalculator />);
     await user.click(screen.getByRole("tab", { name: "Lumpsum" }));
-    expect(screen.getByLabelText(/One-time investment/)).toHaveValue(100000);
+    expect(screen.getByLabelText(/One-time investment/)).toHaveValue("1,00,000");
     const expected = calculateLumpsum({ principal: 100000, annualRatePercent: 12, years: 10 });
     expect(screen.getAllByText(formatINR(expected.futureValue)).length).toBeGreaterThan(0);
     expect(screen.getByRole("img", { name: /Lumpsum/ })).toBeInTheDocument();
@@ -80,7 +80,7 @@ describe("SipCalculator — target amount mode", () => {
     const user = userEvent.setup();
     render(<SipCalculator />);
     await user.click(screen.getByRole("tab", { name: "Target amount" }));
-    expect(screen.getByLabelText(/Target amount/)).toHaveValue(5000000);
+    expect(screen.getByLabelText(/Target amount/)).toHaveValue("50,00,000");
 
     const expected = calculateReverseSip({ targetAmount: 5000000, annualRatePercent: 12, years: 15 });
     expect(screen.getByText(formatINR(expected.requiredMonthlyInvestment))).toBeInTheDocument();
@@ -195,7 +195,7 @@ describe("SipCalculator — find my return", () => {
   it("gives the CAGR of a one-time investment: doubling in 6 years is 12.25% a year", async () => {
     await open();
     fireEvent.change(screen.getByLabelText("What did you invest?"), { target: { value: "lump" } });
-    expect(screen.getByLabelText("Amount invested (₹)")).toHaveValue(100000);
+    expect(screen.getByLabelText("Amount invested (₹)")).toHaveValue("1,00,000");
     expect(screen.getByText("12.25% a year")).toBeInTheDocument();
   });
 
@@ -255,6 +255,6 @@ describe("SipCalculator — year table, tax estimate, sliders (Batch 5)", () => 
   it("sliders are synced with the typed monthly amount", () => {
     render(<SipCalculator />);
     fireEvent.change(screen.getByLabelText("Amount slider"), { target: { value: "10000" } });
-    expect(screen.getByLabelText("Monthly investment (₹)")).toHaveValue(10000);
+    expect(screen.getByLabelText("Monthly investment (₹)")).toHaveValue("10,000");
   });
 });

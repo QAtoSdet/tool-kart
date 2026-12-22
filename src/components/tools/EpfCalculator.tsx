@@ -131,7 +131,7 @@ const fill = (t: string, v: Record<string, string>) =>
 function Stat({ value, label, highlight, sub }: { value: string; label: string; highlight?: boolean; sub?: string }) {
   return (
     <div className="rounded-lg bg-slate-50 p-4 text-center dark:bg-slate-800/60">
-      <div className={"text-xl font-bold " + (highlight ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white")}>
+      <div className={"text-2xl font-bold tabular-nums " + (highlight ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white")}>
         {value}
       </div>
       <div className="text-xs text-slate-500 dark:text-slate-400">{label}</div>
@@ -206,7 +206,7 @@ export function EpfCalculator({ labels = ENGLISH_EPF_LABELS }: { labels?: EpfLab
       <Card>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t.basicDa} htmlFor="epf-basic" hint={t.basicDaHint}>
-            <Input id="epf-basic" type="number" min={0} inputMode="numeric" value={basicDa} onChange={(e) => setBasicDa(e.target.value)} />
+            <Input money id="epf-basic" type="number" min={0} inputMode="numeric" value={basicDa} onChange={(e) => setBasicDa(e.target.value)} />
           </Field>
           <Field label={t.basis} htmlFor="epf-basis" hint={t.basisHint}>
             <Select id="epf-basis" value={basis} onChange={(e) => setBasis(e.target.value as ContributionBasis)}>
@@ -215,10 +215,10 @@ export function EpfCalculator({ labels = ENGLISH_EPF_LABELS }: { labels?: EpfLab
             </Select>
           </Field>
           <Field label={t.currentBalance} htmlFor="epf-bal">
-            <Input id="epf-bal" type="number" min={0} inputMode="numeric" value={balance} onChange={(e) => setBalance(e.target.value)} />
+            <Input money id="epf-bal" type="number" min={0} inputMode="numeric" value={balance} onChange={(e) => setBalance(e.target.value)} />
           </Field>
           <Field label={t.vpf} htmlFor="epf-vpf" hint={t.vpfHint}>
-            <Input id="epf-vpf" type="number" min={0} inputMode="numeric" value={vpf} onChange={(e) => setVpf(e.target.value)} />
+            <Input money id="epf-vpf" type="number" min={0} inputMode="numeric" value={vpf} onChange={(e) => setVpf(e.target.value)} />
           </Field>
           <Field label={t.currentAge} htmlFor="epf-age">
             <Input id="epf-age" type="number" min={15} max={69} inputMode="numeric" value={age} onChange={(e) => setAge(e.target.value)} />

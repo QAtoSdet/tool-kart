@@ -179,10 +179,11 @@ export function SalaryCalculator({ labels = ENGLISH_SALARY_LABELS }: { labels?: 
   };
 
   const numField = (
-    id: string, label: string, value: string, set: (v: string) => void, hint?: string,
+    id: string, label: string, value: string, set: (v: string) => void, hint?: string, money = false,
   ) => (
     <Field label={label} htmlFor={id} hint={hint}>
       <Input
+        money={money}
         id={id} type="number" min={0} inputMode="decimal" value={value}
         onChange={(e) => set(e.target.value)}
       />
@@ -191,7 +192,7 @@ export function SalaryCalculator({ labels = ENGLISH_SALARY_LABELS }: { labels?: 
 
   const regimeCard = (name: string, r: typeof result.newRegime, isBetter: boolean) => (
     <div className="rounded-lg bg-slate-50 p-4 text-center dark:bg-slate-800/60">
-      <div className="text-xl font-bold text-blue-600 dark:text-blue-400">
+      <div className="text-2xl font-bold tabular-nums text-blue-600 dark:text-blue-400">
         {formatINR(r.takeHomeMonthly)}
       </div>
       <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -215,11 +216,11 @@ export function SalaryCalculator({ labels = ENGLISH_SALARY_LABELS }: { labels?: 
     <div className="space-y-6">
       <Card>
         <div className="grid gap-4 sm:grid-cols-2">
-          {numField("sal-ctc", labels.ctc, ctc, setCtc)}
+          {numField("sal-ctc", labels.ctc, ctc, setCtc, undefined, true)}
           {numField("sal-basic", labels.basicPercent, basicPercent, setBasicPercent, labels.basicHint)}
           {numField("sal-hra", labels.hraPercent, hraPercent, setHraPercent, labels.hraHint)}
-          {numField("sal-pt", labels.professionalTax, professionalTax, setProfessionalTax, labels.professionalTaxHint)}
-          {numField("sal-rent", labels.rent, rent, setRent, labels.rentHint)}
+          {numField("sal-pt", labels.professionalTax, professionalTax, setProfessionalTax, labels.professionalTaxHint, true)}
+          {numField("sal-rent", labels.rent, rent, setRent, labels.rentHint, true)}
           <Field label={labels.city} htmlFor="sal-city">
             <Select id="sal-city" value={city} onChange={(e) => setCity(e.target.value)}>
               {HRA_CITY_OPTIONS.map((c) => (
@@ -229,8 +230,8 @@ export function SalaryCalculator({ labels = ENGLISH_SALARY_LABELS }: { labels?: 
               ))}
             </Select>
           </Field>
-          {numField("sal-80c", labels.other80C, other80C, setOther80C)}
-          {numField("sal-ded", labels.otherDeductions, otherDeductions, setOtherDeductions, labels.otherDeductionsHint)}
+          {numField("sal-80c", labels.other80C, other80C, setOther80C, undefined, true)}
+          {numField("sal-ded", labels.otherDeductions, otherDeductions, setOtherDeductions, labels.otherDeductionsHint, true)}
           <label className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-200">
             <input
               type="checkbox" checked={pfCeiling} onChange={(e) => setPfCeiling(e.target.checked)}

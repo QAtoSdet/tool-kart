@@ -225,7 +225,7 @@ export function RentReceiptGenerator({ labels = ENGLISH_RENT_LABELS }: { labels?
               onChange={(e) => set("landlordPan", e.target.value.toUpperCase())} />
           </Field>
           <Field label={L.monthlyRent} htmlFor="rr-rent">
-            <Input id="rr-rent" inputMode="numeric" value={d.monthlyRent}
+            <Input money id="rr-rent" inputMode="numeric" value={d.monthlyRent}
               onChange={(e) => set("monthlyRent", e.target.value)} />
           </Field>
           <Field label={L.propertyAddress} htmlFor="rr-address">
@@ -260,7 +260,7 @@ export function RentReceiptGenerator({ labels = ENGLISH_RENT_LABELS }: { labels?
               onChange={(e) => set("changeMonth", e.target.value)} />
           </Field>
           <Field label={L.changedRent} htmlFor="rr-changed-rent">
-            <Input id="rr-changed-rent" inputMode="numeric" value={d.changedRent}
+            <Input money id="rr-changed-rent" inputMode="numeric" value={d.changedRent}
               onChange={(e) => set("changedRent", e.target.value)} />
           </Field>
         </div>

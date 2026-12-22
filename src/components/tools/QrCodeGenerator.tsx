@@ -222,7 +222,7 @@ export function QrCodeGenerator({ labels = ENGLISH_QR_LABELS }: { labels?: QrLab
             </Field>
             <div className="grid grid-cols-2 gap-4">
               <Field label={labels.upiAmount} htmlFor="qr-amount">
-                <Input id="qr-amount" inputMode="decimal" value={get("amount")} onChange={set("amount")} placeholder="250" />
+                <Input money id="qr-amount" inputMode="decimal" value={get("amount")} onChange={set("amount")} placeholder="250" />
               </Field>
               <Field label={labels.upiNote} htmlFor="qr-note">
                 <Input id="qr-note" value={get("note")} onChange={set("note")} />

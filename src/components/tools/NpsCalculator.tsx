@@ -101,7 +101,7 @@ const fill = (t: string, v: Record<string, string>) =>
 function Stat({ value, label, highlight, sub }: { value: string; label: string; highlight?: boolean; sub?: string }) {
   return (
     <div className="rounded-lg bg-slate-50 p-4 text-center dark:bg-slate-800/60">
-      <div className={"text-xl font-bold " + (highlight ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white")}>{value}</div>
+      <div className={"text-2xl font-bold tabular-nums " + (highlight ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white")}>{value}</div>
       <div className="text-xs text-slate-500 dark:text-slate-400">{label}</div>
       {sub ? <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{sub}</div> : null}
     </div>
@@ -161,13 +161,13 @@ export function NpsCalculator({ labels = ENGLISH_NPS_LABELS }: { labels?: NpsLab
       <Card>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={labels.monthly} htmlFor="nps-amt">
-            <Input id="nps-amt" type="number" min={0} inputMode="decimal" value={monthly} onChange={(e) => setMonthly(e.target.value)} />
+            <Input money id="nps-amt" type="number" min={0} inputMode="decimal" value={monthly} onChange={(e) => setMonthly(e.target.value)} />
             <input type="range" min={500} max={100000} step={500} aria-label={labels.monthlySlider}
               value={Math.min(100000, Math.max(500, monthlyNum || 500))}
               onChange={(e) => setMonthly(e.target.value)} className="mt-2 w-full accent-blue-600" />
           </Field>
           <Field label={labels.existing} htmlFor="nps-existing">
-            <Input id="nps-existing" type="number" min={0} inputMode="decimal" value={existing} onChange={(e) => setExisting(e.target.value)} />
+            <Input money id="nps-existing" type="number" min={0} inputMode="decimal" value={existing} onChange={(e) => setExisting(e.target.value)} />
           </Field>
           <Field label={labels.currentAge} htmlFor="nps-age">
             <Input id="nps-age" type="number" min={0} max={84} inputMode="numeric" value={age} onChange={(e) => setAge(e.target.value)} />

@@ -118,7 +118,7 @@ const fill = (t: string, v: Record<string, string>) =>
 function Stat({ value, label, highlight }: { value: string; label: string; highlight?: boolean }) {
   return (
     <div className="rounded-lg bg-slate-50 p-4 text-center dark:bg-slate-800/60">
-      <div className={"text-xl font-bold " + (highlight ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white")}>
+      <div className={"text-2xl font-bold tabular-nums " + (highlight ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white")}>
         {value}
       </div>
       <div className="text-xs text-slate-500 dark:text-slate-400">{label}</div>
@@ -197,13 +197,13 @@ export function LoanEligibilityCalculator({
       <Card>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t.income} htmlFor="loan-income" hint={t.incomeHint}>
-            <Input id="loan-income" type="number" min={0} inputMode="numeric" value={income} onChange={(e) => setIncome(e.target.value)} />
+            <Input money id="loan-income" type="number" min={0} inputMode="numeric" value={income} onChange={(e) => setIncome(e.target.value)} />
           </Field>
           <Field label={t.coIncome} htmlFor="loan-co" hint={t.coIncomeHint}>
-            <Input id="loan-co" type="number" min={0} inputMode="numeric" value={coIncome} onChange={(e) => setCoIncome(e.target.value)} />
+            <Input money id="loan-co" type="number" min={0} inputMode="numeric" value={coIncome} onChange={(e) => setCoIncome(e.target.value)} />
           </Field>
           <Field label={t.existing} htmlFor="loan-existing" hint={t.existingHint}>
-            <Input id="loan-existing" type="number" min={0} inputMode="numeric" value={existing} onChange={(e) => setExisting(e.target.value)} />
+            <Input money id="loan-existing" type="number" min={0} inputMode="numeric" value={existing} onChange={(e) => setExisting(e.target.value)} />
           </Field>
           <Field label={`${t.foir}: ${foir}%`} htmlFor="loan-foir" hint={t.foirHint}>
             <input

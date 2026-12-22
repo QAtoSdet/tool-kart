@@ -68,3 +68,9 @@ body {
     page-break-inside: avoid;
   }
 }
+
+/* UI/UX Batch 1: figures must not jitter as sliders move. */
+table,
+output {
+  font-variant-numeric: tabular-nums;
+}

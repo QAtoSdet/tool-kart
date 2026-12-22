@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { AboutNavLink } from "@/components/layout/LegalLinks";
 import { ToolsMenu } from "@/components/layout/ToolsMenu";
+import { SiteSearch, MobileSiteSearch } from "@/components/layout/SiteSearch";
 import { SITE } from "@/lib/site";
 import { getAvailableTools } from "@/lib/tools";
 
@@ -18,6 +19,10 @@ export function Header() {
           <span aria-hidden className="text-lg">🧰</span>
           <span>{SITE.name}</span>
         </Link>
+
+        <div className="mx-2 hidden min-w-0 flex-1 md:block lg:max-w-sm">
+          <SiteSearch />
+        </div>
 
         {/* Desktop nav: a compact set of links + a Tools dropdown that scales
             no matter how many tools exist. */}
@@ -38,7 +43,10 @@ export function Header() {
           </Link>
         </nav>
 
-        <MobileNav tools={tools} />
+        <div className="flex items-center">
+          <MobileSiteSearch />
+          <MobileNav tools={tools} />
+        </div>
       </Container>
     </header>
   );

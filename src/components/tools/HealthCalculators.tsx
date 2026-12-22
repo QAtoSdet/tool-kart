@@ -209,7 +209,7 @@ const one = (n: number) => (Math.round(n * 10 + 1e-9) / 10).toLocaleString("en-I
 function Stat({ value, label, highlight }: { value: string; label: string; highlight?: boolean }) {
   return (
     <div className="rounded-lg bg-slate-50 p-4 text-center dark:bg-slate-800/60">
-      <div className={"text-xl font-bold " + (highlight ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white")}>{value}</div>
+      <div className={"text-2xl font-bold tabular-nums " + (highlight ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white")}>{value}</div>
       <div className="text-xs text-slate-500 dark:text-slate-400">{label}</div>
     </div>
   );

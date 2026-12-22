@@ -12,6 +12,7 @@ import { HINDI_PAGES, hindiPath } from "@/lib/hindi";
 import { SITE } from "@/lib/site";
 import { FavouriteButton } from "@/components/retention/FavouriteButton";
 import { RetentionSection } from "@/components/retention/RetentionSection";
+import { SiteSearch } from "@/components/layout/SiteSearch";
 
 const tools = getAvailableTools();
 
@@ -122,6 +123,9 @@ export default function Home() {
             No sign-up, no uploads, no tracking of what you process.
           </p>
           <div className="mt-8">
+            <SiteSearch variant="hero" />
+          </div>
+          <div className="mt-6">
             <ScrollToButton
               targetId="tools"
               className="inline-flex h-12 cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-6 text-base font-medium text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"

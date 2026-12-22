@@ -57,7 +57,7 @@ export const ENGLISH_WORD_LABELS: WordLabels = {
 function Stat({ value, label }: { value: number | string; label: string }) {
   return (
     <div className="rounded-lg bg-slate-50 p-3 text-center dark:bg-slate-800/60">
-      <div className="text-xl font-bold text-slate-900 dark:text-white">{value}</div>
+      <div className="text-2xl font-bold tabular-nums text-slate-900 dark:text-white">{value}</div>
       <div className="text-xs text-slate-500 dark:text-slate-400">{label}</div>
     </div>
   );

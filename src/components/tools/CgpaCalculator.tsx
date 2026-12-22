@@ -288,7 +288,7 @@ export function CgpaCalculator({
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <p className="text-slate-700 dark:text-slate-200">
               {labels.cumulative}:{" "}
-              <span className="text-xl font-bold text-blue-600 dark:text-blue-400">{trim(cumulative.value)}</span>{" "}
+              <span className="text-2xl font-bold tabular-nums text-blue-600 dark:text-blue-400">{trim(cumulative.value)}</span>{" "}
               <span className="text-sm text-slate-500">({cumulative.totalCredits} {labels.totalCredits})</span>
             </p>
             <CopyButton
@@ -319,7 +319,7 @@ export function CgpaCalculator({
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <p className="text-slate-700 dark:text-slate-200">
               {labels.needed}:{" "}
-              <span className="text-xl font-bold text-blue-600 dark:text-blue-400">
+              <span className="text-2xl font-bold tabular-nums text-blue-600 dark:text-blue-400">
                 {target.status === "already-met" ? "0" : trim(target.needed)}
               </span>
             </p>

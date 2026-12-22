@@ -12,7 +12,9 @@ describe("Header", () => {
   it("has a Tools menu button and key links", () => {
     render(<Header />);
     // Compact header: a Tools dropdown trigger plus About/Contact.
-    expect(screen.getByRole("button", { name: /tools/i })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /tools/i }).length).toBeGreaterThan(0);
+    // UI/UX Batch 1: site search in the header.
+    expect(screen.getByRole("combobox")).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: "About" }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: "Contact" }).length).toBeGreaterThan(0);
   });

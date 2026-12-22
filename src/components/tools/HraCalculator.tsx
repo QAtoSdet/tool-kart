@@ -115,10 +115,11 @@ export function HraCalculator({ labels = ENGLISH_HRA_LABELS }: { labels?: HraLab
   ];
 
   const numField = (
-    id: string, label: string, value: string, set: (v: string) => void, hint?: string,
+    id: string, label: string, value: string, set: (v: string) => void, hint?: string, money = false,
   ) => (
     <Field label={label} htmlFor={id} hint={hint}>
       <Input
+        money={money}
         id={id} type="number" min={0} inputMode="decimal" value={value}
         onChange={(e) => set(e.target.value)}
       />
@@ -129,9 +130,9 @@ export function HraCalculator({ labels = ENGLISH_HRA_LABELS }: { labels?: HraLab
     <div className="space-y-6">
       <Card>
         <div className="grid gap-4 sm:grid-cols-2">
-          {numField("hra-basic", labels.basicPlusDa, basic, setBasic, labels.basicHint)}
-          {numField("hra-received", labels.hraReceived, hra, setHra)}
-          {numField("hra-rent", labels.rent, rent, setRent)}
+          {numField("hra-basic", labels.basicPlusDa, basic, setBasic, labels.basicHint, true)}
+          {numField("hra-received", labels.hraReceived, hra, setHra, undefined, true)}
+          {numField("hra-rent", labels.rent, rent, setRent, undefined, true)}
           {numField("hra-months", labels.months, months, setMonths, labels.monthsHint)}
           <Field label={labels.city} htmlFor="hra-city">
             <Select id="hra-city" value={city} onChange={(e) => setCity(e.target.value)}>
@@ -161,7 +162,7 @@ export function HraCalculator({ labels = ENGLISH_HRA_LABELS }: { labels?: HraLab
         <>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="rounded-lg bg-slate-50 p-4 text-center dark:bg-slate-800/60">
-              <div className="text-xl font-bold text-blue-600 dark:text-blue-400">
+              <div className="text-2xl font-bold tabular-nums text-blue-600 dark:text-blue-400">
                 {formatINR(result.exemption)}
               </div>
               <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -169,7 +170,7 @@ export function HraCalculator({ labels = ENGLISH_HRA_LABELS }: { labels?: HraLab
               </div>
             </div>
             <div className="rounded-lg bg-slate-50 p-4 text-center dark:bg-slate-800/60">
-              <div className="text-xl font-bold text-slate-900 dark:text-white">
+              <div className="text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
                 {formatINR(result.taxableHra)}
               </div>
               <div className="text-xs text-slate-500 dark:text-slate-400">

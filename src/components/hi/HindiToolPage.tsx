@@ -45,37 +45,38 @@ export function HindiToolPage({
   faqs: FaqItem[];
 }) {
   return (
-    <Container className="py-8">
+    <Container className="py-4 sm:py-8">
       <article lang="hi" className="mx-auto max-w-3xl">
         <Breadcrumbs items={[{ name: "होम", href: "/" }, hub, { name: title }]} />
         {path.startsWith("/hi/tools/") ? (
           <RecordRecentTool slug={path.replace("/hi/tools/", "")} />
         ) : null}
-        <header className="mb-4">
+        <header className="mb-3 sm:mb-4">
           <div className="flex items-start justify-between gap-2">
-            <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{title}</h1>
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl text-slate-900 dark:text-white">{title}</h1>
             {path.startsWith("/hi/tools/") ? (
               <FavouriteButton slug={path.replace("/hi/tools/", "")} toolName={title} lang="hi" />
             ) : null}
           </div>
-          <p className="mt-2 text-slate-600 dark:text-slate-300">{description}</p>
-          <p className="mt-2 text-sm">
+          <p className="mt-1 text-sm text-slate-600 sm:mt-2 sm:text-base dark:text-slate-300">{description}</p>
+          <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 text-xs sm:mt-2 sm:text-sm">
             <Link href={englishPath} lang="en" hrefLang="en" className="text-blue-600 underline dark:text-blue-400">
               This page in English
             </Link>
-          </p>
+            <span aria-hidden className="text-slate-400">·</span>
           {(() => {
             const tool = getToolBySlug(path.replace("/hi/tools/", ""));
             return tool ? (
-              <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
                 Tool Kart टीम द्वारा · अंतिम अपडेट:{" "}
                 <time dateTime={tool.lastModified}>{tool.lastModified}</time>
-              </p>
+              </span>
             ) : null;
           })()}
+          </p>
         </header>
 
-        <div className="mb-6 flex items-start gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-900 dark:border-green-900/50 dark:bg-green-950/40 dark:text-green-200">
+        <div className="mb-3 flex items-start gap-2 rounded-lg border border-green-200 bg-green-50 px-2.5 py-1.5 text-xs sm:mb-6 sm:px-3 sm:py-2 sm:text-sm text-green-900 dark:border-green-900/50 dark:bg-green-950/40 dark:text-green-200">
           <span aria-hidden className="mt-0.5">
             🔒
           </span>
@@ -87,11 +88,11 @@ export function HindiToolPage({
           </p>
         </div>
 
-        <AdSlot slot="tool-top" className="mb-6" />
+        <AdSlot slot="tool-top" className="mb-3 sm:mb-6" />
 
         <section
           aria-label={title}
-          className="mb-10 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900"
+          className="mb-10 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900"
         >
           {children}
         </section>

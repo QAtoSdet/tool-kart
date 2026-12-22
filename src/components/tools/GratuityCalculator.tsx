@@ -81,7 +81,7 @@ const fill = (t: string, v: Record<string, string>) =>
 function Stat({ value, label, highlight, sub }: { value: string; label: string; highlight?: boolean; sub?: string }) {
   return (
     <div className="rounded-lg bg-slate-50 p-4 text-center dark:bg-slate-800/60">
-      <div className={"text-xl font-bold " + (highlight ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white")}>{value}</div>
+      <div className={"text-2xl font-bold tabular-nums " + (highlight ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white")}>{value}</div>
       <div className="text-xs text-slate-500 dark:text-slate-400">{label}</div>
       {sub ? <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{sub}</div> : null}
     </div>
@@ -135,13 +135,13 @@ export function GratuityCalculator({ labels = ENGLISH_GRATUITY_LABELS }: { label
       <Card>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={labels.basicDa} htmlFor="grat-basic" hint={labels.basicDaHint}>
-            <Input id="grat-basic" type="number" min={0} inputMode="decimal" value={basic} onChange={(e) => setBasic(e.target.value)} />
+            <Input money id="grat-basic" type="number" min={0} inputMode="decimal" value={basic} onChange={(e) => setBasic(e.target.value)} />
             <input type="range" min={10000} max={300000} step={1000} aria-label={labels.basicSlider}
               value={Math.min(300000, Math.max(10000, basicNum || 10000))}
               onChange={(e) => setBasic(e.target.value)} className="mt-2 w-full accent-blue-600" />
           </Field>
           <Field label={labels.totalRemuneration} htmlFor="grat-total" hint={labels.totalRemunerationHint}>
-            <Input id="grat-total" type="number" min={0} inputMode="decimal" value={totalRem} onChange={(e) => setTotalRem(e.target.value)} />
+            <Input money id="grat-total" type="number" min={0} inputMode="decimal" value={totalRem} onChange={(e) => setTotalRem(e.target.value)} />
             {wages > basicNum ? (
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                 {fill(labels.wagesAdjusted, { wages: formatINR(wages) })}
@@ -172,7 +172,7 @@ export function GratuityCalculator({ labels = ENGLISH_GRATUITY_LABELS }: { label
           </Field>
           {mode === "not-covered" ? (
             <Field label={labels.averageSalary} htmlFor="grat-avg" hint={labels.averageSalaryHint}>
-              <Input id="grat-avg" type="number" min={0} inputMode="decimal" value={avgSalary} onChange={(e) => setAvgSalary(e.target.value)} />
+              <Input money id="grat-avg" type="number" min={0} inputMode="decimal" value={avgSalary} onChange={(e) => setAvgSalary(e.target.value)} />
             </Field>
           ) : null}
           <label className="flex items-start gap-2 self-end pb-2 text-sm text-slate-700 dark:text-slate-200">

@@ -177,7 +177,7 @@ function Stat({ value, label, highlight }: { value: string; label: string; highl
     <div className="rounded-lg bg-slate-50 p-4 text-center dark:bg-slate-800/60">
       <div
         className={
-          "text-xl font-bold " +
+          "text-2xl font-bold tabular-nums " +
           (highlight ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white")
         }
       >
@@ -344,7 +344,7 @@ export function EmiCalculator({ labels = ENGLISH_EMI_LABELS }: { labels?: EmiLab
         <Field label={labels.loanAmount} htmlFor="principal">
           <Input
             id="principal"
-            type="number"
+            money
             min={0}
             inputMode="numeric"
             value={principal}
@@ -428,7 +428,7 @@ export function EmiCalculator({ labels = ENGLISH_EMI_LABELS }: { labels?: EmiLab
 
       <div className="grid gap-4 sm:grid-cols-3">
         <Field label={labels.fee} htmlFor="fee" hint={labels.feeHint}>
-          <Input id="fee" type="number" min={0} inputMode="numeric" value={fee} onChange={(e) => setFee(e.target.value)} />
+          <Input money id="fee" type="number" min={0} inputMode="numeric" value={fee} onChange={(e) => setFee(e.target.value)} />
         </Field>
       </div>
 
@@ -436,7 +436,7 @@ export function EmiCalculator({ labels = ENGLISH_EMI_LABELS }: { labels?: EmiLab
         <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">{labels.prepayHeading}</h2>
         <div className="grid gap-4 sm:grid-cols-3">
           <Field label={labels.lumpSum} htmlFor="lump">
-            <Input id="lump" type="number" min={0} inputMode="numeric" value={lump} onChange={(e) => setLump(e.target.value)} />
+            <Input money id="lump" type="number" min={0} inputMode="numeric" value={lump} onChange={(e) => setLump(e.target.value)} />
           </Field>
           <Field label={labels.lumpMonth} htmlFor="lump-month">
             <Input
@@ -449,7 +449,7 @@ export function EmiCalculator({ labels = ENGLISH_EMI_LABELS }: { labels?: EmiLab
             />
           </Field>
           <Field label={labels.extraMonthly} htmlFor="extra">
-            <Input id="extra" type="number" min={0} inputMode="numeric" value={extra} onChange={(e) => setExtra(e.target.value)} />
+            <Input money id="extra" type="number" min={0} inputMode="numeric" value={extra} onChange={(e) => setExtra(e.target.value)} />
           </Field>
         </div>
         <p className="mb-2 mt-4 text-sm font-medium text-slate-700 dark:text-slate-200">{labels.strategy}</p>

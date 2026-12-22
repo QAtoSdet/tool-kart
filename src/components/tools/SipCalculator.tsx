@@ -168,7 +168,7 @@ function Stat({ value, label, highlight, sub }: { value: string; label: string; 
     <div className="rounded-lg bg-slate-50 p-4 text-center dark:bg-slate-800/60">
       <div
         className={
-          "text-xl font-bold " +
+          "text-2xl font-bold tabular-nums " +
           (highlight ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white")
         }
       >
@@ -208,6 +208,7 @@ function NumField({
   hint,
   placeholder,
   slider,
+  money,
 }: {
   id: string;
   label: string;
@@ -217,10 +218,12 @@ function NumField({
   hint?: string;
   placeholder?: string;
   slider?: { min: number; max: number; step: number; ariaLabel: string };
+  money?: boolean;
 }) {
   return (
     <Field label={label} htmlFor={id} hint={hint}>
       <Input
+        money={money}
         id={id}
         type="number"
         min={0}
@@ -461,7 +464,7 @@ function RegularSipPanel({ labels }: { labels: SipLabels }) {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-3">
-        <NumField id="sip-monthly" label={fill(labels.investment, { freq: freqLabel(labels, frequency) })} value={monthly} onChange={setMonthly} slider={amountSlider(labels)} />
+        <NumField money id="sip-monthly" label={fill(labels.investment, { freq: freqLabel(labels, frequency) })} value={monthly} onChange={setMonthly} slider={amountSlider(labels)} />
         <NumField id="sip-rate" label={labels.expectedReturn} value={rate} onChange={setRate} step="0.5" slider={rateSlider(labels)} />
         <NumField id="sip-years" label={labels.durationYears} value={years} onChange={setYears} slider={yearsSlider(labels)} />
       </div>
@@ -475,7 +478,7 @@ function RegularSipPanel({ labels }: { labels: SipLabels }) {
             ))}
           </Select>
         </Field>
-        <NumField id="sip-corpus" label={labels.corpus} value={corpus} onChange={setCorpus} hint={labels.corpusHint} placeholder="0" />
+        <NumField money id="sip-corpus" label={labels.corpus} value={corpus} onChange={setCorpus} hint={labels.corpusHint} placeholder="0" />
         <InflationField id="sip-inflation" labels={labels} value={inflation} onChange={setInflation} />
       </div>
       {error && <p role="alert" className={ALERT}>{error}</p>}
@@ -567,13 +570,13 @@ function StepUpSipPanel({ labels }: { labels: SipLabels }) {
     <div className="space-y-6">
       <p className="text-sm text-slate-600 dark:text-slate-300">{labels.stepupIntro}</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <NumField id="su-monthly" label={labels.startingMonthly} value={monthly} onChange={setMonthly} slider={amountSlider(labels)} />
+        <NumField money id="su-monthly" label={labels.startingMonthly} value={monthly} onChange={setMonthly} slider={amountSlider(labels)} />
         <NumField id="su-stepup" label={labels.annualStepup} value={stepUp} onChange={setStepUp} step="1" />
         <NumField id="su-rate" label={labels.expectedReturn} value={rate} onChange={setRate} step="0.5" slider={rateSlider(labels)} />
         <NumField id="su-years" label={labels.durationYears} value={years} onChange={setYears} slider={yearsSlider(labels)} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <NumField id="su-corpus" label={labels.corpus} value={corpus} onChange={setCorpus} hint={labels.corpusHint} placeholder="0" />
+        <NumField money id="su-corpus" label={labels.corpus} value={corpus} onChange={setCorpus} hint={labels.corpusHint} placeholder="0" />
         <InflationField id="su-inflation" labels={labels} value={inflation} onChange={setInflation} />
       </div>
       {error && <p role="alert" className={ALERT}>{error}</p>}
@@ -652,7 +655,7 @@ function LumpsumPanel({ labels }: { labels: SipLabels }) {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-3">
-        <NumField id="ls-principal" label={labels.oneTime} value={principal} onChange={setPrincipal} slider={amountSlider(labels, 1000000)} />
+        <NumField money id="ls-principal" label={labels.oneTime} value={principal} onChange={setPrincipal} slider={amountSlider(labels, 1000000)} />
         <NumField id="ls-rate" label={labels.expectedReturn} value={rate} onChange={setRate} step="0.5" slider={rateSlider(labels)} />
         <NumField id="ls-years" label={labels.durationYears} value={years} onChange={setYears} slider={yearsSlider(labels)} />
       </div>
@@ -721,10 +724,10 @@ function TargetAmountPanel({ labels }: { labels: SipLabels }) {
     <div className="space-y-6">
       <p className="text-sm text-slate-600 dark:text-slate-300">{labels.targetIntro}</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <NumField id="rev-target" label={labels.targetAmount} value={target} onChange={setTarget} slider={amountSlider(labels, 10000000)} />
+        <NumField money id="rev-target" label={labels.targetAmount} value={target} onChange={setTarget} slider={amountSlider(labels, 10000000)} />
         <NumField id="rev-rate" label={labels.expectedReturn} value={rate} onChange={setRate} step="0.5" slider={rateSlider(labels)} />
         <NumField id="rev-years" label={labels.durationYears} value={years} onChange={setYears} slider={yearsSlider(labels)} />
-        <NumField id="rev-corpus" label={labels.corpus} value={corpus} onChange={setCorpus} hint={labels.corpusHintTarget} placeholder="0" />
+        <NumField money id="rev-corpus" label={labels.corpus} value={corpus} onChange={setCorpus} hint={labels.corpusHintTarget} placeholder="0" />
       </div>
       {error && <p role="alert" className={ALERT}>{error}</p>}
       {result && result.requiredMonthlyInvestment === 0 && hasCorpus ? (
@@ -808,14 +811,14 @@ function FindReturnPanel({ labels }: { labels: SipLabels }) {
         </Select>
       </Field>
       <div className="grid gap-4 sm:grid-cols-3">
-        <NumField
+        <NumField money
           id="rate-amount"
           label={kind === "sip" ? labels.monthlyInvestment : labels.amountInvestedField}
           value={amount}
           onChange={setAmount}
         />
         <NumField id="rate-years" label={labels.timeInvested} value={years} onChange={setYears} />
-        <NumField id="rate-value" label={labels.worthNow} value={finalValue} onChange={setFinalValue} />
+        <NumField money id="rate-value" label={labels.worthNow} value={finalValue} onChange={setFinalValue} />
       </div>
       {error && <p role="alert" className={ALERT}>{error}</p>}
       {result && (
