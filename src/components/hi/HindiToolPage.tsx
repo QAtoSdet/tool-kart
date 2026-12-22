@@ -5,6 +5,8 @@ import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { ShareButtons } from "@/components/tools/ShareButtons";
 import { MoreTools } from "@/components/tools/MoreTools";
 import { FavouriteButton } from "@/components/retention/FavouriteButton";
+import { PrivacyBadge } from "@/components/PrivacyBadge";
+import { formatDisplayDate } from "@/lib/display-date";
 import { RecordRecentTool } from "@/components/retention/RecordRecentTool";
 import { getToolBySlug } from "@/lib/tools";
 import { getGuideBySlug } from "@/lib/guides";
@@ -13,7 +15,8 @@ import type { FaqItem } from "@/components/tools/ToolPage";
 
 /**
  * Hindi counterpart of ToolPage for /hi/tools/<slug>. Same structure and widget, Hindi text.
- * The site header and footer stay English, so the article carries lang="hi" for screen readers
+ * Header/nav labels switch to Hindi on /hi (LegalLinks/ToolsMenu/MobileNav);
+ * the article also carries lang="hi" for screen readers
  * and search engines; hreflang links are added by buildMetadata from src/lib/hindi.ts.
  */
 export function HindiToolPage({
@@ -63,29 +66,21 @@ export function HindiToolPage({
             <Link href={englishPath} lang="en" hrefLang="en" className="text-blue-600 underline dark:text-blue-400">
               This page in English
             </Link>
-            <span aria-hidden className="text-slate-400">·</span>
+            <span aria-hidden className="text-slate-500 dark:text-slate-400">·</span>
           {(() => {
             const tool = getToolBySlug(path.replace("/hi/tools/", ""));
             return tool ? (
               <span className="text-xs text-slate-500 dark:text-slate-400">
                 Tool Kart टीम द्वारा · अंतिम अपडेट:{" "}
-                <time dateTime={tool.lastModified}>{tool.lastModified}</time>
+                <time dateTime={tool.lastModified}>{formatDisplayDate(tool.lastModified, "hi")}</time>
               </span>
             ) : null;
           })()}
           </p>
         </header>
 
-        <div className="mb-3 flex items-start gap-2 rounded-lg border border-green-200 bg-green-50 px-2.5 py-1.5 text-xs sm:mb-6 sm:px-3 sm:py-2 sm:text-sm text-green-900 dark:border-green-900/50 dark:bg-green-950/40 dark:text-green-200">
-          <span aria-hidden className="mt-0.5">
-            🔒
-          </span>
-          <p>
-            <span className="font-semibold">पूरी तरह निजी।</span> {privacyText}{" "}
-            <Link href="/hi/privacy" className="font-medium underline underline-offset-2">
-              गोपनीयता नीति
-            </Link>
-          </p>
+        <div className="mb-3 sm:mb-6">
+          <PrivacyBadge lang="hi" hindiText={privacyText} />
         </div>
 
         <AdSlot slot="tool-top" className="mb-3 sm:mb-6" />

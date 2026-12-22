@@ -6,6 +6,7 @@ import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
 import { buildMetadata } from "@/components/seo/metadata";
 import type { FaqItem } from "@/components/tools/ToolPage";
 import { getExamBySlug } from "@/lib/exams";
+import { formatDisplayDate } from "@/lib/display-date";
 
 const englishPath = "/exams/ssc-chsl-photo-signature-size";
 const path = `/hi${englishPath}`;
@@ -136,7 +137,7 @@ export default function HindiSscSignaturePage() {
               ))}
             </ul>
             <p>
-              ये आँकड़े अंग्रेज़ी पेज पर {chsl.lastChecked} को आधिकारिक नोटिस से जाँचे गए थे। अगर आपके नोटिस में कुछ
+              ये आँकड़े अंग्रेज़ी पेज पर {formatDisplayDate(chsl.lastChecked, "hi")} को आधिकारिक नोटिस से जाँचे गए थे। अगर आपके नोटिस में कुछ
               अलग लिखा हो, तो नोटिस की बात ही सही मानी जाएगी। अन्य परीक्षाओं के नियम{" "}
               <Link href="/exams" className={link}>
                 परीक्षा फ़ोटो और हस्ताक्षर साइज़ पेज

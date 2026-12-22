@@ -9,6 +9,7 @@ import type { CategoryHub } from "@/lib/categories";
 import { FavouriteButton } from "@/components/retention/FavouriteButton";
 import { RetentionSection } from "@/components/retention/RetentionSection";
 import { ShareButtons } from "@/components/tools/ShareButtons";
+import { formatDisplayDate } from "@/lib/display-date";
 
 /**
  * Shared rendering for a category hub page. Lists the tools in the hub's
@@ -140,7 +141,7 @@ export function CategoryHubView({ hub }: { hub: CategoryHub }) {
             ))}
           </dl>
           <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
-            Last updated <time dateTime={hub.lastModified}>{hub.lastModified}</time> ·{" "}
+            Last updated <time dateTime={hub.lastModified}>{formatDisplayDate(hub.lastModified)}</time> ·{" "}
             <Link href="/about#how-we-check-facts" className="underline">
               How we check facts
             </Link>

@@ -253,7 +253,7 @@ function BodyFields({ t, b, idPrefix, withAge = true, ageHint }: { t: HealthLabe
     b.setUnit(u);
   };
   const btn = (active: boolean) =>
-    "rounded-lg border px-3 py-1.5 text-sm font-medium " +
+    "inline-flex min-h-11 items-center rounded-lg border px-3 py-1.5 text-sm font-medium " +
     (active
       ? "border-blue-600 bg-blue-600 text-white"
       : "border-slate-300 text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800");
@@ -494,7 +494,7 @@ export function BmrCalculator({
                 <button
                   key={p} type="button" aria-pressed={preset === p} onClick={() => setPreset(p)}
                   className={
-                    "rounded-lg border px-3 py-1.5 text-sm font-medium " +
+                    "inline-flex min-h-11 items-center rounded-lg border px-3 py-1.5 text-sm font-medium " +
                     (preset === p
                       ? "border-blue-600 bg-blue-600 text-white"
                       : "border-slate-300 text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800")

@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Tool } from "@/lib/tools";
 import { usePathname } from "next/navigation";
 import { isHindiPath } from "./LegalLinks";
+import { findHindiPage, hindiPath } from "@/lib/hindi";
 
 const legalLinksEn = [
   { href: "/guides", label: "Guides" },
@@ -27,7 +28,8 @@ const legalLinksHi = [
  */
 export function MobileNav({ tools }: { tools: Tool[] }) {
   const [open, setOpen] = useState(false);
-  const legalLinks = isHindiPath(usePathname()) ? legalLinksHi : legalLinksEn;
+  const hindi = isHindiPath(usePathname());
+  const legalLinks = hindi ? legalLinksHi : legalLinksEn;
 
   useEffect(() => {
     if (!open) return;
@@ -42,7 +44,7 @@ export function MobileNav({ tools }: { tools: Tool[] }) {
     <div className="md:hidden">
       <button
         type="button"
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={hindi ? (open ? "मेनू बंद करें" : "मेनू खोलें") : open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((v) => !v)}
@@ -58,25 +60,28 @@ export function MobileNav({ tools }: { tools: Tool[] }) {
           id="mobile-menu"
           className="absolute inset-x-0 top-14 z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-b border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900"
         >
-          <nav aria-label="All tools" className="mx-auto max-w-5xl px-4 py-3">
+          <nav aria-label={hindi ? "सभी टूल" : "All tools"} className="mx-auto max-w-5xl px-4 py-3">
             <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              Tools
+              {hindi ? "टूल" : "Tools"}
             </p>
             <ul className="space-y-0.5">
-              {tools.map((tool) => (
-                <li key={tool.slug}>
-                  <Link
-                    href={`/tools/${tool.slug}`}
-                    onClick={() => setOpen(false)}
-                    className="flex min-h-11 items-center gap-3 rounded-md px-2 py-2.5 text-sm text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200 dark:hover:bg-slate-800"
-                  >
-                    <span aria-hidden className="text-base">
-                      {tool.icon}
-                    </span>
-                    {tool.name}
-                  </Link>
-                </li>
-              ))}
+              {tools.map((tool) => {
+                const hi = hindi ? findHindiPage(`/tools/${tool.slug}`) : undefined;
+                return (
+                  <li key={tool.slug}>
+                    <Link
+                      href={hi ? hindiPath(hi.enPath) : `/tools/${tool.slug}`}
+                      onClick={() => setOpen(false)}
+                      className="flex min-h-11 items-center gap-3 rounded-md px-2 py-2.5 text-sm text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200 dark:hover:bg-slate-800"
+                    >
+                      <span aria-hidden className="text-base">
+                        {tool.icon}
+                      </span>
+                      {hi ? hi.name : tool.name}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
             <div className="my-2 border-t border-slate-100 dark:border-slate-800" />
             <ul className="space-y-0.5">

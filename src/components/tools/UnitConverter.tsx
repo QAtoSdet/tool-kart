@@ -86,7 +86,7 @@ export function UnitConverter({ labels = ENGLISH_UNIT_LABELS }: { labels?: UnitL
       setTimeout(() => setLinkCopied(false), 1500);
     } catch { /* clipboard may be blocked */ }
   };
-  const btn = "rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800";
+  const btn = "inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800";
 
   return (
     <div className="space-y-6">

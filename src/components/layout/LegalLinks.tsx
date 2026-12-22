@@ -59,3 +59,40 @@ export function AboutNavLink({ className }: { className?: string }) {
     </Link>
   );
 }
+
+/**
+ * Header nav labels in Hindi on /hi pages (UI/UX Batch 2). Guides index
+ * and contact have no Hindi version yet, so they stay labelled as
+ * English — same convention as the footer/mobile menu. Hindi strings
+ * drafted, not native-reviewed (house term: टूल, गाइड).
+ */
+export function GuidesNavLink({ className }: { className?: string }) {
+  const hindi = isHindiPath(usePathname());
+  return (
+    <Link href="/guides" className={className}>
+      {hindi ? "गाइड (अंग्रेज़ी में)" : "Guides"}
+    </Link>
+  );
+}
+
+export function ContactNavLink({ className }: { className?: string }) {
+  const hindi = isHindiPath(usePathname());
+  return (
+    <Link href="/contact" className={className}>
+      {hindi ? "संपर्क (अंग्रेज़ी में)" : "Contact"}
+    </Link>
+  );
+}
+
+/** Skip-to-content link, Hindi label on /hi pages. */
+export function SkipToContentLink() {
+  const hindi = isHindiPath(usePathname());
+  return (
+    <a
+      href="#main-content"
+      className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+    >
+      {hindi ? "मुख्य सामग्री पर जाएँ" : "Skip to content"}
+    </a>
+  );
+}

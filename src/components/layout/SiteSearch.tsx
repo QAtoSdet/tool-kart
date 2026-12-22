@@ -125,7 +125,7 @@ export function SiteSearch({ variant = "header" }: { variant?: "header" | "hero"
         className={
           hero
             ? "h-12 w-full rounded-lg border border-slate-300 bg-white px-4 text-base text-slate-900 shadow-sm placeholder:text-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
-            : "h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+            : "h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
         }
       />
       {open ? (
@@ -146,7 +146,7 @@ export function SiteSearch({ variant = "header" }: { variant?: "header" | "hero"
                   role="option"
                   aria-selected={i === active}
                   className={
-                    "cursor-pointer px-3 py-2 text-sm " +
+                    "cursor-pointer px-3 py-2 text-sm min-h-11 flex items-center " +
                     (i === active
                       ? "bg-blue-50 text-blue-900 dark:bg-blue-950/50 dark:text-blue-100"
                       : "text-slate-700 dark:text-slate-200")
@@ -154,7 +154,7 @@ export function SiteSearch({ variant = "header" }: { variant?: "header" | "hero"
                   onMouseEnter={() => setActive(i)}
                   onMouseDown={(e) => e.preventDefault()}
                 >
-                  <a href={r.href} className="block" onClick={() => { setOpen(false); setQuery(""); }}>
+                  <a href={r.href} className="flex min-h-11 items-center gap-1.5" onClick={() => { setOpen(false); setQuery(""); }}>
                     <span className="font-medium">{r.title}</span>{" "}
                     <span className="text-xs text-slate-500 dark:text-slate-400">{t.kind[r.kind]}</span>
                   </a>

@@ -274,7 +274,7 @@ function Eligibility({ labels, birth, cutoff, setCutoff, minAge, setMinAge, maxA
         {[18, 21, 25, 60].map((preset) => (
           <button key={preset} type="button" aria-pressed={minAge === String(preset)}
             onClick={() => { setTouched(true); setMinAge(String(preset)); }}
-            className="rounded-full border border-slate-300 px-3 py-1 font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800">
+            className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-3 py-1 font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800">
             {preset}
           </button>
         ))}

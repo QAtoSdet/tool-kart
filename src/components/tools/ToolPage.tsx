@@ -12,6 +12,7 @@ import Link from "next/link";
 import { getToolBySlug } from "@/lib/tools";
 import { getHubByCategory } from "@/lib/categories";
 import { findHindiPage, hindiPath } from "@/lib/hindi";
+import { formatDisplayDate } from "@/lib/display-date";
 
 export interface FaqItem {
   question: string;
@@ -100,19 +101,14 @@ export function ToolPage({
               >
                 हिंदी में देखें: {hindi.name}
               </Link>
-              <span aria-hidden className="text-slate-400">·</span>
+              <span aria-hidden className="text-slate-500 dark:text-slate-400">·</span>
             </>
           ) : null}
           {tool ? (
             <span className="text-xs text-slate-500 dark:text-slate-400">
               By the Tool Kart team · Last updated{" "}
               <time dateTime={tool.lastModified}>
-                {new Date(`${tool.lastModified}T00:00:00Z`).toLocaleDateString("en-IN", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                  timeZone: "UTC",
-                })}
+                {formatDisplayDate(tool.lastModified)}
               </time>{" "}
               ·{" "}
               <Link href="/about#how-we-check-facts" className="underline">

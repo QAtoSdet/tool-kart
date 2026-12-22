@@ -8,6 +8,7 @@ import type { FaqItem } from "@/components/tools/ToolPage";
 import { getExamBySlug, type ExamUpload } from "@/lib/exams";
 import { findHindiPage } from "@/lib/hindi";
 import { getHindiExamCopy } from "@/lib/hindi-exams";
+import { formatDisplayDate } from "@/lib/display-date";
 
 /**
  * Hindi exam photo/signature page, driven by exams.ts: every figure, source and
@@ -170,7 +171,7 @@ export function HindiExamPage({ slug }: { slug: string }) {
               ))}
             </ul>
             <p>
-              ये आँकड़े अंग्रेज़ी पेज पर {exam.lastChecked} को आधिकारिक नोटिस से जाँचे गए थे। अगर आपके नोटिस में कुछ अलग
+              ये आँकड़े अंग्रेज़ी पेज पर {formatDisplayDate(exam.lastChecked, "hi")} को आधिकारिक नोटिस से जाँचे गए थे। अगर आपके नोटिस में कुछ अलग
               लिखा हो, तो नोटिस की बात ही सही मानी जाएगी।
             </p>
             {exam.related.length ? (
