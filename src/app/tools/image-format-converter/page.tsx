@@ -75,6 +75,22 @@ export default function ImageFormatConverterPage() {
               and processes everything in your browser. A HEIC photo is decoded on your device;
               if a particular file can&apos;t be opened, the tool says so and suggests the fix.
             </p>
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+              Which format should you convert to?
+            </h2>
+            <ul className="list-disc space-y-1 pl-5">
+              <li><strong>JPG</strong> for photos and almost every exam, job or government form — the format portals accept, with the smallest photo files.</li>
+              <li><strong>PNG</strong> for screenshots, logos and anything needing a transparent background. A photo saved as PNG is usually much larger, not better.</li>
+              <li><strong>WebP</strong> for your own website, where it is often smaller than both — but check first, because some upload forms still refuse it.</li>
+              <li><strong>HEIC in, JPG out</strong> when an iPhone photo will not upload: convert a copy here and keep the HEIC original on the phone.</li>
+            </ul>
+            <p>
+              Converting changes the format, not the size: dimensions stay the same, transparent
+              areas become white in JPG, and JPG-to-PNG cannot restore detail JPG already removed.
+              The guide{" "}
+              <a href="/guides/jpg-vs-png-vs-webp" className="text-blue-600 underline">JPG vs PNG vs WebP</a>{" "}
+              explains when converting makes a file bigger instead of smaller.
+            </p>
             <p>
               To reduce file size or dimensions as well, use the{" "}
               <a href="/tools/image-compressor" className="text-blue-600 underline">

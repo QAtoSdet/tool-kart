@@ -44,6 +44,11 @@ const faqs: FaqItem[] = [
       "No. 1 are = 100 sq m (about 1,076 sq ft); 1 guntha = 1,089 sq ft (about 101.17 sq m). Maharashtra 7/12 extracts record hectare-are, while plots are often quoted in guntha — the difference is about 1.2% per unit.",
   },
   {
+    question: "How many square metres is a 1,000 sq ft flat?",
+    answer:
+      "1,000 sq ft ÷ 10.7639 = about 92.90 sq m. The same flat is about 111.11 sq yd (gaj) and about 9.29 are. Type 1000 in the Area category to see every unit at once, which is the quickest way to compare listings quoted in different units.",
+  },
+  {
     question: "Is temperature handled correctly?",
     answer:
       "Yes. Temperature uses the correct non-linear formulas (for example °C to °F is (°C × 9/5) + 32), not a simple ratio.",
@@ -90,6 +95,18 @@ export default function UnitConverterPage() {
             <p>
               Results update as you type and work both ways, so you can read the value in either
               direction. Use the swap button to flip the units instantly.
+            </p>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Worked examples</h3>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>Flat listing: 1,000 sq ft = about 92.90 sq m = about 111.11 sq yd (gaj).</li>
+              <li>Maharashtra plot: 10 guntha = 10,890 sq ft = exactly a quarter acre (40 guntha = 1 acre).</li>
+              <li>West Bengal land: 1 bigha = 20 katha = 14,400 sq ft — not the Rajasthan bigha, which is larger.</li>
+              <li>Weather: 100 °F = about 37.8 °C; 37 °C (body temperature) = 98.6 °F.</li>
+            </ul>
+            <p>
+              Land figures here are for comparing and understanding records; the area and unit in
+              your sale deed or revenue record are what legally count, so confirm there before a
+              transaction.
             </p>
             <p lang="hi">
               यह कन्वर्टर{" "}

@@ -87,11 +87,21 @@ export default function WordCounterPage() {
               per word. They are a useful rough signal for English prose — shorter sentences and
               simpler words score easier — not a judgement of quality.
             </p>
+            <h2 className={h2}>Word limits on forms and assignments</h2>
             <p>
-              Writing a post to share? Make its link into a{" "}
-              <Link href="/tools/qr-code-generator" className={link}>QR code</Link>, and protect the
-              account with a{" "}
-              <Link href="/tools/password-generator" className={link}>strong password</Link>.
+              Application forms and assignments usually cap words, not characters — a 500-word
+              statement of purpose, a 250-word abstract. Paste the draft here before submitting:
+              the live count, sentence count and average sentence length show whether you are over
+              the limit and whether trimming means cutting sentences or just tightening them.
+              Character limits are the opposite case (SMS, posts, meta descriptions), which is why
+              both counts and the platform limits are shown together.
+            </p>
+            <p>
+              Counting marks as well as words? The{" "}
+              <Link href="/tools/percentage-calculator" className={link}>percentage calculator</Link>{" "}
+              covers marks obtained out of total, and the{" "}
+              <Link href="/tools/cgpa-to-percentage" className={link}>CGPA to percentage calculator</Link>{" "}
+              converts grades with your board&apos;s own formula.
             </p>
           </>
         }

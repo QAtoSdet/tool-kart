@@ -75,7 +75,10 @@ export default function GstGuidePage() {
           Since 22 September 2025, after the 56th GST Council meeting, most goods and services fall
           into just two slabs, 5% and 18%, with a 40% slab for a small group of sin and luxury goods.
           This guide explains what each slab covers, how CGST and SGST split, and how to add or
-          remove GST from any amount.
+          remove GST from any amount. It is the &quot;how the slabs work&quot; page: for the rate on
+          a specific item, use the{" "}
+          <Link href="/guides/gst-rates-list-by-item">GST rates list by item</Link>; to do the
+          arithmetic on an amount, use the <a href="/tools/gst-calculator">GST calculator</a>.
         </p>
 
         <h2 id="gst-slabs">The GST slabs since 22 September 2025</h2>
@@ -97,8 +100,13 @@ export default function GstGuidePage() {
           </li>
         </ul>
         <p>
-          The old <strong>12%</strong> and <strong>28%</strong> slabs were abolished. Special rates
-          still exist for a few items, such as 3% on gold and 0.25% on rough diamonds. The rate for a
+          The old <strong>12%</strong> and <strong>28%</strong> slabs were abolished for goods
+          under Notification No. 9/2025-Central Tax (Rate) dated 17 September 2025, effective
+          22 September 2025. Special rates still exist for a few items, such as 3% on gold and
+          0.25% on rough diamonds. Specified tobacco goods were the exception at first — they
+          stayed on the old GST-plus-compensation-cess rates until a later notified date — and
+          tobacco and pan masala can attract additional levies beyond the GST slab, so do not read
+          the 40% slab as the total tax on those products. The rate for a
           particular product depends on its HSN classification, so check the official notification
           when it matters, for example on an invoice. For the rate on everyday items such as roti,
           stationery, medicines and cement, see the{" "}
@@ -147,7 +155,9 @@ export default function GstGuidePage() {
         </p>
         <p>
           Use the <a href="/tools/gst-calculator">GST calculator</a> to add or remove GST at any slab
-          and see the CGST/SGST split instantly.
+          and see the CGST/SGST split instantly. Slabs and examples checked against the CBIC/PIB
+          rate-rationalisation releases on 23 December 2026; the rate for a specific item still
+          depends on its HSN classification in the notification.
         </p>
       </ContentPage>
     </>

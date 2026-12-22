@@ -30,7 +30,7 @@ const STATIC_ROUTE_LASTMOD: Record<string, string> = {
   "/": "2026-12-23",
   "/guides": "2026-12-21",
   "/exams": "2026-12-20",
-  "/about": "2026-12-21",
+  "/about": "2026-12-23",
   "/contact": "2026-12-21",
   "/privacy": "2026-12-21",
   "/terms": "2026-12-21",

@@ -76,6 +76,19 @@ export default function HindiFormatConverterPage() {
               फ़ोटो को उस फ़ॉर्मेट में बदलें जो वेबसाइट, फ़ॉर्म या ऐप माँगता है। कन्वर्टर JPG, PNG और WebP चलाता है, मूल
               पिक्सल साइज़ वही रखता है, और सब कुछ आपके ब्राउज़र में करता है। HEIC/HEIF (iPhone) फ़ोटो भी चलती है — वह आपके डिवाइस पर ही खुलती है।
             </p>
+            <h2 className={h2}>कौन-सा फ़ॉर्मेट चुनें?</h2>
+            <ul className="list-disc space-y-1 pl-5">
+              <li><strong>JPG</strong> — फ़ोटो और लगभग हर परीक्षा, नौकरी या सरकारी फ़ॉर्म के लिए।</li>
+              <li><strong>PNG</strong> — screenshot, लोगो और पारदर्शी पृष्ठभूमि के लिए; फ़ोटो PNG में आमतौर पर बहुत बड़ी होती है।</li>
+              <li><strong>WebP</strong> — अपनी वेबसाइट के लिए अक्सर सबसे छोटी; कुछ फ़ॉर्म अभी भी स्वीकार नहीं करते।</li>
+              <li><strong>HEIC से JPG</strong> — iPhone फ़ोटो अपलोड न हो तो प्रति बदलें, मूल प्रति फ़ोन पर रखें।</li>
+            </ul>
+            <p>
+              बदलने से फ़ॉर्मेट बदलता है, साइज़ नहीं: पिक्सल वही रहते हैं, JPG में पारदर्शी हिस्सा
+              सफ़ेद हो जाता है। गाइड{" "}
+              <Link href="/hi/guides/jpg-vs-png-vs-webp" className={link}>JPG बनाम PNG बनाम WebP</Link>{" "}
+              बताती है कि बदलने से फ़ाइल बड़ी कब होती है।
+            </p>
             <p>
               फ़ाइल साइज़ या पिक्सल साइज़ भी घटाना हो तो{" "}
               <Link href="/hi/tools/image-compressor" className={link}>

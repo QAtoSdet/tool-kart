@@ -68,7 +68,7 @@ export const GUIDES: Guide[] = [
       "new gst slabs 2025",
     ],
     datePublished: "2026-11-09",
-    lastModified: "2026-11-14",
+    lastModified: "2026-12-23",
   },
   {
     slug: "gst-rates-list-by-item",
@@ -176,7 +176,7 @@ export const GUIDES: Guide[] = [
       "should i convert png to jpg",
     ],
     datePublished: "2026-11-14",
-    lastModified: "2026-11-14",
+    lastModified: "2026-12-23",
   },
   {
     slug: "merge-and-split-pdf-for-online-forms",

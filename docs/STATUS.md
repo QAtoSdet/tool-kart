@@ -1,5 +1,32 @@
 # Project status — at a glance
 
+## Update 2026-12-23 (Overnight Batch 3: thin-page depth + correctness/freshness)
+- Batch 1 landed via PR #59 (squash 892808d; #57 closed superseded after
+  conflict with #58 in STATUS/PdfEditTools/PdfToJpg/pdf-labels — same 36
+  files rebased onto main). /hi live-verified; sitemap 170.
+- About EN+Hindi: stale "over 1,300 tests" replaced with non-stale CI
+  wording (lint/types/full tests/build must pass).
+- Lastmod drift: Hindi registry all 2026-12-23 (localised footer changed
+  every Hindi page in #58); sitemap /about 2026-12-23; deepened tools and
+  refreshed guides bumped in their registries.
+- Exams: new `recheckDue` field; RRB NTPC (lastChecked 2026-11-14) and
+  RRB Group D / NICL AO / TNPSC Group 4 (2026-12-13) get January 2027
+  recheck dates. Official notice PDFs were unreachable on 23 Dec, so
+  lastChecked was NOT bumped and no figure changed.
+- Guides refreshed EN+Hindi (drafted): jpg-vs-png-vs-webp gains HEIC
+  section/FAQ + converter-vs-compress clarity; gst-rates-explained
+  differentiated from the item list and calculator, cites Notification
+  9/2025-CT(Rate), tobacco/pan-masala extra-levy caveat, checked 23 Dec.
+- Thin depth EN+Hindi (drafted): image-format-converter format-choice
+  explainer + guide link; word-counter form/assignment limits + student
+  cluster links (QR/password links removed); unit-converter worked
+  examples (1,000 sq ft = 92.90 sq m, guntha/bigha); converters hub
+  filled not folded (cross-links image/CGPA/Base64 converters, URL kept);
+  pdf-tools hub-vs-dedicated clarity + scanner link.
+- Pins: `src/lib/overnight-batch3.test.ts`. Hindi remains drafted, not
+  native-reviewed. Ads/affiliates off; no applications/spending/env/
+  account/workflow changes.
+
 ## Update 2026-12-23 night (Hindi A4/A5/A6 + FAQ parity, overnight batch 2)
 - A4 PDF/developer packet items 1–16 applied (पता पासवर्ड हटाएँ,
   झलक सिर्फ़ अंदाज़ा, मार्जिन, चुनाव/सब हटाएँ, साइज़ feminine, neutral
