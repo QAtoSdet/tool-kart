@@ -1,5 +1,21 @@
 # Project status — at a glance
 
+## Update 2026-12-22 (Hindi A2 exam/document wording)
+- Vikas accepted all 29 A2 exam/document wording recommendations
+  (packet 22 Dec 2026); applied Hindi+Hinglish across passport-size
+  photo, white-background photo, document scanner, voter-ID guide,
+  driving-licence guide and the compress Sarathi paragraph, plus the
+  PDF margin label sweep (किनारा → मार्जिन). Wording only — Sarathi
+  specs (420×525 / 256×64 / 10–20 KB), voter no-preset honesty and
+  scanner no-OCR line unchanged.
+- Terminology test extended (सही/गलत-for-Pass/Fail, विषय-for-subject,
+  किनारा-for-margin, समतल कर, सिर-ढकना, गुणवत्ता खोजता banned;
+  वोटर ID allowed in guide titles/questions + first-use bracket per
+  A2 item 19); `src/lib/hindi-a2.test.ts` pins corrected phrasings.
+- Hindi remains drafted, not native-reviewed; remaining A2 strings
+  still need Vikas's native pass. Next group A3 health. Sitemap
+  unchanged 169, 45 tools.
+
 ## Update 2026-12-22 (rent receipt generator for HRA)
 - New tool 45: `/tools/rent-receipt-generator` + Hindi twin, sitemap
   167 → 169. Researched 22 Dec (January HRA proof season; ClearTax/

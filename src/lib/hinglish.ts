@@ -699,7 +699,7 @@ export function documentScannerHinglish(): HinglishItem[] {
     {
       question: "Photo tedhi aayi hai, scan seedha kaise hoga?",
       answer:
-        "Corner kagaz ke asal kinaron par rakhein — tool perspective theek karke kagaz ko seedha page bana deta hai — output page size A4, Letter ya kagaz ka asli anupaat (original ratio), jo aap chunein. Kagaz ko gehri rang ki mez par rakhein to corner apne-aap milne ke chance badh jaate hain. Safed kagaz safed mez par ho to corner haath se khinchne pad sakte hain.",
+        "Corner kagaz ke asal kinaron par rakhein — tool perspective theek karke kagaz ko seedha page bana deta hai — output page size A4, Letter ya kagaz ka asli anupaat (original ratio), jo aap chunein. Kagaz ko gehre rang ki mez par rakhein to corner apne-aap milne ke chance badh jaate hain. Safed kagaz safed mez par ho to corner haath se khinchne pad sakte hain.",
     },
     {
       question: "Kya ye scanner text padhta hai (OCR)?",
