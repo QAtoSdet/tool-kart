@@ -29,6 +29,7 @@ import { calculateGratuity } from "@/lib/gratuity";
 import { calculateEpf } from "@/lib/epf";
 import { calculateLoanEligibility } from "@/lib/loan-eligibility";
 import { bmi, bmrMifflin, healthyWeightRange, tdee } from "@/lib/health";
+import { buildReceipts } from "@/lib/rent-receipt";
 
 export interface HinglishItem {
   question: string;
@@ -865,6 +866,31 @@ export function bmrHinglish(): HinglishItem[] {
       question: "Wazan ghatane ke liye kitni calorie kam karein?",
       answer:
         "Dheere-dheere ghatana hi surakshit maana jata hai: hafte mein lagbhag 0.25–0.5 kg ke liye TDEE se roz lagbhag 275–550 kcal kam. Crash diet na karein — aam taur par mahilaon ke liye 1,200 aur purushon ke liye 1,500 kcal/day se neeche bina doctor ki dekhrekh jaana theek nahi maana jata. Ye diet plan nahi hai; personal salah ke liye doctor ya dietitian se milein.",
+    },
+  ];
+}
+
+export function rentReceiptHinglish(): HinglishItem[] {
+  const receipts = buildReceipts({
+    tenantName: "", landlordName: "", landlordPan: "", propertyAddress: "",
+    landlordAddress: "", monthlyRent: 15000, paymentMode: "bank-transfer",
+    startMonth: "2026-04", months: 12, changeMonth: "", changedRent: 0, startNumber: 1,
+  });
+  const total = receipts.reduce((s, r) => s + r.amount, 0);
+  return [
+    {
+      question: "HRA ke liye rent receipt kaise banaye?",
+      answer: `Upar apna naam, makaan malik ka naam aur PAN, makaan ka pata, mahina kiraya aur payment ka tareeka daalein, pehla mahina aur raseedon ki sankhya (1–12) chunein, phir Print / PDF save karein. Example: 15000 mahina kiraya, April se March tak 12 raseedein, kul ${formatINR(total)} — ye 1,00,000 se zyada hai isliye employer makaan malik ka PAN maangega. Har raseed par makaan malik ke sign zaroor karwayein; bina sign raseed maanya nahi hoti.`,
+    },
+    {
+      question: "Rent receipt par revenue stamp kab lagta hai?",
+      answer:
+        "5000 se zyada ki raseed par 1 rupaye ka revenue stamp lagta hai (Indian Stamp Act), jis par makaan malik sign karte hain. Cash kiraya 5000 se zyada ho to employer aam taur par stamp wali raseed hi maangta hai. Bank transfer ya UPI mein bank record bhi saboot hota hai, phir bhi kuch employer stamp maangte hain — generator har 5000 se zyada wali raseed par stamp ka box dikhata hai.",
+    },
+    {
+      question: "Kiraya 50000 se zyada ho to TDS katna padega kya?",
+      answer:
+        "Haan, mahina kiraya 50000 se zyada ho to kirayedaar ko kiraye par 2% TDS kaatkar jama/report karna pad sakta hai. Aur yaad rakhein HRA ka tax-free hissa sirf purane regime mein milta hai — naye regime mein rent receipt se tax nahi ghatta. Bina diye kiraye ki raseed banana dhokha hai.",
     },
   ];
 }

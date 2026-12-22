@@ -85,7 +85,11 @@ export default function HindiSalaryCalculatorPage() {
               <a href="/hi/tools/hra-calculator" className="text-blue-600 underline">
                 HRA कैलकुलेटर
               </a>{" "}
-              से टैक्स-मुक्त हिस्सा जानें और{" "}
+              से टैक्स-मुक्त हिस्सा जानें,{" "}
+              <a href="/hi/tools/rent-receipt-generator" className="text-blue-600 underline">
+                किराया रसीद जनरेटर
+              </a>{" "}
+              से महीने की रसीदें बनाएँ और{" "}
               <a href="/hi/tools/income-tax-calculator" className="text-blue-600 underline">
                 आयकर कैलकुलेटर
               </a>{" "}

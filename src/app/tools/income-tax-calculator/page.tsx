@@ -94,6 +94,8 @@ export default function IncomeTaxCalculatorPage() {
               for worked examples and the break-even point, estimate tax on mutual-fund gains in
               the{" "}
               <a href="/tools/sip-calculator" className="text-blue-600 underline">SIP calculator</a>,
+              generate HRA proof receipts with the{" "}
+              <a href="/tools/rent-receipt-generator" className="text-blue-600 underline">rent receipt generator</a>,
               or check FD/RD interest in the{" "}
               <a href="/tools/interest-calculator" className="text-blue-600 underline">interest calculator</a>.
             </p>

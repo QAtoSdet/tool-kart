@@ -14,12 +14,12 @@ import { languageAlternates } from "@/lib/hindi";
 import { bmiHinglish, bmrHinglish } from "@/lib/hinglish";
 
 describe("health wiring", () => {
-  it("44 tools, health hub, sitemap 167 with the five new URLs", () => {
-    expect(getAvailableTools()).toHaveLength(44);
+  it("45 tools, health hub, sitemap 169 with the five new URLs", () => {
+    expect(getAvailableTools()).toHaveLength(45);
     expect(getHubBySlug("health-calculators")?.category).toBe("Health");
     const routes = getAllRoutes();
-    expect(routes).toHaveLength(167);
-    expect(new Set(routes).size).toBe(167);
+    expect(routes).toHaveLength(169);
+    expect(new Set(routes).size).toBe(169);
     for (const r of [
       "/health-calculators",
       "/tools/bmi-calculator",

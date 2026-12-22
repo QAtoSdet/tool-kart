@@ -20,14 +20,14 @@ import CropPage from "@/app/tools/crop-pdf/page";
 import ProtectPage from "@/app/tools/protect-pdf/page";
 
 describe("Batch E registry/sitemap", () => {
-  it("44 tools, Batch E three have Hindi twins, sitemap 167 no duplicates", () => {
-    expect(getAvailableTools()).toHaveLength(44);
+  it("45 tools, Batch E three have Hindi twins, sitemap 169 no duplicates", () => {
+    expect(getAvailableTools()).toHaveLength(45);
     for (const slug of ["epf-calculator", "crop-pdf", "protect-pdf"]) {
       expect(languageAlternates(`/tools/${slug}`)?.hi).toBe(`/hi/tools/${slug}`);
     }
     const entries = sitemap();
-    expect(entries).toHaveLength(167);
-    expect(new Set(entries.map((e) => e.url)).size).toBe(167);
+    expect(entries).toHaveLength(169);
+    expect(new Set(entries.map((e) => e.url)).size).toBe(169);
   });
 
   it("EPF Hinglish figures match the calculator", () => {

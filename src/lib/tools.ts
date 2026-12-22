@@ -533,6 +533,25 @@ export const TOOLS: Tool[] = [
     lastModified: "2026-12-21",
   },
   {
+    slug: "rent-receipt-generator",
+    name: "Rent Receipt Generator for HRA",
+    description:
+      "Generate 1–12 monthly rent receipts for HRA claims: amount in words (English + Hindi), landlord PAN warning, revenue-stamp box, A4 print/PDF. No upload.",
+    category: "Finance",
+    icon: "🏠",
+    keywords: [
+      "rent receipt generator",
+      "rent receipt for hra",
+      "hra rent receipt format",
+      "rent receipt maker",
+      "monthly rent receipt format",
+      "rent receipt pdf",
+      "landlord pan hra",
+    ],
+    available: true,
+    lastModified: "2026-12-22",
+  },
+  {
     slug: "interest-calculator",
     name: "FD, RD & Interest Calculator",
     description:

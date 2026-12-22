@@ -62,4 +62,9 @@ body {
   .invoice-editor {
     display: none !important;
   }
+  /* Rent receipts: 2–3 per A4 page, never split a receipt across pages. */
+  .rent-receipt {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }

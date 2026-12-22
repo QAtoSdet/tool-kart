@@ -93,7 +93,10 @@ export default function HraDeclarationGuidePage() {
           in the January–March proof window. Work out your number first in the{" "}
           <Link href="/tools/hra-calculator">HRA calculator</Link>, then check whether the old
           regime actually wins for you in the{" "}
-          <Link href="/tools/salary-calculator">salary calculator</Link>.
+          <Link href="/tools/salary-calculator">salary calculator</Link>. When you need the
+          monthly receipts themselves, the{" "}
+          <Link href="/tools/rent-receipt-generator">rent receipt generator</Link> makes 1–12
+          numbered receipts with landlord-PAN, revenue-stamp and tenant-TDS warnings.
         </p>
 
         <h2 id="least-of-three">The least-of-three rule</h2>

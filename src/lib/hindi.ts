@@ -108,6 +108,8 @@ export const HINDI_PAGES: HindiPage[] = [
   // Health tools (21 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/tools/bmi-calculator", name: "BMI कैलकुलेटर — भारतीय कट-ऑफ़ के साथ", lastModified: "2026-12-21" },
   { enPath: "/tools/bmr-calculator", name: "BMR और TDEE कैलकुलेटर — रोज़ की calorie", lastModified: "2026-12-21" },
+  // Rent receipt generator (22 Dec 2026): drafted Hindi, not native-reviewed.
+  { enPath: "/tools/rent-receipt-generator", name: "किराया रसीद बनाएँ — HRA के लिए", lastModified: "2026-12-22" },
   // Hindi legal/info pages (21 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/about", name: "हमारे बारे में", lastModified: "2026-12-21" },
   { enPath: "/privacy", name: "गोपनीयता नीति", lastModified: "2026-12-21" },

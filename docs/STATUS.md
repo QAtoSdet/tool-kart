@@ -1,5 +1,25 @@
 # Project status — at a glance
 
+## Update 2026-12-22 (rent receipt generator for HRA)
+- New tool 45: `/tools/rent-receipt-generator` + Hindi twin, sitemap
+  167 → 169. Researched 22 Dec (January HRA proof season; ClearTax/
+  NoBroker demand proxy) and built after Vikas's go-ahead; no traffic/
+  popularity claims in copy — discoverability remains the ceiling.
+- 1–12 numbered monthly receipts (default Apr–Mar, rent-change month
+  supported), amount in words EN+Hindi, A4 print/PDF 2–3 per page with
+  cut lines, landlord signature line, ₹1 revenue-stamp box above
+  ₹5,000 (Indian Stamp Act Art. 53; cash insistence stated honestly).
+- Live warnings, official sources verified 22 Dec 2026: landlord PAN
+  above ₹1,00,000/year (CBDT Circular 8/2013, no-PAN declaration
+  route), tenant TDS 2% above ₹50,000/month, old-regime-only HRA.
+  Employee-declaration form number under Income-tax Act 2025 not
+  verified on incometax.gov.in, so none is stated.
+- Anti-fraud framing on tool + pages; PAN/address never in URL/GA,
+  localStorage draft only, deliberately no share link. Hindi drafted,
+  not native-reviewed. Internal links from HRA/salary/income-tax/
+  HRA guide EN+Hindi; indexing queue: add both URLs after current 15,
+  sitemap resubmit needed (169).
+
 ## Update 2026-12-21 night (Hindi A1 money/rules wording + author decision)
 - Vikas accepted the A1 money/rules wording recommendations; applied
   EN+Hindi+Hinglish across PPF/SSY/salary/HRA/GST invoice/NPS/gratuity/
