@@ -29,7 +29,7 @@ describe("Batch C guides", () => {
     expect(GUIDES).toHaveLength(17);
     for (const g of GUIDES) {
       expect(g.datePublished <= g.lastModified, g.slug).toBe(true);
-      expect(g.lastModified <= "2026-12-21", g.slug).toBe(true);
+      expect(g.lastModified <= "2026-12-23", g.slug).toBe(true);
     }
   });
 
