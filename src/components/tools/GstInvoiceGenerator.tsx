@@ -615,7 +615,7 @@ export function GstInvoiceGenerator({ labels = ENGLISH_INVOICE_LABELS }: { label
                     </Select>
                   </Field>
                   <Field label={L.rate} htmlFor={`item-rate-${idx}`}>
-                    <Input id={`item-rate-${idx}`} type="number" min="0" step="any" value={it.rate} onChange={(e) => setItem(idx, { rate: e.target.value })} />
+                    <Input money id={`item-rate-${idx}`} type="number" min="0" step="any" value={it.rate} onChange={(e) => setItem(idx, { rate: e.target.value })} />
                   </Field>
                   <Field label={L.discount} htmlFor={`item-disc-${idx}`}>
                     <Input id={`item-disc-${idx}`} type="number" min="0" max="100" step="any" value={it.discount} onChange={(e) => setItem(idx, { discount: e.target.value })} />
@@ -665,13 +665,13 @@ export function GstInvoiceGenerator({ labels = ENGLISH_INVOICE_LABELS }: { label
 
         <div className="grid gap-4 sm:grid-cols-4">
           <Field label={L.otherCharges} htmlFor="other-charges">
-            <Input id="other-charges" type="number" min="0" step="any" value={d.otherCharges} onChange={(e) => set("otherCharges", e.target.value)} />
+            <Input money id="other-charges" type="number" min="0" step="any" value={d.otherCharges} onChange={(e) => set("otherCharges", e.target.value)} />
           </Field>
           <Field label={L.otherChargesRate} htmlFor="other-charges-rate">
             <Input id="other-charges-rate" type="number" min="0" step="any" value={d.otherChargesRate} onChange={(e) => set("otherChargesRate", e.target.value)} />
           </Field>
           <Field label={L.advancePaid} htmlFor="advance">
-            <Input id="advance" type="number" min="0" step="any" value={d.advancePaid} onChange={(e) => set("advancePaid", e.target.value)} />
+            <Input money id="advance" type="number" min="0" step="any" value={d.advancePaid} onChange={(e) => set("advancePaid", e.target.value)} />
           </Field>
           <label className="flex items-end gap-2 pb-2 text-sm text-slate-700 dark:text-slate-200">
             <input type="checkbox" checked={d.roundOff} onChange={(e) => set("roundOff", e.target.checked)} />

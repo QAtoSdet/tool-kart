@@ -1,5 +1,26 @@
 # Project status — at a glance
 
+## Update 2026-12-22 night (UI/UX Fix Batch 1)
+- Vikas chose Fix Batch 1 from the UI/UX audit (7.6/10,
+  `ui-ux-audit-2026-12-22.md` fix-first 1–3): site search, mobile
+  tool-header compression, money numbers.
+- Site search in header (desktop inline, mobile icon panel) + homepage
+  hero: client-side over tools/guides/exams, EN+Hindi names, Hinglish
+  aliases (kiraya raseed, tankhwah), accessible combobox (arrows/Enter/
+  Escape), "/" shortcut, popular empty state. No analytics event — the
+  query never leaves the browser. Hindi pages search Hindi names and
+  link Hindi URLs; new Hindi search strings drafted, not native-reviewed.
+- Mobile tool header compressed (EN+Hindi shells): smaller H1/
+  description, byline + language link on one wrapping line, compact
+  privacy badge, tighter panel padding. Trust elements retained;
+  desktop unchanged; all internal links kept.
+- Money inputs display Indian grouping (10,00,000) across finance
+  tools via a shared `money` Input prop; state/share-state stays the
+  raw numeric string. Result/stat headlines text-2xl + tabular-nums;
+  tables/outputs tabular sitewide.
+- Sitemap unchanged 169, 45 tools. Next UI/UX batches: Hindi
+  typography + tap targets + contrast (batch 2), homepage restructure.
+
 ## Update 2026-12-22 (Hindi A3 health wording)
 - Vikas accepted all 12 A3 health wording recommendations (packet
   22 Dec 2026); applied Hindi+Hinglish across BMI/BMR pages and health

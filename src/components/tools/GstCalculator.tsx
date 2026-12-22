@@ -185,7 +185,7 @@ export function GstCalculator({
         <Field label={labels.amount} htmlFor="amount">
           <Input
             id="amount"
-            type="number"
+            money
             min={0}
             inputMode="decimal"
             value={amount}

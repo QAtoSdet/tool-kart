@@ -264,7 +264,7 @@ export function PercentageCalculator({ labels = ENGLISH_PERCENTAGE_LABELS }: { l
         </div>
         <div className="flex flex-wrap items-end gap-3">
           <Field label={labels.mrp} htmlFor="discount-mrp">
-            <Input id="discount-mrp" type="number" min={0} inputMode="decimal" className="w-32" value={mrp} onChange={(e) => setMrp(e.target.value)} />
+            <Input money id="discount-mrp" type="number" min={0} inputMode="decimal" className="w-32" value={mrp} onChange={(e) => setMrp(e.target.value)} />
           </Field>
           {discountMode === "percent" ? (
             <Field label={labels.percentOff} htmlFor="discount-off">
@@ -272,7 +272,7 @@ export function PercentageCalculator({ labels = ENGLISH_PERCENTAGE_LABELS }: { l
             </Field>
           ) : (
             <Field label={labels.sellingPrice} htmlFor="discount-selling">
-              <Input id="discount-selling" type="number" min={0} inputMode="decimal" className="w-32" value={selling} onChange={(e) => setSelling(e.target.value)} />
+              <Input money id="discount-selling" type="number" min={0} inputMode="decimal" className="w-32" value={selling} onChange={(e) => setSelling(e.target.value)} />
             </Field>
           )}
         </div>

@@ -90,7 +90,7 @@ const fill = (t: string, v: Record<string, string>) =>
 function Stat({ value, label, highlight, sub }: { value: string; label: string; highlight?: boolean; sub?: string }) {
   return (
     <div className="rounded-lg bg-slate-50 p-4 text-center dark:bg-slate-800/60">
-      <div className={"text-xl font-bold " + (highlight ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white")}>
+      <div className={"text-2xl font-bold tabular-nums " + (highlight ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white")}>
         {value}
       </div>
       <div className="text-xs text-slate-500 dark:text-slate-400">{label}</div>
@@ -186,7 +186,7 @@ export function SmallSavingsCalculator({
             </Select>
           </Field>
           <Field label={amountLabel} htmlFor={id("amt")}>
-            <Input id={id("amt")} type="number" min={0} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
+            <Input money id={id("amt")} type="number" min={0} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
             <input
               type="range" min={250} max={frequency === "monthly" ? 12500 : 150000}
               step={250} aria-label={labels.sliderAmount}

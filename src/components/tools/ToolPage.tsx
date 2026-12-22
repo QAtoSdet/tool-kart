@@ -77,20 +77,21 @@ export function ToolPage({
   const hindi = findHindiPage(toolPath);
 
   return (
-    <Container className="py-8">
+    <Container className="py-4 sm:py-8">
       <article className="mx-auto max-w-3xl">
         <Breadcrumbs items={[{ name: "Home", href: "/" }, middleCrumb, { name: title }]} />
         <RecordRecentTool slug={slug} />
-        <header className="mb-4">
+        <header className="mb-3 sm:mb-4">
           <div className="flex items-start justify-between gap-2">
-            <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl text-slate-900 dark:text-white">
               {title}
             </h1>
             <FavouriteButton slug={slug} toolName={title} />
           </div>
-          <p className="mt-2 text-slate-600 dark:text-slate-300">{description}</p>
+          <p className="mt-1 text-sm text-slate-600 sm:mt-2 sm:text-base dark:text-slate-300">{description}</p>
+          <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 text-xs sm:mt-2 sm:text-sm">
           {hindi ? (
-            <p className="mt-2 text-sm">
+            <>
               <Link
                 href={hindiPath(hindi.enPath)}
                 hrefLang="hi"
@@ -99,10 +100,11 @@ export function ToolPage({
               >
                 हिंदी में देखें: {hindi.name}
               </Link>
-            </p>
+              <span aria-hidden className="text-slate-400">·</span>
+            </>
           ) : null}
           {tool ? (
-            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
               By the Tool Kart team · Last updated{" "}
               <time dateTime={tool.lastModified}>
                 {new Date(`${tool.lastModified}T00:00:00Z`).toLocaleDateString("en-IN", {
@@ -116,21 +118,22 @@ export function ToolPage({
               <Link href="/about#how-we-check-facts" className="underline">
                 How we check facts
               </Link>
-            </p>
+            </span>
           ) : null}
+          </p>
         </header>
 
-        <div className="mb-6">
+        <div className="mb-3 sm:mb-6">
           <PrivacyBadge processedInBrowser={processedInBrowser} />
         </div>
 
         {/* Top ad slot (above the fold but below the tool header). */}
-        <AdSlot slot="tool-top" className="mb-6" />
+        <AdSlot slot="tool-top" className="mb-3 sm:mb-6" />
 
         {/* The interactive tool — elevated panel so it reads as the focal point. */}
         <section
           aria-label={`${title} tool`}
-          className="mb-10 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900"
+          className="mb-10 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900"
         >
           {children}
         </section>

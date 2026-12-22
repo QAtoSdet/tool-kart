@@ -308,7 +308,7 @@ export function InterestCalculator({ labels = ENGLISH_INTEREST_LABELS }: { label
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={mode === "rd" ? labels.monthlyDeposit : labels.principal} htmlFor="int-principal">
-          <Input id="int-principal" type="number" min={0} inputMode="numeric" value={amountValue} onChange={(e) => setAmount(e.target.value)} />
+          <Input money id="int-principal" type="number" min={0} inputMode="numeric" value={amountValue} onChange={(e) => setAmount(e.target.value)} />
           <input
             type="range"
             min={mode === "rd" ? 500 : 10000}

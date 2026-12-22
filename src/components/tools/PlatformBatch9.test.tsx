@@ -35,7 +35,7 @@ describe("shareable state: GST + percentage (Batch 9)", () => {
   it("GST reopens from URL params and copies a link with only typed inputs", async () => {
     window.history.replaceState({}, "", "/tools/gst-calculator?amt=1180&rate=18&mode=remove&supply=inter");
     render(<GstCalculator />);
-    expect(await screen.findByDisplayValue("1180")).toBeInTheDocument();
+    expect(await screen.findByDisplayValue("1,180")).toBeInTheDocument();
     expect(screen.getByText(/IGST \(18%\)/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Copy shareable link" }));
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
@@ -46,7 +46,7 @@ describe("shareable state: GST + percentage (Batch 9)", () => {
   it("GST ignores junk params", async () => {
     window.history.replaceState({}, "", "/tools/gst-calculator?amt=abc&mode=hack&supply=moon");
     render(<GstCalculator />);
-    expect(await screen.findByDisplayValue("1000")).toBeInTheDocument();
+    expect(await screen.findByDisplayValue("1,000")).toBeInTheDocument();
   });
 
   it("percentage reopens marks/discount from URL params and copies link", async () => {
@@ -57,7 +57,7 @@ describe("shareable state: GST + percentage (Batch 9)", () => {
     );
     render(<PercentageCalculator />);
     expect(await screen.findByDisplayValue("91")).toBeInTheDocument();
-    expect(screen.getByDisplayValue("2000")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("2,000")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Copy shareable link" }));
     const copied = vi.mocked(navigator.clipboard.writeText).mock.calls[0][0];
     expect(copied).toContain("marks=91%3A100%2C41%3A50");
