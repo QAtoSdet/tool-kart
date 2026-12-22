@@ -138,6 +138,8 @@ export default function HindiIncomeTaxCalculatorPage() {
               FY 2026-27 में स्लैब वही हैं। यह सामान्य जानकारी है, टैक्स सलाह नहीं।
             </p>
             <p>
+              HRA की महीने की रसीदों के लिए{" "}
+              <a href="/hi/tools/rent-receipt-generator" className="text-blue-600 underline">किराया रसीद जनरेटर</a>,
               निवेश के मुनाफ़े पर टैक्स के लिए{" "}
               <a href="/hi/tools/sip-calculator" className="text-blue-600 underline">SIP कैलकुलेटर</a>{" "}
               और FD/RD ब्याज के लिए{" "}

@@ -108,7 +108,9 @@ export default function HraCalculatorPage() {
               with your 80C and other deductions, or see both regimes as take-home pay in the{" "}
               <a href="/tools/salary-calculator" className={link}>salary calculator</a>. If annual
               rent exceeds ₹1,00,000, you must furnish the landlord&apos;s name, address and PAN
-              to your employer.
+              to your employer. Need the receipts themselves? The{" "}
+              <a href="/tools/rent-receipt-generator" className={link}>rent receipt generator</a>{" "}
+              makes 1–12 monthly receipts with the PAN and revenue-stamp warnings built in.
             </p>
             <p>
               This is an educational calculator, not tax advice. It assumes steady monthly basic,

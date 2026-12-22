@@ -109,7 +109,10 @@ export default function SalaryCalculatorPage() {
               new regime is easily worthwhile (nil tax vs about ₹83,294 old-regime tax even after a
               ₹2,40,000 HRA exemption on ₹25,000 rent in Bengaluru). Renting? Work out the exact
               exemption in the{" "}
-              <a href="/tools/hra-calculator" className={link}>HRA calculator</a>, then invest the
+              <a href="/tools/hra-calculator" className={link}>HRA calculator</a>, generate the
+              monthly proofs with the{" "}
+              <a href="/tools/rent-receipt-generator" className={link}>rent receipt generator</a>,
+              then invest the
               surplus with the{" "}
               <a href="/tools/sip-calculator" className={link}>SIP calculator</a> or check a loan
               against take-home pay in the{" "}

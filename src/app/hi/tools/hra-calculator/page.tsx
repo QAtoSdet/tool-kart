@@ -94,7 +94,11 @@ export default function HindiHraCalculatorPage() {
               <a href="/hi/tools/salary-calculator" className="text-blue-600 underline">
                 सैलरी कैलकुलेटर
               </a>{" "}
-              में दोनों रिजीम की इन-हैंड सैलरी देखें। यह शैक्षणिक कैलकुलेटर है, टैक्स
+              में दोनों रिजीम की इन-हैंड सैलरी देखें। महीने की रसीदें चाहिए तो{" "}
+              <a href="/hi/tools/rent-receipt-generator" className="text-blue-600 underline">
+                किराया रसीद जनरेटर
+              </a>{" "}
+              PAN और रेवेन्यू स्टैम्प चेतावनी के साथ 1–12 रसीदें बनाता है। यह शैक्षणिक कैलकुलेटर है, टैक्स
               सलाह नहीं।
             </p>
             <HinglishQuickAnswers
