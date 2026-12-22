@@ -108,12 +108,12 @@ describe("Hindi amount in words", () => {
 });
 
 describe("registry, sitemap and related links", () => {
-  it("45 tools, sitemap 169 with both rent receipt URLs", () => {
+  it("45 tools, sitemap 170 with both rent receipt URLs", () => {
     expect(getAvailableTools()).toHaveLength(45);
     expect(getToolBySlug("rent-receipt-generator")?.available).toBe(true);
     const routes = getAllRoutes();
-    expect(routes).toHaveLength(169);
-    expect(new Set(routes).size).toBe(169);
+    expect(routes).toHaveLength(170);
+    expect(new Set(routes).size).toBe(170);
     expect(routes).toContain("/tools/rent-receipt-generator");
     expect(routes).toContain("/hi/tools/rent-receipt-generator");
     expect(findHindiPage("/tools/rent-receipt-generator")?.name).toContain("किराया रसीद");

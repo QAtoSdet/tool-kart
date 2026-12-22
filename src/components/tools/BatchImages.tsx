@@ -30,6 +30,8 @@ import {
 import { prepareImageFile } from "@/lib/heic";
 import { createZipBlob, dedupeFileNames } from "@/lib/zip";
 import { ShareFileButton } from "@/components/retention/ShareFileButton";
+import { OperationProgress } from "@/components/ui/OperationProgress";
+import { PROGRESS_LABELS } from "@/lib/progress-labels";
 
 interface BatchResult {
   blob: Blob;
@@ -63,6 +65,7 @@ const STR = {
     heic: "This HEIC photo couldn't be opened on this device.",
     decode: "Couldn't open this image. It may be damaged.",
     statusReady: "Ready",
+    statusCancelled: "Cancelled",
     statusWorking: "Working…",
     statusDone: "Done",
   },
@@ -90,6 +93,7 @@ const STR = {
     heic: "यह HEIC फ़ोटो इस डिवाइस पर नहीं खुल सकी।",
     decode: "यह फ़ोटो नहीं खुल सकी। शायद खराब है।",
     statusReady: "तैयार",
+    statusCancelled: "रद्द किया गया",
     statusWorking: "काम हो रहा है…",
     statusDone: "हो गया",
   },
@@ -111,6 +115,7 @@ export function BatchImages({
   const [maxDim, setMaxDim] = useState<number>(variant === "compress" ? 1920 : 0);
   const [outcomes, setOutcomes] = useState<BatchOutcome<BatchResult>[]>([]);
   const [busy, setBusy] = useState(false);
+  const cancelRef = useRef({ cancelled: false });
   const inputRef = useRef<HTMLInputElement>(null);
 
   const problemMessage = useCallback(
@@ -127,6 +132,7 @@ export function BatchImages({
 
   const run = useCallback(async () => {
     if (files.length === 0 || busy) return;
+    cancelRef.current = { cancelled: false };
     setBusy(true);
     const plan = planBatch(files);
     const snapshot = { format, quality, maxDim };
@@ -161,6 +167,7 @@ export function BatchImages({
         },
         setOutcomes,
         problemMessage,
+        cancelRef.current,
       );
     } finally {
       setBusy(false);
@@ -268,6 +275,16 @@ export function BatchImages({
           <Button type="button" onClick={run} disabled={busy}>
             {busy ? t.working : t.run(Math.min(files.length, MAX_BATCH_IMAGES))}
           </Button>
+          {busy ? (
+            <OperationProgress
+              label={t.working}
+              lang={lang}
+              done={outcomes.filter((o) => o.status === "done" || o.status === "error" || o.status === "skipped" || o.status === "cancelled").length}
+              total={outcomes.length || Math.min(files.length, MAX_BATCH_IMAGES)}
+              onCancel={() => { cancelRef.current.cancelled = true; }}
+              cancelLabel={PROGRESS_LABELS[lang].cancelRemaining}
+            />
+          ) : null}
         </>
       ) : null}
 
@@ -308,7 +325,9 @@ export function BatchImages({
                         ? ` · ${t.statusWorking}`
                         : o.status === "ready"
                           ? ` · ${t.statusReady}`
-                          : ""}
+                          : o.status === "cancelled"
+                            ? ` · ${t.statusCancelled}`
+                            : ""}
                   </p>
                   {o.error ? (
                     <p role="alert" className="text-xs text-red-600 dark:text-red-400">

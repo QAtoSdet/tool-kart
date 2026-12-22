@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { MobileNav } from "@/components/layout/MobileNav";
 import {
   AboutNavLink,
   ContactNavLink,
   GuidesNavLink,
+  HomeLogoLink,
 } from "@/components/layout/LegalLinks";
 import { ToolsMenu } from "@/components/layout/ToolsMenu";
 import { SiteSearch, MobileSiteSearch } from "@/components/layout/SiteSearch";
@@ -17,13 +17,10 @@ export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-700 dark:bg-slate-900/90">
       <Container className="flex h-14 items-center justify-between gap-4">
-        <Link
-          href="/"
-          className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white"
-        >
+        <HomeLogoLink>
           <Logo />
           <span>{SITE.name}</span>
-        </Link>
+        </HomeLogoLink>
 
         <div className="mx-2 hidden min-w-0 flex-1 md:block lg:max-w-sm">
           <SiteSearch />

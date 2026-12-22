@@ -30,6 +30,8 @@ import {
 } from "@/lib/pdf-to-jpg";
 import { copyText, enumParam, shareUrl } from "@/lib/share-state";
 import { createZipBlob } from "@/lib/zip";
+import { OperationProgress } from "@/components/ui/OperationProgress";
+import { PROGRESS_LABELS } from "@/lib/progress-labels";
 
 interface Labels {
   choose: string; dropHint: string; change: string;
@@ -131,6 +133,7 @@ export function PdfToJpg({ lang = "en", engine = defaultEngine }: { lang?: "en" 
   const [quality, setQuality] = useState(85);
   const [busy, setBusy] = useState<"opening" | "converting" | null>(null);
   const [progress, setProgress] = useState(0);
+  const [thumbProgress, setThumbProgress] = useState<{ done: number; total: number } | null>(null);
   const [outputs, setOutputs] = useState<Output[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -199,6 +202,7 @@ export function PdfToJpg({ lang = "en", engine = defaultEngine }: { lang?: "en" 
         setRangeText(formatPageSelection(initial));
         // Thumbnails sequentially (low-end phones), capped.
         const shown = Math.min(opened.numPages, MAX_THUMB_PAGES);
+        setThumbProgress({ done: 0, total: shown });
         for (let p = 1; p <= shown; p++) {
           if (runId !== runIdRef.current) return;
           const thumb = await opened.renderThumb(p);
@@ -207,11 +211,12 @@ export function PdfToJpg({ lang = "en", engine = defaultEngine }: { lang?: "en" 
             return;
           }
           if (thumb) setThumbs((prev) => [...prev, thumb]);
+          if (runId === runIdRef.current) setThumbProgress({ done: p, total: shown });
         }
       } catch (e) {
         if (runId === runIdRef.current) setError(localise(e));
       } finally {
-        if (runId === runIdRef.current) setBusy(null);
+        if (runId === runIdRef.current) { setBusy(null); setThumbProgress(null); }
       }
     },
     [clearDoc, engine, localise],
@@ -278,6 +283,15 @@ export function PdfToJpg({ lang = "en", engine = defaultEngine }: { lang?: "en" 
       if (runId === runIdRef.current) setBusy(null);
     }
   }, [doc, file, selected, dpi, format, quality, localise]);
+
+  const cancelConvert = useCallback(() => {
+    // Loop checks runId between pages; the page already rendering finishes
+    // in the background and its result is discarded.
+    runIdRef.current++;
+    setBusy(null);
+    setOutputs(null);
+    setError(PROGRESS_LABELS[lang].cancelled);
+  }, [lang]);
 
   const download = useCallback((blob: Blob, name: string) => {
     const url = URL.createObjectURL(blob);
@@ -466,6 +480,19 @@ export function PdfToJpg({ lang = "en", engine = defaultEngine }: { lang?: "en" 
             </Button>
             <span className="text-xs text-slate-500 dark:text-slate-400">{t.shareHint}</span>
           </div>
+          {busy === "converting" ? (
+            <OperationProgress
+              label={t.converting(progress, selected.length)}
+              lang={lang}
+              done={progress}
+              total={selected.length}
+              onCancel={cancelConvert}
+              cancelLabel={PROGRESS_LABELS[lang].cancelRemaining}
+            />
+          ) : null}
+          {busy === "opening" && thumbProgress ? (
+            <OperationProgress label={t.opening} lang={lang} done={thumbProgress.done} total={thumbProgress.total} />
+          ) : null}
         </>
       ) : null}
 

@@ -84,6 +84,19 @@ export function ContactNavLink({ className }: { className?: string }) {
   );
 }
 
+/** Header logo link: Hindi homepage on /hi pages (exists since 23 Dec 2026). */
+export function HomeLogoLink({ children }: { children: React.ReactNode }) {
+  const hindi = isHindiPath(usePathname());
+  return (
+    <Link
+      href={hindi ? "/hi" : "/"}
+      className="flex min-h-11 items-center gap-2 font-semibold text-slate-900 dark:text-white"
+    >
+      {children}
+    </Link>
+  );
+}
+
 /** Skip-to-content link, Hindi label on /hi pages. */
 export function SkipToContentLink() {
   const hindi = isHindiPath(usePathname());

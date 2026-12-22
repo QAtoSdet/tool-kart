@@ -27,7 +27,7 @@ const STATIC_LASTMOD = "2026-12-20";
  * changes, which teaches Google to discount lastmod sitewide).
  */
 const STATIC_ROUTE_LASTMOD: Record<string, string> = {
-  "/": "2026-12-21",
+  "/": "2026-12-23",
   "/guides": "2026-12-21",
   "/exams": "2026-12-20",
   "/about": "2026-12-21",
@@ -42,6 +42,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.url.replace(/\/$/, "");
 
   const entryFor = (path: string): Entry => {
+    if (path === "/hi") {
+      // Hindi homepage (23 Dec 2026): second-highest priority after EN home.
+      return {
+        url: `${base}/hi`,
+        lastModified: findHindiPage(path)?.lastModified ?? STATIC_LASTMOD,
+        changeFrequency: "monthly" as const,
+        priority: 0.9,
+      };
+    }
     if (path.startsWith("/hi/")) {
       return {
         url: `${base}${path}`,

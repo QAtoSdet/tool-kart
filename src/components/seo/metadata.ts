@@ -39,7 +39,7 @@ export function buildMetadata({
     openGraph: {
       type: "website",
       siteName: SITE.name,
-      locale: path.startsWith("/hi/") ? "hi_IN" : "en_IN",
+      locale: path === "/hi" || path.startsWith("/hi/") ? "hi_IN" : "en_IN",
       title: `${title} | ${SITE.name}`,
       description,
       url,
