@@ -1,5 +1,25 @@
 # Project status — at a glance
 
+## Update 2026-12-22 night (Retention batch)
+- Post-success save prompt: inline card below the tool panel after a
+  download/copy/print moment (never a popup/modal/fixed bar), EN+Hindi
+  (drafted). Frequency-capped per tool: max 3 shows, ≥7 days apart,
+  dismissal = 180 quiet days, never for existing favourites.
+  Slug-only localStorage (toolkart:save-prompt) + GA save_prompt
+  shown/accepted/dismissed.
+- Favourite-star first-use hint: one-time inline line on tool pages,
+  retired on dismiss or first favourite anywhere.
+- "Your tools" now also on tool pages (compact, excludes current tool,
+  renders nothing when empty) as well as homepage + category hubs;
+  clicks counted your_tools_click (favourite/recent).
+- Next-step workflow cards on every tool page EN+Hindi: curated chains
+  for all 45 tools (2–3 each, reason line EN+Hindi drafted), e.g.
+  image-to-PDF -> compress PDF, salary -> rent receipts -> HRA,
+  GST invoice -> GST calculator; clicks counted next_step_click.
+- Privacy EN+Hindi updated for the new local choices + action counts.
+  Sitemap unchanged 169, 45 tools, ads/affiliates off.
+  Remaining UI/UX: progress states, Hindi homepage.
+
 ## Update 2026-12-22 night (Identity batch, UI/UX audit items 9–10)
 - Brand colour: deep teal #0f766e replaces default Tailwind blue
   (blue-* scale remapped in globals.css @theme so every button/link/

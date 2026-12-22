@@ -12,6 +12,7 @@ import {
   getRecents,
 } from "@/lib/retention";
 import { getAvailableTools, type Tool, type ToolCategory } from "@/lib/tools";
+import { trackToolEvent } from "@/lib/analytics";
 import { HINDI_PAGES } from "@/lib/hindi";
 
 /**
@@ -26,8 +27,11 @@ import { HINDI_PAGES } from "@/lib/hindi";
  * above the hero/grid, where reserving space would leave a gap for the
  * majority of visitors who have no history yet.
  *
- * On hubs, lists are filtered to that hub's category. Hindi copy is
- * drafted, not native-reviewed.
+ * On hubs, lists are filtered to that hub's category. On tool pages the
+ * compact variant excludes the current tool (retention batch) and sits
+ * below the explainer, so appearing after mount shifts only off-screen
+ * content. Clicks are counted slug-only (your_tools_click). Hindi copy
+ * is drafted, not native-reviewed.
  */
 const LABELS = {
   en: {
@@ -50,10 +54,16 @@ export function RetentionSection({
   lang = "en",
   category,
   withContainer = true,
+  excludeSlug,
+  compact = false,
 }: {
   lang?: "en" | "hi";
   category?: ToolCategory;
   withContainer?: boolean;
+  /** Tool page: hide the tool the visitor is already on. */
+  excludeSlug?: string;
+  /** Tool page: smaller heading/spacing than the homepage section. */
+  compact?: boolean;
 }) {
   const [favourites, setFavourites] = useState<Tool[]>([]);
   const [recents, setRecents] = useState<Tool[]>([]);
@@ -65,7 +75,12 @@ export function RetentionSection({
       const pick = (slugs: string[]) =>
         slugs
           .map((s) => bySlug.get(s))
-          .filter((tool): tool is Tool => !!tool && (!category || tool.category === category));
+          .filter(
+            (tool): tool is Tool =>
+              !!tool &&
+              tool.slug !== excludeSlug &&
+              (!category || tool.category === category),
+          );
       setFavourites(pick(getFavourites()));
       setRecents(pick(getRecents()));
     };
@@ -76,7 +91,7 @@ export function RetentionSection({
       window.removeEventListener(RETENTION_EVENT, sync);
       window.removeEventListener("storage", sync);
     };
-  }, [category]);
+  }, [category, excludeSlug]);
 
   if (favourites.length === 0 && recents.length === 0) return null;
 
@@ -86,7 +101,7 @@ export function RetentionSection({
       : tool.name;
   const hrefFor = (tool: Tool) => (lang === "hi" ? `/hi/tools/${tool.slug}` : `/tools/${tool.slug}`);
 
-  const list = (tools: Tool[]) => (
+  const list = (tools: Tool[], method: "favourite" | "recent") => (
     <ul className="flex flex-wrap gap-2">
       {tools.map((tool) => (
         <li
@@ -95,6 +110,13 @@ export function RetentionSection({
         >
           <Link
             href={hrefFor(tool)}
+            onClick={() =>
+              trackToolEvent("your_tools_click", {
+                tool_slug: tool.slug,
+                language: lang,
+                method,
+              })
+            }
             className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200 dark:hover:text-blue-300"
           >
             <ToolIcon slug={tool.slug} className="h-7 w-7 rounded-md" glyphClassName="h-4 w-4" /> {nameFor(tool)}
@@ -108,7 +130,7 @@ export function RetentionSection({
   const body = (
     <>
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">{t.heading}</h2>
+        <h2 className={`${compact ? "text-lg" : "text-2xl"} font-semibold text-slate-900 dark:text-white`}>{t.heading}</h2>
         <p className="text-xs text-slate-500 dark:text-slate-400">{t.note}</p>
       </div>
       {favourites.length > 0 ? (
@@ -116,7 +138,7 @@ export function RetentionSection({
           <h3 className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
             {t.favourites}
           </h3>
-          {list(favourites)}
+          {list(favourites, "favourite")}
         </div>
       ) : null}
       {recents.length > 0 ? (
@@ -133,14 +155,14 @@ export function RetentionSection({
               {t.clear}
             </button>
           </div>
-          {list(recents)}
+          {list(recents, "recent")}
         </div>
       ) : null}
     </>
   );
 
   return (
-    <section aria-label={t.heading} className="pt-14">
+    <section aria-label={t.heading} className={compact ? "mb-10" : "pt-14"}>
       {withContainer ? <Container>{body}</Container> : body}
     </section>
   );

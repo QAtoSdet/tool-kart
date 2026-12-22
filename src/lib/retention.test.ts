@@ -127,3 +127,81 @@ describe("install prompt eligibility", () => {
     expect(isIosSafari("Mozilla/5.0 (Linux; Android 14) Chrome/120 Mobile Safari/537.36")).toBe(false);
   });
 });
+
+describe("post-success save prompt frequency cap (retention batch)", () => {
+  const DAY = 24 * 60 * 60 * 1000;
+  const now = 1_800_000_000_000;
+  const empty = { shown: 0, lastShownAt: null, dismissedAt: null };
+
+  it("shows after success when not a favourite and never shown", async () => {
+    const { shouldShowSavePrompt } = await import("./retention");
+    expect(shouldShowSavePrompt({ now, favourite: false, state: empty })).toBe(true);
+    expect(shouldShowSavePrompt({ now, favourite: true, state: empty })).toBe(false);
+  });
+
+  it("dismissal buys 180 quiet days", async () => {
+    const { shouldShowSavePrompt, SAVE_PROMPT_COOLDOWN_MS } = await import("./retention");
+    const dismissed = { shown: 1, lastShownAt: now - DAY, dismissedAt: now - DAY };
+    expect(shouldShowSavePrompt({ now, favourite: false, state: dismissed })).toBe(false);
+    expect(
+      shouldShowSavePrompt({
+        now: now - DAY + SAVE_PROMPT_COOLDOWN_MS,
+        favourite: false,
+        state: dismissed,
+      }),
+    ).toBe(true);
+  });
+
+  it("caps at 3 shows, at least 7 days apart", async () => {
+    const { shouldShowSavePrompt } = await import("./retention");
+    expect(
+      shouldShowSavePrompt({
+        now,
+        favourite: false,
+        state: { shown: 3, lastShownAt: now - 30 * DAY, dismissedAt: null },
+      }),
+    ).toBe(false);
+    expect(
+      shouldShowSavePrompt({
+        now,
+        favourite: false,
+        state: { shown: 1, lastShownAt: now - 6 * DAY, dismissedAt: null },
+      }),
+    ).toBe(false);
+    expect(
+      shouldShowSavePrompt({
+        now,
+        favourite: false,
+        state: { shown: 1, lastShownAt: now - 7 * DAY, dismissedAt: null },
+      }),
+    ).toBe(true);
+  });
+
+  it("persists per-tool state defensively (slug keys only)", async () => {
+    const {
+      getSavePromptState,
+      markSavePromptShown,
+      markSavePromptDismissed,
+      hasSeenStarHint,
+      markStarHintSeen,
+      SAVE_PROMPT_KEY,
+    } = await import("./retention");
+    const storage = fakeStorage();
+    markSavePromptShown("emi-calculator", now, storage);
+    markSavePromptShown("emi-calculator", now + DAY, storage);
+    expect(getSavePromptState("emi-calculator", storage)).toEqual({
+      shown: 2,
+      lastShownAt: now + DAY,
+      dismissedAt: null,
+    });
+    markSavePromptDismissed("emi-calculator", now + 2 * DAY, storage);
+    expect(getSavePromptState("emi-calculator", storage).dismissedAt).toBe(now + 2 * DAY);
+    expect(getSavePromptState("gst-calculator", storage).shown).toBe(0);
+    // Corrupt / non-slug data degrades to empty, never throws.
+    const corrupt = fakeStorage({ [SAVE_PROMPT_KEY]: '{"Bad Slug":{"shown":9},"x":42}' });
+    expect(getSavePromptState("emi-calculator", corrupt).shown).toBe(0);
+    expect(hasSeenStarHint(storage)).toBe(false);
+    markStarHintSeen(storage);
+    expect(hasSeenStarHint(storage)).toBe(true);
+  });
+});

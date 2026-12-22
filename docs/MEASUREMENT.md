@@ -129,6 +129,9 @@ defaults apply (EEA/UK/CH analytics denied, no banner yet).
 | `favourite_toggle` | tool_slug, language, method (add/remove) | Star toggles on cards + tool pages EN+Hindi (Batch D) |
 | `install_prompt` | language, method (shown/accepted/dismissed), tool_slug/page_slug when on such a page | Engagement/repeat-visit install prompt (Batch D); shown counted once per page load |
 | `affiliate_click` | language, method (finance/exam cluster), page_slug | Labelled affiliate links EN+Hindi finance tools/guides + exam pages; scaffold only, no live links yet (re-audit mini-batch) |
+| `save_prompt` | tool_slug, language, method (shown/accepted/dismissed) | Inline post-success save prompt on tool pages EN+Hindi (retention batch 2026-12-22); frequency-capped, shown counted when rendered after tool_complete |
+| `your_tools_click` | tool_slug, language, method (favourite/recent) | "Your tools" links on homepage, hubs and tool pages (retention batch) |
+| `next_step_click` | tool_slug, language, target_tool | Next-step workflow cards on tool pages EN+Hindi (retention batch) |
 | `web_share` | language, method (file/page), tool_slug or page_slug | Share-file buttons on download tools; share buttons on guides/exams/hubs (Batch D). Tool-page link shares stay `share_click` (method web_share added) |
 
 Privacy Policy discloses these counts in plain language. Every custom event

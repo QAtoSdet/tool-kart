@@ -61,6 +61,11 @@ export const ANALYTICS_EVENTS = [
   // Re-audit mini-batch: affiliate clicks counted like other events
   // (slug + language + cluster enum only; never the destination URL).
   "affiliate_click",
+  // Retention batch (2026-12-22): save prompt, Your-tools and next-step
+  // clicks. Same rules: slug + language + fixed enum/target slug only.
+  "save_prompt",
+  "your_tools_click",
+  "next_step_click",
 ] as const;
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 
@@ -70,6 +75,10 @@ const FAVOURITE_METHODS = ["add", "remove"] as const;
 const INSTALL_METHODS = ["shown", "accepted", "dismissed"] as const;
 const WEB_SHARE_METHODS = ["file", "page"] as const;
 const AFFILIATE_METHODS = ["finance", "exam"] as const;
+const SAVE_PROMPT_METHODS = ["shown", "accepted", "dismissed"] as const;
+const YOUR_TOOLS_METHODS = ["favourite", "recent"] as const;
+export type SavePromptMethod = (typeof SAVE_PROMPT_METHODS)[number];
+export type YourToolsMethod = (typeof YOUR_TOOLS_METHODS)[number];
 export type ShareMethod = (typeof SHARE_METHODS)[number];
 export type CompleteMethod = (typeof COMPLETE_METHODS)[number];
 export type FavouriteMethod = (typeof FAVOURITE_METHODS)[number];
@@ -82,7 +91,9 @@ export type EventMethod =
   | FavouriteMethod
   | InstallMethod
   | WebShareMethod
-  | AffiliateMethod;
+  | AffiliateMethod
+  | SavePromptMethod
+  | YourToolsMethod;
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -120,7 +131,7 @@ export function sanitizeToolEvent(
   // value must still be a bare slug — filenames/URLs are rejected.
   // tool_complete also fires from exam pages (embedded resizer), where there
   // is no tool slug — a page_slug is accepted instead (Batch E).
-  const toolRequired = ["related_tool_click", "favourite_toggle"].includes(event) ||
+  const toolRequired = ["related_tool_click", "favourite_toggle", "save_prompt", "your_tools_click", "next_step_click"].includes(event) ||
     ((event === "tool_complete" || event === "share_click" || event === "affiliate_click") && raw.page_slug === undefined);
   if (raw.tool_slug !== undefined) {
     if (typeof raw.tool_slug !== "string" || !SLUG_PATTERN.test(raw.tool_slug)) return null;
@@ -139,13 +150,15 @@ export function sanitizeToolEvent(
     install_prompt: INSTALL_METHODS,
     web_share: WEB_SHARE_METHODS,
     affiliate_click: AFFILIATE_METHODS,
+    save_prompt: SAVE_PROMPT_METHODS,
+    your_tools_click: YOUR_TOOLS_METHODS,
   };
   const allowed = methodEnums[event];
   if (allowed) {
     if (!allowed.includes(raw.method as string)) return null;
     params.method = raw.method as EventMethod;
   }
-  if (event === "related_tool_click") {
+  if (event === "related_tool_click" || event === "next_step_click") {
     if (typeof raw.target_tool !== "string" || !SLUG_PATTERN.test(raw.target_tool)) return null;
     params.target_tool = raw.target_tool;
   }

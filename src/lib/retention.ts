@@ -256,3 +256,127 @@ export function isIosSafari(userAgent: string): boolean {
   const safari = /Safari/.test(userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(userAgent);
   return ios && safari;
 }
+
+/* ---------------- Post-success save prompt + star hint ---------------- */
+
+/** Per-tool save-prompt bookkeeping: slug -> {shown,lastShownAt,dismissedAt}. */
+export const SAVE_PROMPT_KEY = "toolkart:save-prompt";
+export const STAR_HINT_SEEN_KEY = "toolkart:star-hint-seen";
+/** Dismissing the save prompt buys 180 quiet days for that tool. */
+export const SAVE_PROMPT_COOLDOWN_MS = 180 * 24 * 60 * 60 * 1000;
+/** Never nag: at most 3 un-acted shows per tool, at least 7 days apart. */
+export const SAVE_PROMPT_MAX_SHOWS = 3;
+export const SAVE_PROMPT_MIN_GAP_MS = 7 * 24 * 60 * 60 * 1000;
+
+export interface SavePromptState {
+  shown: number;
+  lastShownAt: number | null;
+  dismissedAt: number | null;
+}
+
+const EMPTY_SAVE_STATE: SavePromptState = { shown: 0, lastShownAt: null, dismissedAt: null };
+
+function parseSavePromptMap(raw: string | null): Record<string, SavePromptState> {
+  if (!raw) return {};
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const out: Record<string, SavePromptState> = {};
+    for (const [slug, value] of Object.entries(parsed as Record<string, unknown>)) {
+      if (!SLUG_PATTERN.test(slug) || !value || typeof value !== "object") continue;
+      const v = value as Record<string, unknown>;
+      const num = (x: unknown) => (typeof x === "number" && Number.isFinite(x) && x > 0 ? x : null);
+      out[slug] = {
+        shown: typeof v.shown === "number" && v.shown > 0 ? Math.floor(v.shown) : 0,
+        lastShownAt: num(v.lastShownAt),
+        dismissedAt: num(v.dismissedAt),
+      };
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+export function getSavePromptState(
+  slug: string,
+  storage: StorageLike | null = defaultStorage(),
+): SavePromptState {
+  try {
+    return parseSavePromptMap(storage?.getItem(SAVE_PROMPT_KEY) ?? null)[slug] ?? EMPTY_SAVE_STATE;
+  } catch {
+    return EMPTY_SAVE_STATE;
+  }
+}
+
+function writeSavePromptState(
+  slug: string,
+  state: SavePromptState,
+  storage: StorageLike | null,
+): void {
+  if (!storage || !SLUG_PATTERN.test(slug)) return;
+  try {
+    const map = parseSavePromptMap(storage.getItem(SAVE_PROMPT_KEY));
+    map[slug] = state;
+    storage.setItem(SAVE_PROMPT_KEY, JSON.stringify(map));
+  } catch {
+    /* best-effort */
+  }
+}
+
+/**
+ * Frequency cap for the post-success save prompt. Pure — unit-tested.
+ * Never when already a favourite, never within 180 days of a dismissal,
+ * at most 3 shows per tool and at least 7 days between shows.
+ */
+export function shouldShowSavePrompt(s: {
+  now: number;
+  favourite: boolean;
+  state: SavePromptState;
+}): boolean {
+  if (s.favourite) return false;
+  if (s.state.dismissedAt !== null && s.now - s.state.dismissedAt < SAVE_PROMPT_COOLDOWN_MS) {
+    return false;
+  }
+  if (s.state.shown >= SAVE_PROMPT_MAX_SHOWS) return false;
+  if (s.state.lastShownAt !== null && s.now - s.state.lastShownAt < SAVE_PROMPT_MIN_GAP_MS) {
+    return false;
+  }
+  return true;
+}
+
+export function markSavePromptShown(
+  slug: string,
+  now: number,
+  storage: StorageLike | null = defaultStorage(),
+): SavePromptState {
+  const prev = getSavePromptState(slug, storage);
+  const next = { ...prev, shown: prev.shown + 1, lastShownAt: now };
+  writeSavePromptState(slug, next, storage);
+  return next;
+}
+
+export function markSavePromptDismissed(
+  slug: string,
+  now: number,
+  storage: StorageLike | null = defaultStorage(),
+): void {
+  const prev = getSavePromptState(slug, storage);
+  writeSavePromptState(slug, { ...prev, dismissedAt: now }, storage);
+}
+
+export function hasSeenStarHint(storage: StorageLike | null = defaultStorage()): boolean {
+  try {
+    return storage?.getItem(STAR_HINT_SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function markStarHintSeen(storage: StorageLike | null = defaultStorage()): void {
+  try {
+    storage?.setItem(STAR_HINT_SEEN_KEY, "1");
+  } catch {
+    /* ignore */
+  }
+}
