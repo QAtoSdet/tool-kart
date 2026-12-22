@@ -8,6 +8,7 @@ import type { FaqItem } from "@/components/tools/ToolPage";
 import { GST_ITEM_SOURCE } from "@/lib/gst-items";
 import { gstItemsHiAtRate, type GstItemRateHi } from "@/lib/gst-items-hi";
 import { getGuideBySlug } from "@/lib/guides";
+import { formatDisplayDate } from "@/lib/display-date";
 
 const englishPath = "/guides/gst-rates-list-by-item";
 const path = `/hi${englishPath}`;
@@ -184,7 +185,7 @@ export default function HindiGstRatesListPage() {
               <a href={GST_ITEM_SOURCE.url} rel="noopener noreferrer" target="_blank" className={link}>
                 PIB फ़ैक्टशीट: GST Reforms for a New Generation (20 सितंबर 2025)
               </a>
-              । अंग्रेज़ी सूची के आधिकारिक स्रोत वहाँ दिए गए हैं (गाइड की तारीख़: {guide.lastModified})। GST
+              । अंग्रेज़ी सूची के आधिकारिक स्रोत वहाँ दिए गए हैं (गाइड की तारीख़: {formatDisplayDate(guide.lastModified, "hi")})। GST
               काउंसिल की बाद की अधिसूचनाएँ भी आ सकती हैं, इसलिए किसी ख़ास उत्पाद की दर पर भरोसा करने से पहले
               सरकारी अधिसूचना या अपने बिल में पुष्टि कर लें।
             </p>

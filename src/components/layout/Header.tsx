@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { MobileNav } from "@/components/layout/MobileNav";
-import { AboutNavLink } from "@/components/layout/LegalLinks";
+import {
+  AboutNavLink,
+  ContactNavLink,
+  GuidesNavLink,
+} from "@/components/layout/LegalLinks";
 import { ToolsMenu } from "@/components/layout/ToolsMenu";
 import { SiteSearch, MobileSiteSearch } from "@/components/layout/SiteSearch";
 import { SITE } from "@/lib/site";
@@ -26,21 +30,11 @@ export function Header() {
 
         {/* Desktop nav: a compact set of links + a Tools dropdown that scales
             no matter how many tools exist. */}
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main / मुख्य" className="hidden items-center gap-1 md:flex">
           <ToolsMenu tools={tools} />
-          <Link
-            href="/guides"
-            className="rounded-md px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-          >
-            Guides
-          </Link>
-          <AboutNavLink className="rounded-md px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white" />
-          <Link
-            href="/contact"
-            className="rounded-md px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-          >
-            Contact
-          </Link>
+          <GuidesNavLink className="inline-flex min-h-11 items-center rounded-md px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white" />
+          <AboutNavLink className="inline-flex min-h-11 items-center rounded-md px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white" />
+          <ContactNavLink className="inline-flex min-h-11 items-center rounded-md px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white" />
         </nav>
 
         <div className="flex items-center">

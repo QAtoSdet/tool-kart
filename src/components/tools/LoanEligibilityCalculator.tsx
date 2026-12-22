@@ -334,7 +334,7 @@ export function LoanEligibilityCalculator({
             />
             <button
               type="button"
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
               onClick={async () => {
                 if (await copyText(shareUrl(params))) {
                   setLinkCopied(true);

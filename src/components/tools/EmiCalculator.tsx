@@ -312,7 +312,7 @@ export function EmiCalculator({ labels = ENGLISH_EMI_LABELS }: { labels?: EmiLab
     : "";
 
   const toggleBtn = (active: boolean) =>
-    "rounded-full px-3 py-1 text-sm font-medium " +
+    "inline-flex min-h-11 items-center rounded-full px-3 py-1 text-sm font-medium " +
     (active
       ? "bg-blue-600 text-white dark:bg-blue-500"
       : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200");
@@ -506,7 +506,7 @@ export function EmiCalculator({ labels = ENGLISH_EMI_LABELS }: { labels?: EmiLab
               type="button"
               onClick={copyLink}
               aria-live="polite"
-              className="rounded-lg bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="inline-flex min-h-11 items-center rounded-lg bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               {linkCopied ? labels.copied : labels.copyLink}
             </button>

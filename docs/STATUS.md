@@ -1,5 +1,28 @@
 # Project status — at a glance
 
+## Update 2026-12-22 night (UI/UX Fix Batch 2)
+- Vikas chose Fix Batch 2 from the UI/UX audit (7.6/10,
+  `ui-ux-audit-2026-12-22.md` fix-first 4–6, +7 tokens): Hindi
+  typography, tap targets, contrast.
+- Hindi typography: Noto Sans Devanagari (OFL, variable, devanagari
+  subset, display swap, preload off so English pages pay nothing)
+  behind Inter in the font stack; Hindi display dates (22 दिसंबर 2026)
+  on tool/exam/guide bylines (ISO kept in dateTime/schema); Hindi
+  header/nav labels on /hi (टूल menu with Hindi names + Hindi URLs,
+  गाइड/संपर्क labelled English, Hindi skip link, mobile menu Hindi);
+  PrivacyBadge Hindi variant used by HindiToolPage. New Hindi strings
+  drafted, not native-reviewed. Footer headings/tool list stay English.
+- Tap targets ≥44px: Button sm/md min-h-11, preset/example chips and
+  toggles sitewide, header nav + Tools menu rows, search result rows,
+  small icon buttons (↑↓↻✕), scanner corner handles get expanded hit
+  area. Favourite star was already 44px.
+- Contrast: light-mode slate-400 text gone (only 2 separator dots
+  existed; 243 dark: usages untouched), green-600→700, amber-500 star
+  →600, red-500→700, password Fair amber-600→700. Radius/shadow tokens
+  added to @theme for gradual adoption.
+- Sitemap unchanged 169, 45 tools. Next UI/UX: homepage restructure,
+  icon/brand identity, progress states.
+
 ## Update 2026-12-22 night (UI/UX Fix Batch 1)
 - Vikas chose Fix Batch 1 from the UI/UX audit (7.6/10,
   `ui-ux-audit-2026-12-22.md` fix-first 1–3): site search, mobile

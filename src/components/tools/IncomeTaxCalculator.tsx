@@ -394,7 +394,7 @@ export function IncomeTaxCalculator({ labels = ENGLISH_INCOME_TAX_LABELS }: { la
                 aria-pressed={metro === o.v}
                 onClick={() => setMetro(o.v)}
                 className={
-                  "rounded-full border px-3 py-1.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 " +
+                  "inline-flex min-h-11 items-center rounded-full border px-3 py-1.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 " +
                   (metro === o.v
                     ? "border-blue-600 bg-blue-600 text-white"
                     : "border-slate-300 text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800")
@@ -469,7 +469,7 @@ export function IncomeTaxCalculator({ labels = ENGLISH_INCOME_TAX_LABELS }: { la
             <button
               type="button"
               onClick={copyLink}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               {linkCopied ? labels.copied : labels.copyLink}
             </button>

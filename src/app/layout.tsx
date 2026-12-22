@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { SiteJsonLd } from "@/components/seo/SiteJsonLd";
@@ -13,6 +13,19 @@ import { SITE } from "@/lib/site";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+});
+
+// Devanagari for Hindi pages (UI/UX Batch 2). Inter has no Devanagari
+// glyphs, so Hindi text used to fall back to whatever system font the
+// device had. Noto Sans Devanagari (SIL OFL) is loaded as a variable
+// font, devanagari subset only, display:swap. preload is off so English
+// pages pay nothing: the browser fetches it only when Devanagari text
+// actually renders (Hindi pages, Hindi link labels).
+const notoDevanagari = Noto_Sans_Devanagari({
+  variable: "--font-devanagari",
+  subsets: ["devanagari"],
+  display: "swap",
+  preload: false,
 });
 
 /** viewport-fit=cover so env(safe-area-inset-*) works on notched phones. */
@@ -50,7 +63,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} ${notoDevanagari.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         {/* Hindi pages: set <html lang="hi"> before first paint (the Hindi
             layout also wraps content in lang="hi" for SSR/screen readers). */}

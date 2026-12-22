@@ -174,7 +174,7 @@ export function GstCalculator({
     : "";
 
   const toggleBtn = (active: boolean) =>
-    "rounded-full px-3 py-1.5 text-sm font-medium " +
+    "inline-flex min-h-11 items-center rounded-full px-3 py-1.5 text-sm font-medium " +
     (active
       ? "bg-blue-600 text-white dark:bg-blue-500"
       : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200");
@@ -285,7 +285,7 @@ export function GstCalculator({
             <button
               type="button"
               onClick={copyLink}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               {linkCopied ? labels.copied : labels.copyLink}
             </button>

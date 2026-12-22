@@ -237,7 +237,7 @@ export function PdfTools({ fixedMode, lang = "en" }: { fixedMode?: PdfMode; lang
   const chipClass = (active: boolean, removed = false) =>
     "flex min-h-14 w-12 flex-col items-center justify-center rounded-md border px-1 py-1 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 " +
     (removed
-      ? "border-red-300 bg-red-50 text-red-500 line-through dark:border-red-800 dark:bg-red-950/40"
+      ? "border-red-300 bg-red-50 text-red-700 line-through dark:text-red-400 dark:border-red-800 dark:bg-red-950/40"
       : active
         ? "border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-400 dark:bg-blue-950/50 dark:text-blue-200"
         : "border-slate-300 bg-white text-slate-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300");
@@ -308,19 +308,19 @@ export function PdfTools({ fixedMode, lang = "en" }: { fixedMode?: PdfMode; lang
                 {multi ? (
                   <>
                     <button type="button" aria-label={`${labels.moveUp}: ${item.file.name}`} disabled={idx === 0}
-                      onClick={() => move(item.id, -1)} className="rounded px-2 py-1 text-sm disabled:opacity-30">↑</button>
+                      onClick={() => move(item.id, -1)} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded px-2 py-1 text-sm disabled:opacity-30">↑</button>
                     <button type="button" aria-label={`${labels.moveDown}: ${item.file.name}`} disabled={idx === items.length - 1}
-                      onClick={() => move(item.id, 1)} className="rounded px-2 py-1 text-sm disabled:opacity-30">↓</button>
+                      onClick={() => move(item.id, 1)} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded px-2 py-1 text-sm disabled:opacity-30">↓</button>
                   </>
                 ) : null}
                 {mode === "images" ? (
                   <button type="button" aria-label={`${labels.rotatePage}: ${item.file.name}`}
                     onClick={() => { reset(); setItems((p) => p.map((x) => x.id === item.id ? { ...x, imageRotation: (x.imageRotation + 90) % 360 } : x)); }}
-                    className="rounded px-2 py-1 text-sm">↻</button>
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded px-2 py-1 text-sm">↻</button>
                 ) : null}
                 <button type="button" aria-label={`${labels.remove}: ${item.file.name}`}
                   onClick={() => { reset(); if (item.thumb && typeof URL.revokeObjectURL === "function") URL.revokeObjectURL(item.thumb); setItems((p) => p.filter((x) => x.id !== item.id)); }}
-                  className="rounded px-2 py-1 text-sm text-red-600 dark:text-red-400">✕</button>
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded px-2 py-1 text-sm text-red-600 dark:text-red-400">✕</button>
               </div>
 
               {mode === "merge" && item.info ? (

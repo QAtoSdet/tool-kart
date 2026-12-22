@@ -1,7 +1,23 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Inter first for Latin; Devanagari glyphs fall through to Noto Sans
+     Devanagari, then system fonts. */
+  --font-sans: var(--font-inter), var(--font-devanagari), ui-sans-serif,
+    system-ui, sans-serif;
+}
+
+@theme {
+  /* Radius/shadow tokens (UI/UX Batch 2): the de-facto scale the site
+     already uses, named so new components stop drifting. Existing
+     rounded-* classes map onto these values; replace gradually. */
+  --radius-chip: 9999px;
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-panel: 1rem;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05);
+  --shadow-popover: 0 10px 15px -3px rgb(15 23 42 / 0.1),
+    0 4px 6px -4px rgb(15 23 42 / 0.1);
 }
 
 html {

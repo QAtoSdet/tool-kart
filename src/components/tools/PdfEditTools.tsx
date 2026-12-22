@@ -456,7 +456,7 @@ export function RotatePdf({ lang = "en", engine = defaultEngine }: { lang?: Lang
                       type="button"
                       aria-label={r.rotatePage(page)}
                       onClick={() => rotatePages([page], 90)}
-                      className="mt-1 w-full rounded-md border border-slate-200 py-1 text-sm text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
+                      className="mt-1 flex min-h-11 w-full items-center justify-center rounded-md border border-slate-200 py-1 text-sm text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
                     >
                       ↻ 90°
                     </button>
@@ -823,7 +823,7 @@ export function WatermarkPdf({ lang = "en", engine = defaultEngine }: { lang?: L
                   <button
                     key={preset} type="button"
                     onClick={() => { setTextOptions((p) => ({ ...p, text: preset })); setResult(null); }}
-                    className="rounded-full border border-slate-300 px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
+                    className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
                   >
                     {preset}
                   </button>

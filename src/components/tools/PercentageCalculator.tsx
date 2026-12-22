@@ -149,9 +149,9 @@ export function PercentageCalculator({ labels = ENGLISH_PERCENTAGE_LABELS }: { l
   const diff = percentDifference(num(diffA), num(diffB));
 
   const copyProps = { label: labels.copy, copiedLabel: labels.copied, "aria-label": labels.copyResult };
-  const btn = "rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800";
+  const btn = "inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800";
   const toggle = (active: boolean) =>
-    `rounded-full border px-3 py-1.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+    `inline-flex min-h-11 items-center rounded-full border px-3 py-1.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
       active ? "border-blue-600 bg-blue-600 text-white"
         : "border-slate-300 text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"}`;
   const big = "font-bold text-blue-600 dark:text-blue-400";

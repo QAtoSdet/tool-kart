@@ -41,9 +41,9 @@ export const ENGLISH_PASSWORD_LABELS: PasswordLabels = {
 
 const strengthColor: Record<string, string> = {
   Weak: "text-red-600 dark:text-red-400",
-  Fair: "text-amber-600 dark:text-amber-400",
+  Fair: "text-amber-700 dark:text-amber-400",
   Strong: "text-blue-600 dark:text-blue-400",
-  "Very strong": "text-green-600 dark:text-green-400",
+  "Very strong": "text-green-700 dark:text-green-400",
 };
 
 export function PasswordGenerator({ labels = ENGLISH_PASSWORD_LABELS }: { labels?: PasswordLabels }) {
@@ -102,8 +102,8 @@ export function PasswordGenerator({ labels = ENGLISH_PASSWORD_LABELS }: { labels
             onClick={() => setMode(m)}
             className={
               mode === m
-                ? "rounded-full bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
-                : "rounded-full border border-slate-300 px-3 py-1.5 text-sm text-slate-700 dark:border-slate-600 dark:text-slate-200"
+                ? "inline-flex min-h-11 items-center rounded-full bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
+                : "inline-flex min-h-11 items-center rounded-full border border-slate-300 px-3 py-1.5 text-sm text-slate-700 dark:border-slate-600 dark:text-slate-200"
             }
           >
             {label}

@@ -28,6 +28,7 @@ import { metadata as gstRatesEnMeta } from "../guides/gst-rates-list-by-item/pag
 import HindiSscPage, { metadata as sscHiMeta } from "./exams/ssc-chsl-photo-signature-size/page";
 import { calculateEmi, formatINR } from "@/lib/emi";
 import { GST_ITEMS } from "@/lib/gst-items";
+import { formatDisplayDate } from "@/lib/display-date";
 
 const BASE = /^https:\/\/www\.tool-kart\.com/;
 
@@ -414,7 +415,7 @@ describe("Batch 8 Hindi parity", () => {
       for (const u of exam.uploads) {
         if (u.uploadable) expect(text, `${slug}/${u.id}`).toContain(`${u.minKb}–${u.maxKb} KB`);
       }
-      expect(text).toContain(exam.lastChecked);
+      expect(text).toContain(formatDisplayDate(exam.lastChecked, "hi"));
       expect(text).not.toContain("गहरे नीले");
       expect(text).toContain("काली स्याही के पेन");
       const copy = HINDI_EXAMS.find((e) => e.slug === slug)!;

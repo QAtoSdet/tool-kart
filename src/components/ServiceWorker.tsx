@@ -62,7 +62,7 @@ export function ServiceWorker() {
       <button
         type="button"
         onClick={() => waiting.postMessage({ type: "SKIP_WAITING" })}
-        className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="inline-flex min-h-11 items-center rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
       >
         {hindi ? "रिफ़्रेश करें" : "Refresh"}
       </button>

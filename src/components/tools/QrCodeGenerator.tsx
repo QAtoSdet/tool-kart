@@ -203,8 +203,8 @@ export function QrCodeGenerator({ labels = ENGLISH_QR_LABELS }: { labels?: QrLab
               onClick={() => setKind(k)}
               className={
                 kind === k
-                  ? "rounded-full bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
-                  : "rounded-full border border-slate-300 px-3 py-1.5 text-sm text-slate-700 dark:border-slate-600 dark:text-slate-200"
+                  ? "inline-flex min-h-11 items-center rounded-full bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
+                  : "inline-flex min-h-11 items-center rounded-full border border-slate-300 px-3 py-1.5 text-sm text-slate-700 dark:border-slate-600 dark:text-slate-200"
               }
             >
               {labels.kinds[k]}

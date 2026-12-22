@@ -611,7 +611,7 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
                   type="button"
                   aria-label={`${labels.moveUp}: ${labels.pageN(idx + 1)}`}
                   disabled={idx === 0}
-                  className="rounded px-2 py-1 text-sm disabled:opacity-30"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded px-2 py-1 text-sm disabled:opacity-30"
                   onClick={() => {
                     setResult(null);
                     setPages((prev) => {
@@ -625,7 +625,7 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
                   type="button"
                   aria-label={`${labels.moveDown}: ${labels.pageN(idx + 1)}`}
                   disabled={idx === pages.length - 1}
-                  className="rounded px-2 py-1 text-sm disabled:opacity-30"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded px-2 py-1 text-sm disabled:opacity-30"
                   onClick={() => {
                     setResult(null);
                     setPages((prev) => {
@@ -638,7 +638,7 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
                 <button
                   type="button"
                   aria-label={`${labels.replacePage}: ${labels.pageN(idx + 1)}`}
-                  className="rounded px-2 py-1 text-sm"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded px-2 py-1 text-sm"
                   onClick={() => {
                     replaceIdRef.current = page.id;
                     replaceRef.current?.click();
@@ -647,7 +647,7 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
                 <button
                   type="button"
                   aria-label={`${labels.deletePage}: ${labels.pageN(idx + 1)}`}
-                  className="rounded px-2 py-1 text-sm text-red-600 dark:text-red-400"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded px-2 py-1 text-sm text-red-600 dark:text-red-400"
                   onClick={() => {
                     setResult(null);
                     setPages((prev) => prev.filter((p) => p.id !== page.id));
@@ -703,7 +703,7 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
                   key={i}
                   type="button"
                   aria-label={labels.cornerLabel(labels.cornerNames[i])}
-                  className="absolute h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-blue-600 shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  className="absolute h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full after:absolute after:-inset-1.5 after:content-[''] border-2 border-white bg-blue-600 shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                   style={{
                     left: `${(corner.x / selected.source.width) * 100}%`,
                     top: `${(corner.y / selected.source.height) * 100}%`,

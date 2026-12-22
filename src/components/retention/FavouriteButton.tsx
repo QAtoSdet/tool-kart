@@ -67,7 +67,7 @@ export function FavouriteButton({
       }}
       className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
         fav
-          ? "text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/40"
+          ? "text-amber-600 hover:bg-amber-50 dark:text-amber-400 dark:hover:bg-amber-950/40"
           : "text-slate-500 hover:bg-slate-100 hover:text-amber-600 dark:text-slate-400 dark:hover:bg-slate-800"
       } ${mounted ? "" : "invisible"} ${className}`}
     >

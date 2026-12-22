@@ -88,7 +88,7 @@ export function ExamResizer({ uploads, examSlug }: { uploads: ExamUpload[]; exam
               aria-pressed={u.id === selected.id}
               onClick={() => setSelectedId(u.id)}
               className={
-                "rounded-full border px-3 py-1.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 " +
+                "inline-flex min-h-11 items-center rounded-full border px-3 py-1.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 " +
                 (u.id === selected.id
                   ? "border-blue-600 bg-blue-600 text-white"
                   : "border-slate-300 text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800")

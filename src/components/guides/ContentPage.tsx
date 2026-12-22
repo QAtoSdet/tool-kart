@@ -8,6 +8,7 @@ import { getGuideBySlug, getRelatedGuides, type Guide } from "@/lib/guides";
 import { AffiliatePlacement } from "@/components/affiliate/AffiliatePlacement";
 import { ShareButtons } from "@/components/tools/ShareButtons";
 import { findHindiPage, hindiPath } from "@/lib/hindi";
+import { formatDisplayDate } from "@/lib/display-date";
 
 export interface TocItem {
   /** Section title shown in the contents list. */
@@ -84,8 +85,8 @@ export function ContentPage({
           {guide ? (
             <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
               By the Tool Kart team · Published{" "}
-              <time dateTime={guide.datePublished}>{guide.datePublished}</time> · Last updated{" "}
-              <time dateTime={guide.lastModified}>{guide.lastModified}</time> ·{" "}
+              <time dateTime={guide.datePublished}>{formatDisplayDate(guide.datePublished)}</time> · Last updated{" "}
+              <time dateTime={guide.lastModified}>{formatDisplayDate(guide.lastModified)}</time> ·{" "}
               <Link href="/about#how-we-check-facts" className="underline">
                 How we check facts
               </Link>

@@ -598,7 +598,7 @@ export function ImageCompressor({
             {result.blob.size < file.size ? (
               <>
                 {t.reducedBefore}{" "}
-                <span className="font-semibold text-green-600 dark:text-green-400">
+                <span className="font-semibold text-green-700 dark:text-green-400">
                   {reductionPercent(file.size, result.blob.size)}%
                 </span>{" "}
                 {t.reducedAfter(formatBytes(file.size), formatBytes(result.blob.size))}
