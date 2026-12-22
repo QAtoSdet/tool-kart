@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ToolIcon } from "@/components/ui/ToolIcon";
 import { Container } from "@/components/ui/Container";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -100,9 +101,7 @@ export function ContentPage({
             href={`/tools/${tool.slug}`}
             className="group mb-8 flex items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4 transition-colors hover:border-blue-300 hover:bg-blue-100/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-blue-900/50 dark:bg-blue-950/30 dark:hover:border-blue-800"
           >
-            <span aria-hidden className="text-2xl">
-              {tool.icon}
-            </span>
+            <ToolIcon slug={tool.slug} className="h-11 w-11" glyphClassName="h-6 w-6" />
             <div className="flex-1">
               <span className="block text-sm font-medium text-slate-900 group-hover:text-blue-700 dark:text-white dark:group-hover:text-blue-300">
                 Use the {tool.name} →

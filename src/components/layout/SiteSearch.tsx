@@ -8,6 +8,8 @@
  * Hindi labels are drafted, not native-reviewed.
  */
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { Glyph, IntentIcon, ToolIcon } from "@/components/ui/ToolIcon";
+import { INTENT_ICONS } from "@/lib/tool-icons";
 import { usePathname } from "next/navigation";
 import { buildSearchIndex, searchSite } from "@/lib/search";
 import { isHindiPath } from "./LegalLinks";
@@ -154,7 +156,20 @@ export function SiteSearch({ variant = "header" }: { variant?: "header" | "hero"
                   onMouseEnter={() => setActive(i)}
                   onMouseDown={(e) => e.preventDefault()}
                 >
-                  <a href={r.href} className="flex min-h-11 items-center gap-1.5" onClick={() => { setOpen(false); setQuery(""); }}>
+                  <a href={r.href} className="flex min-h-11 items-center gap-2.5" onClick={() => { setOpen(false); setQuery(""); }}>
+                    {r.kind === "tool" ? (
+                      <ToolIcon
+                        slug={r.href.replace(/^\/(hi\/)?tools\//, "")}
+                        className="h-7 w-7 rounded-md"
+                        glyphClassName="h-4 w-4"
+                      />
+                    ) : (
+                      <IntentIcon
+                        kind={r.kind === "exam" ? "exam" : "guide"}
+                        className="h-7 w-7 rounded-md"
+                        glyphClassName="h-4 w-4"
+                      />
+                    )}
                     <span className="font-medium">{r.title}</span>{" "}
                     <span className="text-xs text-slate-500 dark:text-slate-400">{t.kind[r.kind]}</span>
                   </a>
@@ -182,7 +197,7 @@ export function MobileSiteSearch() {
         onClick={() => setOpen((v) => !v)}
         className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200 dark:hover:bg-slate-800"
       >
-        <span aria-hidden className="text-lg leading-none">🔍</span>
+        <Glyph def={INTENT_ICONS.search} className="h-5 w-5" />
       </button>
       {open ? (
         <div className="absolute inset-x-0 top-14 z-40 border-b border-slate-200 bg-white px-4 py-3 shadow-lg dark:border-slate-700 dark:bg-slate-900">

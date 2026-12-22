@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ToolIcon } from "@/components/ui/ToolIcon";
 import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -57,9 +58,7 @@ export function CategoryHubView({ hub }: { hub: CategoryHub }) {
               <Link href={`/tools/${tool.slug}`} className="group block h-full">
                 <Card className="h-full transition-shadow group-hover:shadow-md">
                   <div className="flex items-start gap-3 pr-8">
-                    <span aria-hidden className="text-2xl">
-                      {tool.icon}
-                    </span>
+                    <ToolIcon slug={tool.slug} className="h-11 w-11" glyphClassName="h-6 w-6" />
                     <div>
                       <h2 className="font-semibold text-slate-900 group-hover:text-blue-600 dark:text-white">
                         {tool.name}

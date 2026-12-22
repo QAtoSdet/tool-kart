@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/Container";
+import { ToolIcon } from "@/components/ui/ToolIcon";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { PrivacyBadge } from "@/components/PrivacyBadge";
 import { MoreTools } from "@/components/tools/MoreTools";
@@ -84,9 +85,12 @@ export function ToolPage({
         <RecordRecentTool slug={slug} />
         <header className="mb-3 sm:mb-4">
           <div className="flex items-start justify-between gap-2">
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl text-slate-900 dark:text-white">
-              {title}
-            </h1>
+            <div className="flex items-center gap-3">
+              <ToolIcon slug={slug} className="h-11 w-11 rounded-xl" glyphClassName="h-6 w-6" />
+              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl text-slate-900 dark:text-white">
+                {title}
+              </h1>
+            </div>
             <FavouriteButton slug={slug} toolName={title} />
           </div>
           <p className="mt-1 text-sm text-slate-600 sm:mt-2 sm:text-base dark:text-slate-300">{description}</p>

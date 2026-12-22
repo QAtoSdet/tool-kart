@@ -8,6 +8,7 @@ import { SITE } from "@/lib/site";
 import { getAvailableTools } from "@/lib/tools";
 import { getAvailableHubs } from "@/lib/categories";
 import { FooterLegalLinks } from "./LegalLinks";
+import { Logo } from "@/components/ui/Logo";
 
 export function Footer() {
   const tools = getAvailableTools();
@@ -21,7 +22,7 @@ export function Footer() {
     <footer className="mt-16 border-t border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900">
       <Container className="grid gap-8 py-10 sm:grid-cols-2 md:grid-cols-4">
         <div>
-          <p className="font-semibold text-slate-900 dark:text-white">{SITE.name}</p>
+          <p className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white"><Logo className="h-6 w-6" />{SITE.name}</p>
           <p className="mt-2 max-w-xs text-sm text-slate-600 dark:text-slate-400">
             {SITE.tagline}. Everything runs in your browser — your files never leave your device. Pages you have visited can reopen offline.
           </p>

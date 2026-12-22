@@ -6,5 +6,5 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
-  return renderOgImage("PDF Tools", "📄");
+  return renderOgImage("PDF Tools", "pdf-tools");
 }

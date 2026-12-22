@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Glyph, ToolIcon } from "@/components/ui/ToolIcon";
+import { INTENT_ICONS } from "@/lib/tool-icons";
 import Link from "next/link";
 import type { Tool } from "@/lib/tools";
 import { usePathname } from "next/navigation";
@@ -43,9 +45,7 @@ export function ToolsMenu({ tools }: { tools: Tool[] }) {
         className="flex min-h-11 items-center gap-1 rounded-md px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
       >
         {hindi ? "टूल" : "Tools"}
-        <span aria-hidden className={"text-xs transition-transform " + (open ? "rotate-180" : "")}>
-          ▾
-        </span>
+        <Glyph def={INTENT_ICONS.chevron} className={"h-3.5 w-3.5 transition-transform " + (open ? "rotate-180" : "")} />
       </button>
 
       {open ? (
@@ -61,9 +61,7 @@ export function ToolsMenu({ tools }: { tools: Tool[] }) {
                     onClick={() => setOpen(false)}
                     className="flex min-h-11 items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200 dark:hover:bg-slate-800"
                   >
-                    <span aria-hidden className="text-base">
-                      {tool.icon}
-                    </span>
+                    <ToolIcon slug={tool.slug} className="h-7 w-7 rounded-md" glyphClassName="h-4 w-4" />
                     {hi ? hi.name : tool.name}
                   </Link>
                 </li>

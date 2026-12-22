@@ -1,9 +1,11 @@
 import { ImageResponse } from "next/og";
+import { OgLogo } from "@/components/seo/og";
 
 /**
- * PWA icons generated as code (192/512 PNG + maskable 512) — same toolbox
- * mark as public/icon.svg. Chrome installability needs real PNG sizes;
- * generating them here keeps binary files out of the repo.
+ * PWA icons generated as code (192/512 PNG + maskable 512) — the toolbox
+ * logo mark (identity batch), same as public/icon.svg. Chrome
+ * installability needs real PNG sizes; generating them here keeps binary
+ * files out of the repo.
  */
 export const runtime = "edge";
 
@@ -22,8 +24,8 @@ export async function GET(
   if (!spec) return new Response("Not found", { status: 404 });
   const { px, maskable } = spec;
   // Maskable icons get cropped to a circle/squircle: keep the mark inside
-  // the central safe zone with full-bleed background.
-  const pad = maskable ? px * 0.22 : px * 0.08;
+  // the central safe zone with full-bleed brand background.
+  const mark = maskable ? px * 0.62 : px;
   return new ImageResponse(
     (
       <div
@@ -33,22 +35,10 @@ export async function GET(
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#2563eb",
-          borderRadius: maskable ? 0 : px * 0.22,
+          background: "#0f766e",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: px - pad * 2,
-            height: px - pad * 2,
-            fontSize: (px - pad * 2) * 0.72,
-          }}
-        >
-          🧰
-        </div>
+        <OgLogo size={mark} />
       </div>
     ),
     {

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Glyph } from "@/components/ui/ToolIcon";
+import { INTENT_ICONS } from "@/lib/tool-icons";
 import {
   RETENTION_EVENT,
   isFavourite,
@@ -71,7 +73,7 @@ export function FavouriteButton({
           : "text-slate-500 hover:bg-slate-100 hover:text-amber-600 dark:text-slate-400 dark:hover:bg-slate-800"
       } ${mounted ? "" : "invisible"} ${className}`}
     >
-      <span aria-hidden>{fav ? "★" : "☆"}</span>
+      <span aria-hidden className={fav ? "[&>svg]:fill-current" : undefined}><Glyph def={INTENT_ICONS.star} className="h-5 w-5" /></span>
     </button>
   );
 }

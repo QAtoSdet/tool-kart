@@ -25,8 +25,7 @@ export interface Tool {
   description: string;
   /** Grouping for the homepage */
   category: ToolCategory;
-  /** Simple emoji icon (keeps bundle tiny, no icon library needed) */
-  icon: string;
+  /** Icon glyph lives in src/lib/tool-icons.ts keyed by slug (identity batch). */
   /** Primary search keywords this tool targets (used for SEO/meta keywords) */
   keywords: string[];
   /** Whether the tool page is implemented and should be linked/indexed */
@@ -46,7 +45,6 @@ export const TOOLS: Tool[] = [
     description:
       "Compress and resize JPG, PNG and WebP images — one or a batch of 20 with ZIP download — right in your browser. No upload, fully private.",
     category: "Image",
-    icon: "🖼️",
     keywords: [
       "image compressor",
       "compress image online",
@@ -65,7 +63,6 @@ export const TOOLS: Tool[] = [
     description:
       "Get a photo under 20, 50, 100 KB or any size for exam and job forms. Automatic, private, no upload.",
     category: "Image",
-    icon: "📏",
     keywords: [
       "compress image to 50kb",
       "compress image to 20kb",
@@ -85,7 +82,6 @@ export const TOOLS: Tool[] = [
     description:
       "Convert JPG, PNG and WebP images — one or a batch of 20 with ZIP download — in your browser without uploading them.",
     category: "Image",
-    icon: "🔄",
     keywords: [
       "image format converter",
       "png to jpg",
@@ -105,7 +101,6 @@ export const TOOLS: Tool[] = [
     description:
       "Clean a photographed signature — whiten the background, darken the ink, trim margins — then resize it to your exam's exact KB and pixel limits. No upload.",
     category: "Image",
-    icon: "✍️",
     keywords: [
       "signature cleaner",
       "signature resize",
@@ -125,7 +120,6 @@ export const TOOLS: Tool[] = [
     description:
       "Make a 35 × 45 mm passport-size photo at 300 DPI and a print sheet of copies for 4 × 6 inch paper or A4. Free, private, no upload.",
     category: "Image",
-    icon: "🪪",
     keywords: [
       "passport size photo maker",
       "passport photo maker online",
@@ -144,7 +138,6 @@ export const TOOLS: Tool[] = [
     description:
       "Change your photo background to plain white for exam forms, fix edges with a brush, then crop and resize to your preset KB. No upload.",
     category: "Image",
-    icon: "⬜",
     keywords: [
       "white background photo maker",
       "photo background white",
@@ -164,7 +157,6 @@ export const TOOLS: Tool[] = [
     description:
       "Merge, split, compress, rotate, crop, password-protect, add page numbers or a watermark, images to PDF, PDF to JPG — without uploading.",
     category: "Documents",
-    icon: "📄",
     keywords: [
       "pdf tools",
       "pdf optimizer",
@@ -180,7 +172,6 @@ export const TOOLS: Tool[] = [
     description:
       "Combine PDFs into one document: reorder files, remove or rotate pages, add more any time. No upload, no watermark.",
     category: "Documents",
-    icon: "📄",
     keywords: [
       "merge pdf",
       "merge pdf files online",
@@ -198,7 +189,6 @@ export const TOOLS: Tool[] = [
     description:
       "Tap pages to extract, split by ranges or every N pages. Free, private, no upload.",
     category: "Documents",
-    icon: "📄",
     keywords: [
       "split pdf",
       "extract pages from pdf",
@@ -215,7 +205,6 @@ export const TOOLS: Tool[] = [
     description:
       "Turn JPG/PNG photos and scans into one PDF: A4, Letter or fit-to-image, reorder and rotate. No upload.",
     category: "Documents",
-    icon: "🖼️",
     keywords: [
       "image to pdf",
       "jpg to pdf",
@@ -233,7 +222,6 @@ export const TOOLS: Tool[] = [
     description:
       "Scan paper documents to a clean multi-page PDF in your browser: auto corners, straighten, black & white or colour, under 100/200/500 KB. No upload.",
     category: "Documents",
-    icon: "📠",
     keywords: [
       "document scanner",
       "scan to pdf",
@@ -253,7 +241,6 @@ export const TOOLS: Tool[] = [
     description:
       "Convert PDF pages to JPG or PNG images: tap pages from previews, 150 or 300 DPI, download singly or as ZIP. No upload, no watermark.",
     category: "Documents",
-    icon: "🖼️",
     keywords: [
       "pdf to jpg",
       "pdf to image",
@@ -271,7 +258,6 @@ export const TOOLS: Tool[] = [
     description:
       "Shrink a PDF under a 100, 200 or 500 KB form limit by recompressing scan images. Private, no upload.",
     category: "Documents",
-    icon: "🗜️",
     keywords: [
       "compress pdf to 100kb",
       "compress pdf to 200kb",
@@ -289,7 +275,6 @@ export const TOOLS: Tool[] = [
     description:
       "Rotate PDF pages 90, 180 or 270 degrees — all pages or just the sideways ones. No re-rendering, no upload, quality unchanged.",
     category: "Documents",
-    icon: "🔄",
     keywords: [
       "rotate pdf",
       "rotate pdf pages",
@@ -307,7 +292,6 @@ export const TOOLS: Tool[] = [
     description:
       "Stamp page numbers on a PDF: 6 positions, 1 / Page 1 / 1 of N / roman formats, start number, skip cover page. No upload.",
     category: "Documents",
-    icon: "🔢",
     keywords: [
       "add page numbers to pdf",
       "pdf page numbering",
@@ -324,7 +308,6 @@ export const TOOLS: Tool[] = [
     description:
       "Add a text or logo watermark to a PDF: DRAFT, COPY, CONFIDENTIAL or your logo, with opacity, angle and tiling. No upload.",
     category: "Documents",
-    icon: "💧",
     keywords: [
       "watermark pdf",
       "add watermark to pdf",
@@ -341,7 +324,6 @@ export const TOOLS: Tool[] = [
     description:
       "Create UPI payment, Wi-Fi, contact-card, URL and text QR codes. Download PNG/SVG or copy the image. Free, private, no expiry.",
     category: "Generators",
-    icon: "🔳",
     keywords: [
       "qr code generator",
       "qr code generator free",
@@ -359,7 +341,6 @@ export const TOOLS: Tool[] = [
     description:
       "Exact age from date of birth, age on an exam cut-off date with eligibility check, add/subtract dates and days between dates.",
     category: "Calculators",
-    icon: "🎂",
     keywords: [
       "age calculator",
       "age calculator online",
@@ -377,7 +358,6 @@ export const TOOLS: Tool[] = [
     description:
       "EMI calculator with prepayment modelling (reduce tenure or EMI), tenure in years or months, processing-fee effective cost and a monthly schedule.",
     category: "Finance",
-    icon: "🏦",
     keywords: [
       "emi calculator",
       "loan emi calculator",
@@ -395,7 +375,6 @@ export const TOOLS: Tool[] = [
     description:
       "Convert length, weight, area (state-labelled bigha, katha, guntha, acre, hectare), temperature, volume, speed, data and time, with an all-units table.",
     category: "Converters",
-    icon: "📐",
     keywords: [
       "unit converter",
       "length converter",
@@ -416,7 +395,6 @@ export const TOOLS: Tool[] = [
     description:
       "Add or remove GST at current or custom rates with CGST/SGST or IGST split, invoice breakdown and amount in words.",
     category: "Finance",
-    icon: "🧾",
     keywords: [
       "gst calculator",
       "gst calculator india",
@@ -436,7 +414,6 @@ export const TOOLS: Tool[] = [
     description:
       "Create a GST tax invoice in your browser: CGST/SGST or IGST auto-split, GSTIN check, HSN, amount in words, UPI QR, A4 print/PDF. No upload.",
     category: "Finance",
-    icon: "🧾",
     keywords: [
       "gst invoice generator",
       "gst invoice maker",
@@ -455,7 +432,6 @@ export const TOOLS: Tool[] = [
     description:
       "SIP calculator with step-up, lumpsum, target and return-finder modes, year-by-year table, inflation view and equity tax estimate. Runs in your browser.",
     category: "Finance",
-    icon: "📈",
     keywords: [
       "sip calculator",
       "sip calculator india",
@@ -483,7 +459,6 @@ export const TOOLS: Tool[] = [
     description:
       "Compare income tax under the new and old regimes for AY 2026-27, with 80C, 80D, HRA, NPS and home-loan deduction breakdown.",
     category: "Finance",
-    icon: "🧮",
     keywords: [
       "income tax calculator",
       "income tax calculator fy 2026-27",
@@ -501,7 +476,6 @@ export const TOOLS: Tool[] = [
     description:
       "Convert annual CTC to monthly in-hand salary with basic/HRA breakup, PF, professional tax and old vs new regime income tax.",
     category: "Finance",
-    icon: "💼",
     keywords: [
       "salary calculator",
       "ctc to in hand salary calculator",
@@ -520,7 +494,6 @@ export const TOOLS: Tool[] = [
     description:
       "HRA exemption by the least-of-three rule: actual HRA, rent minus 10% of basic+DA, and the 50%/40% city cap (eight 50% cities from Apr 2026).",
     category: "Finance",
-    icon: "🏠",
     keywords: [
       "hra calculator",
       "hra exemption calculator",
@@ -538,7 +511,6 @@ export const TOOLS: Tool[] = [
     description:
       "Generate 1–12 monthly rent receipts for HRA claims: amount in words (English + Hindi), landlord PAN warning, revenue-stamp box, A4 print/PDF. No upload.",
     category: "Finance",
-    icon: "🏠",
     keywords: [
       "rent receipt generator",
       "rent receipt for hra",
@@ -557,7 +529,6 @@ export const TOOLS: Tool[] = [
     description:
       "FD and RD maturity with quarterly compounding, plus simple vs compound interest side by side.",
     category: "Finance",
-    icon: "💰",
     keywords: [
       "compound interest calculator",
       "simple interest calculator",
@@ -577,7 +548,6 @@ export const TOOLS: Tool[] = [
     description:
       "PPF maturity calculator at the notified 7.1% rate (Oct–Dec 2026): monthly or yearly deposits, 5th-of-month interest rule, 15-year term and 5-year extensions.",
     category: "Finance",
-    icon: "🏛️",
     keywords: [
       "ppf calculator",
       "ppf calculator india",
@@ -596,7 +566,6 @@ export const TOOLS: Tool[] = [
     description:
       "Sukanya Samriddhi Yojana maturity calculator at the notified 8.2% rate (Oct–Dec 2026): deposits for 15 years, maturity at 21 years, year-by-year table.",
     category: "Finance",
-    icon: "👧",
     keywords: [
       "sukanya samriddhi calculator",
       "ssy calculator",
@@ -614,7 +583,6 @@ export const TOOLS: Tool[] = [
     description:
       "NPS corpus at 60 from monthly contributions, with December 2025 exit rules: up to 80% lump sum, at least 20% annuity, pension and tax split.",
     category: "Finance",
-    icon: "🌅",
     keywords: [
       "nps calculator",
       "nps calculator india",
@@ -634,7 +602,6 @@ export const TOOLS: Tool[] = [
     description:
       "Gratuity by the 15/26 formula on last basic + DA: 5-year rule, fixed-term from 1 year, ₹20 lakh ceiling and tax-exempt part.",
     category: "Finance",
-    icon: "🎁",
     keywords: [
       "gratuity calculator",
       "gratuity calculator india",
@@ -653,7 +620,6 @@ export const TOOLS: Tool[] = [
     description:
       "Marks percentage subject-wise, discount from MRP, X% of a number, percentage increase/decrease and percentage difference.",
     category: "Calculators",
-    icon: "％",
     keywords: [
       "percentage calculator",
       "percent of a number",
@@ -672,7 +638,6 @@ export const TOOLS: Tool[] = [
     description:
       "Convert CGPA to percentage with the official CBSE, VTU, GTU or Anna University formula, build semester CGPA credit-wise, and find the SGPA needed for a target.",
     category: "Calculators",
-    icon: "🎓",
     keywords: [
       "cgpa to percentage",
       "cgpa to percentage calculator",
@@ -692,7 +657,6 @@ export const TOOLS: Tool[] = [
     description:
       "Count words and characters (Hindi/Devanagari-aware), keyword density, readability estimate, reading/speaking time and platform limits.",
     category: "Calculators",
-    icon: "🔤",
     keywords: [
       "word counter",
       "character counter",
@@ -710,7 +674,6 @@ export const TOOLS: Tool[] = [
     description:
       "Create strong random passwords and passphrases in your browser, with exact entropy bits, exclude-look-alikes and bulk generate.",
     category: "Generators",
-    icon: "🔑",
     keywords: [
       "password generator",
       "strong password generator",
@@ -728,7 +691,6 @@ export const TOOLS: Tool[] = [
     description:
       "EPF balance at retirement at the declared 8.25% rate (FY2025-26): 12% + employer split, EPS pension share, ₹25,000 wage ceiling, VPF and tax flag.",
     category: "Finance",
-    icon: "🏦",
     keywords: [
       "epf calculator",
       "pf calculator",
@@ -749,7 +711,6 @@ export const TOOLS: Tool[] = [
     description:
       "Crop PDF pages by trimming margins — all pages or selected ones, with preview. No upload, no watermark.",
     category: "Documents",
-    icon: "✂️",
     keywords: [
       "crop pdf",
       "crop pdf pages",
@@ -767,7 +728,6 @@ export const TOOLS: Tool[] = [
     description:
       "Add an AES-256 password to a PDF, or remove a password you know — entirely in your browser, no upload.",
     category: "Documents",
-    icon: "🔒",
     keywords: [
       "protect pdf",
       "password protect pdf",
@@ -786,7 +746,6 @@ export const TOOLS: Tool[] = [
     description:
       "How much loan can you get on your salary? FOIR-based eligibility with existing EMIs, co-applicant income, RBI home-loan LTV caps and sensitivity table.",
     category: "Finance",
-    icon: "🏦",
     keywords: [
       "loan eligibility calculator",
       "home loan eligibility calculator",
@@ -805,7 +764,6 @@ export const TOOLS: Tool[] = [
     description:
       "Format, validate and minify JSON in your browser with exact error line/column and a tree view. Nothing is uploaded.",
     category: "Developer",
-    icon: "{ }",
     keywords: ["json formatter", "json validator", "format json online", "json beautifier", "json minifier", "validate json"],
     available: true,
     lastModified: "2026-12-21",
@@ -816,7 +774,6 @@ export const TOOLS: Tool[] = [
     description:
       "Encode text or files to Base64 and decode back, UTF-8 safe for Hindi and emoji, URL-safe option. Private, no upload.",
     category: "Developer",
-    icon: "64",
     keywords: ["base64 encode", "base64 decode", "base64 encoder online", "file to base64", "base64 to file"],
     available: true,
     lastModified: "2026-12-21",
@@ -827,7 +784,6 @@ export const TOOLS: Tool[] = [
     description:
       "Percent-encode or decode URLs and query strings, edit query parameters in a table. Private, in your browser.",
     category: "Developer",
-    icon: "%",
     keywords: ["url encode", "url decode", "percent encoding", "encodeURIComponent online", "query string parser"],
     available: true,
     lastModified: "2026-12-21",
@@ -840,7 +796,6 @@ export const TOOLS: Tool[] = [
     description:
       "Body mass index on both WHO global (25/30) and Indian/Asian (23/25) cut-offs, healthy weight range and waist-to-height. Private, no upload.",
     category: "Health",
-    icon: "⚖️",
     keywords: ["bmi calculator", "bmi calculator india", "body mass index calculator", "healthy weight calculator", "bmi chart india", "waist to height ratio"],
     available: true,
     lastModified: "2026-12-21",
@@ -851,7 +806,6 @@ export const TOOLS: Tool[] = [
     description:
       "Daily calorie burn by Mifflin–St Jeor BMR × activity (TDEE), with maintain/lose/gain targets and macro split. Private, no upload.",
     category: "Health",
-    icon: "🔥",
     keywords: ["bmr calculator", "tdee calculator", "calorie calculator", "daily calorie calculator", "maintenance calories", "mifflin st jeor calculator"],
     available: true,
     lastModified: "2026-12-21",

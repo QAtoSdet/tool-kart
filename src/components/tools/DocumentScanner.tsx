@@ -372,7 +372,7 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
       loupe.width,
       loupe.height,
     );
-    ctx.strokeStyle = "#2563eb";
+    ctx.strokeStyle = "#0f766e";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(loupe.width / 2, 0);
@@ -694,7 +694,7 @@ export function DocumentScanner({ lang = "en" }: { lang?: "en" | "hi" }) {
                 <polygon
                   points={selected.corners.map((p) => `${p.x},${p.y}`).join(" ")}
                   fill="rgba(37,99,235,0.12)"
-                  stroke="#2563eb"
+                  stroke="#0f766e"
                   strokeWidth={Math.max(selected.source.width, selected.source.height) / 220}
                 />
               </svg>

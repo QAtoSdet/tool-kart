@@ -1,5 +1,26 @@
 # Project status — at a glance
 
+## Update 2026-12-22 night (Identity batch, UI/UX audit items 9–10)
+- Brand colour: deep teal #0f766e replaces default Tailwind blue
+  (blue-* scale remapped in globals.css @theme so every button/link/
+  focus utility rebrands at once; brand-* tokens for new code).
+  Rationale: distinctive vs blue/red competitors, trust + money
+  associations, WCAG AA both ways (5.47:1 on white / white on it;
+  bright #2dd4bf 9.59:1 on slate-900 dark). Amber #f59e0b is the
+  logo-latch accent only, never small text.
+- Logo: inline SVG toolbox mark (teal tile, white box, amber latch)
+  in header/footer, public/icon.svg (aria-label fixed ToolNest ->
+  Tool Kart), PWA 192/512/maskable icons and OG images — 🧰 retired.
+- Icon system: 45 unique stroke glyphs (src/lib/tool-icons.ts, no
+  icon-library dependency) + 8 category + intent/guide/lock/menu/
+  search/chevron/star glyphs, applied to homepage intent/popular/
+  category/all-tools, hubs, tool headers EN+Hindi, search results,
+  menus, favourites/recents, guide CTA, 404, OG share images.
+  Registry emoji `icon` field removed; tests pin uniqueness, no
+  emoji in registry/cards, logo/favicon/manifest agreement, contrast.
+- Sitemap unchanged 169, 45 tools, links/trust elements kept.
+  Remaining UI/UX: progress states, favourite hint, Hindi homepage.
+
 ## Update 2026-12-22 night (Homepage restructure, UI/UX audit item 8)
 - Search hero stays primary; three intent paths added (Exam forms /
   Money & salary / PDF & photos, curated links + hub each); Popular
