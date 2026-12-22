@@ -67,6 +67,13 @@ export interface Exam {
   sources: ExamSource[];
   /** ISO date the figures were last checked against the sources. */
   lastChecked: string;
+  /**
+   * ISO date by which the figures should be re-checked against the official
+   * notice (next cycle or one month after lastChecked, whichever is sooner).
+   * Set for pages whose lastChecked is ageing; never bump lastChecked itself
+   * without actually re-reading the official source.
+   */
+  recheckDue?: string;
   keywords: string[];
 }
 
@@ -326,6 +333,7 @@ export const EXAMS: Exam[] = [
       },
     ],
     lastChecked: "2026-11-14",
+    recheckDue: "2027-01-14",
     keywords: [
       "rrb ntpc signature size",
       "rrb ntpc photo size 2026",
@@ -965,6 +973,7 @@ export const EXAMS: Exam[] = [
       },
     ],
     lastChecked: "2026-12-13",
+    recheckDue: "2027-01-13",
     keywords: ["rrb group d photo size", "rrb group d signature size", "rrb group d photo 50 to 100 kb", "group d signature 30 to 50 kb"],
   },
   {
@@ -1077,6 +1086,7 @@ export const EXAMS: Exam[] = [
       },
     ],
     lastChecked: "2026-12-13",
+    recheckDue: "2027-01-13",
     keywords: ["nicl ao photo size", "nicl ao signature size", "nicl ao 2026 photo size", "nicl ao declaration size"],
   },
   {
@@ -1163,6 +1173,7 @@ export const EXAMS: Exam[] = [
       },
     ],
     lastChecked: "2026-12-13",
+    recheckDue: "2027-01-13",
     keywords: ["tnpsc group 4 photo size", "tnpsc signature size", "tnpsc photo 20 to 50 kb", "tnpsc group 4 signature 10 to 20 kb"],
   },
 ];

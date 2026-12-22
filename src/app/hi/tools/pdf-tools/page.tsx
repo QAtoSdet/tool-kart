@@ -96,6 +96,14 @@ export default function HindiPdfToolsPage() {
               </Link>{" "}
               आमतौर पर बेहतर काम करता है।
             </p>
+            <p>
+              यह पेज all-in-one hub है: जोड़ना, अलग करना, छोटा करना, Image से PDF और optimize एक
+              ही जगह, तरीका बदलकर। नीचे के अलग-अलग पेज वही निजी टूल एक काम पर केंद्रित करके चलाते
+              हैं — जिस पर भी पहुँचें, दस्तावेज़ आपके डिवाइस पर ही रहते हैं। काग़ज़ के दस्तावेज़ पहले
+              स्कैन करने हैं?{" "}
+              <Link href="/hi/tools/document-scanner" className={link}>डॉक्यूमेंट स्कैनर</Link>{" "}
+              हर पेज को सीधा और साफ़ करके PDF बनाता है।
+            </p>
             <h2 className={h2}>आपको कौन सा PDF टूल चाहिए?</h2>
             <ul className="list-disc space-y-2 pl-6">
               <li>

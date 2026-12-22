@@ -164,6 +164,15 @@ export default function PdfToolsPage() {
               walks through the order, page ranges and size limits step by step.
             </p>
             <p>
+              This page is the all-in-one hub: merge, split, compress, image-to-PDF and optimize in
+              one place with a mode switcher. The dedicated pages below run the same private tools
+              focused on a single job, with their own guides and settings — use whichever you
+              landed on; your documents stay on your device either way. Paper documents to scan
+              first? The{" "}
+              <Link href="/tools/document-scanner" className="text-blue-600 underline dark:text-blue-400">document scanner</Link>{" "}
+              straightens and cleans each page into a PDF, optionally under a form size limit.
+            </p>
+            <p>
               Doing one specific job? The dedicated{" "}
               <Link href="/tools/merge-pdf" className="text-blue-600 underline dark:text-blue-400">
                 merge PDF

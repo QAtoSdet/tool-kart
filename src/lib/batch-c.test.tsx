@@ -29,7 +29,7 @@ describe("Batch C guides", () => {
     expect(GUIDES).toHaveLength(17);
     for (const g of GUIDES) {
       expect(g.datePublished <= g.lastModified, g.slug).toBe(true);
-      expect(g.lastModified <= "2026-12-21", g.slug).toBe(true);
+      expect(g.lastModified <= "2026-12-23", g.slug).toBe(true);
     }
   });
 
@@ -115,7 +115,8 @@ describe("Batch C hubs", () => {
         expect(f.question.length, hub.slug).toBeGreaterThan(20);
         expect(f.answer.length, hub.slug).toBeGreaterThan(60);
       }
-      expect(hub.lastModified).toBe("2026-12-21");
+      // Converters hub deepened in Overnight Batch 3 (2026-12-23).
+      expect(["2026-12-21", "2026-12-23"], hub.slug).toContain(hub.lastModified);
     }
   });
 

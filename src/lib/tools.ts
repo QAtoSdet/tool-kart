@@ -93,7 +93,7 @@ export const TOOLS: Tool[] = [
       "jpg to webp",
     ],
     available: true,
-    lastModified: "2026-12-21",
+    lastModified: "2026-12-23",
   },
   {
     slug: "signature-cleaner",
@@ -164,7 +164,7 @@ export const TOOLS: Tool[] = [
       "reduce pdf file size",
     ],
     available: true,
-    lastModified: "2026-12-21",
+    lastModified: "2026-12-23",
   },
   {
     slug: "merge-pdf",
@@ -387,7 +387,7 @@ export const TOOLS: Tool[] = [
       "acre to hectare",
     ],
     available: true,
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-23",
   },
   {
     slug: "gst-calculator",
@@ -666,7 +666,7 @@ export const TOOLS: Tool[] = [
       "hindi word counter",
     ],
     available: true,
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-23",
   },
   {
     slug: "password-generator",

@@ -19,6 +19,7 @@ const toc: TocItem[] = [
   { text: "The three formats at a glance", href: "#at-a-glance" },
   { text: "When converting makes a file bigger", href: "#bigger" },
   { text: "Which format to pick", href: "#which" },
+  { text: "HEIC: the iPhone format", href: "#heic" },
 ];
 
 const faqs: FaqItem[] = [
@@ -31,6 +32,11 @@ const faqs: FaqItem[] = [
     question: "Can every website open WebP images?",
     answer:
       "Every current major browser displays WebP. Some upload forms, especially older government and exam portals, still only accept JPG or PNG, so check the form's instructions first.",
+  },
+  {
+    question: "Why won't a form or website accept my iPhone HEIC photo?",
+    answer:
+      "HEIC is the format iPhones save photos in by default. It is efficient on the phone, but many upload forms, Windows PCs without the HEIF/HEVC extensions, and browsers other than Safari cannot open it. Convert a copy to JPG with the image format converter — the conversion happens on your device — and keep the HEIC original in your photo library.",
   },
   {
     question: "Why did my image get bigger after converting?",
@@ -61,7 +67,10 @@ export default function JpgVsPngVsWebpGuidePage() {
         <p>
           JPG, PNG and WebP can all hold the same picture, but they store it in different ways. Pick
           the wrong one and you get a file that&apos;s too big for a form, or a logo with a white box
-          around it. Here is what each one is for.
+          around it. Here is what each one is for. This guide explains the choice; to actually switch
+          a file, use the <a href="/tools/image-format-converter">image format converter</a>, and to
+          hit an exact upload limit afterwards, use{" "}
+          <a href="/tools/compress-image-to-kb">compress image to KB</a>.
         </p>
 
         <h2 id="at-a-glance">The three formats at a glance</h2>
@@ -133,6 +142,24 @@ export default function JpgVsPngVsWebpGuidePage() {
             images itself.
           </li>
         </ul>
+
+        <h2 id="heic">HEIC: the iPhone format</h2>
+        <p>
+          If your photo file ends in .heic, it came from an iPhone (or some Android phones), which
+          save in HEIC/HEIF by default because it stores a photo in less space than JPG. The catch
+          is compatibility: many exam and job portals, older Windows PCs and browsers other than
+          Safari cannot open HEIC at all, so the upload simply fails. The fix is to convert a copy
+          to JPG for the form or website and keep the HEIC original — converting does not improve
+          or harm the photo, it just re-stores it in a format everything accepts. The{" "}
+          <a href="/tools/image-format-converter">image format converter</a> decodes HEIC on your
+          device, so the photo is never uploaded.
+        </p>
+        <p>
+          One more trap: converting a transparent PNG logo to JPG fills the transparent area with
+          white, and converting any photo to PNG usually makes it much larger, not better. Convert
+          for compatibility, compress for size — they are different jobs. Checked against current
+          browser and format behaviour on 23 December 2026.
+        </p>
       </ContentPage>
     </>
   );

@@ -164,13 +164,16 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     description:
       "Free online unit converter for length, weight, area and temperature, including sq ft to sq m, Indian land units and Celsius to Fahrenheit. Instant and private.",
     intro:
-      "One converter covering length, weight, area (including Indian land units) and temperature — convert both ways instantly, all in your browser.",
+      "One converter covering length, weight, area (including Indian land units), temperature, volume, speed, data and time — convert both ways instantly, all in your browser. Converting something else? Image formats, CGPA and text encodings have their own converters, linked in the guidance below.",
     whoFor:
       "Home buyers and renters comparing flat sizes, cooks following recipes in unfamiliar units, and anyone converting length, weight, area or temperature quickly and privately.",
     choosing: [
       "Comparing property sizes? Convert sq ft to sq m (and back) so listings quoted in different units line up.",
       "Cooking or travelling? Weight and temperature conversions cover grams/ounces and Celsius/Fahrenheit.",
       "Results are instant and calculated in your browser — handy for checking a figure mid-conversation.",
+      "Photo in the wrong format (HEIC, PNG, WebP)? Use the image format converter under Image Tools — it keeps the pixel size and never uploads the photo.",
+      "Grades to percentage? The CGPA to percentage calculator uses your board's own formula (CBSE, VTU, GTU and others), because there is no single conversion.",
+      "Text encodings for developers — Base64 and URL encode/decode — live under Developer Tools, with Hindi and UTF-8 handled correctly.",
     ],
     faqs: [
       {
@@ -189,12 +192,17 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "Because bigha, kattha and similar units were never standardised nationally — a bigha in one state can be a different area in another. The converter states which regional value it uses; for a property transaction, confirm the local definition in the sale deed or with the revenue office.",
       },
       {
+        question: "Which converter do I need for a flat or plot size?",
+        answer:
+          "The unit converter's Area category: sq ft to sq m for flat listings (1,000 sq ft is about 92.90 sq m), and state-labelled bigha, katha and guntha for land, because those units differ by state. The all-units table shows every equivalent at once.",
+      },
+      {
         question: "Can I convert temperature for cooking and weather?",
         answer:
           "Yes — Celsius and Fahrenheit convert both ways instantly, which covers oven temperatures in recipes and weather reports quoted in Fahrenheit. The conversion is exact arithmetic in your browser, nothing is uploaded.",
       },
     ],
-    lastModified: "2026-12-21",
+    lastModified: "2026-12-23",
   },
   {
     category: "Generators",

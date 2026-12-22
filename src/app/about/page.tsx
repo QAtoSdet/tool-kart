@@ -51,7 +51,7 @@ export default function AboutPage() {
         your files or numbers (see the <Link href="/privacy">Privacy Policy</Link> for the few
         things that do leave the device, such as privacy-scrubbed analytics). The calculation
         logic behind each tool — EMI, tax, PPF/SSY, NPS, GST, gratuity and the rest — is covered
-        by an automated test suite of over 1,300 tests that runs before changes are published,
+        by an automated test suite that runs in continuous integration before changes are published — lint, type checks, the full test suite and a production build must all pass —
         including worked examples checked against the official rules the pages cite. Where a tool
         has a real limit (a background remover that struggles with flyaway hair, a scanner without
         OCR), the page says so plainly instead of overselling it.
