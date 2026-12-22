@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { trackToolComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
+import { OperationProgress } from "@/components/ui/OperationProgress";
+import { PROGRESS_LABELS } from "@/lib/progress-labels";
 import { ShareFileButton } from "@/components/retention/ShareFileButton";
 import { Field, Input, Select } from "@/components/ui/Input";
 import {
@@ -569,6 +571,14 @@ export function ImageCompressor({
         <Button type="button" onClick={runCompression} disabled={busy || exactInvalid}>
           {busy ? t.compressing : t.compress}
         </Button>
+      ) : null}
+      {busy ? (
+        <OperationProgress
+          label={t.compressing}
+          lang={lang}
+          onCancel={() => { runIdRef.current++; activeRunRef.current = runIdRef.current; setBusy(false); setError(PROGRESS_LABELS[lang].cancelled); }}
+          note={PROGRESS_LABELS[lang].discardNote}
+        />
       ) : null}
 
       {/* Before / after preview */}

@@ -36,6 +36,8 @@ import {
 } from "@/lib/pdf-edit";
 import type { EditFileInfo, EditResult } from "@/lib/pdf-edit-engine";
 import { copyText, enumParam, shareUrl } from "@/lib/share-state";
+import { OperationProgress } from "@/components/ui/OperationProgress";
+import { PROGRESS_LABELS } from "@/lib/progress-labels";
 
 export interface PdfEditEngine {
   inspect(file: File): Promise<EditFileInfo>;
@@ -159,11 +161,13 @@ function usePdfFile(engine: PdfEditEngine, lang: Lang, maxThumbs: number) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<EditResult | null>(null);
+  const [phase, setPhase] = useState<"opening" | "processing">("opening");
   const runRef = useRef(0);
 
   const openFile = useCallback(
     async (file: File) => {
       const run = ++runRef.current;
+      setPhase("opening");
       setBusy(true);
       setError(null);
       setResult(null);
@@ -224,21 +228,43 @@ function usePdfFile(engine: PdfEditEngine, lang: Lang, maxThumbs: number) {
 
   const runAction = useCallback(
     async (action: () => Promise<EditResult>) => {
+      const run = ++runRef.current;
+      setPhase("processing");
       setBusy(true);
       setError(null);
       setResult(null);
       try {
-        setResult(await action());
+        const out = await action();
+        // Cancelled while the single pdf-lib call ran: discard the result.
+        if (run === runRef.current) setResult(out);
       } catch (e) {
-        setError(localise(e));
+        if (run === runRef.current) setError(localise(e));
       } finally {
-        setBusy(false);
+        if (run === runRef.current) setBusy(false);
       }
     },
     [localise],
   );
 
-  return { loaded, busy, error, setError, result, setResult, openFile, runAction, localise };
+  /** Cancel opening/processing: abandon the run and discard its result. */
+  const cancelBusy = useCallback(() => {
+    runRef.current++;
+    setBusy(false);
+    setError(PROGRESS_LABELS[lang].cancelled);
+  }, [lang]);
+
+  // Single-call pdf-lib operations have no measurable percentage, so this
+  // is honestly indeterminate (no fake %); cancel discards the result.
+  const progressNode = busy ? (
+    <OperationProgress
+      label={phase === "opening" ? STR[lang].opening : STR[lang].processing}
+      lang={lang}
+      onCancel={cancelBusy}
+      note={PROGRESS_LABELS[lang].discardNote}
+    />
+  ) : null;
+
+  return { loaded, busy, error, setError, result, setResult, openFile, runAction, localise, progressNode };
 }
 
 function FilePicker({
@@ -373,7 +399,7 @@ const ROTATE_STR = {
 export function RotatePdf({ lang = "en", engine = defaultEngine }: { lang?: Lang; engine?: PdfEditEngine }) {
   const t = STR[lang];
   const r = ROTATE_STR[lang];
-  const { loaded, busy, error, result, setResult, openFile, runAction } = usePdfFile(engine, lang, 60);
+  const { loaded, busy, error, result, setResult, openFile, runAction, progressNode } = usePdfFile(engine, lang, 60);
   const [selected, setSelected] = useState<number[]>([]);
   const [deltas, setDeltas] = useState<Record<number, number>>({});
 
@@ -404,6 +430,7 @@ export function RotatePdf({ lang = "en", engine = defaultEngine }: { lang?: Lang
   return (
     <div className="space-y-6">
       <FilePicker lang={lang} loaded={loaded} busy={busy} onFile={open} />
+      {progressNode}
       {error ? <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p> : null}
 
       {loaded ? (
@@ -554,7 +581,7 @@ const NUMBER_STR = {
 export function AddPageNumbers({ lang = "en", engine = defaultEngine }: { lang?: Lang; engine?: PdfEditEngine }) {
   const t = STR[lang];
   const n = NUMBER_STR[lang];
-  const { loaded, busy, error, setError, result, setResult, openFile, runAction, localise } = usePdfFile(engine, lang, 1);
+  const { loaded, busy, error, setError, result, setResult, openFile, runAction, localise, progressNode } = usePdfFile(engine, lang, 1);
   const [options, setOptions] = useState<PageNumberOptions>(DEFAULT_PAGE_NUMBER_OPTIONS);
   const [rangeText, setRangeText] = useState("");
 
@@ -609,6 +636,7 @@ export function AddPageNumbers({ lang = "en", engine = defaultEngine }: { lang?:
   return (
     <div className="space-y-6">
       <FilePicker lang={lang} loaded={loaded} busy={busy} onFile={(f) => void openFile(f)} />
+      {progressNode}
       {error ? <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p> : null}
 
       <div className="grid gap-6 md:grid-cols-[1fr_220px]">
@@ -740,7 +768,7 @@ const WATERMARK_STR = {
 export function WatermarkPdf({ lang = "en", engine = defaultEngine }: { lang?: Lang; engine?: PdfEditEngine }) {
   const t = STR[lang];
   const w = WATERMARK_STR[lang];
-  const { loaded, busy, error, setError, result, setResult, openFile, runAction, localise } = usePdfFile(engine, lang, 1);
+  const { loaded, busy, error, setError, result, setResult, openFile, runAction, localise, progressNode } = usePdfFile(engine, lang, 1);
   const [mode, setMode] = useState<"text" | "image">("text");
   const [textOptions, setTextOptions] = useState<TextWatermarkOptions>(DEFAULT_TEXT_WATERMARK);
   const [imageOptions, setImageOptions] = useState<ImageWatermarkOptions>(DEFAULT_IMAGE_WATERMARK);
@@ -799,6 +827,7 @@ export function WatermarkPdf({ lang = "en", engine = defaultEngine }: { lang?: L
   return (
     <div className="space-y-6">
       <FilePicker lang={lang} loaded={loaded} busy={busy} onFile={(f) => void openFile(f)} />
+      {progressNode}
       {error ? <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p> : null}
 
       <div className="grid gap-6 md:grid-cols-[1fr_220px]">
@@ -1020,7 +1049,7 @@ const CROP_PRESETS: Record<string, CropMargins> = {
 export function CropPdf({ lang = "en", engine = defaultEngine }: { lang?: Lang; engine?: PdfEditEngine }) {
   const t = STR[lang];
   const c = CROP_STR[lang];
-  const { loaded, busy, error, setError, result, setResult, openFile, runAction, localise } = usePdfFile(engine, lang, 1);
+  const { loaded, busy, error, setError, result, setResult, openFile, runAction, localise, progressNode } = usePdfFile(engine, lang, 1);
   const [margins, setMargins] = useState<CropMargins>(DEFAULT_CROP_MARGINS);
   const [rangeText, setRangeText] = useState("");
 
@@ -1053,6 +1082,7 @@ export function CropPdf({ lang = "en", engine = defaultEngine }: { lang?: Lang; 
   return (
     <div className="space-y-6">
       <FilePicker lang={lang} loaded={loaded} busy={busy} onFile={(f) => void openFile(f)} />
+      {progressNode}
       {error ? <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p> : null}
       <div className="grid gap-6 md:grid-cols-[1fr_220px]">
         <div className="space-y-4">
@@ -1201,6 +1231,7 @@ export function ProtectPdf({ lang = "en", engine = defaultEngine }: { lang?: Lan
   const [result, setResult] = useState<EditResult | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
+  const runRef = useRef(0);
 
   const pick = (f: File | undefined) => {
     if (!f) return;
@@ -1215,6 +1246,7 @@ export function ProtectPdf({ lang = "en", engine = defaultEngine }: { lang?: Lan
       setError(p.confirmError);
       return;
     }
+    const run = ++runRef.current;
     setBusy(true);
     setError(null);
     setResult(null);
@@ -1228,11 +1260,11 @@ export function ProtectPdf({ lang = "en", engine = defaultEngine }: { lang?: Lan
               allowCopying,
             })
           : await engine.unlock(file, password);
-      setResult(out);
+      if (run === runRef.current) setResult(out);
     } catch (e) {
-      setError(localise(e));
+      if (run === runRef.current) setError(localise(e));
     } finally {
-      setBusy(false);
+      if (run === runRef.current) setBusy(false);
     }
   };
 
@@ -1329,6 +1361,14 @@ export function ProtectPdf({ lang = "en", engine = defaultEngine }: { lang?: Lan
       <Button type="button" disabled={!file || busy || !password} onClick={() => void apply()}>
         {busy ? t.processing : mode === "protect" ? p.applyProtect : p.applyUnlock}
       </Button>
+      {busy ? (
+        <OperationProgress
+          label={t.processing}
+          lang={lang}
+          onCancel={() => { runRef.current++; setBusy(false); setError(PROGRESS_LABELS[lang].cancelled); }}
+          note={PROGRESS_LABELS[lang].discardNote}
+        />
+      ) : null}
       <p className="text-xs text-slate-500 dark:text-slate-400">{p.aes}</p>
       {result ? <ResultBox lang={lang} result={result} /> : null}
       <p className="text-sm text-slate-500 dark:text-slate-400">🔒 {t.privacy}</p>

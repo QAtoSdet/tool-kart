@@ -17,6 +17,9 @@ export interface HindiPage {
 }
 
 export const HINDI_PAGES: HindiPage[] = [
+  // Hindi homepage (Overnight Batch 1, 23 Dec 2026): drafted Hindi, not
+  // native-reviewed. enPath "/" maps to "/hi" (see hindiPath below).
+  { enPath: "/", name: "हिंदी होमपेज — सभी टूल हिंदी में", lastModified: "2026-12-23" },
   { enPath: "/tools/percentage-calculator", name: "प्रतिशत कैलकुलेटर", lastModified: "2026-12-20" },
   { enPath: "/tools/age-calculator", name: "उम्र कैलकुलेटर", lastModified: "2026-12-20" },
   { enPath: "/tools/compress-image-to-kb", name: "फ़ोटो का साइज़ KB में कम करें", lastModified: "2026-12-20" },
@@ -116,7 +119,8 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/terms", name: "उपयोग की शर्तें", lastModified: "2026-12-21" },
 ];
 
-export const hindiPath = (enPath: string) => `/hi${enPath}`;
+/** Hindi path for an English path; the homepage "/" maps to "/hi", not "/hi/". */
+export const hindiPath = (enPath: string) => (enPath === "/" ? "/hi" : `/hi${enPath}`);
 
 export function getHindiRoutes(): string[] {
   return HINDI_PAGES.map((p) => hindiPath(p.enPath));
@@ -124,7 +128,7 @@ export function getHindiRoutes(): string[] {
 
 /** The Hindi page for an English path, or for a Hindi path itself. */
 export function findHindiPage(path: string): HindiPage | undefined {
-  const en = path.startsWith("/hi/") ? path.slice(3) : path;
+  const en = path === "/hi" ? "/" : path.startsWith("/hi/") ? path.slice(3) : path;
   return HINDI_PAGES.find((p) => p.enPath === en);
 }
 

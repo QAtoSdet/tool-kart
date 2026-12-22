@@ -25,6 +25,8 @@ import { createZipBlob, dedupeFileNames } from "@/lib/zip";
 import { useImagePaste } from "./useImagePaste";
 import { ImageCropper } from "./ImageCropper";
 import { PhotoChecks } from "./PhotoChecks";
+import { OperationProgress } from "@/components/ui/OperationProgress";
+import { PROGRESS_LABELS } from "@/lib/progress-labels";
 import type { CropSelection } from "@/lib/image-compression";
 
 /** Common limits on Indian exam, job and government forms. */
@@ -652,6 +654,22 @@ export function ImageToKb({
         <PhotoChecks file={single.file} lang={locale} />
       ) : null}
 
+      {busy ? (
+        <OperationProgress
+          label={t.working}
+          lang={locale}
+          done={items.filter((i) => i.status === "done" || i.status === "error").length}
+          total={items.length}
+          onCancel={() => {
+            runIdRef.current++;
+            setBusy(false);
+            setItems((prev) => prev.map((i) => (i.status === "working" ? { ...i, status: "ready" as const } : i)));
+            setError(PROGRESS_LABELS[locale].cancelled);
+          }}
+          cancelLabel={items.length > 1 ? PROGRESS_LABELS[locale].cancelRemaining : PROGRESS_LABELS[locale].cancel}
+          note={items.length === 1 ? PROGRESS_LABELS[locale].discardNote : undefined}
+        />
+      ) : null}
       {items.length > 0 ? (
         <Button type="button" onClick={run} disabled={busy || !targetValid}>
           {busy

@@ -10,6 +10,8 @@ import { formatPageSelection } from "@/lib/pdf-pages";
 import { ENGLISH_PDF_LABELS, HINDI_PDF_LABELS, hindiPdfMessage } from "@/lib/pdf-labels";
 import { isHeicFile, prepareImageFile } from "@/lib/heic";
 import { createZipBlob, dedupeFileNames } from "@/lib/zip";
+import { OperationProgress } from "@/components/ui/OperationProgress";
+import { PROGRESS_LABELS, type ProgressInfo } from "@/lib/progress-labels";
 // Type-only import: pdf-lib (≈170 kB) is loaded on demand when files are added / run.
 import type { ImageOrientation, ImagePageSize, PdfFileInfo, PdfMode, PdfResult, PdfToolError } from "@/lib/pdf-tools";
 
@@ -59,6 +61,8 @@ export function PdfTools({ fixedMode, lang = "en" }: { fixedMode?: PdfMode; lang
   const [result, setResult] = useState<ShownResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState<ProgressInfo | null>(null);
+  const cancelRef = useRef({ cancelled: false });
   const [dragId, setDragId] = useState<number | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const runIdRef = useRef(0);
@@ -177,35 +181,47 @@ export function PdfTools({ fixedMode, lang = "en" }: { fixedMode?: PdfMode; lang
 
   const run = useCallback(async () => {
     const runId = ++runIdRef.current;
+    cancelRef.current = { cancelled: false };
+    setProgress(null);
     setBusy(true); setError(null); setResult(null);
+    // Real per-unit progress from the lib (files/outputs/images/steps);
+    // optimize is a single re-save, so it stays honestly indeterminate.
+    const opts = {
+      cancelFlag: cancelRef.current,
+      onProgress: (p: ProgressInfo) => { if (runId === runIdRef.current) setProgress(p); },
+    };
     try {
       const pdf = await import("@/lib/pdf-tools");
       let r: PdfResult;
       if (mode === "merge") {
-        r = await pdf.mergePdfItems(items.map((i) => ({ file: i.file, removedPages: i.removed, rotations: i.rotations })));
+        r = await pdf.mergePdfItems(items.map((i) => ({ file: i.file, removedPages: i.removed, rotations: i.rotations })), opts);
       } else if (mode === "split") {
-        if (splitMethod === "ranges") r = await pdf.splitPdfRanges(items[0].file, splitGroups);
-        else if (splitMethod === "every") r = await pdf.splitPdfEveryN(items[0].file, Number(everyN));
-        else r = await pdf.splitPdfFile(items[0].file, splitRange, together);
+        if (splitMethod === "ranges") r = await pdf.splitPdfRanges(items[0].file, splitGroups, opts);
+        else if (splitMethod === "every") r = await pdf.splitPdfEveryN(items[0].file, Number(everyN), opts);
+        else r = await pdf.splitPdfFile(items[0].file, splitRange, together, opts);
       } else if (mode === "compress") {
-        r = await pdf.compressPdfToKb(items[0].file, effectiveTargetKb);
+        r = await pdf.compressPdfToKb(items[0].file, effectiveTargetKb, undefined, opts);
       } else if (mode === "images") {
         r = await pdf.imagesToPdf(
           items.map((i) => ({ file: i.file, rotation: i.imageRotation })),
           { pageSize, orientation, marginMm },
+          opts,
         );
       } else {
         r = await pdf.optimizePdfFile(items[0].file);
       }
       if (runId !== runIdRef.current) return;
+      // Single-call modes (optimize) cannot abort mid-save; cancelling
+      // discards the finished result instead of showing it.
+      if (cancelRef.current.cancelled) { setError(PROGRESS_LABELS[lang].cancelled); return; }
       setResult({ ...r, mode, inputBytes: items.reduce((s, i) => s + i.file.size, 0), fileCount: items.length });
     } catch (e) {
       if (runId !== runIdRef.current) return;
       setError(localiseError(e));
     } finally {
-      if (runId === runIdRef.current) setBusy(false);
+      if (runId === runIdRef.current) { setBusy(false); setProgress(null); }
     }
-  }, [effectiveTargetKb, everyN, items, marginMm, mode, orientation, pageSize, splitGroups, splitMethod, splitRange, together, localiseError]);
+  }, [effectiveTargetKb, everyN, items, marginMm, mode, orientation, pageSize, splitGroups, splitMethod, splitRange, together, localiseError, lang]);
 
   const download = useCallback((blob: Blob, fileName: string) => {
     const url = URL.createObjectURL(blob);
@@ -484,6 +500,18 @@ export function PdfTools({ fixedMode, lang = "en" }: { fixedMode?: PdfMode; lang
       <Button type="button" onClick={run} disabled={busy || !ready}>
         {busy ? labels.processing : current.action}
       </Button>
+
+      {busy ? (
+        <OperationProgress
+          label={labels.processing}
+          lang={lang}
+          done={progress?.done}
+          total={progress?.total}
+          onCancel={() => { cancelRef.current.cancelled = true; }}
+          cancelLabel={mode === "optimize" ? PROGRESS_LABELS[lang].cancel : PROGRESS_LABELS[lang].cancelRemaining}
+          note={mode === "optimize" ? PROGRESS_LABELS[lang].discardNote : undefined}
+        />
+      ) : null}
 
       {result ? (
         <div className="space-y-4 rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">

@@ -4,7 +4,7 @@ import Home, { metadata } from "./page";
 import { getAvailableTools, getToolBySlug } from "@/lib/tools";
 import { getAvailableGuides } from "@/lib/guides";
 import { getAvailableExams } from "@/lib/exams";
-import { HINDI_PAGES } from "@/lib/hindi";
+import { HINDI_PAGES, hindiPath } from "@/lib/hindi";
 
 describe("Homepage", () => {
   it("renders the hero heading", () => {
@@ -51,13 +51,13 @@ describe("Homepage internal links to pages Google has not crawled yet", () => {
     const has = (href: string) => container.querySelector(`a[href="${href}"]`) !== null;
     for (const e of getAvailableExams()) expect(has(`/exams/${e.slug}`), e.slug).toBe(true);
     for (const g of getAvailableGuides()) expect(has(`/guides/${g.slug}`), g.slug).toBe(true);
-    for (const p of HINDI_PAGES) expect(has(`/hi${p.enPath}`), p.enPath).toBe(true);
+    for (const p of HINDI_PAGES) expect(has(hindiPath(p.enPath)), p.enPath).toBe(true);
     expect(has("/guides")).toBe(true);
   });
 
   it("marks the Hindi section as Hindi for screen readers and search engines", () => {
     render(<Home />);
-    const section = screen.getByRole("heading", { name: "हिंदी में उपलब्ध" }).closest("section")!;
+    const section = screen.getByRole("heading", { name: /हिंदी में उपलब्ध/ }).closest("section")!;
     expect(section).toHaveAttribute("lang", "hi");
   });
 });

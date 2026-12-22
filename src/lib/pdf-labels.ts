@@ -126,6 +126,7 @@ export function hindiPdfMessage(
 ): string | undefined {
   const name = String(params.name ?? "");
   switch (code) {
+    case "cancelled": return "रद्द किया गया — कुछ डाउनलोड नहीं हुआ।";
     case "pages-empty": return "जो पेज चाहिए वे लिखें, जैसे 1-3, 5 — या all लिखें।";
     case "page-invalid": return `"${params.part}" पेज या रेंज नहीं है। 1-3, 5 या 8-10 जैसे पूरे नंबर लिखें।`;
     case "page-start": return "पेज नंबर 1 से शुरू होते हैं।";

@@ -168,7 +168,12 @@ describe("hreflang between English and Hindi", () => {
     const entries = sitemap();
     for (const route of getHindiRoutes()) {
       const hi = entries.find((e) => e.url.endsWith(route))!;
-      const en = entries.find((e) => e.url.endsWith(findHindiPage(route)!.enPath) && !e.url.includes("/hi/"))!;
+      const enPath = findHindiPage(route)!.enPath;
+      const en = entries.find(
+        (e) =>
+          !e.url.includes("/hi") &&
+          (enPath === "/" ? /^https?:\/\/[^/]+\/?$/.test(e.url) : e.url.endsWith(enPath)),
+      )!;
       expect(hi.lastModified).toBe(findHindiPage(route)!.lastModified);
       expect(hi.alternates?.languages).toEqual(en.alternates?.languages);
       expect(hi.alternates?.languages).toMatchObject({ hi: expect.stringMatching(BASE) });
@@ -318,9 +323,12 @@ describe("Hindi SSC signature page", () => {
 describe("every Hindi page", () => {
   it.each(HINDI_PAGES.map((p) => p.enPath))("has hreflang on its Hindi version of %s", async (enPath) => {
     const hi = (await import(`.${enPath}/page`)).metadata;
-    expect(hi.alternates.languages.hi).toMatch(new RegExp(`/hi${enPath}$`));
-    expect(hi.alternates.languages.en).toMatch(new RegExp(`${enPath}$`));
-    expect(String(hi.alternates.canonical)).toMatch(new RegExp(`/hi${enPath}$`));
+    const hiSuffix = enPath === "/" ? "/hi" : `/hi${enPath}`;
+    expect(hi.alternates.languages.hi).toMatch(new RegExp(`${hiSuffix}$`));
+    expect(hi.alternates.languages.en).toMatch(
+      enPath === "/" ? /^https?:\/\/[^/]+\/?$/ : new RegExp(`${enPath}$`),
+    );
+    expect(String(hi.alternates.canonical)).toMatch(new RegExp(`${hiSuffix}$`));
   });
 });
 

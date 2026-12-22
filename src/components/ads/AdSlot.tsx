@@ -15,6 +15,10 @@ import { adsActive, ADSENSE_CLIENT, AD_UNIT_IDS } from "@/lib/ads";
  *
  * Placement is controlled centrally (the shell decides where slots go), so
  * turning ads on requires only env changes, not edits to each page.
+ * Overnight audit (22 Dec 2026): the tool slot sits BELOW the tool panel
+ * (never above it, never adjacent to the header/star) and the mobile
+ * reserve is capped at 100px (was 250px) so a future ad cannot push the
+ * tool down the phone screen. Slots remain empty while ads are off.
  */
 export function AdSlot({
   slot,
@@ -43,7 +47,7 @@ export function AdSlot({
     return (
       <div
         data-ad-reserve={slot}
-        className={"min-h-[250px] sm:min-h-[90px] " + (className ?? "")}
+        className={"min-h-[100px] sm:min-h-[90px] " + (className ?? "")}
       >
         <ins
           className="adsbygoogle block"
