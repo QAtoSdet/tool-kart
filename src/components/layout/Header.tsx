@@ -9,6 +9,7 @@ import {
 import { ToolsMenu } from "@/components/layout/ToolsMenu";
 import { SiteSearch, MobileSiteSearch } from "@/components/layout/SiteSearch";
 import { SITE } from "@/lib/site";
+import { Logo } from "@/components/ui/Logo";
 import { getAvailableTools } from "@/lib/tools";
 
 export function Header() {
@@ -20,7 +21,7 @@ export function Header() {
           href="/"
           className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white"
         >
-          <span aria-hidden className="text-lg">🧰</span>
+          <Logo />
           <span>{SITE.name}</span>
         </Link>
 

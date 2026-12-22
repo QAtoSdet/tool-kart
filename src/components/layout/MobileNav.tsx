@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Glyph, ToolIcon } from "@/components/ui/ToolIcon";
+import { INTENT_ICONS } from "@/lib/tool-icons";
 import Link from "next/link";
 import type { Tool } from "@/lib/tools";
 import { usePathname } from "next/navigation";
@@ -50,9 +52,7 @@ export function MobileNav({ tools }: { tools: Tool[] }) {
         onClick={() => setOpen((v) => !v)}
         className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200 dark:hover:bg-slate-800"
       >
-        <span aria-hidden className="text-xl leading-none">
-          {open ? "✕" : "☰"}
-        </span>
+        <Glyph def={open ? INTENT_ICONS.close : INTENT_ICONS.menu} className="h-6 w-6" />
       </button>
 
       {open ? (
@@ -74,9 +74,7 @@ export function MobileNav({ tools }: { tools: Tool[] }) {
                       onClick={() => setOpen(false)}
                       className="flex min-h-11 items-center gap-3 rounded-md px-2 py-2.5 text-sm text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200 dark:hover:bg-slate-800"
                     >
-                      <span aria-hidden className="text-base">
-                        {tool.icon}
-                      </span>
+                      <ToolIcon slug={tool.slug} className="h-7 w-7 rounded-md" glyphClassName="h-4 w-4" />
                       {hi ? hi.name : tool.name}
                     </Link>
                   </li>

@@ -132,7 +132,6 @@ export interface RelatedToolLink {
   href: string;
   name: string;
   description: string;
-  icon: string;
 }
 
 /** Curated related tools for a slug, resolved for English or Hindi pages. */
@@ -149,10 +148,9 @@ export function getRelatedTools(currentSlug: string, lang: "en" | "hi" = "en"): 
         href: hindi ? hindiPath(hindi.enPath) : `/tools/${slug}`,
         name: hindi?.name ?? tool.name,
         description: HINDI_TOOL_DESCRIPTIONS[slug] ?? tool.description,
-        icon: tool.icon,
       });
     } else {
-      links.push({ slug, href: `/tools/${slug}`, name: tool.name, description: tool.description, icon: tool.icon });
+      links.push({ slug, href: `/tools/${slug}`, name: tool.name, description: tool.description });
     }
   }
   return links;

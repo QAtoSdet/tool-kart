@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { CategoryIcon, Glyph, IntentIcon, ToolIcon } from "@/components/ui/ToolIcon";
+import { INTENT_ICONS } from "@/lib/tool-icons";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { ScrollToButton } from "@/components/ScrollToButton";
@@ -54,6 +56,7 @@ export const metadata: Metadata = {
  */
 const INTENT_PATHS = [
   {
+    kind: "exam",
     title: "Exam forms",
     blurb: "Photo and signature at your exam's exact size and KB limit.",
     hub: { href: "/exams", label: "All exam sizes" },
@@ -65,6 +68,7 @@ const INTENT_PATHS = [
     ],
   },
   {
+    kind: "money",
     title: "Money & salary",
     blurb: "In-hand pay, HRA, tax and rent receipts for proof season.",
     hub: { href: "/finance-calculators", label: "All finance calculators" },
@@ -76,6 +80,7 @@ const INTENT_PATHS = [
     ],
   },
   {
+    kind: "pdf",
     title: "PDF & photos",
     blurb: "Merge, split, compress and scan — without uploading anything.",
     hub: { href: "/document-tools", label: "All document tools" },
@@ -135,9 +140,7 @@ function ToolRow({ tool }: { tool: Tool }) {
         href={`/tools/${tool.slug}`}
         className="group flex min-h-11 items-start gap-3 rounded-lg px-3 py-2.5 pr-12 transition-colors hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-blue-950/30"
       >
-        <span aria-hidden className="text-xl leading-6">
-          {tool.icon}
-        </span>
+        <ToolIcon slug={tool.slug} />
         <span>
           <span className="block font-medium text-slate-900 group-hover:text-blue-600 dark:text-white">
             {tool.name}
@@ -162,7 +165,7 @@ export default function Home() {
       <section className="border-b border-slate-200 bg-gradient-to-b from-blue-50 to-white py-12 sm:py-16 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950">
         <Container className="text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-medium text-green-800 dark:border-green-900/50 dark:bg-green-950/40 dark:text-green-300">
-            🔒 Private by design — nothing leaves your device
+            <Glyph def={INTENT_ICONS.lock} className="h-3.5 w-3.5" /> Private by design — nothing leaves your device
           </span>
           <h1 className="mx-auto mt-5 max-w-2xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
             Free online tools that keep your files private
@@ -204,7 +207,10 @@ export default function Home() {
                 key={path.title}
                 className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900"
               >
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{path.title}</h3>
+                <div className="flex items-center gap-3">
+                  <IntentIcon kind={path.kind as "exam" | "money" | "pdf"} />
+                  <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{path.title}</h3>
+                </div>
                 <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{path.blurb}</p>
                 <ul className="mt-4 space-y-1">
                   {path.links.map((l) => (
@@ -245,7 +251,14 @@ export default function Home() {
                   href={p.href}
                   className="block h-full rounded-lg border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300 hover:bg-blue-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-blue-800 dark:hover:bg-blue-950/20"
                 >
-                  <span className="block font-semibold text-slate-900 dark:text-white">{p.label}</span>
+                  <span className="flex items-center gap-3">
+                      {p.href.startsWith("/tools/") ? (
+                        <ToolIcon slug={p.href.replace("/tools/", "")} />
+                      ) : (
+                        <IntentIcon kind="exam" />
+                      )}
+                      <span className="font-semibold text-slate-900 dark:text-white">{p.label}</span>
+                    </span>
                   <span className="mt-1 block text-sm text-slate-600 dark:text-slate-400">{p.blurb}</span>
                 </Link>
               </li>
@@ -276,8 +289,11 @@ export default function Home() {
                     href={`/${hub.slug}`}
                     className="block h-full rounded-lg border border-slate-200 bg-white p-4 transition-colors hover:border-blue-300 hover:bg-blue-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-blue-800 dark:hover:bg-blue-950/20"
                   >
-                    <span className="block font-semibold text-slate-900 dark:text-white">
-                      {hub.shortTitle}
+                    <span className="flex items-center gap-3">
+                      <CategoryIcon category={hub.category} />
+                      <span className="font-semibold text-slate-900 dark:text-white">
+                        {hub.shortTitle}
+                      </span>
                     </span>
                     <span className="mt-1 block text-sm text-slate-600 dark:text-slate-400">
                       {count} {count === 1 ? "tool" : "tools"}
@@ -307,15 +323,16 @@ export default function Home() {
                   className="group rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"
                 >
                   <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-5 py-3 font-semibold text-slate-900 marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-white [&::-webkit-details-marker]:hidden">
-                    <span>
+                    <span className="flex items-center gap-3">
+                      <CategoryIcon category={category} className="h-9 w-9" glyphClassName="h-[18px] w-[18px]" />
+                      <span>
                       {hub?.shortTitle ?? category}
                       <span className="ml-2 text-sm font-normal text-slate-500 dark:text-slate-400">
                         {group.length} {group.length === 1 ? "tool" : "tools"}
                       </span>
+                      </span>
                     </span>
-                    <span aria-hidden className="text-slate-500 transition-transform group-open:rotate-180 dark:text-slate-400">
-                      ▾
-                    </span>
+                    <Glyph def={INTENT_ICONS.chevron} className="h-4 w-4 text-slate-500 transition-transform group-open:rotate-180 dark:text-slate-400" />
                   </summary>
                   <ul className="grid gap-1 border-t border-slate-100 px-2 py-3 sm:grid-cols-2 dark:border-slate-800">
                     {group.map((tool) => (

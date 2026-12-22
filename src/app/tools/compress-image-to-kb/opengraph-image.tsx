@@ -6,5 +6,5 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
-  return renderOgImage("Compress Image to KB", "📏");
+  return renderOgImage("Compress Image to KB", "compress-image-to-kb");
 }

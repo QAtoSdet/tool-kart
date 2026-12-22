@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ToolIcon } from "@/components/ui/ToolIcon";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { FavouriteButton } from "@/components/retention/FavouriteButton";
@@ -96,7 +97,7 @@ export function RetentionSection({
             href={hrefFor(tool)}
             className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200 dark:hover:text-blue-300"
           >
-            <span aria-hidden>{tool.icon}</span> {nameFor(tool)}
+            <ToolIcon slug={tool.slug} className="h-7 w-7 rounded-md" glyphClassName="h-4 w-4" /> {nameFor(tool)}
           </Link>
           <FavouriteButton slug={tool.slug} toolName={nameFor(tool)} lang={lang} />
         </li>

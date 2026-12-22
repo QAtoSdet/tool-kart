@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ToolIcon } from "@/components/ui/ToolIcon";
 import { Container } from "@/components/ui/Container";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
@@ -56,7 +57,12 @@ export function HindiToolPage({
         ) : null}
         <header className="mb-3 sm:mb-4">
           <div className="flex items-start justify-between gap-2">
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl text-slate-900 dark:text-white">{title}</h1>
+            <div className="flex items-center gap-3">
+              {path.startsWith("/hi/tools/") ? (
+                <ToolIcon slug={path.replace("/hi/tools/", "")} className="h-11 w-11 rounded-xl" glyphClassName="h-6 w-6" />
+              ) : null}
+              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl text-slate-900 dark:text-white">{title}</h1>
+            </div>
             {path.startsWith("/hi/tools/") ? (
               <FavouriteButton slug={path.replace("/hi/tools/", "")} toolName={title} lang="hi" />
             ) : null}

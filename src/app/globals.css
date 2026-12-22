@@ -16,6 +16,33 @@
   --radius-card: 0.75rem;
   --radius-panel: 1rem;
   --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05);
+
+  /* Brand colour (identity batch, UI/UX audit item 10): deep teal replaces
+     default Tailwind blue. The blue-* scale is remapped (not renamed) so
+     every existing button/link/focus utility rebrands at once; new code
+     should prefer brand-*. Contrast: blue-600 #0f766e on white 5.47:1
+     (white text on it also 5.47:1), blue-700 #115e59 on white 7.58:1,
+     blue-400 #2dd4bf on slate-900 9.59:1, blue-500 focus ring on white
+     3.74:1 (non-text, needs 3:1). Amber is logo-latch accent only. */
+  --color-blue-50: #f0fdfa;
+  --color-blue-100: #ccfbf1;
+  --color-blue-200: #99f6e4;
+  --color-blue-300: #5eead4;
+  --color-blue-400: #2dd4bf;
+  --color-blue-500: #0d9488;
+  --color-blue-600: #0f766e;
+  --color-blue-700: #115e59;
+  --color-blue-800: #134e4a;
+  --color-blue-900: #134e4a;
+  --color-blue-950: #042f2e;
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #0d9488;
+  --color-brand-600: #0f766e;
+  --color-brand-700: #115e59;
+  --color-brand-accent: #f59e0b;
   --shadow-popover: 0 10px 15px -3px rgb(15 23 42 / 0.1),
     0 4px 6px -4px rgb(15 23 42 / 0.1);
 }

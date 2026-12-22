@@ -6,5 +6,5 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
-  return renderOgImage("Salary Calculator", "💼");
+  return renderOgImage("Salary Calculator", "salary-calculator");
 }

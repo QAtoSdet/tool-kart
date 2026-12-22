@@ -19,7 +19,7 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "en",
     categories: ["utilities", "productivity"],
     background_color: "#ffffff",
-    theme_color: "#2563eb",
+    theme_color: "#0f766e",
     // Long-press / right-click shortcuts on the installed app icon.
     shortcuts: [
       {

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Glyph } from "@/components/ui/ToolIcon";
+import { INTENT_ICONS } from "@/lib/tool-icons";
 
 /**
  * "Private by design" badge shown on every tool page.
@@ -22,9 +24,7 @@ export function PrivacyBadge({
   if (lang === "hi") {
     return (
       <div className="flex items-start gap-2 rounded-lg border border-green-200 bg-green-50 px-2.5 py-1.5 text-xs sm:px-3 sm:py-2 sm:text-sm text-green-900 dark:border-green-900/50 dark:bg-green-950/40 dark:text-green-200">
-        <span aria-hidden className="mt-0.5">
-          🔒
-        </span>
+        <Glyph def={INTENT_ICONS.lock} className="mt-0.5 h-4 w-4 text-green-700 dark:text-green-300" />
         <p>
           <span className="font-semibold">पूरी तरह निजी।</span>{" "}
           {hindiText ??
@@ -38,9 +38,7 @@ export function PrivacyBadge({
   }
   return (
     <div className="flex items-start gap-2 rounded-lg border border-green-200 bg-green-50 px-2.5 py-1.5 text-xs sm:px-3 sm:py-2 sm:text-sm text-green-900 dark:border-green-900/50 dark:bg-green-950/40 dark:text-green-200">
-      <span aria-hidden className="mt-0.5">
-        🔒
-      </span>
+      <Glyph def={INTENT_ICONS.lock} className="mt-0.5 h-4 w-4 text-green-700 dark:text-green-300" />
       <p>
         <span className="font-semibold">Private by design.</span>{" "}
         {processedInBrowser ? (

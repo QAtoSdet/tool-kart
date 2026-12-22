@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ToolIcon } from "@/components/ui/ToolIcon";
 import { trackToolEvent } from "@/lib/analytics";
 import { getRelatedTools } from "@/lib/related-tools";
 
@@ -41,9 +42,7 @@ export function MoreTools({
             }
             className="group flex items-start gap-3 rounded-lg border border-slate-200 p-3 transition-colors hover:border-blue-300 hover:bg-blue-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:hover:border-blue-800 dark:hover:bg-blue-950/20"
           >
-            <span aria-hidden className="text-xl">
-              {tool.icon}
-            </span>
+            <ToolIcon slug={tool.slug} className="h-10 w-10" glyphClassName="h-5 w-5" />
             <span>
               <span className="block text-sm font-medium text-slate-900 group-hover:text-blue-700 dark:text-white dark:group-hover:text-blue-300">
                 {tool.name}
