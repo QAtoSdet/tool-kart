@@ -167,7 +167,7 @@ export default function HindiAgeCalculatorPage() {
               मान लीजिए जन्म तिथि 15 अगस्त 2001 है और 1 जनवरी 2027 को उम्र चाहिए। दोनों तारीख़ों के साल, महीना और दिन
               अलग-अलग लिखें, फिर दाएँ से (दिन से) घटाना शुरू करें:
             </p>
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
               <table className="text-sm">
                 <thead>
                   <tr>

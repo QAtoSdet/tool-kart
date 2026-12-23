@@ -667,7 +667,7 @@ export function AddPageNumbers({ lang = "en", engine = defaultEngine }: { lang?:
             <Field label={n.colour} htmlFor="pn-colour">
               <Input
                 id="pn-colour" type="color" value={options.colour}
-                onChange={(e) => update({ colour: e.target.value })} className="h-10 w-20 p-1"
+                onChange={(e) => update({ colour: e.target.value })} className="h-11 w-20 p-1"
               />
             </Field>
             <Field label={`${n.margin}: ${options.marginPt} pt`} htmlFor="pn-margin" hint={n.marginHint}>
@@ -868,7 +868,7 @@ export function WatermarkPdf({ lang = "en", engine = defaultEngine }: { lang?: L
                     onChange={(e) => setTextOptions((p) => ({ ...p, angleDeg: Number(e.target.value) }))} className="w-full" />
                 </Field>
                 <Field label={w.colour} htmlFor="wm-colour">
-                  <Input id="wm-colour" type="color" value={textOptions.colour} className="h-10 w-20 p-1"
+                  <Input id="wm-colour" type="color" value={textOptions.colour} className="h-11 w-20 p-1"
                     onChange={(e) => setTextOptions((p) => ({ ...p, colour: e.target.value }))} />
                 </Field>
                 <Field label={w.layout} htmlFor="wm-layout">

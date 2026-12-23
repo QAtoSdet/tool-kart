@@ -290,7 +290,7 @@ export function IncomeTaxCalculator({ labels = ENGLISH_INCOME_TAX_LABELS }: { la
   );
 
   const slabTable = (regime: Regime, taxable: number) => (
-    <div className="overflow-x-auto">
+    <div tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
       <table className="w-full text-sm">
         <caption className="py-1 text-left font-semibold text-slate-900 dark:text-white">
           {regime === "new" ? labels.newRegime : labels.oldRegime} — {labels.taxableIncome}: {formatINR(taxable)}
@@ -429,7 +429,7 @@ export function IncomeTaxCalculator({ labels = ENGLISH_INCOME_TAX_LABELS }: { la
                 })}
           </p>
 
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
             <table className="w-full text-sm">
               <caption className="sr-only">{labels.newRegime} / {labels.oldRegime}</caption>
               <thead>

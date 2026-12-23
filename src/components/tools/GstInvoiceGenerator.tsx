@@ -827,7 +827,7 @@ export function GstInvoiceGenerator({ labels = ENGLISH_INVOICE_LABELS }: { label
             </dl>
           </div>
 
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr style={d.theme === "minimal" ? { borderBottom: `2px solid ${accent}` } : { backgroundColor: accent, color: "#fff" }}>

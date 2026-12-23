@@ -117,7 +117,7 @@ export default async function ExamPage({ params }: Props) {
             <h2 id="req-heading" className="mb-3 text-xl font-semibold text-slate-900 dark:text-white">
               {exam.name} upload requirements
             </h2>
-            <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
+            <div tabIndex={0} className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
               <table className="w-full text-sm">
                 <caption className="sr-only">{exam.name} photo and signature requirements</caption>
                 <thead className="bg-slate-50 text-left dark:bg-slate-800/60">

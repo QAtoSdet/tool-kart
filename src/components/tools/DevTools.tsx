@@ -340,7 +340,7 @@ export function JsonFormatter({ labels = EN_DEV_LABELS }: { labels?: DevLabels }
           </div>
           <div>
             <h3 className={labelCls}>{labels.tree}</h3>
-            <div className="mt-1 overflow-x-auto rounded-lg border border-slate-200 p-3 font-mono text-sm dark:border-slate-700">
+            <div tabIndex={0} className="mt-1 overflow-x-auto rounded-lg border border-slate-200 p-3 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700">
               <JsonNode name="$" value={parsed.value} depth={0} />
             </div>
           </div>

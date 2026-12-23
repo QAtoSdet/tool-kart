@@ -1,5 +1,25 @@
 # Project status — at a glance
 
+## Update 2026-12-23 (Overnight final: perf/a11y/mobile sweep + monetisation re-check)
+- Sweep on main 9e7129c (PRs #58 Hindi A4–A6, #59 progress + Hindi homepage
+  sitemap 170, #60 thin depth/freshness): build first-load shared 103 kB,
+  home/Hindi home 143 kB, tools median ~143 kB, max 164 kB (PDF-edit),
+  guides 112 kB EN / 136 kB Hindi; heavy engines still lazy. Detail in
+  docs/MEASUREMENT.md (2026-12-23 sweep section).
+- A11y fixes: 13 scrollable table regions keyboard-focusable with visible
+  focus ring; colour inputs 40px → 44px tap target. Pins in
+  `src/lib/overnight-final.test.ts`. No CLS/contrast/font regressions found.
+- Monetisation re-check (docs/SEO-ADSENSE.md): structurally ready, timing
+  not yet — 4 clicks/28d to 20 Dec (trigger ~10–20), 45 indexed (18 Dec
+  report), GA4 since 20 Dec (2 weeks ~3 Jan). Tool ad slot is below the
+  tool panel, ads OFF; affiliate scaffold empty/disabled, no application
+  or sign-up made. January prep checklist in SEO-ADSENSE.md; contact-inbox
+  verification remains Vikas-only.
+- Hindi remains drafted, not native-reviewed. Queued for Vikas/Search
+  Console: resubmit sitemap (170), request `/hi` + 5 remaining Hindi URLs,
+  exam rechecks Jan 2027, PPF/SSY rate re-verification ~31 Dec, phone
+  checks, teal veto.
+
 ## Update 2026-12-23 (Overnight Batch 3: thin-page depth + correctness/freshness)
 - Batch 1 landed via PR #59 (squash 892808d; #57 closed superseded after
   conflict with #58 in STATUS/PdfEditTools/PdfToJpg/pdf-labels — same 36

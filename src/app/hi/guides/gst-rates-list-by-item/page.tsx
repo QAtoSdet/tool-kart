@@ -91,7 +91,7 @@ const link = "text-blue-600 underline dark:text-blue-400";
 function RateTable({ rate }: { rate: GstItemRateHi }) {
   const rows = gstItemsHiAtRate(rate);
   return (
-    <div className="my-4 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
+    <div tabIndex={0} className="my-4 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
       <table className="w-full text-sm">
         <thead className="bg-slate-50 text-left dark:bg-slate-800">
           <tr>

@@ -93,7 +93,7 @@ export function GstRateFinder() {
           : ""}
       </p>
 
-      <div className="my-4 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
+      <div tabIndex={0} className="my-4 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
         <table className="w-full text-sm">
           <caption className="sr-only">
             GST rate by item, with HSN/SAC heading where the official source states one,
