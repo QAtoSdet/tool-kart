@@ -344,10 +344,10 @@ export function QrCodeGenerator({ labels = ENGLISH_QR_LABELS }: { labels?: QrLab
             </Select>
           </Field>
           <Field label={labels.foreground} htmlFor="qr-dark">
-            <Input id="qr-dark" type="color" value={options.dark} onChange={(e) => update("dark", e.target.value)} className="h-10 p-1" />
+            <Input id="qr-dark" type="color" value={options.dark} onChange={(e) => update("dark", e.target.value)} className="h-11 p-1" />
           </Field>
           <Field label={labels.background} htmlFor="qr-light">
-            <Input id="qr-light" type="color" value={options.light} onChange={(e) => update("light", e.target.value)} className="h-10 p-1" />
+            <Input id="qr-light" type="color" value={options.light} onChange={(e) => update("light", e.target.value)} className="h-11 p-1" />
           </Field>
         </div>
         {contrast ? <p className={warnCls}>{contrast}</p> : null}

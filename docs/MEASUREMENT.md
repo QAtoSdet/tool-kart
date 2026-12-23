@@ -189,3 +189,29 @@ Needs Vikas's Search Console + GA4 sign-in (no connectors). ~15 minutes:
    share_click / related_tool_click / tool_complete counts by tool.
 6. Append a dated row to the baseline table above; update the trigger
    tracker; decide: keep building, or freeze for AdSense review.
+
+## Overnight final sweep (2026-12-23, local production build of main 9e7129c + final batch)
+
+- Sitemap 170 URLs (Hindi homepage `/hi` added in PR #59); 45 tools, 17 guides,
+  12 exams, 78 Hindi pages. Search Console figures unchanged since the baseline
+  above (no sign-in in this batch): 45 indexed / 23 not (18 Dec report),
+  4 clicks / 1.62K impressions / position 43.5 (28 days to 20 Dec). GA4 live
+  since 2026-12-20; pageviews still need Vikas's sign-in — not invented here.
+- First-load JS (this build): shared floor 103 kB (unchanged); `/` and `/hi`
+  143 kB; EN guides 112 kB; Hindi guides/exams 136 kB; tools median ~143 kB,
+  max 164 kB (PDF-edit tools: add-page-numbers/crop/protect/rotate/watermark),
+  GST invoice 162 kB, compress-image-to-kb 159 kB, merge-pdf 155 kB,
+  EMI 145 kB, unit-converter 142 kB. Vs 21 Dec (median 138, max 149) the creep
+  is the retention/next-step/progress/icon client code; heavy engines
+  (pdf.js, pdf-lib, @cantoo/pdf-lib, heic2any) remain lazy on file pick/action
+  and are not in first load. No route regressed into a new weight class;
+  splitting PdfEditTools by mode is the next lever if first load must fall.
+- CLS/a11y/mobile sweep: lab CLS was 0.000 on 21 Dec and nothing since adds
+  unsized above-fold media (all `<img>` are user-file previews with fixed
+  max-height or sized thumbs; no `next/image` needed for blob previews);
+  Inter + Noto Sans Devanagari `display:swap`, Devanagari preload off so
+  English pages pay nothing; footer/related/next-step links keep
+  `prefetch={false}`. Fixed in this batch: scrollable table regions are now
+  keyboard-focusable with a visible ring (13 regions), colour inputs raised
+  40px → 44px. No light-mode slate-400 text; focus rings present throughout;
+  skip link EN+Hindi. Field CWV still has no data (insufficient traffic).

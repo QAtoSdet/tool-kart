@@ -545,7 +545,7 @@ export function EmiCalculator({ labels = ENGLISH_EMI_LABELS }: { labels?: EmiLab
           {rows.length > 0 ? (
             <Card>
               <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">{labels.yearlyHeading}</h2>
-              <div className="overflow-x-auto">
+              <div tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
                 <table className="w-full text-sm">
                   <caption className="sr-only">{labels.yearlyHeading}</caption>
                   <thead>

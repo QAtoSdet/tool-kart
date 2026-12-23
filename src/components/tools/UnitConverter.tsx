@@ -160,7 +160,7 @@ export function UnitConverter({ labels = ENGLISH_UNIT_LABELS }: { labels?: UnitL
       ))}
 
       {all.length > 0 ? (
-        <div className="overflow-x-auto">
+        <div tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
           <h2 className="mb-2 text-base font-semibold text-slate-900 dark:text-white">{labels.allUnits}</h2>
           <table className="w-full text-left text-sm">
             <thead>
