@@ -5,7 +5,8 @@ import { HinglishQuickAnswers } from "@/components/hi/HinglishQuickAnswers";
 import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
 import { buildMetadata } from "@/components/seo/metadata";
 import type { FaqItem } from "@/components/tools/ToolPage";
-import { getGuideBySlug } from "@/lib/guides";
+import { getGuideBySlug, getRelatedGuides } from "@/lib/guides";
+import { findHindiPage } from "@/lib/hindi";
 
 /**
  * Hindi twin of /guides/aadhaar-photo-update. Drafted Hindi — flagged for
@@ -225,6 +226,27 @@ export default function HindiAadhaarPhotoUpdatePage() {
                 Tool Kart UIDAI या कोई सरकारी वेबसाइट नहीं है। यह गाइड 20 दिसंबर 2026 को जाँचे गए UIDAI के
                 सार्वजनिक पेजों का सार है; कुछ अलग हो तो UIDAI के पेज ही मानें।
               </em>
+            </p>
+
+            {/* Related ID-photo guides, same curated strip as HindiGuidePage
+                (this custom page previously had no related-guide links). */}
+            <p>
+              संबंधित गाइड:{" "}
+              {getRelatedGuides("aadhaar-photo-update").map((rel, i) => {
+                const hasHindi = !!findHindiPage(`/guides/${rel.slug}`);
+                return (
+                  <span key={rel.slug}>
+                    {i > 0 ? " · " : ""}
+                    <Link
+                      href={hasHindi ? `/hi/guides/${rel.slug}` : `/guides/${rel.slug}`}
+                      className="text-blue-600 underline dark:text-blue-400"
+                    >
+                      {rel.title}
+                      {hasHindi ? " (हिंदी में)" : " (अंग्रेज़ी में)"}
+                    </Link>
+                  </span>
+                );
+              })}
             </p>
 
             <HinglishQuickAnswers

@@ -1,5 +1,23 @@
 # Project status — at a glance
 
+## Update 2026-12-24 (Daily growth: curated related-guide internal linking)
+- Audit finding: the related-guides strip took same-category guides in
+  registry order, so five guides (CGPA, simple-vs-compound, PPF-vs-SSY,
+  HRA, NPS) had zero inbound related-guide links and the Aadhaar guide
+  (already earning impressions) linked out to EMI/GST guides.
+- Fix: curated `RELATED_GUIDES` cluster map in `src/lib/guides.ts`
+  (tax-declaration, ID-photo, online-forms and investing clusters);
+  every guide now has ≥1 inbound strip link, declaration-season guides
+  (HRA/PPF/NPS/regime) interlink, Aadhaar links its ID-photo cluster.
+  Same map drives the Hindi guide strip; the custom Hindi Aadhaar page
+  gained the strip it was missing, reusing the existing strip wording
+  (drafted Hindi, not native-reviewed — no new strings coined). Guide
+  `lastModified` dates unchanged (link strip
+  only, no content/freshness claim). Pins: `src/lib/related-guides.test.ts`.
+- No new tool/page (attendance calculator still not clearly winning —
+  crowded niche), no specs/rates changed, ads/affiliates off, no
+  applications/spending/env/account/workflow changes.
+
 ## Update 2026-12-23 (Overnight final: perf/a11y/mobile sweep + monetisation re-check)
 - Sweep on main 9e7129c (PRs #58 Hindi A4–A6, #59 progress + Hindi homepage
   sitemap 170, #60 thin depth/freshness): build first-load shared 103 kB,
