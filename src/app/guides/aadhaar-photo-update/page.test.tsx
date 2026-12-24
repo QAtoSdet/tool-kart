@@ -9,10 +9,22 @@ import HindiAadhaarPhotoUpdatePage from "@/app/hi/guides/aadhaar-photo-update/pa
  * size or an upload route, this fails. Facts checked on uidai.gov.in
  * 20 December 2026 (see page.tsx header).
  */
+/**
+ * The curated related-guides strip (2026-12-24) links the ID-photo cluster,
+ * whose card titles carry their own documents' specs (e.g. driving licence
+ * 420 × 525 px) under a "Related guides" heading. The truth guard applies to
+ * the article/FAQ surface, so strip the related section before asserting —
+ * and pin below that the spec-bearing card stays labelled as driving licence.
+ */
+function articleText(container: HTMLElement): string {
+  const text = container.textContent ?? "";
+  return text.split(/Related guides|संबंधित गाइड/)[0];
+}
+
 describe("Aadhaar photo update guide", () => {
   it("states there is no online upload and no photo size", () => {
     const { container } = render(<AadhaarPhotoUpdateGuidePage />);
-    const text = container.textContent ?? "";
+    const text = articleText(container);
     expect(text).toMatch(/cannot change your Aadhaar card photo online/i);
     expect(text).toMatch(/no official “Aadhaar photo size”/i);
     expect(text).not.toMatch(/\d+\s*×\s*\d+\s*(px|pixels)/i);
@@ -39,9 +51,20 @@ describe("Aadhaar photo update guide", () => {
     expect(uidai.length).toBeGreaterThanOrEqual(3);
   });
 
+  it("related strip labels other documents' specs as theirs, not Aadhaar's", () => {
+    render(<AadhaarPhotoUpdateGuidePage />);
+    expect(
+      screen.getByRole("link", { name: /Driving Licence Photo Size \(Sarathi\)/i }),
+    ).toHaveAttribute("href", "/guides/driving-licence-photo-size");
+    expect(screen.getByRole("link", { name: /Voter ID Photo Size/i })).toHaveAttribute(
+      "href",
+      "/guides/voter-id-photo-size",
+    );
+  });
+
   it("Hindi twin carries the same truth and fee", () => {
     const { container } = render(<HindiAadhaarPhotoUpdatePage />);
-    const text = container.textContent ?? "";
+    const text = articleText(container);
     expect(text).toContain("₹125");
     expect(text).toMatch(/ऑनलाइन नहीं/);
     expect(text).not.toMatch(/\d+\s*×\s*\d+\s*(px|pixels)/i);

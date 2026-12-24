@@ -367,14 +367,140 @@ export function getGuidesByCategory(): { category: GuideCategory; guides: Guide[
 }
 
 /**
- * Curated related guides for a guide page (Batch 9): same-category guides
- * first (registry order), then guides clustered with related tools, capped
- * at four — replacing the old list of every other guide.
+ * Curated related guides per guide (2026-12-24 daily growth run).
+ *
+ * The previous strip took same-category guides in registry order, which
+ * concentrated every link on the first few Finance guides: five guides
+ * (CGPA, simple-vs-compound, PPF-vs-SSY, HRA, NPS) received no inbound
+ * related-guide link at all, and the Aadhaar guide — already earning
+ * impressions — linked out to EMI/GST guides instead of its ID-photo
+ * cluster. This map links each guide to its topical neighbours (tax
+ * declaration cluster, ID-photo cluster, online-forms cluster, investing
+ * cluster) so every guide is reachable from the strip and seasonal pages
+ * (HRA/PPF/NPS in declaration season) collect links from their cluster.
+ * The same map drives the Hindi guide strip, so Hindi pages get the same
+ * cluster links. Pinned by related-guides.test.ts: four per guide, no
+ * self-links or duplicates, every guide linked from at least one strip.
+ */
+export const RELATED_GUIDES: Record<string, string[]> = {
+  "how-to-calculate-emi": [
+    "simple-vs-compound-interest",
+    "sip-vs-lump-sum",
+    "old-vs-new-tax-regime",
+    "ppf-vs-sukanya-samriddhi",
+  ],
+  "gst-rates-in-india-explained": [
+    "gst-rates-list-by-item",
+    "hra-exemption-and-rent-declaration",
+    "old-vs-new-tax-regime",
+    "nps-new-exit-rules-80-20",
+  ],
+  "gst-rates-list-by-item": [
+    "gst-rates-in-india-explained",
+    "hra-exemption-and-rent-declaration",
+    "old-vs-new-tax-regime",
+    "merge-and-split-pdf-for-online-forms",
+  ],
+  "sip-vs-lump-sum": [
+    "ppf-vs-sukanya-samriddhi",
+    "nps-new-exit-rules-80-20",
+    "simple-vs-compound-interest",
+    "old-vs-new-tax-regime",
+  ],
+  "old-vs-new-tax-regime": [
+    "hra-exemption-and-rent-declaration",
+    "ppf-vs-sukanya-samriddhi",
+    "nps-new-exit-rules-80-20",
+    "sip-vs-lump-sum",
+  ],
+  "how-to-convert-cgpa-to-percentage": [
+    "compress-image-to-50kb-100kb",
+    "merge-and-split-pdf-for-online-forms",
+    "aadhaar-photo-update",
+    "passport-size-photo-printing-guide",
+  ],
+  "simple-vs-compound-interest": [
+    "sip-vs-lump-sum",
+    "ppf-vs-sukanya-samriddhi",
+    "how-to-calculate-emi",
+    "nps-new-exit-rules-80-20",
+  ],
+  "jpg-vs-png-vs-webp": [
+    "compress-image-to-50kb-100kb",
+    "passport-size-photo-printing-guide",
+    "voter-id-photo-size",
+    "driving-licence-photo-size",
+  ],
+  "merge-and-split-pdf-for-online-forms": [
+    "compress-image-to-50kb-100kb",
+    "aadhaar-photo-update",
+    "voter-id-photo-size",
+    "how-to-convert-cgpa-to-percentage",
+  ],
+  "compress-image-to-50kb-100kb": [
+    "jpg-vs-png-vs-webp",
+    "aadhaar-photo-update",
+    "driving-licence-photo-size",
+    "voter-id-photo-size",
+  ],
+  "aadhaar-photo-update": [
+    "voter-id-photo-size",
+    "driving-licence-photo-size",
+    "compress-image-to-50kb-100kb",
+    "passport-size-photo-printing-guide",
+  ],
+  "ppf-vs-sukanya-samriddhi": [
+    "sip-vs-lump-sum",
+    "nps-new-exit-rules-80-20",
+    "old-vs-new-tax-regime",
+    "simple-vs-compound-interest",
+  ],
+  "hra-exemption-and-rent-declaration": [
+    "old-vs-new-tax-regime",
+    "ppf-vs-sukanya-samriddhi",
+    "nps-new-exit-rules-80-20",
+    "merge-and-split-pdf-for-online-forms",
+  ],
+  "nps-new-exit-rules-80-20": [
+    "ppf-vs-sukanya-samriddhi",
+    "sip-vs-lump-sum",
+    "old-vs-new-tax-regime",
+    "hra-exemption-and-rent-declaration",
+  ],
+  "passport-size-photo-printing-guide": [
+    "voter-id-photo-size",
+    "driving-licence-photo-size",
+    "aadhaar-photo-update",
+    "jpg-vs-png-vs-webp",
+  ],
+  "voter-id-photo-size": [
+    "aadhaar-photo-update",
+    "driving-licence-photo-size",
+    "passport-size-photo-printing-guide",
+    "compress-image-to-50kb-100kb",
+  ],
+  "driving-licence-photo-size": [
+    "aadhaar-photo-update",
+    "voter-id-photo-size",
+    "compress-image-to-50kb-100kb",
+    "passport-size-photo-printing-guide",
+  ],
+};
+
+/**
+ * Related guides for a guide page: the curated cluster above, capped at
+ * four. Guides without a curated entry (newly added, not yet mapped) fall
+ * back to same-category guides in registry order so the strip never renders
+ * empty or self-links.
  */
 export function getRelatedGuides(slug: string, limit = 4): Guide[] {
   const current = getGuideBySlug(slug);
   const others = getAvailableGuides().filter((g) => g.slug !== slug);
   if (!current) return others.slice(0, limit);
+  const curated = (RELATED_GUIDES[slug] ?? [])
+    .map((relatedSlug) => getGuideBySlug(relatedSlug))
+    .filter((g): g is Guide => g !== undefined && g.slug !== slug);
+  if (curated.length > 0) return curated.slice(0, limit);
   const sameCategory = others.filter((g) => g.category === current.category);
   const rest = others.filter((g) => g.category !== current.category);
   return [...sameCategory, ...rest].slice(0, limit);
