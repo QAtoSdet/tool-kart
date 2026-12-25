@@ -30,6 +30,7 @@ import { calculateEpf } from "@/lib/epf";
 import { calculateLoanEligibility } from "@/lib/loan-eligibility";
 import { bmi, bmrMifflin, healthyWeightRange, tdee } from "@/lib/health";
 import { buildReceipts } from "@/lib/rent-receipt";
+import { numberToWords } from "@/lib/number-to-words";
 
 export interface HinglishItem {
   question: string;
@@ -891,6 +892,33 @@ export function rentReceiptHinglish(): HinglishItem[] {
       question: "Kiraya 50000 se zyada ho to TDS katna padega kya?",
       answer:
         "Haan, mahina kiraya 50000 se zyada ho to kirayedaar ko kiraye par 2% TDS kaatkar jama/report karna pad sakta hai. Aur yaad rakhein HRA ka tax-free hissa sirf purane regime mein milta hai — naye regime mein rent receipt se tax nahi ghatta. Bina diye kiraye ki raseed banana dhokha hai.",
+    },
+  ];
+}
+
+export function numberToWordsHinglish(): HinglishItem[] {
+  const lakh = numberToWords("100000", "indian", "plain");
+  const cheque = numberToWords("123456.78", "indian", "rupees");
+  const crore = numberToWords("10000000", "indian", "plain");
+  const million = numberToWords("10000000", "international", "plain");
+  const w = (r: typeof lakh) => (r.ok ? r.words : "");
+  return [
+    {
+      question: "100000 ko shabdon mein kaise likhe?",
+      answer: `100000 shabdon mein: ${w(lakh)} (ek lakh). Bharatiya system mein 1,00,000 likha jata hai — pehle teen ank, phir do-do ank ke hisse. Upar number daalte hi shabdon mein jawab mil jayega.`,
+    },
+    {
+      question: "Cheque par amount shabdon mein kaise likhe?",
+      answer: `Example: 123456.78 cheque par aise likha jayega — "${w(cheque)}". Rupees pehle, paise baad mein, aur aakhir mein Only, taaki baad mein koi aur shabd na jod sake. Apni rakam upar daalkar copy kar lein.`,
+    },
+    {
+      question: "1 crore mein kitne zero hote hain?",
+      answer: `1 crore = 10000000, yaani 1 ke baad 7 zero, shabdon mein ${w(crore)}. International system mein yahi rakam ${w(million)} (ten million) kahlati hai — upar dono system badalkar dekh sakte hain.`,
+    },
+    {
+      question: "Amount in words mein paise kaise likhe?",
+      answer:
+        "Paise decimal ke baad ke do ank hain: 500.50 ka matlab hai paanch sau rupees aur pachaas paise. Do se zyada decimal ank hon to pehle rakam ko najdeeki paise tak round karein — ye tool paise khud round nahi karta, taaki cheque par galat rakam na likhi jaye.",
     },
   ];
 }

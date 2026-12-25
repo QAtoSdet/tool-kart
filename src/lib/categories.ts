@@ -159,12 +159,12 @@ export const CATEGORY_HUBS: CategoryHub[] = [
   {
     category: "Converters",
     slug: "converters",
-    title: "Unit Converter: Length, Weight & Area",
+    title: "Converters: Units & Number to Words",
     shortTitle: "Converters",
     description:
-      "Free online unit converter for length, weight, area and temperature, including sq ft to sq m, Indian land units and Celsius to Fahrenheit. Instant and private.",
+      "Free online converters: length, weight, area, temperature (sq ft to sq m, Indian land units) and number to words in lakh/crore. Instant, private.",
     intro:
-      "One converter covering length, weight, area (including Indian land units), temperature, volume, speed, data and time — convert both ways instantly, all in your browser. Converting something else? Image formats, CGPA and text encodings have their own converters, linked in the guidance below.",
+      "Convert units (length, weight, area including Indian land units, temperature, volume, speed, data and time) and numbers to words (Indian lakh/crore or international million/billion, with rupees-and-paise cheque wording) — instantly, all in your browser. Converting something else? Image formats, CGPA and text encodings have their own converters, linked in the guidance below.",
     whoFor:
       "Home buyers and renters comparing flat sizes, cooks following recipes in unfamiliar units, and anyone converting length, weight, area or temperature quickly and privately.",
     choosing: [
@@ -174,6 +174,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Photo in the wrong format (HEIC, PNG, WebP)? Use the image format converter under Image Tools — it keeps the pixel size and never uploads the photo.",
       "Grades to percentage? The CGPA to percentage calculator uses your board's own formula (CBSE, VTU, GTU and others), because there is no single conversion.",
       "Text encodings for developers — Base64 and URL encode/decode — live under Developer Tools, with Hindi and UTF-8 handled correctly.",
+      "Writing an amount in words for a cheque, invoice or rent receipt? The number to words converter gives Indian lakh/crore or international million/billion wording, with rupees and paise and the closing “Only” — and never puts the amount in a share link.",
     ],
     faqs: [
       {
@@ -197,12 +198,17 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "The unit converter's Area category: sq ft to sq m for flat listings (1,000 sq ft is about 92.90 sq m), and state-labelled bigha, katha and guntha for land, because those units differ by state. The all-units table shows every equivalent at once.",
       },
       {
+        question: "How do I write a cheque amount in words?",
+        answer:
+          "Rupees first, then paise, ending with “Only”: ₹1,23,456.78 is “Rupees One Lakh Twenty-Three Thousand Four Hundred Fifty-Six and Paise Seventy-Eight Only”. The number to words converter produces this wording in the Indian or international system; check it against the figures before signing, and match any format your bank or form prescribes.",
+      },
+      {
         question: "Can I convert temperature for cooking and weather?",
         answer:
           "Yes — Celsius and Fahrenheit convert both ways instantly, which covers oven temperatures in recipes and weather reports quoted in Fahrenheit. The conversion is exact arithmetic in your browser, nothing is uploaded.",
       },
     ],
-    lastModified: "2026-12-23",
+    lastModified: "2026-12-25",
   },
   {
     category: "Generators",

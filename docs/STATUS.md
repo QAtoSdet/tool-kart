@@ -1,5 +1,25 @@
 # Project status — at a glance
 
+## Update 2026-12-25 (Daily growth: Number to Words tool, EN + Hindi)
+- New tool `/tools/number-to-words` + `/hi/tools/number-to-words`
+  (Converters category/hub): Indian system (thousand/lakh/crore, then
+  arab/kharab/neel/padma/shankh) and international (million/billion)
+  toggle, rupees-and-paise cheque wording ("Rupees … and Paise … Only")
+  plus plain-number mode, copy result, other-system wording shown when
+  it differs. String-based conversion (no float precision loss), capped
+  at 18 integer digits with a clear error; paise over two decimals is an
+  error, never silently rounded. Client-side only, deliberately no share
+  link carrying the amount.
+- Wired into: tool registry, Hindi registry (hreflang), site search
+  (+ Hinglish alias), related tools and next steps both ways with GST
+  invoice generator, rent receipt generator and EMI calculator,
+  converters hub copy, OG image, Hinglish quick answers on the Hindi
+  page. Counts: 46 tools, sitemap 170 → 172 URLs.
+- Hindi copy drafted, not native-reviewed — flagged for Vikas's review.
+  No specs/rates changed, ads/affiliates off, no applications/spending/
+  env/account/workflow changes. Queue: request indexing for both new
+  URLs after deploy; resubmit sitemap (172).
+
 ## Update 2026-12-24 (Daily growth: curated related-guide internal linking)
 - Audit finding: the related-guides strip took same-category guides in
   registry order, so five guides (CGPA, simple-vs-compound, PPF-vs-SSY,

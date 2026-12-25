@@ -30,7 +30,7 @@ function contrast(a: string, b: string): number {
 describe("tool icon system", () => {
   it("every available tool has its own glyph, all unique", () => {
     const tools = getAvailableTools();
-    expect(tools.length).toBe(45);
+    expect(tools.length).toBe(46);
     for (const tool of tools) {
       expect(TOOL_ICONS[tool.slug], tool.slug).toBeDefined();
     }

@@ -112,7 +112,7 @@ describe("Hindi homepage", () => {
     expect(hindiPath("/")).toBe("/hi");
     expect(languageAlternates("/")).toEqual({ en: "/", hi: "/hi", "x-default": "/" });
     expect(languageAlternates("/hi")).toEqual({ en: "/", hi: "/hi", "x-default": "/" });
-    expect(HINDI_PAGES).toHaveLength(78);
+    expect(HINDI_PAGES).toHaveLength(79);
   });
 
   it("metadata: canonical /hi, hi_IN locale, EN twin alternates", () => {
@@ -142,9 +142,9 @@ describe("Hindi homepage", () => {
     expect(container.textContent).toContain("अंग्रेज़ी में");
   });
 
-  it("sitemap is 170 with /hi at priority 0.9 and hreflang pair", () => {
+  it("sitemap is 172 with /hi at priority 0.9 and hreflang pair", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(170);
+    expect(entries).toHaveLength(172);
     const hi = entries.find((e) => e.url.endsWith("/hi"))!;
     expect(hi.priority).toBe(0.9);
     expect(hi.lastModified).toBe("2026-12-23");
