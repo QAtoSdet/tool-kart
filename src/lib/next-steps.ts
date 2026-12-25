@@ -143,7 +143,7 @@ export const NEXT_STEPS: Record<string, NextStep[]> = {
   "emi-calculator": [
     step("loan-eligibility-calculator", "How much loan can you get?", "कितना लोन मिल सकता है?"),
     step("salary-calculator", "Check it against your take-home pay", "इन-हैंड सैलरी से तुलना करें"),
-    step("sip-calculator", "Invest the difference instead", "फ़र्क़ निवेश करें"),
+    step("number-to-words", "Write the amount in words for a cheque or form", "चेक या फ़ॉर्म के लिए रकम शब्दों में लिखें"),
   ],
   "gst-calculator": [
     step("gst-invoice-generator", "Now make the GST invoice", "अब GST इनवॉइस बनाएँ"),
@@ -152,7 +152,7 @@ export const NEXT_STEPS: Record<string, NextStep[]> = {
   "gst-invoice-generator": [
     step("gst-calculator", "Check the GST amount", "GST रकम जाँचें"),
     step("qr-code-generator", "UPI QR for payment", "भुगतान के लिए UPI QR"),
-    step("income-tax-calculator", "Estimate your income tax", "आयकर का अनुमान लगाएँ"),
+    step("number-to-words", "Amount in words for the cheque that pays it", "भुगतान वाले चेक के लिए रकम शब्दों में"),
   ],
   "sip-calculator": [
     step("ppf-calculator", "Compare with PPF", "PPF से तुलना करें"),
@@ -176,7 +176,7 @@ export const NEXT_STEPS: Record<string, NextStep[]> = {
   "rent-receipt-generator": [
     step("hra-calculator", "Check your tax-free HRA amount", "टैक्स-मुक्त HRA रकम जाँचें"),
     step("salary-calculator", "Take-home salary after tax", "टैक्स के बाद इन-हैंड सैलरी"),
-    step("income-tax-calculator", "File-ready tax estimate", "टैक्स का अनुमान लगाएँ"),
+    step("number-to-words", "Rent amount in words for a cheque", "चेक के लिए किराया रकम शब्दों में"),
   ],
   "interest-calculator": [
     step("ppf-calculator", "PPF maturity amount", "PPF मैच्योरिटी रकम"),
@@ -230,6 +230,12 @@ export const NEXT_STEPS: Record<string, NextStep[]> = {
   "bmr-calculator": [
     step("bmi-calculator", "BMI on Indian and WHO scales", "भारतीय और WHO पैमाने पर BMI"),
     step("percentage-calculator", "Macro percentages", "मैक्रो प्रतिशत"),
+  ],
+  // Number to words (25 Dec 2026)
+  "number-to-words": [
+    step("gst-invoice-generator", "Now make the GST invoice", "अब GST इनवॉइस बनाएँ"),
+    step("rent-receipt-generator", "Rent receipts with amount in words", "रकम शब्दों में वाली किराया रसीदें"),
+    step("emi-calculator", "EMI for that loan amount", "उस लोन रकम की EMI"),
   ],
 };
 

@@ -113,6 +113,8 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/bmr-calculator", name: "BMR और TDEE कैलकुलेटर — रोज़ की calorie", lastModified: "2026-12-23" },
   // Rent receipt generator (22 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/tools/rent-receipt-generator", name: "किराया रसीद बनाएँ — HRA के लिए", lastModified: "2026-12-23" },
+  // Number to words (25 Dec 2026): drafted Hindi, not native-reviewed.
+  { enPath: "/tools/number-to-words", name: "संख्या को शब्दों में बदलें", lastModified: "2026-12-25" },
   // Hindi legal/info pages (21 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/about", name: "हमारे बारे में", lastModified: "2026-12-23" },
   { enPath: "/privacy", name: "गोपनीयता नीति", lastModified: "2026-12-23" },

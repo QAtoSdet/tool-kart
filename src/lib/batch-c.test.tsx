@@ -57,10 +57,10 @@ describe("Batch C guides", () => {
     expect(HINDI_GUIDES).toHaveLength(15);
   });
 
-  it("sitemap has no duplicates (146 after Batch E, 164 after health-tools batch, 170 after Hindi homepage)", () => {
+  it("sitemap has no duplicates (146 after Batch E, 164 after health-tools batch, 170 after Hindi homepage, 172 after number-to-words)", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(170);
-    expect(new Set(entries.map((e) => e.url)).size).toBe(170);
+    expect(entries).toHaveLength(172);
+    expect(new Set(entries.map((e) => e.url)).size).toBe(172);
   });
 
   it("Hindi guide copy is substantive with FAQs and Hinglish", () => {
@@ -116,7 +116,7 @@ describe("Batch C hubs", () => {
         expect(f.answer.length, hub.slug).toBeGreaterThan(60);
       }
       // Converters hub deepened in Overnight Batch 3 (2026-12-23).
-      expect(["2026-12-21", "2026-12-23"], hub.slug).toContain(hub.lastModified);
+      expect(["2026-12-21", "2026-12-23", "2026-12-25"], hub.slug).toContain(hub.lastModified);
     }
   });
 

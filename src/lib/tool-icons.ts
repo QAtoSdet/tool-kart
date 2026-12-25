@@ -8,7 +8,7 @@
  * route can draw the same marks as the site. Every glyph is drawn on a
  * 24×24 grid with a consistent 1.8 stroke, round caps/joins and
  * currentColor — see src/components/ui/ToolIcon.tsx for rendering.
- * No icon-library dependency: 45 small path sets tree-shake to a few KB.
+ * No icon-library dependency: 46 small path sets tree-shake to a few KB.
  */
 
 export interface IconDef {
@@ -160,6 +160,10 @@ export const TOOL_ICONS: Record<string, IconDef> = {
   },
   "unit-converter": {
     paths: ["M4 7h13M14 4l3 3-3 3", "M20 17H7M10 14l-3 3 3 3"],
+  },
+  "number-to-words": {
+    // digits (top) becoming written lines (bottom)
+    paths: ["M4 5h3l-3 5h3", "M10 5v5M8.5 6.5 10 5l1.5 1.5", "M14 5h6M14 10h4", "M4 16h16M4 20h11"],
   },
   // ---- Finance ------------------------------------------------------------
   "emi-calculator": {

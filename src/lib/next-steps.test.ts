@@ -5,7 +5,7 @@ import { getAvailableTools, getToolBySlug } from "./tools";
 describe("next-step workflow chains (retention batch)", () => {
   it("every available tool has 2–3 next steps, no self/duplicate/dead targets", () => {
     const tools = getAvailableTools();
-    expect(tools.length).toBe(45);
+    expect(tools.length).toBe(46);
     for (const tool of tools) {
       const steps = NEXT_STEPS[tool.slug];
       expect(steps, tool.slug).toBeDefined();

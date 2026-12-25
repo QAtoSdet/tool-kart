@@ -53,7 +53,7 @@ describe("overnight batch 3 freshness", () => {
 
   it("converters hub is filled, not folded: cross-links other converters", () => {
     const hub = getHubBySlug("converters")!;
-    expect(hub.lastModified).toBe("2026-12-23");
+    expect(hub.lastModified).toBe("2026-12-25"); // number-to-words joined the hub 25 Dec
     const text = [hub.intro, ...hub.choosing].join(" ");
     expect(text).toContain("image format converter");
     expect(text).toContain("CGPA");

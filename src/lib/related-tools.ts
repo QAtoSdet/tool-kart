@@ -46,14 +46,14 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "cgpa-to-percentage": ["bmr-calculator", "percentage-calculator", "age-calculator", "unit-converter", "word-counter", "compress-image-to-kb"],
   "unit-converter": ["bmi-calculator", "percentage-calculator", "age-calculator", "cgpa-to-percentage", "gst-calculator", "bmr-calculator"],
   // Finance cluster
-  "emi-calculator": ["loan-eligibility-calculator", "interest-calculator", "sip-calculator", "salary-calculator", "income-tax-calculator", "gst-calculator"],
+  "emi-calculator": ["loan-eligibility-calculator", "interest-calculator", "sip-calculator", "salary-calculator", "income-tax-calculator", "number-to-words"],
   "gst-calculator": ["gst-invoice-generator", "percentage-calculator", "income-tax-calculator", "emi-calculator", "unit-converter", "sip-calculator"],
-  "gst-invoice-generator": ["gst-calculator", "qr-code-generator", "income-tax-calculator", "percentage-calculator", "salary-calculator", "watermark-pdf"],
+  "gst-invoice-generator": ["gst-calculator", "qr-code-generator", "income-tax-calculator", "percentage-calculator", "salary-calculator", "number-to-words"],
   "sip-calculator": ["ppf-calculator", "nps-calculator", "income-tax-calculator", "salary-calculator", "emi-calculator", "percentage-calculator"],
   "income-tax-calculator": ["salary-calculator", "gst-invoice-generator", "hra-calculator", "rent-receipt-generator", "sukanya-samriddhi-calculator", "sip-calculator"],
   "salary-calculator": ["epf-calculator", "hra-calculator", "rent-receipt-generator", "gratuity-calculator", "income-tax-calculator", "loan-eligibility-calculator"],
   "hra-calculator": ["rent-receipt-generator", "salary-calculator", "gratuity-calculator", "income-tax-calculator", "sip-calculator", "emi-calculator"],
-  "rent-receipt-generator": ["hra-calculator", "salary-calculator", "income-tax-calculator", "gst-invoice-generator", "epf-calculator", "gratuity-calculator"],
+  "rent-receipt-generator": ["hra-calculator", "salary-calculator", "income-tax-calculator", "gst-invoice-generator", "epf-calculator", "number-to-words"],
   "interest-calculator": ["ppf-calculator", "sukanya-samriddhi-calculator", "sip-calculator", "salary-calculator", "loan-eligibility-calculator", "emi-calculator"],
   "ppf-calculator": ["epf-calculator", "sukanya-samriddhi-calculator", "nps-calculator", "sip-calculator", "income-tax-calculator", "interest-calculator"],
   "sukanya-samriddhi-calculator": ["ppf-calculator", "nps-calculator", "income-tax-calculator", "interest-calculator", "percentage-calculator", "age-calculator"],
@@ -72,6 +72,8 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   // Health tools (21 Dec 2026)
   "bmi-calculator": ["bmr-calculator", "age-calculator", "unit-converter", "percentage-calculator", "cgpa-to-percentage", "word-counter"],
   "bmr-calculator": ["bmi-calculator", "age-calculator", "unit-converter", "percentage-calculator", "cgpa-to-percentage", "emi-calculator"],
+  // Number to words (25 Dec 2026): cheque/invoice cluster.
+  "number-to-words": ["gst-invoice-generator", "rent-receipt-generator", "emi-calculator", "gst-calculator", "percentage-calculator", "unit-converter"],
 };
 
 /**
@@ -125,6 +127,7 @@ export const HINDI_TOOL_DESCRIPTIONS: Record<string, string> = {
   "url-encode-decode": "URL encode/decode करें और query parameters बदलें — बिना upload।",
   "bmi-calculator": "BMI WHO और भारतीय (23/25) कट-ऑफ़ दोनों में देखें — बिना upload।",
   "bmr-calculator": "BMR, TDEE और रोज़ की calorie ज़रूरत जानें — बिना upload।",
+  "number-to-words": "संख्या और रकम शब्दों में बदलें — लाख, करोड़, चेक वाली लिखावट।",
 };
 
 export interface RelatedToolLink {

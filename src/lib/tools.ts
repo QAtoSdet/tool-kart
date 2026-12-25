@@ -810,6 +810,26 @@ export const TOOLS: Tool[] = [
     available: true,
     lastModified: "2026-12-21",
   },
+  // Number to words (25 Dec 2026): cheque/invoice season companion to the
+  // GST invoice, rent receipt and EMI tools.
+  {
+    slug: "number-to-words",
+    name: "Number to Words Converter",
+    description:
+      "Convert any number to words in the Indian system (lakh, crore) or international (million, billion), with rupees-and-paise cheque wording. Private, no upload.",
+    category: "Converters",
+    keywords: [
+      "number to words",
+      "amount in words",
+      "rupees in words",
+      "number to words converter",
+      "cheque amount in words",
+      "lakh crore in words",
+      "convert number to words india",
+    ],
+    available: true,
+    lastModified: "2026-12-25",
+  },
 ];
 
 /** Tools that are implemented and should be shown/indexed. */

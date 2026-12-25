@@ -54,6 +54,7 @@ const ALIASES: Record<string, string> = {
   "gratuity-calculator": "gratuity kitni milegi",
   "epf-calculator": "pf balance epf kitna hoga",
   "nps-calculator": "nps pension corpus",
+  "number-to-words": "shabdon mein amount in words cheque par rakam likhe lakh crore",
 };
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
