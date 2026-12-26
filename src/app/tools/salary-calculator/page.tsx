@@ -112,8 +112,11 @@ export default function SalaryCalculatorPage() {
               <a href="/tools/hra-calculator" className={link}>HRA calculator</a>, generate the
               monthly proofs with the{" "}
               <a href="/tools/rent-receipt-generator" className={link}>rent receipt generator</a>,
-              then invest the
-              surplus with the{" "}
+              then check the{" "}
+              <a href="/guides/hra-exemption-and-rent-declaration#investment-proof-checklist" className={link}>
+                January investment-proof checklist
+              </a>{" "}
+              before payroll&apos;s cut-off, and invest the surplus with the{" "}
               <a href="/tools/sip-calculator" className={link}>SIP calculator</a> or check a loan
               against take-home pay in the{" "}
               <a href="/tools/emi-calculator" className={link}>EMI calculator</a>.

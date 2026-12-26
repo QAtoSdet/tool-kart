@@ -111,6 +111,11 @@ export default function HraCalculatorPage() {
               to your employer. Need the receipts themselves? The{" "}
               <a href="/tools/rent-receipt-generator" className={link}>rent receipt generator</a>{" "}
               makes 1–12 monthly receipts with the PAN and revenue-stamp warnings built in.
+              Submitting proofs this January? The{" "}
+              <a href="/guides/hra-exemption-and-rent-declaration#investment-proof-checklist" className={link}>
+                investment-proof checklist
+              </a>{" "}
+              lists the usual document for HRA and every other old-regime claim.
             </p>
             <p>
               This is an educational calculator, not tax advice. It assumes steady monthly basic,

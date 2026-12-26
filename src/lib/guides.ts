@@ -253,7 +253,7 @@ export const GUIDES: Guide[] = [
     title: "HRA Exemption and Rent Declaration: What to Submit, and When",
     metaTitle: "HRA Exemption & Rent Declaration Guide",
     description:
-      "HRA exemption in declaration season: least-of-three rule, eight 50% cities from April 2026, rent receipts, landlord PAN over ₹1 lakh, old regime only.",
+      "HRA exemption in declaration season: least-of-three rule, eight 50% cities from April 2026, rent receipts, landlord PAN over ₹1 lakh, January investment-proof checklist, old regime only.",
     category: "Finance",
     relatedToolSlug: "hra-calculator",
     keywords: [
@@ -261,9 +261,11 @@ export const GUIDES: Guide[] = [
       "rent declaration for hra",
       "hra exemption documents employer",
       "landlord pan hra 1 lakh",
+      "investment proof submission january",
+      "form 124 replaces 12bb",
     ],
     datePublished: "2026-12-21",
-    lastModified: "2026-12-21",
+    lastModified: "2026-12-26",
   },
   {
     slug: "nps-new-exit-rules-80-20",

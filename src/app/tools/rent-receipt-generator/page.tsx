@@ -88,10 +88,11 @@ export default function RentReceiptGeneratorPage() {
               old regime even wins for you with the{" "}
               <a href="/tools/income-tax-calculator" className={link}>income-tax calculator</a> —
               in the new regime, receipts do not reduce tax at all. The{" "}
-              <a href="/guides/hra-exemption-and-rent-declaration" className={link}>
-                HRA exemption and rent declaration guide
+              <a href="/guides/hra-exemption-and-rent-declaration#investment-proof-checklist" className={link}>
+                January investment-proof checklist
               </a>{" "}
-              explains what employers ask for in January–February proof submission.
+              in the HRA exemption and rent declaration guide explains what employers ask for
+              in January–February proof submission.
             </p>
             <h2 className={h2}>Honestly: what this tool can and cannot do</h2>
             <p>
