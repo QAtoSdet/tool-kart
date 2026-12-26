@@ -29,7 +29,7 @@ describe("Batch C guides", () => {
     expect(GUIDES).toHaveLength(17);
     for (const g of GUIDES) {
       expect(g.datePublished <= g.lastModified, g.slug).toBe(true);
-      expect(g.lastModified <= "2026-12-23", g.slug).toBe(true);
+      expect(g.lastModified <= "2026-12-26", g.slug).toBe(true);
     }
   });
 
@@ -38,7 +38,10 @@ describe("Batch C guides", () => {
       const g = getGuideBySlug(slug)!;
       expect(g, slug).toBeDefined();
       expect(g.datePublished).toBe("2026-12-21");
-      expect(g.lastModified).toBe("2026-12-21");
+      // HRA guide deepened 26 Dec 2026 (January investment-proof checklist).
+      expect(g.lastModified).toBe(
+        slug === "hra-exemption-and-rent-declaration" ? "2026-12-26" : "2026-12-21",
+      );
     }
   });
 

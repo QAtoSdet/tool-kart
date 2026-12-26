@@ -28,6 +28,7 @@ const toc: TocItem[] = [
   { text: "The least-of-three rule", href: "#least-of-three" },
   { text: "The eight 50% cities from April 2026", href: "#cities" },
   { text: "What to submit to your employer", href: "#documents" },
+  { text: "January 2027 investment-proof checklist", href: "#investment-proof-checklist" },
   { text: "Declaration season checklist", href: "#checklist" },
   { text: "Sources", href: "#sources" },
 ];
@@ -57,6 +58,21 @@ const faqs: FaqItem[] = [
     question: "I pay rent to my parents. Can I claim HRA?",
     answer:
       "Yes, if the arrangement is genuine: a rent agreement, actual payment through banking channels, rent receipts, and your parents declaring the rent as income. Claiming HRA on rent that is not really paid, or for a house you own, is not permitted and is a common notice trigger.",
+  },
+  {
+    question: "What documents do I submit for HRA in January?",
+    answer:
+      "The rent agreement covering the period claimed, rent receipts for the months claimed, and — if annual rent exceeds ₹1,00,000 — your landlord's name, address and PAN. January is also when employers usually collect proofs for your other old-regime claims (investments commonly called 80C, health insurance premium commonly called 80D, NPS, home-loan interest, LTC travel), so submit the full set together; the checklist on this page lists the usual proof for each.",
+  },
+  {
+    question: "What is the last date to submit investment proofs to my employer?",
+    answer:
+      "There is no single statutory date — your employer sets the cut-off as payroll policy, commonly in January to early February so TDS can be corrected over the January–March payrolls. If you miss it, the shortfall is typically recovered as extra TDS in the remaining months, and eligible claims can still be made in your return, with a refund if excess tax was deducted.",
+  },
+  {
+    question: "What replaced Form 12BB?",
+    answer:
+      "Form 124 replaces Form 12BB from Tax Year 2026-27 for declaring rent and other deductions to your employer. Employer portals may still label fields with the old names (12BB, 80C, 80D), so match by what the field asks for, not only by its label.",
   },
   {
     question: "What if I changed houses or rent mid-year?",
@@ -154,6 +170,81 @@ export default function HraDeclarationGuidePage() {
           Missed the employer&apos;s proof window? You can still claim the exemption when filing
           your return, with the same documents kept ready — you just wait for the refund instead
           of getting it month by month.
+        </p>
+
+
+        <h2 id="investment-proof-checklist">
+          Investment proof submission in January 2027: the full checklist
+        </h2>
+        <p>
+          January is when most employers switch from declarations to proof: what you declared
+          early in the year now has to be evidenced before payroll can keep applying it to your
+          TDS. The declaration itself is Form 124 from Tax Year 2026-27, replacing Form 12BB —
+          but employer portals may still label fields with the old names (12BB, 80C, 80D), so
+          match each field by what it asks for. Submit proof only for claims you are actually
+          making, and keep copies of everything for your return. The usual proof by claim:
+        </p>
+        <ul>
+          <li>
+            <strong>HRA:</strong> rent agreement covering the period claimed, rent receipts for
+            the months claimed (the{" "}
+            <Link href="/tools/rent-receipt-generator">rent receipt generator</Link> makes
+            them), and your landlord&apos;s name and address — plus the landlord&apos;s PAN if
+            annual rent exceeds ₹1,00,000.
+          </li>
+          <li>
+            <strong>Tax-saving investments (commonly called 80C):</strong> the statement or
+            receipt showing what you paid in this year — for example a PPF passbook/statement
+            (see the <Link href="/tools/ppf-calculator">PPF calculator</Link>) or a Sukanya
+            Samriddhi account statement (see the{" "}
+            <Link href="/tools/sukanya-samriddhi-calculator">
+              Sukanya Samriddhi calculator
+            </Link>
+            ). PF already deducted through payroll is usually already with your employer —
+            check the portal before uploading a duplicate.
+          </li>
+          <li>
+            <strong>Health insurance premium (commonly called 80D):</strong> the premium
+            receipt or policy document showing who paid, who is insured, the amount and the
+            period covered.
+          </li>
+          <li>
+            <strong>NPS:</strong> the contribution statement or receipt for your own
+            contributions this year (the <Link href="/tools/nps-calculator">NPS calculator</Link>{" "}
+            helps you sanity-check the amounts).
+          </li>
+          <li>
+            <strong>Home loan:</strong> the lender&apos;s interest certificate for the year,
+            showing the principal and interest break-up.
+          </li>
+          <li>
+            <strong>LTC/LTA travel:</strong> the travel proof your employer asks for —
+            typically tickets and boarding passes for the journey claimed, with leave records
+            if your portal asks for them.
+          </li>
+        </ul>
+
+        <h3>New tax regime? You probably submit almost nothing</h3>
+        <p>
+          The checklist above is mostly an old-regime list. The new regime allows almost no
+          other deductions — no 80C, 80D, HRA or home-loan interest on a self-occupied house —
+          so if payroll is applying the new regime for you, there is usually little or no proof
+          to submit. Still tell payroll your regime choice, and check your employer portal for
+          anything it asks for in your case, because portals and exceptions vary. Not sure which
+          regime wins? Compare both in the{" "}
+          <Link href="/guides/old-vs-new-tax-regime">old vs new tax regime guide</Link> before
+          the proof window closes.
+        </p>
+
+        <h3>Missed your employer&apos;s cut-off?</h3>
+        <p>
+          The cut-off is your employer&apos;s payroll policy, not a statutory date. Employers
+          commonly ask for proofs in January to early February so that TDS can be corrected over
+          the January–March payrolls. If you miss it, payroll typically treats the unproven
+          claims as not made and recovers the shortfall as extra TDS in the remaining months.
+          That is not the end of the claim: eligible claims can still be made when you file your
+          return, with the same documents kept ready, and any excess tax deducted comes back as
+          a refund — you just wait for it instead of getting it month by month.
         </p>
 
         <h2 id="checklist">Declaration season checklist</h2>

@@ -93,7 +93,7 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/guides/jpg-vs-png-vs-webp", name: "JPG बनाम PNG बनाम WebP हिंदी में", lastModified: "2026-12-23" },
   // Batch C guides (21 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/guides/ppf-vs-sukanya-samriddhi", name: "PPF बनाम सुकन्या समृद्धि गाइड", lastModified: "2026-12-23" },
-  { enPath: "/guides/hra-exemption-and-rent-declaration", name: "HRA छूट और किराया घोषणा गाइड", lastModified: "2026-12-23" },
+  { enPath: "/guides/hra-exemption-and-rent-declaration", name: "HRA छूट और किराया घोषणा गाइड", lastModified: "2026-12-26" },
   { enPath: "/guides/nps-new-exit-rules-80-20", name: "NPS नए निकासी नियम (80:20) गाइड", lastModified: "2026-12-23" },
   { enPath: "/guides/passport-size-photo-printing-guide", name: "पासपोर्ट साइज़ फ़ोटो प्रिंट गाइड", lastModified: "2026-12-23" },
   // Batch E (21 Dec 2026): drafted Hindi, not native-reviewed.
