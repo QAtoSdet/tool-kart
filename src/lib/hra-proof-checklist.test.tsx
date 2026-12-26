@@ -62,7 +62,9 @@ describe("HRA January investment-proof checklist (EN)", () => {
     const ld = Array.from(container.querySelectorAll('script[type="application/ld+json"]')).map(
       (s) => JSON.parse(s.textContent ?? "{}"),
     );
-    const faq = ld.find((x) => x["@type"] === "FAQPage");
+    const faq = ld
+      .flatMap((x) => x["@graph"] ?? [x])
+      .find((x: { "@type": string }) => x["@type"] === "FAQPage");
     expect(faq).toBeDefined();
     const questions = faq.mainEntity.map((e: { name: string }) => e.name);
     expect(questions).toContain("What replaced Form 12BB?");
