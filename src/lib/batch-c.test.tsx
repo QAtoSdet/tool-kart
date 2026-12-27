@@ -96,9 +96,10 @@ describe("Batch C exam re-verification", () => {
       [
         // Batch C: SSC CGL, UPSC, JEE Main. Re-audit mini-batch (PR #39):
         // SSC CHSL, IBPS/SBI, NEET UG wording fixes + CTET confirmed.
+        // JEE Main re-checked again 27 Dec 2026 (full Session 1/2 dates),
+        // so it no longer carries the 2026-12-21 date.
         "ctet-photo-signature-size",
         "ibps-sbi-photo-signature-size",
-        "jee-main-photo-signature-size",
         "neet-ug-photo-signature-size",
         "ssc-cgl-photo-signature-size",
         "ssc-chsl-photo-signature-size",
@@ -106,7 +107,7 @@ describe("Batch C exam re-verification", () => {
       ].sort(),
     );
     // No exam claims a check date in the future.
-    for (const e of EXAMS) expect(e.lastChecked <= "2026-12-21", e.slug).toBe(true);
+    for (const e of EXAMS) expect(e.lastChecked <= "2026-12-27", e.slug).toBe(true);
   });
 });
 

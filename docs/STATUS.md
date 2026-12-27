@@ -1,5 +1,24 @@
 # Project status — at a glance
 
+## Update 2026-12-27 (Daily growth: JEE Main 2027 full Session 1/2 dates, EN + Hindi)
+- Deepened existing `/exams/jee-main-photo-signature-size` +
+  `/hi/exams/jee-main-photo-signature-size` (no new URLs, sitemap stays
+  172): cycle note and notes now carry the full bulletin dates —
+  Session 1 city slip 30 Dec 2026, admit cards 13 Jan 2027, exam
+  20/21/22/23/24/28 Jan 2027; Session 2 applications 5 Jan–3 Feb 2027
+  (fee by 3 Feb), ₹500 late-fee window 4–7 Feb, corrections 8–10 Feb,
+  city slip 12 Mar, admit cards 25 Mar, exam 2–7 Apr 2027 — with the
+  bulletin's caveat that the Session 2 window will also be notified
+  separately through a Public Notice.
+- Source re-read 27 Dec 2026: NTA Information Bulletin JEE (Main) 2027,
+  "Important Information and Dates at a Glance"; photo 10–200 KB /
+  signature 10–100 KB specs re-verified unchanged, so `lastChecked`
+  and `lastModified` bumped to 2026-12-27. Pins:
+  `src/lib/jee-main-dates.test.ts`.
+- Hindi copy drafted, not native-reviewed — flagged for Vikas's review.
+  Ads/affiliates off, no applications/spending/env/account/workflow
+  changes. Queue: request re-indexing for both JEE URLs after deploy.
+
 ## Update 2026-12-25 (Daily growth: Number to Words tool, EN + Hindi)
 - New tool `/tools/number-to-words` + `/hi/tools/number-to-words`
   (Converters category/hub): Indian system (thousand/lakh/crore, then

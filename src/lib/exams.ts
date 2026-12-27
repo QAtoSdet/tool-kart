@@ -564,8 +564,9 @@ export const EXAMS: Exam[] = [
     conductingBody: "National Testing Agency (NTA)",
     group: "Entrance exams",
     related: ["neet-ug-photo-signature-size", "keam-photo-signature-size", "ctet-photo-signature-size"],
-    cycleNote: "Session 1 applications have closed; Session 2 applications open on 5 January 2027, per the bulletin. Check the Session 2 notice for any change before applying.",
-    lastModified: "2026-12-21",
+    cycleNote:
+      "Session 1 applications have closed — City Intimation Slip on 30 December 2026, admit cards from 13 January 2027, exam on 20, 21, 22, 23, 24 and 28 January 2027. Session 2 applications run 5 January to 3 February 2027 (fee by 3 February), with a ₹500 late-fee window from 4 to 7 February and corrections from 8 to 10 February 2027, per the bulletin. The Session 2 window will also be notified separately through a Public Notice — check that notice for any change before applying.",
+    lastModified: "2026-12-27",
     summary:
       "The JEE Main 2027 application asks for a live photo captured in the form, plus two uploaded images: a recent passport-size photo and your signature, both as JPG files. Your Class 10 certificate is uploaded as a PDF.",
     uploads: [
@@ -604,7 +605,8 @@ export const EXAMS: Exam[] = [
     ],
     notes: [
       "Your Class 10 (or equivalent) certificate or mark sheet is uploaded as a PDF of 50–300 KB. Disability/UDID certificates, the certificate of physical limitation to write, and a non-Indian passport (for foreign nationals) use the same 50–300 KB PDF limit.",
-      "Session 1 applications run from 24 October to 22 November 2026, with a late fee from 23 to 26 November and corrections from 27 to 29 November 2026. Session 2 applications open on 5 January 2027.",
+      "Session 1 dates (bulletin): applications ran 24 October to 22 November 2026, late fee 23 to 26 November, corrections 27 to 29 November 2026. The City Intimation Slip is on 30 December 2026, admit cards from 13 January 2027, and the exam is on 20, 21, 22, 23, 24 and 28 January 2027.",
+      "Session 2 dates (bulletin): online applications 5 January to 3 February 2027 (up to 11:50 PM), fee last date 3 February 2027, ₹500 late-fee window 4 to 7 February 2027, corrections 8 to 10 February 2027, City Intimation Slip 12 March 2027, admit cards 25 March 2027, exam on 2, 3, 4, 5, 6 and 7 April 2027. The Session 2 window will also be notified separately through a Public Notice — check that notice before applying.",
       "NTA has allowed a fresh application for Session 1 (public notice of 30 October 2026). If you start a new form, you must upload the photo, signature and documents again.",
       "NTA doesn't allow corrections to these uploads after the correction window closes, so check them before you submit.",
       "The rules match NTA's NEET (UG) 2026 bulletin: photo 10–200 KB, signature 10–100 KB.",
@@ -644,7 +646,7 @@ export const EXAMS: Exam[] = [
         url: "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/202611131752745450.pdf",
       },
     ],
-    lastChecked: "2026-12-21",
+    lastChecked: "2026-12-27",
     keywords: ["jee main photo size", "jee main signature size", "jee main 2027 photo size", "jee mains photo 10 to 200 kb"],
   },
   {
