@@ -54,7 +54,7 @@ describe("exam pages", () => {
     expect(links).toHaveLength(3);
     expect(links.map((l) => l.getAttribute("href"))).toEqual([
       "/exams/jee-main-photo-signature-size",
-      "/exams/keam-photo-signature-size",
+      "/exams/cuet-pg-photo-signature-size",
       "/exams/ctet-photo-signature-size",
     ]);
     expect(

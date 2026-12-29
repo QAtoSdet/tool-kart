@@ -440,9 +440,9 @@ describe("Batch 8 Hindi parity", () => {
     },
   );
 
-  it("Hindi exam coverage is 12 of 12 after the final batch", () => {
+  it("Hindi exam coverage is 13 of 13 after the CUET PG page (29 Dec 2026)", () => {
     const withHindi = EXAMS.filter((e) => languageAlternates(`/exams/${e.slug}`));
-    expect(EXAMS.length).toBe(12);
-    expect(withHindi.length).toBe(12);
+    expect(EXAMS.length).toBe(13);
+    expect(withHindi.length).toBe(13);
   });
 });

@@ -563,7 +563,7 @@ export const EXAMS: Exam[] = [
       "Official JEE Main 2027 rules (NTA bulletin): photo JPG 10–200 KB, signature JPG 10–100 KB, plus a live photo. Resize both free and private.",
     conductingBody: "National Testing Agency (NTA)",
     group: "Entrance exams",
-    related: ["neet-ug-photo-signature-size", "keam-photo-signature-size", "ctet-photo-signature-size"],
+    related: ["neet-ug-photo-signature-size", "cuet-pg-photo-signature-size", "ctet-photo-signature-size"],
     cycleNote:
       "Session 1 applications have closed — City Intimation Slip on 30 December 2026, admit cards from 13 January 2027, exam on 20, 21, 22, 23, 24 and 28 January 2027. Session 2 applications run 5 January to 3 February 2027 (fee by 3 February), with a ₹500 late-fee window from 4 to 7 February and corrections from 8 to 10 February 2027, per the bulletin. The Session 2 window will also be notified separately through a Public Notice — check that notice for any change before applying.",
     lastModified: "2026-12-27",
@@ -658,7 +658,7 @@ export const EXAMS: Exam[] = [
       "Official NEET UG 2026 rules from the NTA bulletin: photo 10–200 KB, signature 10–100 KB, thumb and finger impressions. Resize them free and private.",
     conductingBody: "National Testing Agency (NTA)",
     group: "Entrance exams",
-    related: ["jee-main-photo-signature-size", "keam-photo-signature-size", "ctet-photo-signature-size"],
+    related: ["jee-main-photo-signature-size", "cuet-pg-photo-signature-size", "ctet-photo-signature-size"],
     cycleNote: "The NEET UG 2026 cycle has finished, so the figures below are from the 2026 bulletin. NTA publishes a new bulletin each year (usually around February) \u2014 check the NEET 2027 bulletin before applying.",
     lastModified: "2026-12-21",
     summary:
@@ -1177,6 +1177,105 @@ export const EXAMS: Exam[] = [
     lastChecked: "2026-12-13",
     recheckDue: "2027-01-13",
     keywords: ["tnpsc group 4 photo size", "tnpsc signature size", "tnpsc photo 20 to 50 kb", "tnpsc group 4 signature 10 to 20 kb"],
+  },
+  {
+    slug: "cuet-pg-photo-signature-size",
+    name: "CUET PG 2027",
+    title: "CUET PG 2027 Photo and Signature Size (Photo 10–200 KB, Signature 10–50 KB)",
+    metaTitle: "CUET PG 2027 Photo & Signature Size (10–200 KB)",
+    description:
+      "Official CUET PG 2027 rules (NTA bulletin): photo JPG 10–200 KB, signature JPG 10–50 KB, plus a live photo. Resize both free and private.",
+    conductingBody: "National Testing Agency (NTA)",
+    group: "Entrance exams",
+    related: ["jee-main-photo-signature-size", "neet-ug-photo-signature-size", "ctet-photo-signature-size"],
+    cycleNote:
+      "Applications are open: online registration runs 21 December 2026 to 11 January 2027 (up to 11:50 PM), with a ₹500 late-fee window from 12 to 15 January 2027 and corrections from 16 to 18 January 2027. Exam city intimation is on 10 February 2027, admit cards from 23 February 2027, and the exam starts on 2 March 2027. NTA labels these dates tentative — check the CUET (PG) page on nta.gov.in before applying.",
+    lastModified: "2026-12-29",
+    summary:
+      "The CUET (PG) 2027 application asks for a live photo captured in the form, plus two uploaded images: a recent passport-size photo and your signature, both as JPG files. Disability/UDID certificates, where applicable, are uploaded as PDFs.",
+    uploads: [
+      {
+        id: "photo",
+        label: "Passport-size photograph",
+        minKb: 10,
+        maxKb: 200,
+        format: "JPG/JPEG",
+        uploadable: true,
+        rules: [
+          "Recent, in colour, against a white background.",
+          "Your face, including the ears and without a mask, should fill 80% of the photo.",
+          "Must be clearly legible.",
+        ],
+      },
+      {
+        id: "live-photo",
+        label: "Live photograph",
+        uploadable: false,
+        rules: [
+          "Captured in the form by switching on your camera or webcam. If your device has no webcam, scan the QR code with a phone or tablet.",
+          "White background, proper lighting, 80% face visible including the ears, no mask.",
+        ],
+      },
+      {
+        id: "signature",
+        label: "Signature",
+        minKb: 10,
+        maxKb: 50,
+        format: "JPG/JPEG",
+        uploadable: true,
+        rules: [
+          "Must be clearly legible.",
+          "Upload your own signature. Using someone else's is treated as unfair means.",
+        ],
+      },
+    ],
+    notes: [
+      "Dates (NTA public notice of 21 December 2026, all tentative): registration 21 December 2026 to 11 January 2027 (up to 11:50 PM), fee last date 11 January 2027, ₹500 late-fee window 12 to 15 January 2027, corrections 16 to 18 January 2027, exam city intimation 10 February 2027, admit cards 23 February 2027, exam from 2 March 2027 (90 minutes per paper).",
+      "The disability/UDID certificate, where applicable, is a clearly legible PDF of 50–300 KB. The certificate of physical limitation to write, if applicable, uses the same 50–300 KB PDF limit.",
+      "Some guides quote a signature size of 4–30 KB. The CUET (PG) 2027 bulletin (Step 2) says 10–50 KB, so a file under 10 KB is below the bulletin minimum. Aiming for 10–30 KB satisfies the bulletin and the older quoted range too.",
+      "The bulletin states no pixel dimensions for the photo or signature — file size, format and the 80% face framing are the rules. Pixel figures on other websites are their own presets, not NTA's.",
+      "Corrections are allowed only in the fields NTA enables during the correction window, and no correction facility is given after it closes, so check your uploads before you submit.",
+    ],
+    faqs: [
+      {
+        question: "What is the CUET PG 2027 photo size?",
+        answer:
+          "A recent colour JPG between 10 KB and 200 KB, against a white background, with your face including the ears filling 80% of the photo. A live photo is also captured in the form.",
+      },
+      {
+        question: "What is the CUET PG 2027 signature size?",
+        answer:
+          "A clearly legible JPG or JPEG between 10 KB and 50 KB, according to the CUET (PG) 2027 bulletin. Aiming for 10–30 KB also satisfies the 4–30 KB range some older guides quote.",
+      },
+      {
+        question: "Do I still need to upload a photo if CUET PG captures a live photo?",
+        answer:
+          "Yes. The bulletin asks for both: a live photo captured in the form and a scanned passport-size photo uploaded as a JPG.",
+      },
+      {
+        question: "What pixel size does CUET PG require?",
+        answer:
+          "The bulletin does not state pixel dimensions. Keep the JPG between 10 KB and 200 KB with your face, including ears, filling 80% of the frame against a white background.",
+      },
+      {
+        question: "When does CUET PG 2027 registration close?",
+        answer:
+          "11 January 2027 at 11:50 PM, with a ₹500 late-fee window from 12 to 15 January 2027 and corrections from 16 to 18 January 2027. NTA calls these dates tentative.",
+      },
+    ],
+    sources: [
+      {
+        title: "NTA public notice: Inviting Online Application Forms for CUET (PG) 2027 (21 December 2026)",
+        url: "https://nta.ac.in/Download/Notice/Notice_20261221224400.pdf",
+      },
+      {
+        title: "NTA: Information Bulletin, CUET (PG) 2027, Important Information and Dates at a Glance and Step 2 (nta.gov.in)",
+        url: "https://nta.gov.in/uploads/CUET_PG_Information_Bulletin_db3ff863f3.pdf",
+      },
+    ],
+    lastChecked: "2026-12-29",
+    recheckDue: "2027-01-11",
+    keywords: ["cuet pg photo size", "cuet pg signature size", "cuet pg 2027 photo size", "cuet photo 10 to 200 kb"],
   },
 ];
 

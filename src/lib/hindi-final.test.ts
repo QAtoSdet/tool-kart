@@ -8,7 +8,7 @@ import { calculateEmi, formatINR } from "./emi";
 import { compareRegimes } from "./income-tax";
 
 /**
- * Final Hindi coverage: every exam (12/12) and every guide (15/15) has a
+ * Final Hindi coverage: every exam (13/13) and every guide (15/15) has a
  * Hindi page registered for hreflang/sitemap, and exam prose exists for all
  * except the bespoke SSC CHSL page.
  */
@@ -17,7 +17,7 @@ describe("Hindi coverage (final batch)", () => {
     for (const exam of EXAMS) {
       expect(findHindiPage(`/exams/${exam.slug}`), exam.slug).toBeDefined();
     }
-    expect(EXAMS).toHaveLength(12);
+    expect(EXAMS).toHaveLength(13);
   });
 
   it("every guide has a Hindi page", () => {
@@ -32,10 +32,10 @@ describe("Hindi coverage (final batch)", () => {
       if (exam.slug === "ssc-chsl-photo-signature-size") continue;
       expect(getHindiExamCopy(exam.slug), exam.slug).toBeDefined();
     }
-    expect(HINDI_EXAMS).toHaveLength(11);
+    expect(HINDI_EXAMS).toHaveLength(12);
   });
 
-  it("Hindi exam rules mirror every English rule, per upload (84 rules)", () => {
+  it("Hindi exam rules mirror every English rule, per upload (91 rules)", () => {
     let total = 0;
     for (const copy of HINDI_EXAMS) {
       const exam = EXAMS.find((e) => e.slug === copy.slug)!;
@@ -50,7 +50,7 @@ describe("Hindi coverage (final batch)", () => {
         total += upload.rules.length;
       }
     }
-    expect(total).toBe(84);
+    expect(total).toBe(91);
     // Declaration texts stay verbatim English.
     const ibps = getHindiExamCopy("ibps-sbi-photo-signature-size")!;
     expect(ibps.rulesHi.declaration.join(" ")).toContain(
