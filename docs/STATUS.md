@@ -1,5 +1,26 @@
 # Project status — at a glance
 
+## Update 2026-12-29 (Daily growth: CUET PG 2027 exam page, EN + Hindi)
+- New exam page `/exams/cuet-pg-photo-signature-size` +
+  `/hi/exams/cuet-pg-photo-signature-size` (sitemap 172 → 174):
+  applications 21 Dec 2026–11 Jan 2027 (11:50 PM), ₹500 late fee
+  12–15 Jan, corrections 16–18 Jan, city intimation 10 Feb, admit
+  cards 23 Feb, exam from 2 Mar 2027 (NTA dates tentative).
+- Specs verified 29 Dec 2026 from official NTA sources only: public
+  notice of 21 Dec 2026 (nta.ac.in) and Information Bulletin CUET
+  (PG) 2027 Step 2 (nta.gov.in) — live photo in form + scanned colour
+  photo JPG 10–200 KB (white background, 80% face incl. ears, no
+  mask), signature JPG 10–50 KB, disability/UDID PDF 50–300 KB.
+  Bulletin states no pixel dimensions (none invented). Guides
+  quoting signature 4–30 KB are flagged on-page; aiming 10–30 KB
+  satisfies both. Presets cuet-pg-photo / cuet-pg-signature added;
+  related links both ways with JEE Main and NEET UG (KEAM swapped
+  out of those two related lists, still linked from CTET/TNPSC).
+- Hindi copy drafted, not native-reviewed — flagged for Vikas's
+  review. Ads/affiliates off, no applications/spending/env/account/
+  workflow changes. Queue: request indexing for both CUET URLs after
+  deploy; resubmit sitemap (174).
+
 ## Update 2026-12-27 (Daily growth: JEE Main 2027 full Session 1/2 dates, EN + Hindi)
 - Deepened existing `/exams/jee-main-photo-signature-size` +
   `/hi/exams/jee-main-photo-signature-size` (no new URLs, sitemap stays
