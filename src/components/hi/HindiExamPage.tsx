@@ -56,6 +56,11 @@ export function HindiExamPage({ slug }: { slug: string }) {
   const path = `/hi${englishPath}`;
   const uploadable = exam.uploads.filter((u) => u.uploadable);
   const live = exam.uploads.filter((u) => !u.uploadable);
+  // Some exams need BOTH an uploaded passport photo and a live photo
+  // (UPSC, JEE Main, CUET PG); others are live-only (SSC, RRB NTPC) or
+  // upload-only. The Hinglish answer below must match which case applies.
+  const uploadedPhoto = exam.uploads.find((u) => u.id === "photo" && u.uploadable);
+  const livePhoto = live.find((u) => u.id === "live-photo" || u.id === "photo");
   const mainUpload = uploadable.find((u) => u.id === "signature") ?? uploadable[0];
 
   const faqs: FaqItem[] = [
@@ -148,15 +153,22 @@ export function HindiExamPage({ slug }: { slug: string }) {
                   question: `${exam.name} ${labelHi(u) === "फ़ोटो" ? "photo" : u.id} size kitna hona chahiye?`,
                   answer: `${u.minKb} KB se ${u.maxKb} KB ke beech${u.format ? `, ${u.format}` : ""}. File ${u.maxKb} KB se badi bhi na ho aur ${u.minKb} KB se chhoti bhi nahi — dono haal mein portal reject kar deta hai.`,
                 })),
-                ...(live.length
+                ...(livePhoto && uploadedPhoto
                   ? [
                       {
                         question: `${exam.name} mein photo upload karni hoti hai kya?`,
-                        answer:
-                          "Photo portal mein live li jaati hai; pehle se li gayi photo upload nahi kar sakte. Upar diye gaye niyam dekhein ki kya upload hota hai aur kya live hota hai.",
+                        answer: `Haan, dono chahiye. Ek passport-size photo upload karni hoti hai (${uploadedPhoto.minKb} KB se ${uploadedPhoto.maxKb} KB ke beech${uploadedPhoto.format ? `, ${uploadedPhoto.format.split(/[\/,]/)[0].trim()}` : ""}), aur ek live photo bhi portal mein li jaati hai. Sirf live photo se kaam nahi chalega — uploaded photo bhi zaroori hai.`,
                       },
                     ]
-                  : []),
+                  : livePhoto
+                    ? [
+                        {
+                          question: `${exam.name} mein photo upload karni hoti hai kya?`,
+                          answer:
+                            "Photo portal mein live li jaati hai; pehle se li gayi photo upload nahi kar sakte. Upar diye gaye niyam dekhein ki kya upload hota hai aur kya live hota hai.",
+                        },
+                      ]
+                    : []),
               ]}
             />
 
