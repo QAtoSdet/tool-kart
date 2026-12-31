@@ -387,7 +387,7 @@ export const TOOLS: Tool[] = [
       "acre to hectare",
     ],
     available: true,
-    lastModified: "2026-12-23",
+    lastModified: "2026-12-31",
   },
   {
     slug: "gst-calculator",
@@ -630,7 +630,7 @@ export const TOOLS: Tool[] = [
       "percentage difference calculator",
     ],
     available: true,
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-31",
   },
   {
     slug: "cgpa-to-percentage",
@@ -649,7 +649,7 @@ export const TOOLS: Tool[] = [
       "sgpa calculator",
     ],
     available: true,
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-31",
   },
   {
     slug: "word-counter",
@@ -683,7 +683,7 @@ export const TOOLS: Tool[] = [
       "password entropy",
     ],
     available: true,
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-31",
   },
   {
     slug: "epf-calculator",
@@ -766,7 +766,7 @@ export const TOOLS: Tool[] = [
     category: "Developer",
     keywords: ["json formatter", "json validator", "format json online", "json beautifier", "json minifier", "validate json"],
     available: true,
-    lastModified: "2026-12-21",
+    lastModified: "2026-12-31",
   },
   {
     slug: "base64-encode-decode",
@@ -776,7 +776,7 @@ export const TOOLS: Tool[] = [
     category: "Developer",
     keywords: ["base64 encode", "base64 decode", "base64 encoder online", "file to base64", "base64 to file"],
     available: true,
-    lastModified: "2026-12-21",
+    lastModified: "2026-12-31",
   },
   {
     slug: "url-encode-decode",
@@ -786,7 +786,7 @@ export const TOOLS: Tool[] = [
     category: "Developer",
     keywords: ["url encode", "url decode", "percent encoding", "encodeURIComponent online", "query string parser"],
     available: true,
-    lastModified: "2026-12-21",
+    lastModified: "2026-12-31",
   },
   // Health tools (21 Dec 2026) — new Health category/hub, like Developer:
   // BMI/BMR are a YMYL cluster that does not fit Calculators/Finance honestly.
@@ -828,7 +828,7 @@ export const TOOLS: Tool[] = [
       "convert number to words india",
     ],
     available: true,
-    lastModified: "2026-12-25",
+    lastModified: "2026-12-31",
   },
 ];
 

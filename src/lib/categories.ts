@@ -114,7 +114,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "The common print size is 35 × 45 mm (413 × 531 pixels at 300 DPI), which the passport-size photo maker produces with a print sheet. An actual passport application is different — check Passport Seva's current specification, and always follow your own form's notice over any general size.",
       },
     ],
-    lastModified: "2026-12-21",
+    lastModified: "2026-12-31",
   },
   {
     category: "Calculators",
@@ -154,7 +154,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "No sign-up, and once a page has loaded the calculation runs entirely in your browser. Results can be copied or shared as a link with the inputs included — only share such links with people you trust, since the values are visible in the link.",
       },
     ],
-    lastModified: "2026-12-21",
+    lastModified: "2026-12-31",
   },
   {
     category: "Converters",
@@ -208,7 +208,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "Yes — Celsius and Fahrenheit convert both ways instantly, which covers oven temperatures in recipes and weather reports quoted in Fahrenheit. The conversion is exact arithmetic in your browser, nothing is uploaded.",
       },
     ],
-    lastModified: "2026-12-25",
+    lastModified: "2026-12-31",
   },
   {
     category: "Generators",
@@ -248,7 +248,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "The QR only encodes the UPI ID and details you type, created on your device — but always verify the payee name your UPI app shows before paying anyone, and never scan a payment QR sent by a stranger asking you to receive money: receiving never needs a PIN.",
       },
     ],
-    lastModified: "2026-12-21",
+    lastModified: "2026-12-31",
   },
   {
     category: "Documents",
@@ -288,7 +288,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "No — it straightens, cleans and builds a PDF or JPGs, but it does not extract text. That limit is stated on the tool page; if you need searchable text, use a dedicated OCR tool and check its privacy terms before uploading ID documents.",
       },
     ],
-    lastModified: "2026-12-21",
+    lastModified: "2026-12-31",
   },
   {
     category: "Developer",
