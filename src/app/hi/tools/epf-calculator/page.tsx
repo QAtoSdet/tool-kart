@@ -13,10 +13,10 @@ const englishPath = "/tools/epf-calculator";
 const path = `/hi${englishPath}`;
 const title = "EPF कैलकुलेटर";
 const metaDescription =
-  "मुफ़्त EPF कैलकुलेटर हिंदी में: FY2025-26 की घोषित 8.25% दर, ₹25,000 वेतन सीमा, EPS हिस्सा, VPF और 58 की उम्र पर PF बैलेंस का अनुमान।";
+  "मुफ़्त EPF/PF कैलकुलेटर हिंदी में: 8.25% दर (FY2025-26), ₹25,000 वेतन सीमा, EPS हिस्सा व VPF के साथ 58 की उम्र पर PF बैलेंस जानें — बिना साइन-अप।";
 
 export const metadata: Metadata = buildMetadata({
-  title: "EPF कैलकुलेटर — 8.25% दर पर PF बैलेंस कितना होगा",
+  title: "EPF कैलकुलेटर — PF कितना मिलेगा? 8.25% दर",
   description: metaDescription,
   path,
   keywords: ["epf कैलकुलेटर", "pf calculator in hindi", "epf mein kitna milega", "pf balance hindi", "epf interest rate hindi"],

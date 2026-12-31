@@ -12,10 +12,10 @@ const englishPath = "/tools/age-calculator";
 const path = `/hi${englishPath}`;
 const title = "उम्र कैलकुलेटर";
 const metaDescription =
-  "मुफ़्त उम्र कैलकुलेटर: जन्म तिथि से अपनी सही उम्र साल, महीने और दिन में जानें। सरकारी फ़ॉर्म के लिए किसी तय तारीख़ पर उम्र भी निकालें।";
+  "मुफ़्त उम्र कैलकुलेटर हिंदी में: जन्म तिथि डालकर सही उम्र साल, महीने, दिन में जानें। सरकारी फ़ॉर्म/भर्ती कट-ऑफ़ तारीख़ पर उम्र भी — बिना साइन-अप।";
 
 export const metadata: Metadata = buildMetadata({
-  title: "उम्र कैलकुलेटर — जन्म तिथि से उम्र निकालें",
+  title: "उम्र कैलकुलेटर — जन्म तिथि से सही उम्र, मुफ़्त",
   description: metaDescription,
   path,
   keywords: [

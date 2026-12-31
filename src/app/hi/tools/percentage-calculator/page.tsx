@@ -12,10 +12,10 @@ const englishPath = "/tools/percentage-calculator";
 const path = `/hi${englishPath}`;
 const title = "प्रतिशत कैलकुलेटर";
 const metaDescription =
-  "मुफ़्त प्रतिशत कैलकुलेटर: किसी संख्या का प्रतिशत, अंकों का प्रतिशत और प्रतिशत बढ़ोतरी या कमी तुरंत निकालें। सूत्र और आसान उदाहरणों के साथ।";
+  "मुफ़्त ऑनलाइन प्रतिशत कैलकुलेटर हिंदी में: अंकों का प्रतिशत, किसी संख्या का % और प्रतिशत बढ़ोतरी/कमी तुरंत निकालें — बिना साइन-अप, सूत्र व उदाहरण सहित।";
 
 export const metadata: Metadata = buildMetadata({
-  title: "प्रतिशत कैलकुलेटर — प्रतिशत कैसे निकाले",
+  title: "प्रतिशत कैलकुलेटर — अंकों का % निकालें, मुफ़्त",
   description: metaDescription,
   path,
   keywords: [
