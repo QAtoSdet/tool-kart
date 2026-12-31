@@ -13,7 +13,7 @@ import { formatDisplayDate } from "@/lib/display-date";
 const englishPath = "/guides/gst-rates-list-by-item";
 const path = `/hi${englishPath}`;
 const guide = getGuideBySlug("gst-rates-list-by-item")!;
-const title = "GST दर सूची: किस चीज़ पर कितना GST";
+const title = "GST दर सूची 0%, 5%, 18%, 40%: किस चीज़ पर कितना";
 const metaDescription =
   "किस चीज़ पर कितना GST है? 22 सितंबर 2025 से लागू दरों की हिंदी सूची: रोटी-पनीर पर 0%, सीमेंट और छोटी कार पर 18%, तंबाकू पर 40%। स्रोत PIB।";
 

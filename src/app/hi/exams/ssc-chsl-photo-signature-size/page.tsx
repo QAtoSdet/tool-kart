@@ -15,9 +15,9 @@ const cgl = getExamBySlug("ssc-cgl-photo-signature-size")!;
 const signature = chsl.uploads.find((u) => u.id === "signature")!;
 const minKb = signature.minKb!;
 const maxKb = signature.maxKb!;
-const title = `SSC हस्ताक्षर साइज़ ${minKb}–${maxKb} KB कैसे करें`;
+const title = `SSC CHSL हस्ताक्षर साइज़ ${minKb}–${maxKb} KB मुफ़्त`;
 const metaDescription =
-  "SSC CHSL व CGL में फ़ोटो लाइव ली जाती है और हस्ताक्षर 10–20 KB JPG चाहिए। हस्ताक्षर को 20 KB के अंदर कैसे करें, आधिकारिक नोटिस के नियम हिंदी में।";
+  "SSC CHSL 2026 में फ़ोटो लाइव ली जाती है, हस्ताक्षर 10–20 KB JPG चाहिए। आधिकारिक नियम हिंदी में; हस्ताक्षर मुफ़्त, बिना अपलोड छोटा करें।";
 
 export const metadata: Metadata = buildMetadata({
   title,

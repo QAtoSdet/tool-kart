@@ -10,9 +10,9 @@ const tool = getToolBySlug("number-to-words")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Number to Words: Rupees in Words for Cheques",
+  title: "Number to Words Free: Rupees for Cheques",
   description:
-    "Convert any number to words — Indian lakh/crore or international million/billion, with rupees-and-paise cheque wording. Private, in your browser.",
+    "Free number to words converter — Indian lakh/crore or international million/billion, with rupees-and-paise cheque wording. No sign-up, in browser.",
   path,
   keywords: tool.keywords,
 });

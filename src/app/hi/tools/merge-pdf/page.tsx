@@ -8,8 +8,8 @@ import { buildMetadata } from "@/components/seo/metadata";
 // NOTE: all Hindi copy on this page is drafted and needs native review (flagged for Vikas).
 const englishPath = "/tools/merge-pdf";
 const path = `/hi${englishPath}`;
-const title = "PDF जोड़ें (Merge PDF)";
-const metaDescription = "कई PDF को एक फ़ाइल में जोड़ें: क्रम बदलें, पेज हटाएँ या घुमाएँ। मुफ़्त, अपलोड नहीं होता।";
+const title = "PDF जोड़ें मुफ़्त (Merge PDF), अपलोड नहीं";
+const metaDescription = "कई PDF को एक फ़ाइल में जोड़ें: क्रम बदलें, पेज हटाएँ या घुमाएँ। मुफ़्त, बिना साइन-अप, ब्राउज़र में ही — दस्तावेज़ अपलोड नहीं होते।";
 
 export const metadata: Metadata = buildMetadata({
   title,

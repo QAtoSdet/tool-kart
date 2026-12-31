@@ -15,10 +15,10 @@ const englishPath = "/tools/number-to-words";
 const path = `/hi${englishPath}`;
 const title = "संख्या को शब्दों में बदलें";
 const metaDescription =
-  "किसी भी संख्या या रकम को शब्दों में बदलें: भारतीय (लाख, करोड़) या अंतरराष्ट्रीय (million, billion), चेक के लिए रुपये-पैसे वाली लिखावट के साथ। बिना अपलोड।";
+  "मुफ़्त संख्या शब्दों में बदलें: भारतीय (लाख, करोड़) या अंतरराष्ट्रीय (million, billion), चेक के लिए रुपये-पैसे वाली लिखावट। अपलोड नहीं।";
 
 export const metadata: Metadata = buildMetadata({
-  title: "संख्या शब्दों में — चेक के लिए रकम लिखें",
+  title: "संख्या शब्दों में मुफ़्त — चेक के लिए रकम लिखें",
   description: metaDescription,
   path,
   keywords: [

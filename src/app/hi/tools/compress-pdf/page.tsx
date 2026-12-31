@@ -8,8 +8,8 @@ import { buildMetadata } from "@/components/seo/metadata";
 // NOTE: all Hindi copy on this page is drafted and needs native review (flagged for Vikas).
 const englishPath = "/tools/compress-pdf";
 const path = `/hi${englishPath}`;
-const title = "PDF को KB तक छोटा करें";
-const metaDescription = "PDF को 100, 200 या 500 KB फ़ॉर्म सीमा के अंदर करें। स्कैन फ़ोटो छोटी होती हैं; टेक्स्ट selectable रहता है। अपलोड नहीं होता।";
+const title = "PDF छोटा करें — KB तक, मुफ़्त";
+const metaDescription = "मुफ़्त PDF छोटा करें: PDF को 100, 200 या 500 KB फ़ॉर्म सीमा के अंदर करें। स्कैन फ़ोटो छोटी होती हैं, टेक्स्ट selectable रहता है। अपलोड नहीं।";
 
 export const metadata: Metadata = buildMetadata({
   title,

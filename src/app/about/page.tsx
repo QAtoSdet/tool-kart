@@ -7,7 +7,7 @@ import { getAvailableTools } from "@/lib/tools";
 import { getAvailableGuides } from "@/lib/guides";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About",
+  title: "About Tool Kart — Free, Private, No Sign-Up",
   description: `About ${SITE.name} — who runs it, how the tools are built and tested, where the facts come from, and how to get an error corrected.`,
   path: "/about",
 });

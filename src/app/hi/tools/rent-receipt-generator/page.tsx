@@ -12,7 +12,7 @@ import { buildMetadata } from "@/components/seo/metadata";
 // Loanword register per terminology decisions (टैक्स-मुक्त, रिजीम).
 const englishPath = "/tools/rent-receipt-generator";
 const path = `/hi${englishPath}`;
-const title = "किराया रसीद जनरेटर — HRA के लिए";
+const title = "किराया रसीद बनाएँ मुफ़्त — HRA के लिए";
 const metaDescription =
   "HRA के लिए मुफ़्त किराया रसीद जनरेटर: 1–12 रसीदें, शब्दों में रकम, मकान मालिक PAN चेतावनी, स्टैम्प बॉक्स, A4 प्रिंट/PDF। बिना साइन-अप, बिना अपलोड।";
 

@@ -302,7 +302,7 @@ describe("Hindi SSC signature page", () => {
   it("states the live-photo rule and 10–20 KB signature from the official notices", () => {
     const { container } = render(<HindiSscPage />);
     expect(container.querySelector("article")).toHaveAttribute("lang", "hi");
-    expect(screen.getByRole("heading", { level: 1, name: /SSC हस्ताक्षर साइज़ 10–20 KB/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /SSC CHSL हस्ताक्षर साइज़ 10–20 KB/ })).toBeInTheDocument();
     expect(screen.getByText(/फ़ोटो लाइव ली जाती है, अपलोड नहीं होती/)).toBeInTheDocument();
     expect(screen.getByText(/CHSL 2026 के आवेदन 7 अक्टूबर 2026 को बंद/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /हस्ताक्षर को 20 KB के अंदर करें/ })).toHaveAttribute(

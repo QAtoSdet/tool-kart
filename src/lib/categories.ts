@@ -82,7 +82,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     title: "Image Tools: Convert, Compress & Resize",
     shortTitle: "Image Tools",
     description:
-      "Free online image tools: convert, compress and resize JPG, PNG and WebP images right in your browser. No uploads, fully private.",
+      "Free image tools in your browser: compress photos to KB, resize, convert JPG/PNG/WebP/HEIC, white background and passport-size photos. No uploads.",
     intro:
       "Edit images without uploading them. These tools run entirely in your browser, so your photos never leave your device.",
     whoFor:
@@ -119,7 +119,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
   {
     category: "Calculators",
     slug: "calculators",
-    title: "Online Calculators: Age, Percentage, CGPA",
+    title: "Everyday Calculators: Age, Percentage, CGPA",
     shortTitle: "Calculators",
     description:
       "Free everyday calculators: exact age from date of birth, percentages, CGPA to percentage for CBSE and universities, and a word counter. No sign-up.",
@@ -159,7 +159,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
   {
     category: "Converters",
     slug: "converters",
-    title: "Converters: Units & Number to Words",
+    title: "Online Unit Converters & Number to Words",
     shortTitle: "Converters",
     description:
       "Free online converters: length, weight, area, temperature (sq ft to sq m, Indian land units) and number to words in lakh/crore. Instant, private.",
@@ -213,10 +213,10 @@ export const CATEGORY_HUBS: CategoryHub[] = [
   {
     category: "Generators",
     slug: "generators",
-    title: "Online Generators — QR Codes & Strong Passwords",
+    title: "QR Code & Password Generator Online, Free",
     shortTitle: "Generators",
     description:
-      "Free online generators: create QR codes from any text or URL, and generate strong random passwords. Private, no sign-up.",
+      "Free QR code generator (UPI, Wi-Fi, links) and strong password generator, created privately in your browser. No sign-up, nothing uploaded.",
     intro:
       "Generate QR codes and strong passwords in your browser — nothing is sent to a server.",
     whoFor:
@@ -253,7 +253,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
   {
     category: "Documents",
     slug: "document-tools",
-    title: "Document Tools — Scan, Merge, Split PDFs",
+    title: "Free PDF & Document Tools: Scan, Merge, Split",
     shortTitle: "Document Tools",
     description:
       "Free PDF tools in your browser: scan, merge, split, compress, rotate, crop, password-protect, watermark, images to PDF, PDF to JPG. Never uploaded.",

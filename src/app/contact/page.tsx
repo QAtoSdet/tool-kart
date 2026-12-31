@@ -5,8 +5,8 @@ import { buildMetadata } from "@/components/seo/metadata";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact",
-  description: `Get in touch with the ${SITE.name} team — suggestions, bug reports and questions welcome.`,
+  title: "Contact Tool Kart — Help, Bugs & Suggestions",
+  description: "Contact the Tool Kart team for help, bug reports, tool suggestions and corrections to exam photo sizes, calculators and guides. We read every message.",
   path: "/contact",
 });
 

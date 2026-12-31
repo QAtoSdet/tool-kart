@@ -20,9 +20,9 @@ const tool = getToolBySlug("cgpa-to-percentage")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "CGPA to Percentage Calculator (CBSE, VTU, GTU)",
+  title: "CGPA to Percentage Calculator Free, CBSE/VTU",
   description:
-    "CGPA to percentage with official CBSE (× 9.5), VTU, GTU or Anna formulas, semester CGPA builder, reverse conversion and target SGPA planner.",
+    "Free CGPA to percentage calculator with official CBSE (× 9.5), VTU, GTU or Anna formulas, semester builder, reverse conversion and target SGPA. No sign-up.",
   path,
   keywords: tool.keywords,
 });

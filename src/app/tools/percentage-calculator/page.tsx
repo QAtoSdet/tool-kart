@@ -10,9 +10,9 @@ const tool = getToolBySlug("percentage-calculator")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Percentage Calculator: Marks, Discount, Change",
+  title: "Percentage Calculator Free: Marks & Discount",
   description:
-    "Percentage calculator: subject-wise marks with division, discount from MRP, X% of a number, increase/decrease and percentage difference.",
+    "Free percentage calculator: subject-wise marks with division, discount from MRP, X% of a number, increase/decrease and difference. No sign-up.",
   path,
   keywords: tool.keywords,
 });

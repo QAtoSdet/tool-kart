@@ -8,8 +8,8 @@ import { buildMetadata } from "@/components/seo/metadata";
 // NOTE: all Hindi copy on this page is drafted and needs native review (flagged for Vikas).
 const englishPath = "/tools/split-pdf";
 const path = `/hi${englishPath}`;
-const title = "PDF अलग करें (Split PDF)";
-const metaDescription = "PDF से पेज निकालें: पेज टैप करें, रेंज लिखें या हर N पेज पर अलग करें। मुफ़्त, अपलोड नहीं होता।";
+const title = "PDF अलग करें मुफ़्त (Split PDF), अपलोड नहीं";
+const metaDescription = "PDF से पेज निकालें: पेज टैप करें, रेंज लिखें या हर N पेज पर अलग करें। मुफ़्त, बिना साइन-अप, ब्राउज़र में ही — अपलोड नहीं होता।";
 
 export const metadata: Metadata = buildMetadata({
   title,

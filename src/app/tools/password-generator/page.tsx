@@ -10,9 +10,9 @@ const tool = getToolBySlug("password-generator")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Password Generator — Passphrases & Entropy",
+  title: "Password Generator Free — Passphrases, Entropy",
   description:
-    "Generate strong random passwords and passphrases in your browser with exact entropy bits and bulk mode. Nothing is stored or sent.",
+    "Free password generator: strong random passwords and passphrases in your browser, exact entropy bits and bulk mode. Nothing stored or sent.",
   path,
   keywords: tool.keywords,
 });

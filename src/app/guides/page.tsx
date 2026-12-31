@@ -9,9 +9,9 @@ import { SITE } from "@/lib/site";
 import { ShareButtons } from "@/components/tools/ShareButtons";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Guides — Learn How the Tools Work",
+  title: "Guides: EMI, GST, Tax, Photo Size & PDF",
   description:
-    "Clear, practical guides on EMI, GST, image compression and more, written for Indian users. Learn how it works, then use the free tool.",
+    "Practical guides for Indian users: EMI and GST explained, tax regimes, exam photo sizes, image compression and PDF forms — then use the free tool.",
   path: "/guides",
 });
 

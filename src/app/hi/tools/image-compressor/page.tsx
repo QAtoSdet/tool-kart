@@ -16,7 +16,7 @@ const metaDescription =
   "JPG, PNG और WebP फ़ोटो मुफ़्त में छोटी करें और साइज़ बदलें — ठीक पिक्सल, प्रतिशत या सेंटीमीटर में। सब कुछ आपके ब्राउज़र में होता है, फ़ोटो अपलोड नहीं होती।";
 
 export const metadata: Metadata = buildMetadata({
-  title: "फ़ोटो छोटी करें — साइज़ कम करें",
+  title: "फ़ोटो छोटी करें मुफ़्त — साइज़ कम करें",
   description: metaDescription,
   path,
   keywords: ["photo ka size kam kare", "image compressor hindi", "photo resize hindi", "image size kam karna"],

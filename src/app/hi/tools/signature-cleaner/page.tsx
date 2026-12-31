@@ -14,7 +14,7 @@ const metaDescription =
   "हस्ताक्षर की फ़ोटो साफ़ करें और SSC 10–20 KB, IBPS 140 × 60 पिक्सल जैसी परीक्षा सीमा में बदलें। मुफ़्त, अपलोड नहीं होता।";
 
 export const metadata: Metadata = buildMetadata({
-  title: "हस्ताक्षर साफ़ करें — SSC हस्ताक्षर साइज़",
+  title: "हस्ताक्षर साफ़ करें मुफ़्त — SSC साइज़ 10–20 KB",
   description: metaDescription,
   path,
   keywords: [
