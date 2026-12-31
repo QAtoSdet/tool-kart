@@ -11,9 +11,9 @@ import { documentScannerHinglish } from "@/lib/hinglish";
 // NOTE: all Hindi copy on this page is drafted and needs native review (flagged for Vikas).
 const englishPath = "/tools/document-scanner";
 const path = `/hi${englishPath}`;
-const title = "डॉक्यूमेंट स्कैनर — फ़ोन से PDF स्कैन करें";
+const title = "डॉक्यूमेंट स्कैनर — फ़ोन से PDF स्कैन मुफ़्त";
 const metaDescription =
-  "कैमरे से दस्तावेज़ स्कैन कर PDF बनाएँ: कॉर्नर अपने-आप खोजने की कोशिश (सफ़ेद पर सफ़ेद हो तो हाथ से ठीक करें), B&W या कलर, 100/200/500 KB से नीचे। अपलोड नहीं।";
+  "मुफ़्त डॉक्यूमेंट स्कैनर: कैमरे से दस्तावेज़ स्कैन कर PDF बनाएँ, कॉर्नर ठीक करें, B&W या कलर, 100/200/500 KB से नीचे। अपलोड नहीं होता।";
 
 export const metadata: Metadata = buildMetadata({
   title,
@@ -98,7 +98,7 @@ export default function Page() {
               </Link>{" "}
               इस्तेमाल करें। PDF फिर भी बड़ी है?{" "}
               <Link href="/hi/tools/compress-pdf" className="text-blue-600 underline dark:text-blue-400">
-                PDF को KB तक छोटा करें
+                PDF छोटा करें — KB तक, मुफ़्त
               </Link>{" "}
               देखें। पेज वापस इमेज में चाहिए तो{" "}
               <Link href="/hi/tools/pdf-to-jpg" className="text-blue-600 underline dark:text-blue-400">

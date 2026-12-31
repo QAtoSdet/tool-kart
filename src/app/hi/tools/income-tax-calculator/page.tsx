@@ -12,10 +12,10 @@ const englishPath = "/tools/income-tax-calculator";
 const path = `/hi${englishPath}`;
 const title = "आयकर कैलकुलेटर (AY 2026-27)";
 const metaDescription =
-  "आयकर कैलकुलेटर हिंदी में: नया बनाम पुराना टैक्स रिजीम, 80C, 80D, HRA, NPS और होम-लोन ब्याज की कटौती, 87A रिबेट, सरचार्ज और सेस के साथ। AY 2026-27 के नियम।";
+  "मुफ़्त आयकर कैलकुलेटर हिंदी में: नया बनाम पुराना रिजीम, 80C, 80D, HRA, NPS, होम-लोन कटौती, 87A रिबेट, सरचार्ज-सेस। AY 2026-27 नियम।";
 
 export const metadata: Metadata = buildMetadata({
-  title: "आयकर कैलकुलेटर — नया या पुराना रिजीम",
+  title: "आयकर कैलकुलेटर मुफ़्त — नया या पुराना रिजीम",
   description: metaDescription,
   path,
   keywords: ["आयकर कैलकुलेटर", "income tax calculator in hindi", "naya purana tax regime", "15 lakh salary par tax", "hra exemption kaise nikale"],

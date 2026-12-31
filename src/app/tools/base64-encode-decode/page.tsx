@@ -10,9 +10,9 @@ const tool = getToolBySlug("base64-encode-decode")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Base64 Encode / Decode — UTF-8, File, Private",
+  title: "Base64 Encode / Decode Free — UTF-8, File",
   description:
-    "Encode text or files to Base64 and decode back in your browser. Hindi and emoji safe (UTF-8), URL-safe and data URI options. No upload.",
+    "Free Base64 encode/decode: text or files to Base64 and back in your browser. Hindi and emoji safe (UTF-8), URL-safe and data URI options. No upload.",
   path,
   keywords: tool.keywords,
 });

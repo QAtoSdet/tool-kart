@@ -10,9 +10,9 @@ const tool = getToolBySlug("json-formatter")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "JSON Formatter & Validator — Private, No Upload",
+  title: "JSON Formatter & Validator Free — No Upload",
   description:
-    "Format, validate and minify JSON in your browser with exact error line and column, tree view and JSONPath lookup. Nothing uploaded.",
+    "Free JSON formatter and validator: format, validate and minify in your browser with exact error line/column, tree view and JSONPath. No upload.",
   path,
   keywords: tool.keywords,
 });

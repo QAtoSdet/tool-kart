@@ -105,7 +105,7 @@ export const HINDI_EXAMS: HindiExamCopy[] = [
   {
     slug: "rrb-group-d-photo-signature-size",
     title: "RRB Group D फ़ोटो और हस्ताक्षर साइज़ (फ़ोटो 50–100 KB)",
-    metaTitle: "RRB Group D फ़ोटो साइज़ 50–100 KB",
+    metaTitle: "RRB Group D फ़ोटो-हस्ताक्षर 50–100 KB मुफ़्त",
     description:
       "RRB Group D (Level 1) के आधिकारिक नियम हिंदी में: रंगीन फ़ोटो 50–100 KB और हस्ताक्षर 30–50 KB, दोनों JPEG। फ़ोटो मुफ़्त में, बिना अपलोड किए साइज़ बदलें।",
     keywords: ["rrb group d photo size hindi", "railway group d signature size", "group d photo 50 kb"],
@@ -138,7 +138,7 @@ export const HINDI_EXAMS: HindiExamCopy[] = [
   },
   {
     slug: "ibps-sbi-photo-signature-size",
-    title: "IBPS और SBI बैंक परीक्षा फ़ोटो-हस्ताक्षर साइज़",
+    title: "IBPS/SBI फ़ोटो-हस्ताक्षर साइज़ 20–50 KB मुफ़्त",
     description:
       "IBPS/SBI बैंक नियम हिंदी में: फ़ोटो 20–50 KB, हस्ताक्षर 10–20 KB, अँगूठा 20–50 KB, घोषणा 50–100 KB। मुफ़्त, बिना अपलोड।",
     keywords: ["ibps photo signature size hindi", "bank exam photo size", "sbi clerk photo size kb"],
@@ -187,7 +187,7 @@ export const HINDI_EXAMS: HindiExamCopy[] = [
     slug: "upsc-photo-signature-size",
     title: "UPSC फ़ोटो और हस्ताक्षर साइज़ (फ़ोटो 20–200 KB)",
     description:
-      "UPSC नियम हिंदी में: फ़ोटो 20–200 KB, लाइव फ़ोटो पोर्टल में, तिहरा हस्ताक्षर 20–100 KB। मुफ़्त, बिना अपलोड।",
+      "UPSC नियम हिंदी में: अपलोड फ़ोटो 20–200 KB और लाइव फ़ोटो दोनों, तिहरा हस्ताक्षर 20–100 KB। मुफ़्त, बिना अपलोड, बिना साइन-अप।",
     keywords: ["upsc photo size hindi", "upsc signature size kb", "upsc triple signature"],
     summary:
       "UPSC आवेदन में पासपोर्ट साइज़ फ़ोटो, पोर्टल में ली जाने वाली लाइव फ़ोटो, और तिहरा हस्ताक्षर चाहिए: आपका हस्ताक्षर तीन बार, एक के नीचे एक, एक ही फ़ोटो में स्कैन किया हुआ।",
@@ -256,7 +256,7 @@ export const HINDI_EXAMS: HindiExamCopy[] = [
   {
     slug: "jee-main-photo-signature-size",
     title: "JEE Main 2027 फ़ोटो और हस्ताक्षर साइज़ (फ़ोटो 10–200 KB)",
-    metaTitle: "JEE Main फ़ोटो साइज़ 10–200 KB",
+    metaTitle: "JEE Main 2027 फ़ोटो-हस्ताक्षर 10–200 KB मुफ़्त",
     description:
       "JEE Main 2027 के आधिकारिक नियम हिंदी में: फ़ोटो 10–200 KB, हस्ताक्षर 10–100 KB, साथ में लाइव फ़ोटो। फ़ोटो मुफ़्त में, बिना अपलोड किए साइज़ बदलें।",
     keywords: ["jee main photo size hindi", "jee main signature size", "jee photo 10 to 200 kb"],
@@ -299,7 +299,7 @@ export const HINDI_EXAMS: HindiExamCopy[] = [
   {
     slug: "neet-ug-photo-signature-size",
     title: "NEET UG फ़ोटो, हस्ताक्षर और अँगूठे के निशान का साइज़",
-    metaTitle: "NEET UG फ़ोटो साइज़ 10–200 KB",
+    metaTitle: "NEET UG 2026 फ़ोटो-हस्ताक्षर 10–200 KB मुफ़्त",
     description:
       "NEET UG के आधिकारिक नियम हिंदी में: फ़ोटो 10–200 KB, हस्ताक्षर 10–100 KB, उँगलियों और अँगूठों के निशान। मुफ़्त, बिना अपलोड।",
     keywords: ["neet photo size hindi", "neet signature size", "neet thumb impression size"],
@@ -338,7 +338,7 @@ export const HINDI_EXAMS: HindiExamCopy[] = [
   {
     slug: "keam-photo-signature-size",
     title: "KEAM फ़ोटो और हस्ताक्षर साइज़ (150 × 200 पिक्सल, 1–100 KB)",
-    metaTitle: "KEAM फ़ोटो साइज़ 1–100 KB",
+    metaTitle: "KEAM 2026 फ़ोटो-हस्ताक्षर साइज़ 1–100 KB मुफ़्त",
     description:
       "KEAM के आधिकारिक नियम हिंदी में: फ़ोटो 150 × 200 पिक्सल और हस्ताक्षर 150 × 100 पिक्सल, दोनों JPG, 1–100 KB। मुफ़्त, बिना अपलोड।",
     keywords: ["keam photo size hindi", "keam signature size", "keam photo 150x200"],
@@ -371,7 +371,7 @@ export const HINDI_EXAMS: HindiExamCopy[] = [
   {
     slug: "nicl-ao-photo-signature-size",
     title: "NICL AO फ़ोटो, हस्ताक्षर, अँगूठा और घोषणा का साइज़",
-    metaTitle: "NICL AO फ़ोटो साइज़ 20–50 KB",
+    metaTitle: "NICL AO 2026 फ़ोटो-हस्ताक्षर 20–50 KB मुफ़्त",
     description:
       "NICL AO के आधिकारिक नियम हिंदी में: फ़ोटो 20–50 KB, हस्ताक्षर 10–20 KB, बायाँ अँगूठा 20–50 KB, घोषणा 50–100 KB। मुफ़्त, बिना अपलोड।",
     keywords: ["nicl ao photo size hindi", "nicl ao signature size", "nicl ao declaration size"],
@@ -414,7 +414,7 @@ export const HINDI_EXAMS: HindiExamCopy[] = [
   {
     slug: "tnpsc-group-4-photo-signature-size",
     title: "TNPSC Group 4 फ़ोटो और हस्ताक्षर साइज़ (फ़ोटो 20–50 KB)",
-    metaTitle: "TNPSC Group 4 फ़ोटो साइज़ 20–50 KB",
+    metaTitle: "TNPSC Group 4 फ़ोटो-हस्ताक्षर 20–50 KB मुफ़्त",
     description:
       "TNPSC Group 4 के आधिकारिक नियम हिंदी में: फ़ोटो 130 × 170 पिक्सल, 20–50 KB, नाम-तारीख़ पट्टी के साथ; हस्ताक्षर 10–20 KB। मुफ़्त, बिना अपलोड।",
     keywords: ["tnpsc group 4 photo size hindi", "tnpsc signature size", "tnpsc photo 20 to 50 kb"],
@@ -454,7 +454,7 @@ export const HINDI_EXAMS: HindiExamCopy[] = [
   {
     slug: "cuet-pg-photo-signature-size",
     title: "CUET PG 2027 फ़ोटो और हस्ताक्षर साइज़ (फ़ोटो 10–200 KB)",
-    metaTitle: "CUET PG फ़ोटो साइज़ 10–200 KB",
+    metaTitle: "CUET PG 2027 फ़ोटो-हस्ताक्षर 10–200 KB मुफ़्त",
     description:
       "CUET PG 2027 के आधिकारिक नियम हिंदी में: फ़ोटो 10–200 KB, हस्ताक्षर 10–50 KB, साथ में लाइव फ़ोटो। फ़ोटो मुफ़्त में, बिना अपलोड किए साइज़ बदलें।",
     keywords: ["cuet pg photo size hindi", "cuet pg signature size", "cuet photo 10 to 200 kb"],

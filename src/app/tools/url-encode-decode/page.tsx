@@ -10,9 +10,9 @@ const tool = getToolBySlug("url-encode-decode")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "URL Encode / Decode — Query String Editor",
+  title: "URL Encode / Decode Free — Query Editor",
   description:
-    "Percent-encode or decode URLs in your browser, component vs full-URL modes explained, query parameters in an editable table. Private.",
+    "Free URL encode/decode in your browser: component vs full-URL modes explained, query parameters in an editable table. Private, no sign-up.",
   path,
   keywords: tool.keywords,
 });

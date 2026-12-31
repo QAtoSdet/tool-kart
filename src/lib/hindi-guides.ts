@@ -223,7 +223,7 @@ export const HINDI_GUIDES: HindiGuideCopy[] = [
   {
     slug: "old-vs-new-tax-regime",
     title: "FY 2026-27 के लिए पुरानी बनाम नई कर व्यवस्था (रिजीम): कौन-सी चुनें?",
-    metaTitle: "पुरानी बनाम नई कर व्यवस्था 2026-27",
+    metaTitle: "पुरानी बनाम नई आयकर व्यवस्था 2026-27: कौन चुनें?",
     description:
       "नई और पुरानी आयकर व्यवस्था में अंतर, कटौतियाँ कब पुरानी व्यवस्था को फ़ायदेमंद बनाती हैं, और ₹10, ₹15 व ₹20 लाख के उदाहरण।",
     keywords: ["old vs new tax regime hindi", "kaunsi tax regime behtar hai", "new tax regime fy 2026-27"],
@@ -376,8 +376,8 @@ export const HINDI_GUIDES: HindiGuideCopy[] = [
   },
   {
     slug: "sip-vs-lump-sum",
-    title: "SIP बनाम एकमुश्त निवेश: आपके लिए कौन-सा बेहतर है?",
-    metaTitle: "SIP बनाम एकमुश्त निवेश",
+    title: "SIP बनाम एकमुश्त निवेश: कौन-सा बेहतर?: आपके लिए कौन-सा बेहतर है?",
+    metaTitle: "SIP बनाम एकमुश्त निवेश: कौन-सा बेहतर?",
     description:
       "हर महीने तय रकम (SIP) बनाम एक साथ सारी रकम (एकमुश्त) निवेश करने की ईमानदार तुलना, उदाहरण के साथ कि रिटर्न कैसे अलग होता है।",
     keywords: ["sip vs lump sum hindi", "sip ya lump sum kaun behtar", "mutual fund sip"],
@@ -601,7 +601,7 @@ export const HINDI_GUIDES: HindiGuideCopy[] = [
       },
     ],
     toolHref: "/hi/tools/merge-pdf",
-    toolLabel: "PDF जोड़ें (Merge PDF)",
+    toolLabel: "PDF जोड़ें मुफ़्त (Merge PDF), अपलोड नहीं",
   },
   {
     slug: "compress-image-to-50kb-100kb",

@@ -16,7 +16,7 @@ const metaDescription =
   "PDF जोड़ें, अलग करें, KB सीमा तक छोटा करें, फ़ोटो से PDF बनाएँ या optimize करें — मुफ़्त, आपके ब्राउज़र में, दस्तावेज़ अपलोड नहीं होते।";
 
 export const metadata: Metadata = buildMetadata({
-  title: "PDF टूल हिंदी — Merge, Split, Compress PDF",
+  title: "PDF टूल मुफ़्त — Merge, Split, Compress PDF",
   description: metaDescription,
   path,
   keywords: ["pdf jodein hindi", "pdf merge hindi", "pdf split hindi", "pdf size kam kare"],
@@ -87,7 +87,7 @@ export default function HindiPdfToolsPage() {
             <p>
               अपलोड सीमा के लिए स्कैन की हुई PDF छोटी करनी है? ऊपर Compress to KB तरीका इस्तेमाल करें (या अलग{" "}
               <Link href="/hi/tools/compress-pdf" className={link}>
-                PDF को KB तक छोटा करें
+                PDF छोटा करें — KB तक, मुफ़्त
               </Link>{" "}
               पेज): यह स्कैन फ़ोटो को 100/200/500 KB की ओर छोटा करता है और सीमा तक न पहुँचे तो साफ़ बता देता है।
               एक फ़ोटो के लिए{" "}
@@ -152,7 +152,7 @@ export default function HindiPdfToolsPage() {
               <li>
                 <strong>सिर्फ़ फ़ोटो:</strong>{" "}
                 <Link href="/hi/tools/image-to-pdf" className={link}>
-                  Image से PDF बनाएँ
+                  JPG PNG से PDF बनाएँ मुफ़्त, अपलोड नहीं
                 </Link>{" "}
                 JPG/PNG दस्तावेज़ फ़ोटो को आपके क्रम में एक A4 PDF में रखता है।
               </li>

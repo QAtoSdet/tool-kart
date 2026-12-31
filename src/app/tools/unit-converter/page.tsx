@@ -10,9 +10,9 @@ const tool = getToolBySlug("unit-converter")!;
 const path = `/tools/${tool.slug}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Unit Converter: Bigha, Guntha, Sq Ft, Length",
+  title: "Unit Converter Free: Bigha, Guntha, Sq Ft",
   description:
-    "Unit converter for length, weight, temperature, volume, speed, data and land — state-labelled bigha, katha, guntha, acre and sq ft — with all-units table.",
+    "Free unit converter for length, weight, temperature, volume, speed, data and land — state-labelled bigha, katha, guntha, acre and sq ft. No sign-up.",
   path,
   keywords: tool.keywords,
 });

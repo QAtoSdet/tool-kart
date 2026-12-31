@@ -11,7 +11,7 @@ import { whiteBackgroundHinglish } from "@/lib/hinglish";
 // NOTE: all Hindi copy on this page is drafted and needs native review (flagged for Vikas).
 const englishPath = "/tools/white-background-photo";
 const path = `/hi${englishPath}`;
-const title = "सफ़ेद पृष्ठभूमि फ़ोटो बनाएँ";
+const title = "सफ़ेद पृष्ठभूमि फ़ोटो बनाएँ मुफ़्त";
 const metaDescription =
   "फ़ोटो की पृष्ठभूमि सफ़ेद करें परीक्षा फ़ॉर्म के लिए, फिर प्रीसेट KB तक क्रॉप और साइज़ बदलें। मुफ़्त, ब्राउज़र में — फ़ोटो अपलोड नहीं होती।";
 

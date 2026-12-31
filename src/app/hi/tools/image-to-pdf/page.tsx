@@ -8,8 +8,8 @@ import { buildMetadata } from "@/components/seo/metadata";
 // NOTE: all Hindi copy on this page is drafted and needs native review (flagged for Vikas).
 const englishPath = "/tools/image-to-pdf";
 const path = `/hi${englishPath}`;
-const title = "Image से PDF बनाएँ";
-const metaDescription = "JPG/PNG फ़ोटो और स्कैन को एक PDF में बदलें: A4, Letter या फ़ोटो के अनुसार, क्रम बदलें, घुमाएँ। अपलोड नहीं होता।";
+const title = "JPG PNG से PDF बनाएँ मुफ़्त, अपलोड नहीं";
+const metaDescription = "मुफ़्त JPG/PNG से PDF: फ़ोटो और स्कैन को एक PDF में बदलें, A4/Letter या फ़ोटो अनुसार, क्रम बदलें, घुमाएँ। बिना साइन-अप, अपलोड नहीं।";
 
 export const metadata: Metadata = buildMetadata({
   title,

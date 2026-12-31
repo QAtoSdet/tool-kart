@@ -11,9 +11,9 @@ import { pdfToJpgHinglish } from "@/lib/hinglish";
 // NOTE: all Hindi copy on this page is drafted and needs native review (flagged for Vikas).
 const englishPath = "/tools/pdf-to-jpg";
 const path = `/hi${englishPath}`;
-const title = "PDF से JPG बनाएँ — पेज को इमेज में बदलें";
+const title = "PDF से JPG बनाएँ मुफ़्त — पेज इमेज में बदलें";
 const metaDescription =
-  "PDF के पेज JPG या PNG इमेज में बदलें: झलक देखकर पेज चुनें, 150 या 300 DPI, एक-एक या ZIP में डाउनलोड करें। अपलोड नहीं होता।";
+  "मुफ़्त PDF से JPG/PNG: झलक देखकर पेज चुनें, 150 या 300 DPI, एक-एक या ZIP में डाउनलोड करें। बिना साइन-अप, अपलोड नहीं होता।";
 
 export const metadata: Metadata = buildMetadata({
   title,

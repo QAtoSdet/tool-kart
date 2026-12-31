@@ -82,9 +82,9 @@ export const EXAMS: Exam[] = [
     slug: "ssc-cgl-photo-signature-size",
     name: "SSC CGL 2026",
     title: "SSC CGL 2026 Photo and Signature Size (10–20 KB Signature)",
-    metaTitle: "SSC CGL 2026 Photo & Signature Size (10–20 KB)",
+    metaTitle: "SSC CGL 2026 Signature Size 10–20 KB, Live Photo",
     description:
-      "Official SSC CGL 2026 rules: the photo is captured live and the signature must be a 10–20 KB JPG. Resize your signature free, privately, in your browser.",
+      "Official SSC CGL (Combined Graduate Level) 2026 rules: photo is captured live; signature must be a 10–20 KB JPG. Resize it free, privately, in your browser.",
     conductingBody: "Staff Selection Commission (SSC)",
     group: "SSC & Railways",
     related: ["ssc-chsl-photo-signature-size", "rrb-ntpc-photo-signature-size", "upsc-photo-signature-size"],
@@ -157,9 +157,9 @@ export const EXAMS: Exam[] = [
     slug: "ssc-chsl-photo-signature-size",
     name: "SSC CHSL 2026",
     title: "SSC CHSL 2026 Photo and Signature Size (10–20 KB Signature)",
-    metaTitle: "SSC CHSL 2026 Photo & Signature Size (10–20 KB)",
+    metaTitle: "SSC CHSL 2026 Signature 10–20 KB, Live Photo",
     description:
-      "Official SSC CHSL 2026 rules: the photo is captured live and the signature must be a 10–20 KB JPG. Resize your signature free, privately, in your browser.",
+      "Official SSC CHSL (Combined Higher Secondary Level) 2026 rules: photo is captured live; signature is a 10–20 KB JPG. Resize it free and private.",
     conductingBody: "Staff Selection Commission (SSC)",
     group: "SSC & Railways",
     related: ["ssc-cgl-photo-signature-size", "rrb-ntpc-photo-signature-size", "ctet-photo-signature-size"],
@@ -239,7 +239,7 @@ export const EXAMS: Exam[] = [
     slug: "rrb-ntpc-photo-signature-size",
     name: "RRB NTPC 2026",
     title: "RRB NTPC 2026 Photo and Signature Size (30–49 KB Signature)",
-    metaTitle: "RRB NTPC 2026 Photo & Signature Size (30–49 KB)",
+    metaTitle: "RRB NTPC 2026 Signature 30–49 KB, Live Photo",
     description:
       "Official RRB NTPC 2026 rules: live photo, and a 30–49 KB JPG signature of at least 140 × 60 pixels. Resize it free and private in your browser.",
     conductingBody: "Railway Recruitment Boards (RRBs), Ministry of Railways",
@@ -348,7 +348,7 @@ export const EXAMS: Exam[] = [
     title: "UPSC Photo and Signature Size (Photo 20–200 KB, Triple Signature 20–100 KB)",
     metaTitle: "UPSC Photo & Signature Size (20–200 KB)",
     description:
-      "Official UPSC upload rules: photo JPG 20–200 KB with the face covering 75%, plus a triple signature JPG of 20–100 KB. Resize both here, free and private.",
+      "Official UPSC rules: uploaded photo JPG 20–200 KB (face covering 75%) plus live photo, and triple signature JPG 20–100 KB. Resize free and private.",
     conductingBody: "Union Public Service Commission (UPSC)",
     group: "Civil services & teaching",
     related: ["tnpsc-group-4-photo-signature-size", "ibps-sbi-photo-signature-size", "ssc-cgl-photo-signature-size"],
@@ -433,7 +433,7 @@ export const EXAMS: Exam[] = [
     slug: "ibps-sbi-photo-signature-size",
     name: "IBPS & SBI bank exams",
     title: "IBPS & SBI Photo, Signature, Thumb Impression and Declaration Size",
-    metaTitle: "IBPS & SBI Photo, Signature & Thumb Size",
+    metaTitle: "IBPS & SBI Photo 20–50 KB, Signature & Thumb",
     description:
       "Official IBPS and SBI upload rules: photo 20–50 KB, signature 10–20 KB, left thumb 20–50 KB, declaration 50–100 KB. Resize each, free and private.",
     conductingBody: "Institute of Banking Personnel Selection (IBPS); SBI's 2026 recruitment form uses the same IBPS-hosted portal",
@@ -653,7 +653,7 @@ export const EXAMS: Exam[] = [
     slug: "neet-ug-photo-signature-size",
     name: "NEET UG 2026",
     title: "NEET UG 2026 Photo, Signature and Thumb Impression Size",
-    metaTitle: "NEET UG 2026 Photo, Signature & Thumb Size",
+    metaTitle: "NEET UG 2026 Photo Size 10–200 KB & Thumb",
     description:
       "Official NEET UG 2026 rules from the NTA bulletin: photo 10–200 KB, signature 10–100 KB, thumb and finger impressions. Resize them free and private.",
     conductingBody: "National Testing Agency (NTA)",
@@ -897,7 +897,7 @@ export const EXAMS: Exam[] = [
     title: "RRB Group D Photo and Signature Size (Photo 50–100 KB, Signature 30–50 KB)",
     metaTitle: "RRB Group D Photo & Signature Size (50–100 KB)",
     description:
-      "Official RRB Group D (CEN 08/2024) rules: photo JPEG 50–100 KB, 320 × 240 px; signature 30–50 KB, 140 × 60 px. Resize both free, privately, in your browser.",
+      "Official RRB Group D Level 1 rules: photo JPEG 50–100 KB, 320 × 240 px; signature 30–50 KB, 140 × 60 px. Resize both free, privately, in your browser.",
     conductingBody: "Railway Recruitment Boards (RRBs)",
     group: "SSC & Railways",
     related: ["rrb-ntpc-photo-signature-size", "ssc-chsl-photo-signature-size", "ssc-cgl-photo-signature-size"],

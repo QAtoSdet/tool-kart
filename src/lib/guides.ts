@@ -40,7 +40,7 @@ export const GUIDES: Guide[] = [
     title: "How to Calculate EMI for a Home Loan in India (With Examples)",
     metaTitle: "How to Calculate EMI for a Home Loan",
     description:
-      "Understand how loan EMI is calculated, what affects your monthly payment, and how to compare tenures — with a worked home-loan example.",
+      "Understand how loan EMI is calculated, what affects your monthly payment, and how to compare tenures — worked example plus free EMI calculator.",
     category: "Finance",
     relatedToolSlug: "emi-calculator",
     keywords: [
@@ -98,7 +98,7 @@ export const GUIDES: Guide[] = [
     slug: "sip-vs-lump-sum",
     title: "SIP vs Lump Sum: Which Is Better for You?",
     description:
-      "A honest comparison of investing a fixed amount every month (SIP) versus all at once (lump sum), with a worked example showing how returns differ.",
+      "An honest comparison of investing a fixed amount every month (SIP) versus all at once (lump sum), with a worked example showing how returns differ.",
     category: "Finance",
     relatedToolSlug: "sip-calculator",
     keywords: [
@@ -115,7 +115,7 @@ export const GUIDES: Guide[] = [
     title: "Old vs New Tax Regime for FY 2026-27: Which Should You Choose?",
     metaTitle: "Old vs New Tax Regime 2026-27: Which to Pick?",
     description:
-      "How the new and old income-tax regimes differ, when deductions make the old regime worth it, and worked examples at ₹10, ₹15 and ₹20 lakh.",
+      "Old vs new income-tax regimes compared: when deductions make the old regime worth it, examples at ₹10, ₹15 and ₹20 lakh, plus a free calculator.",
     category: "Finance",
     relatedToolSlug: "income-tax-calculator",
     keywords: [
@@ -200,7 +200,7 @@ export const GUIDES: Guide[] = [
     title: "Compress an Image to 50 KB or 100 KB for Online Forms (SSC, Passport)",
     metaTitle: "Compress Image to 50 KB or 100 KB for Forms",
     description:
-      "Step-by-step ways to reduce an image's file size to the exact KB limits Indian exam and government forms require — right in your browser.",
+      "Step-by-step ways to reduce an image to the exact KB limits Indian exam and government forms require — free compressor linked, no upload.",
     category: "Image",
     relatedToolSlug: "compress-image-to-kb",
     keywords: [

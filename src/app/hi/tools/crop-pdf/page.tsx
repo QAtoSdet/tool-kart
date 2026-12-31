@@ -44,7 +44,7 @@ const faqs: FaqItem[] = [
   {
     question: "क्या मेरे दस्तावेज़ अपलोड होते हैं? कोई सीमा?",
     answer:
-      "नहीं। सब कुछ आपके ब्राउज़र में होता है — सर्टिफिकेट और ID स्कैन आपके डिवाइस से बाहर नहीं जाते। सीमा: 100 MB और 500 पेज। क्वालिटी वही रहती है; साइज़ छोटी करनी हो तो बाद में PDF को KB तक छोटा करें।",
+      "नहीं। सब कुछ आपके ब्राउज़र में होता है — सर्टिफिकेट और ID स्कैन आपके डिवाइस से बाहर नहीं जाते। सीमा: 100 MB और 500 पेज। क्वालिटी वही रहती है; साइज़ छोटी करनी हो तो बाद में PDF छोटा करें — KB तक, मुफ़्त।",
   },
 ];
 
@@ -84,7 +84,7 @@ export default function Page() {
               जो क्रॉप नहीं है और यह टूल नहीं करता। टेढ़े स्कैन के लिए पहले{" "}
               <Link href="/hi/tools/rotate-pdf" className="text-blue-600 underline dark:text-blue-400">PDF घुमाएँ</Link>,
               फ़ॉर्म सीमा के लिए{" "}
-              <Link href="/hi/tools/compress-pdf" className="text-blue-600 underline dark:text-blue-400">PDF को KB तक छोटा करें</Link>,
+              <Link href="/hi/tools/compress-pdf" className="text-blue-600 underline dark:text-blue-400">PDF छोटा करें — KB तक, मुफ़्त</Link>,
               और भेजने से पहले पासवर्ड के लिए{" "}
               <Link href="/hi/tools/protect-pdf" className="text-blue-600 underline dark:text-blue-400">Protect PDF</Link>।
               बाकी सब{" "}
