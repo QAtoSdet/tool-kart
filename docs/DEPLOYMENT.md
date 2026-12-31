@@ -65,15 +65,19 @@ sends all URLs. Nothing to configure: the IndexNow key is public and lives in th
 What you do when building pages:
 - A new page gets a registry entry (`src/lib/tools.ts`, `guides.ts`, `exams.ts`, `hindi.ts`,
   `categories.ts`) with a `lastModified` date. That is enough for it to be sent after the deploy.
-- **When you edit an existing page, bump its `lastModified`** (exams: `lastChecked`). Otherwise the
-  change isn't noticed.
+- **When you edit an existing page, bump its `lastModified`** (exams: `lastModified`, never `lastChecked`
+  unless the official source was actually re-read). Otherwise the change isn't noticed — this was
+  missed in the 31 Dec 2026 CTR title batches (PR #68/#69) and Bing kept showing stale pages.
 
 Checking it worked (first time, and whenever you're unsure):
 1. `https://www.tool-kart.com/<key>.txt` shows the key.
 2. GitHub → **Actions** → "IndexNow after deploy": a green run 1–2 minutes after the deploy whose log
    says "N URL(s) to submit … HTTP 200 (or 202): Accepted". A red run means a rejected submission (for
    example HTTP 403: key file missing); it is retried on the next deploy.
-3. Bing Webmaster Tools → IndexNow lists what was received.
+3. Bing Webmaster Tools → IndexNow lists what was received. If the last receipt is old (31 Dec 2026:
+   last sent 13 Dec despite daily deploys), the Vercel→GitHub trigger is not firing: run the workflow
+   manually (below) or `npm run indexnow -- --sync` locally after a deploy, and check Vercel Project →
+   Settings → Git deployment events. The daily growth run should verify the IndexNow receipt date.
 
 Manual runs:
 - GitHub → Actions → "IndexNow after deploy" → **Run workflow** (tick "all" to resend everything).

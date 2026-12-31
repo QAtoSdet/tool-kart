@@ -50,7 +50,7 @@ export const GUIDES: Guide[] = [
       "loan emi calculator india",
     ],
     datePublished: "2026-11-09",
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-31",
   },
   {
     slug: "gst-rates-in-india-explained",
@@ -108,7 +108,7 @@ export const GUIDES: Guide[] = [
       "lump sum investment india",
     ],
     datePublished: "2026-11-09",
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-31",
   },
   {
     slug: "old-vs-new-tax-regime",
@@ -125,7 +125,7 @@ export const GUIDES: Guide[] = [
       "income tax slabs 2026-27",
     ],
     datePublished: "2026-11-09",
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-31",
   },
   {
     slug: "how-to-convert-cgpa-to-percentage",
@@ -211,7 +211,7 @@ export const GUIDES: Guide[] = [
       "photo resize in kb",
     ],
     datePublished: "2026-11-09",
-    lastModified: "2026-12-20",
+    lastModified: "2026-12-31",
   },
   {
     slug: "aadhaar-photo-update",
