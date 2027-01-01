@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
 import { ItemListJsonLd } from "@/components/seo/ItemListJsonLd";
+import { FaqSection } from "@/components/seo/FaqSection";
 import { buildMetadata } from "@/components/seo/metadata";
 import { getAvailableGuides, getGuidesByCategory } from "@/lib/guides";
 import { SITE } from "@/lib/site";
@@ -61,6 +62,32 @@ export default function GuidesPage() {
             </div>
           </section>
         ))}
+
+        <FaqSection
+          heading="Frequently asked questions"
+          faqs={[
+            {
+              question: "What do these guides cover?",
+              answer:
+                "The rules and maths behind the tools: EMI and interest, GST rates, old vs new tax regime, HRA and rent receipts, PPF vs Sukanya Samriddhi, exam photo sizes, and how to compress images and PDFs for online forms.",
+            },
+            {
+              question: "Are the figures in the guides checked against official sources?",
+              answer:
+                "Yes — rates, size limits and dates are checked against the issuing authority (for example the Ministry of Finance for PPF/SSY rates and each exam notice for photo sizes) and date-stamped on the page.",
+            },
+            {
+              question: "Do I need an account to read a guide or use the linked tool?",
+              answer:
+                "No. Guides are free to read and every linked calculator or tool is free with no sign-up, running in your browser without uploads.",
+            },
+            {
+              question: "Are the guides available in Hindi?",
+              answer:
+                "Yes, every guide has a Hindi version. Open the Hindi homepage and pick the guide in Hindi, or search for the topic in Hindi and Google should show the Hindi page.",
+            },
+          ]}
+        />
 
         <div className="max-w-3xl">
           <ShareButtons

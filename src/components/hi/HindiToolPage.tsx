@@ -56,7 +56,7 @@ export function HindiToolPage({
   return (
     <Container className="py-4 sm:py-8">
       <article lang="hi" className="mx-auto max-w-3xl">
-        <Breadcrumbs items={[{ name: "होम", href: "/" }, hub, { name: title }]} />
+        <Breadcrumbs items={[{ name: "होम", href: "/hi" }, hub, { name: title }]} />
         {path.startsWith("/hi/tools/") ? (
           <RecordRecentTool slug={path.replace("/hi/tools/", "")} />
         ) : null}

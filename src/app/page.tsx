@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { ScrollToButton } from "@/components/ScrollToButton";
 import { ItemListJsonLd } from "@/components/seo/ItemListJsonLd";
+import { FaqSection } from "@/components/seo/FaqSection";
 import { getAvailableTools, type Tool, type ToolCategory } from "@/lib/tools";
 import { getAvailableHubs, getHubByCategory } from "@/lib/categories";
 import { getAvailableGuides } from "@/lib/guides";
@@ -101,7 +102,10 @@ const INTENT_PATHS = [
 ] as const;
 
 /**
- * Popular trimmed 26 -> 12 (UI/UX audit item 8). Links dropped from this
+ * Popular trimmed 26 -> 12 (UI/UX audit item 8); 1 Jan 2027: percentage/age/EPF swapped in —
+ * the three highest-impression pages in Search Console (Hindi versions ~1,100/1,045/1,006
+ * impressions, positions 8.9/11.4/7.8) were missing from Popular. Merge/scanner/SIP remain
+ * in intent paths, categories, footer and the all-tools list. Links dropped from this
  * block remain on the page in intent paths, categories and the grouped
  * all-tools list, so internal-link coverage is unchanged.
  */
@@ -113,11 +117,11 @@ const POPULAR_LINKS = [
   { href: "/tools/compress-image-to-kb", label: "Compress Image to KB", blurb: "Get a photo under 20, 50 or 100 KB" },
   { href: "/tools/signature-cleaner", label: "Signature Cleaner & Resizer", blurb: "Clean a paper signature to your exam's exact KB" },
   { href: "/tools/pdf-tools", label: "PDF Tools", blurb: "Merge, split, compress to KB and image to PDF" },
-  { href: "/tools/merge-pdf", label: "Merge PDF", blurb: "Combine PDF files without uploading them" },
-  { href: "/tools/document-scanner", label: "Document Scanner", blurb: "Scan paper to a clean PDF, corners auto-found, no upload" },
+  { href: "/tools/percentage-calculator", label: "Percentage Calculator", blurb: "Marks, discount and percentage change, free" },
+  { href: "/tools/age-calculator", label: "Age Calculator", blurb: "Exact age from date of birth for form cut-offs" },
+  { href: "/tools/epf-calculator", label: "EPF Calculator", blurb: "PF balance at 8.25% with EPS split and VPF" },
   { href: "/tools/salary-calculator", label: "Salary Calculator", blurb: "CTC to monthly in-hand pay, both tax regimes" },
   { href: "/tools/rent-receipt-generator", label: "Rent Receipt Generator", blurb: "HRA rent receipts with PAN and stamp guidance" },
-  { href: "/tools/sip-calculator", label: "SIP Calculator", blurb: "Regular, step-up, lumpsum and target amount" },
 ] as const;
 
 /** Display order for the grouped all-tools list. */
@@ -427,6 +431,32 @@ export default function Home() {
           </ul>
         </Container>
       </section>
+
+      <FaqSection
+        heading="Frequently asked questions"
+        faqs={[
+          {
+            question: "Are Tool Kart tools really free, with no sign-up?",
+            answer:
+              "Yes. Every calculator and tool is free with no account and no sign-up. There is no trial and no locked result — open the tool, enter your numbers or file, and download or copy the result.",
+          },
+          {
+            question: "Are my photos, PDFs and salary figures uploaded?",
+            answer:
+              "No. Tools run entirely in your browser, so photos, PDFs, salary and tax figures never leave your device. That is the main difference from upload-based converter sites, especially for ID documents and exam forms.",
+          },
+          {
+            question: "Which calculators do people use most?",
+            answer:
+              "Percentage, age and EPF calculators get the most searches, followed by EMI, salary, income-tax and CGPA-to-percentage. Each is built for Indian rules — exam cut-off ages, the EPF wage ceiling, and board-wise CGPA formulas.",
+          },
+          {
+            question: "Can I use these tools in Hindi?",
+            answer:
+              "Yes. Almost every tool, guide and exam size page has a Hindi version, linked from the Hindi homepage. Search in Hindi — for example प्रतिशत कैलकुलेटर or उम्र कैलकुलेटर — and the Hindi page should be the one Google shows you.",
+          },
+        ]}
+      />
 
       <section className="border-t border-slate-200 py-10 dark:border-slate-800">
         <Container>
