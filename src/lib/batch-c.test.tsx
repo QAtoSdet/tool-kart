@@ -38,15 +38,8 @@ describe("Batch C guides", () => {
       const g = getGuideBySlug(slug)!;
       expect(g, slug).toBeDefined();
       expect(g.datePublished).toBe("2026-12-21");
-      // HRA guide deepened 26 Dec 2026; PPF/SSY guide rate stamp updated
-      // 1 Jan 2027 (DEA memo 31 Dec 2026, rates unchanged).
-      expect(g.lastModified).toBe(
-        slug === "hra-exemption-and-rent-declaration"
-          ? "2026-12-26"
-          : slug === "ppf-vs-sukanya-samriddhi"
-            ? "2027-01-01"
-            : "2026-12-21",
-      );
+      // Guide descriptions updated 1 Jan 2027 (CTR deep audit).
+      expect(g.lastModified).toBe("2027-01-01");
     }
   });
 

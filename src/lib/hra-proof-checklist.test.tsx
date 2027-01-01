@@ -128,9 +128,9 @@ describe("HRA checklist internal links and dates", () => {
   });
 
   it("bumps only this guide's modified date and adds no sitemap URLs", () => {
-    expect(getGuideBySlug("hra-exemption-and-rent-declaration")!.lastModified).toBe("2026-12-26");
+    expect(getGuideBySlug("hra-exemption-and-rent-declaration")!.lastModified).toBe("2027-01-01"); // CTR audit 1 Jan 2027
     expect(findHindiPage("/guides/hra-exemption-and-rent-declaration")!.lastModified).toBe(
-      "2026-12-26",
+      "2027-01-01",
     );
     expect(sitemap()).toHaveLength(174); // 174 after CUET PG exam page (29 Dec 2026)
   });
