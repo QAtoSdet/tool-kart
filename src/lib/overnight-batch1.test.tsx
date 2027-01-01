@@ -112,7 +112,7 @@ describe("Hindi homepage", () => {
     expect(hindiPath("/")).toBe("/hi");
     expect(languageAlternates("/")).toEqual({ en: "/", hi: "/hi", "x-default": "/" });
     expect(languageAlternates("/hi")).toEqual({ en: "/", hi: "/hi", "x-default": "/" });
-    expect(HINDI_PAGES).toHaveLength(80);
+    expect(HINDI_PAGES).toHaveLength(81);
   });
 
   it("metadata: canonical /hi, hi_IN locale, EN twin alternates", () => {
