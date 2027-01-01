@@ -58,10 +58,10 @@ describe("Batch C guides", () => {
     expect(HINDI_GUIDES).toHaveLength(15);
   });
 
-  it("sitemap has no duplicates (146 after Batch E, 164 after health-tools batch, 170 after Hindi homepage, 172 after number-to-words, 176 after attendance PG exam page)", () => {
+  it("sitemap has no duplicates (146 after Batch E, 164 after health-tools batch, 170 after Hindi homepage, 172 after number-to-words, 178 after attendance PG exam page)", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(176);
-    expect(new Set(entries.map((e) => e.url)).size).toBe(176);
+    expect(entries).toHaveLength(178);
+    expect(new Set(entries.map((e) => e.url)).size).toBe(178);
   });
 
   it("Hindi guide copy is substantive with FAQs and Hinglish", () => {
@@ -105,7 +105,7 @@ describe("Batch C exam re-verification", () => {
       ].sort(),
     );
     // No exam claims a check date in the future.
-    for (const e of EXAMS) expect(e.lastChecked <= "2026-12-29", e.slug).toBe(true);
+    for (const e of EXAMS) expect(e.lastChecked <= "2027-01-01", e.slug).toBe(true);
   });
 });
 

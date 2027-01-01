@@ -71,8 +71,8 @@ describe("CUET PG 2027 exam page (29 Dec 2026)", () => {
 
   it("adds exactly two URLs: sitemap 172 → 174, both CUET pages present once", () => {
     const routes = getAllRoutes();
-    expect(routes).toHaveLength(176);
-    expect(new Set(routes).size).toBe(176);
+    expect(routes).toHaveLength(178);
+    expect(new Set(routes).size).toBe(178);
     expect(routes).toContain("/exams/cuet-pg-photo-signature-size");
     expect(routes).toContain("/hi/exams/cuet-pg-photo-signature-size");
   });

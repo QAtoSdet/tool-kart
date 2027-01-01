@@ -442,9 +442,9 @@ describe("Batch 8 Hindi parity", () => {
     },
   );
 
-  it("Hindi exam coverage is 13 of 13 after the CUET PG page (29 Dec 2026)", () => {
+  it("Hindi exam coverage is 14 of 14 after the UP Police page (1 Jan 2027)", () => {
     const withHindi = EXAMS.filter((e) => languageAlternates(`/exams/${e.slug}`));
-    expect(EXAMS.length).toBe(13);
-    expect(withHindi.length).toBe(13);
+    expect(EXAMS.length).toBe(14);
+    expect(withHindi.length).toBe(14);
   });
 });

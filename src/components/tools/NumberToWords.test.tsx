@@ -42,12 +42,12 @@ describe("NumberToWords widget", () => {
 });
 
 describe("number-to-words registration (25 Dec 2026)", () => {
-  it("47 tools, Hindi twin, sitemap 176 with both new URLs, no duplicates", () => {
+  it("47 tools, Hindi twin, sitemap 178 with both new URLs, no duplicates", () => {
     expect(getAvailableTools()).toHaveLength(47);
     expect(languageAlternates("/tools/number-to-words")?.hi).toBe("/hi/tools/number-to-words");
     const routes = getAllRoutes();
-    expect(routes).toHaveLength(176);
-    expect(new Set(routes).size).toBe(176);
+    expect(routes).toHaveLength(178);
+    expect(new Set(routes).size).toBe(178);
     expect(routes).toContain("/tools/number-to-words");
     expect(routes).toContain("/hi/tools/number-to-words");
   });
