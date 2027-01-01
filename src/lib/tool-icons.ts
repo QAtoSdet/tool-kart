@@ -155,6 +155,10 @@ export const TOOL_ICONS: Record<string, IconDef> = {
       "M21.5 8.5V15",
     ],
   },
+    "attendance-calculator": {
+    rects: [[3, 5, 18, 16, 2]],
+    paths: ["M3 10h18M8 3v4M16 3v4", "m9 16 2 2 4-4"],
+  },
   "word-counter": {
     paths: ["M4 6h16M4 12h10M4 18h13", "M17.5 15.5h.01M20.5 15.5h.01M17.5 18.5h.01M20.5 18.5h.01"],
   },

@@ -144,7 +144,7 @@ describe("Hindi homepage", () => {
 
   it("sitemap is 174 with /hi at priority 0.9 and hreflang pair", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(174);
+    expect(entries).toHaveLength(176);
     const hi = entries.find((e) => e.url.endsWith("/hi"))!;
     expect(hi.priority).toBe(0.9);
     expect(hi.lastModified).toBe("2027-01-01");

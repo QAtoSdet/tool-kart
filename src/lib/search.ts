@@ -54,6 +54,7 @@ const ALIASES: Record<string, string> = {
   "gratuity-calculator": "gratuity kitni milegi",
   "epf-calculator": "pf balance epf kitna hoga",
   "nps-calculator": "nps pension corpus",
+  "attendance-calculator": "75 percent attendance kitni class bunk miss college haziri",
   "number-to-words": "shabdon mein amount in words cheque par rakam likhe lakh crore",
 };
 

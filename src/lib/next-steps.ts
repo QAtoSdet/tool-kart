@@ -131,7 +131,12 @@ export const NEXT_STEPS: Record<string, NextStep[]> = {
     step("cgpa-to-percentage", "Convert CGPA to percentage", "CGPA को प्रतिशत में बदलें"),
     step("gst-calculator", "Add or remove GST", "GST जोड़ें या हटाएँ"),
   ],
+  "attendance-calculator": [
+    step("percentage-calculator", "Marks percentage next", "अब मार्क्स का प्रतिशत"),
+    step("cgpa-to-percentage", "Convert CGPA to percentage", "CGPA को प्रतिशत में बदलें"),
+  ],
   "cgpa-to-percentage": [
+    step("attendance-calculator", "Check your 75% attendance plan", "75% attendance का प्लान देखें"),
     step("percentage-calculator", "Percentage change and discount", "प्रतिशत बदलाव और डिस्काउंट"),
     step("age-calculator", "Check age on a cut-off date", "कट-ऑफ़ तारीख़ पर उम्र जानें"),
   ],
