@@ -17,7 +17,7 @@ sections on `/about`. Rules that apply everywhere:
 
 | Content | Re-check trigger | Source of truth |
 |---|---|---|
-| PPF / Sukanya Samriddhi rates | Every quarter, on the DEA rate announcement (Jan–Mar 2027 expected ~31 Dec 2026) | Ministry of Finance, DEA office memorandum (F.No.1/4/2019-NS series) |
+| PPF / Sukanya Samriddhi rates | Every quarter, on the DEA rate announcement (Apr–Jun 2027 expected ~31 Mar 2027; Jan–Mar 2027 verified 1 Jan 2027 against DEA memo F.No.1/4/2019-NS dated 31 Dec 2026 — PPF 7.1%, SSY 8.2%, unchanged) | Ministry of Finance, DEA office memorandum (F.No.1/4/2019-NS series) |
 | Exam photo/signature pages | Each new cycle's official notice; also when a portal changes upload instructions mid-cycle | Conducting body's own notice/instructions, linked on the page |
 | Income tax / HRA rules | Budget / new tax year (1 April), and on Income-tax Rules amendments | incometaxindia.gov.in |
 | NPS exit/tax rules | On PFRDA amendment notifications | pfrda.org.in press releases + Exit Regulations |

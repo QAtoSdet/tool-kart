@@ -197,7 +197,7 @@ export function SmallSavingsCalculator({
           </Field>
           <Field
             label={labels.rate} htmlFor={id("rate")}
-            hint={fill(labels.rateHint, { rate: String(config.notifiedRatePercent), quarter: labels.quarterName ?? "Oct–Dec 2026" })}
+            hint={fill(labels.rateHint, { rate: String(config.notifiedRatePercent), quarter: labels.quarterName ?? "Jan–Mar 2027" })}
           >
             <Input id={id("rate")} type="number" min={0} step="0.1" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} />
           </Field>

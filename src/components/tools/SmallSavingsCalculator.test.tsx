@@ -10,7 +10,7 @@ describe("PPF calculator", () => {
     expect(screen.getAllByText("₹39,44,599").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("₹22,50,000").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByDisplayValue("7.1")).toBeInTheDocument();
-    expect(screen.getByText(/Rate as notified for Oct–Dec 2026/)).toBeInTheDocument();
+    expect(screen.getByText(/Rate as notified for Jan–Mar 2027/)).toBeInTheDocument();
   });
 
   it("yearly ₹1,50,000 by 5 April → ₹40,68,209; after 5th is less", async () => {
@@ -79,7 +79,7 @@ describe("Sukanya Samriddhi calculator", () => {
     );
     expect(screen.getAllByText("मैच्योरिटी मूल्य").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("₹69,32,648").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/अक्टूबर–दिसंबर 2026 के लिए घोषित दर/)).toBeInTheDocument();
+    expect(screen.getByText(/जनवरी–मार्च 2027 के लिए घोषित दर/)).toBeInTheDocument();
     expect(
       screen.getByText(/ब्याज हर महीने 5 तारीख़ का दिन ख़त्म होने के बाद से महीने के अंत तक के सबसे कम बैलेंस पर बनता है/),
     ).toBeInTheDocument();

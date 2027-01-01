@@ -11,7 +11,7 @@ const path = `/tools/${tool.slug}`;
 export const metadata: Metadata = buildMetadata({
   title: "PPF Calculator: Maturity at 7.1% Notified Rate",
   description:
-    "Free PPF calculator at the 7.1% rate notified for Oct–Dec 2026. Monthly or yearly deposits, 5th-of-month rule, extensions, year table. In your browser.",
+    "Free PPF calculator at the 7.1% rate notified for Jan–Mar 2027. Monthly or yearly deposits, 5th-of-month rule, extensions, year table. In your browser.",
   path,
   keywords: tool.keywords,
 });
@@ -20,7 +20,7 @@ const faqs: FaqItem[] = [
   {
     question: "What is the current PPF interest rate?",
     answer:
-      "7.1% a year, as notified for Oct–Dec 2026 by the Ministry of Finance (Department of Economic Affairs office memorandum dated 30 September 2026; rates unchanged from Jul–Sep 2026). Small-savings rates are reviewed every quarter — the next announcement, for Jan–Mar 2027, is expected around 31 December 2026 — so the rate field above is editable.",
+      "7.1% a year, as notified for Jan–Mar 2027 by the Ministry of Finance (Department of Economic Affairs office memorandum F.No.1/4/2019-NS dated 31 December 2026; rates unchanged from Oct–Dec 2026). Small-savings rates are reviewed every quarter — the next announcement, for Apr–Jun 2027, is expected around 31 March 2027 — so the rate field above is editable.",
   },
   {
     question: "How much will ₹1.5 lakh a year in PPF become in 15 years?",
@@ -65,7 +65,7 @@ const faqs: FaqItem[] = [
 
 const howToSteps: string[] = [
   "Choose monthly, yearly or one-time deposit and enter the amount (₹500–₹1,50,000 a year).",
-  "Check the interest rate — 7.1% as notified for Oct–Dec 2026 — and edit it if a newer rate has been notified. Pick whether you deposit on or before the 5th.",
+  "Check the interest rate — 7.1% as notified for Jan–Mar 2027 — and edit it if a newer rate has been notified. Pick whether you deposit on or before the 5th.",
   "Choose 15 years, or a longer term with 5-year extensions, and see the maturity value, total invested, interest earned, chart and year-by-year table. Copy the result or a shareable link.",
 ];
 
@@ -80,7 +80,7 @@ export default function PpfCalculatorPage() {
       <ToolPage
         slug={tool.slug}
         title="PPF Calculator"
-        description="Public Provident Fund maturity at the 7.1% rate notified for Oct–Dec 2026, with the 5th-of-month interest rule modelled honestly."
+        description="Public Provident Fund maturity at the 7.1% rate notified for Jan–Mar 2027, with the 5th-of-month interest rule modelled honestly."
         howToSteps={howToSteps}
         explainer={
           <>
@@ -91,9 +91,10 @@ export default function PpfCalculatorPage() {
               ₹1,50,000 in a financial year, the account runs for 15 complete financial years from
               the end of the year you open it, and it can then be extended in blocks of 5 years.
               The interest rate is notified by the Ministry of Finance every quarter:{" "}
-              <strong>7.1% a year for Oct–Dec 2026</strong> (Department of Economic Affairs
-              memorandum dated 30 September 2026); rate re-checked 21 December 2026. Rates for Jan–Mar 2027 are announced around
-              31 December 2026, which is why the rate above is an editable field, date-stamped
+              <strong>7.1% a year for Jan–Mar 2027</strong> (Department of Economic Affairs
+              memorandum F.No.1/4/2019-NS dated 31 December 2026, rates unchanged from
+              Oct–Dec 2026); rate re-checked 1 January 2027. Rates for Apr–Jun 2027 are
+              announced around 31 March 2027, which is why the rate above is an editable field, date-stamped
               rather than silently going stale.
             </p>
             <h3 className={h3}>The 5th-of-month rule</h3>
@@ -118,7 +119,7 @@ export default function PpfCalculatorPage() {
               <a href="/tools/sukanya-samriddhi-calculator" className={link}>
                 Sukanya Samriddhi calculator
               </a>{" "}
-              (8.2% notified for Oct–Dec 2026), market-linked growth in the{" "}
+              (8.2% notified for Jan–Mar 2027), market-linked growth in the{" "}
               <a href="/tools/sip-calculator" className={link}>SIP calculator</a>, and deposit
               growth in the{" "}
               <a href="/tools/interest-calculator" className={link}>FD/RD interest calculator</a>.

@@ -16,7 +16,7 @@ export const HINDI_SMALL_SAVINGS_LABELS: SmallSavingsLabels = {
   freqOneTime: "एक बार",
   rate: "ब्याज दर (% सालाना)",
   rateHint: "{quarter} के लिए घोषित दर: {rate}% सालाना। दर हर तिमाही बदल सकती है — नई दर घोषित हो तो यहाँ बदल दें।",
-  quarterName: "अक्टूबर–दिसंबर 2026",
+  quarterName: "जनवरी–मार्च 2027",
   timing: "जमा कब करते हैं?",
   timingBy5th: "5 तारीख़ तक",
   timingAfter5th: "5 तारीख़ के बाद",
