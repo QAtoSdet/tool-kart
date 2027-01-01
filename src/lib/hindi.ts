@@ -118,6 +118,8 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/number-to-words", name: "संख्या को शब्दों में बदलें", lastModified: "2026-12-31" },
   // CUET PG exam page (29 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/exams/cuet-pg-photo-signature-size", name: "CUET PG फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-31" },
+  // UP Police Constable exam page (1 Jan 2027): drafted Hindi, not native-reviewed.
+  { enPath: "/exams/up-police-constable-photo-signature-size", name: "UP Police हस्ताक्षर साइज़ हिंदी में", lastModified: "2027-01-01" },
   // Hindi legal/info pages (21 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/about", name: "हमारे बारे में", lastModified: "2027-01-01" },
   { enPath: "/privacy", name: "गोपनीयता नीति", lastModified: "2027-01-01" },

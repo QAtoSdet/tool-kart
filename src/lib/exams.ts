@@ -1277,6 +1277,93 @@ export const EXAMS: Exam[] = [
     recheckDue: "2027-01-11",
     keywords: ["cuet pg photo size", "cuet pg signature size", "cuet pg 2027 photo size", "cuet photo 10 to 200 kb"],
   },
+  {
+    slug: "up-police-constable-photo-signature-size",
+    name: "UP Police Constable 2026",
+    title: "UP Police Constable 2026 Photo and Signature Size (Signature 30–50 KB)",
+    metaTitle: "UP Police Signature Size 30–50 KB, Live Photo",
+    description:
+      "Official UP Police Constable 2026 rules: photo is captured live; signature must be 140 × 60 px, JPG 30–50 KB. Resize it free, privately, in your browser.",
+    conductingBody: "Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)",
+    group: "State exams",
+    related: ["ssc-cgl-photo-signature-size", "rrb-ntpc-photo-signature-size", "tnpsc-group-4-photo-signature-size"],
+    cycleNote: "Applications are open: online application and fee payment run 11 December 2026 to 10 January 2027, fee adjustment until 13 January 2027. One Time Registration (OTR) is mandatory before applying.",
+    lastModified: "2027-01-01",
+    summary:
+      "For UP Police Constable (Civil Police and equivalent posts) direct recruitment 2026 you do not upload a photo: a real-time (live) photograph is taken in the application form. The only image you upload is your signature, a JPG/JPEG of 140 × 60 pixels (signed in a 50 mm × 20 mm box) between 30 KB and 50 KB.",
+    uploads: [
+      {
+        id: "photo",
+        label: "Photograph (live)",
+        uploadable: false,
+        rules: [
+          "Taken in real time in the application form through a web camera or another device that can capture it while you fill the form. You cannot upload an existing photo.",
+          "No cap. Your face must not be covered by anything — mask, hair, cloth, shadow or jewellery.",
+          "If you wear glasses, there must be no reflection or glare on them; your eyes must be clearly visible.",
+          "The live photo must not be blurred or over-bright, and you must not wear any uniform while it is taken — an application with a uniform photo is not accepted.",
+          "If your live photo does not match your Aadhaar photograph, you must fill the declaration about it in the online application form.",
+        ],
+      },
+      {
+        id: "signature",
+        label: "Signature",
+        minKb: 30,
+        maxKb: 50,
+        format: "JPG/JPEG",
+        dimensions: "50 mm × 20 mm box, or 140 × 60 pixels",
+        exactWidth: 140,
+        exactHeight: 60,
+        uploadable: true,
+        rules: [
+          "Sign with a black ink pen on white paper, inside a box of 50 mm × 20 mm.",
+          "Running letters only — not block letters.",
+          "The signature must be your own, nobody else's.",
+        ],
+      },
+    ],
+    notes: [
+      "30 KB is a high minimum for a 140 × 60 pixel signature: a clean, tightly cropped signature saved as a normal JPG is often far smaller, so it gets rejected for being too light, not too heavy. Start from a large, sharp scan or phone photo and do not shrink it first; aim for the middle of the 30–50 KB band.",
+      "Do not wear a uniform at any stage of the recruitment process, including the written exam — the notice says a candidate in uniform will not be allowed to take part.",
+      "One Time Registration (OTR) is mandatory before applying. Educational, reservation and other certificates are uploaded through DigiLocker.",
+      "These rules are from notice No. PRPB-B (Constable Cadre)-18/2026 dated 10 December 2026 (2,060 Civil Police and 894 Special Security Force posts), paras 5.7–5.8. Check any corrigendum on uppbpb.gov.in before submitting.",
+    ],
+    faqs: [
+      {
+        question: "What is the UP Police Constable 2026 signature size?",
+        answer:
+          "A JPG or JPEG between 30 KB and 50 KB, 140 × 60 pixels (signed in a 50 mm × 20 mm box on white paper with a black ink pen, in running letters), per para 5.8 of the 10 December 2026 notice.",
+      },
+      {
+        question: "Do I need to upload a photo for UP Police Constable 2026?",
+        answer:
+          "No. Para 5.7 of the notice says a real-time (live) photograph is taken in the application form through a web camera or another device. Only the signature is uploaded as a file.",
+      },
+      {
+        question: "My UP Police signature is under 30 KB. What do I do?",
+        answer:
+          "Use a bigger original: scan the signature at a higher resolution or take a sharp, close phone photo, and do not crop it to a tiny size first. The tool on this page raises quality to reach 30 KB where it can, and warns you if the image is too small to get there.",
+      },
+      {
+        question: "Can I wear a uniform in the UP Police live photo?",
+        answer:
+          "No. The notice says you must not wear any uniform while the live photo is taken, and an application with a uniform photo is not accepted. No uniform at the written exam either.",
+      },
+      {
+        question: "What is the last date to apply for UP Police Constable 2026?",
+        answer:
+          "Online applications and fee payment run from 11 December 2026 to 10 January 2027, with fee adjustment until 13 January 2027. One Time Registration (OTR) is mandatory before applying.",
+      },
+    ],
+    sources: [
+      {
+        title: "UPPRPB notice No. PRPB-B (Constable Cadre)-18/2026, Constable Civil Police and equivalent posts direct recruitment 2026, 10 December 2026, paras 2, 5.7–5.8 (uppbpb.gov.in)",
+        url: "https://uppbpb.gov.in/FilesUploaded/Notice/Notice_Constable_2026eb1b9005-fc79-4111-bc25-4b935dc60727.pdf",
+      },
+    ],
+    lastChecked: "2027-01-01",
+    recheckDue: "2027-01-10",
+    keywords: ["up police signature size", "up police constable photo signature size", "up police signature 30 to 50 kb", "upprpb signature size"],
+  },
 ];
 
 export function getAvailableExams(): Exam[] {
