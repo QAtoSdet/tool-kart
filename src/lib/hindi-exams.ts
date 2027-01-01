@@ -498,7 +498,7 @@ export const HINDI_EXAMS: HindiExamCopy[] = [
     title: "UP Police Constable 2026 फ़ोटो और हस्ताक्षर साइज़ (हस्ताक्षर 30–50 KB)",
     metaTitle: "UP Police हस्ताक्षर साइज़ 30–50 KB मुफ़्त",
     description:
-      "UP Police Constable 2026 के आधिकारिक नियम हिंदी में: फ़ोटो लाइव ली जाती है, हस्ताक्षर 140 × 60 पिक्सल, 30–50 KB JPG चाहिए। हस्ताक्षर मुफ़्त में, बिना अपलोड किए साइज़ बदलें।",
+      "UP Police Constable 2026 नियम हिंदी में: फ़ोटो लाइव, हस्ताक्षर 140 × 60 पिक्सल, 30–50 KB JPG। मुफ़्त, बिना अपलोड साइज़ बदलें।",
     keywords: ["up police signature size hindi", "up police constable photo signature size", "up police signature 30 kb kaise kare"],
     summary:
       "उ०प्र० पुलिस आरक्षी नागरिक पुलिस एवं समकक्ष पदों पर सीधी भर्ती-2026 में फ़ोटो अपलोड नहीं होती: आवेदन पत्र में Real time (लाइव) फ़ोटोग्राफ़ ली जाती है। अपलोड सिर्फ़ हस्ताक्षर होता है — 140 × 60 पिक्सल (50 mm × 20 mm बॉक्स में किया गया), 30 KB से 50 KB के बीच की JPG/JPEG फ़ाइल।",

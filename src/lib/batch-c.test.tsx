@@ -105,7 +105,7 @@ describe("Batch C exam re-verification", () => {
       ].sort(),
     );
     // No exam claims a check date in the future.
-    for (const e of EXAMS) expect(e.lastChecked <= "2026-12-29", e.slug).toBe(true);
+    for (const e of EXAMS) expect(e.lastChecked <= "2027-01-01", e.slug).toBe(true);
   });
 });
 
