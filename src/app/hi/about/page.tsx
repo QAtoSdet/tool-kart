@@ -10,7 +10,7 @@ import { HINDI_PAGES } from "@/lib/hindi";
 // Hindi copy drafted by Muse (21 Dec 2026), mirroring the English About
 // page; not native-reviewed. Formal register, as on the Hindi guides.
 export const metadata: Metadata = buildMetadata({
-  title: "हमारे बारे में",
+  title: "हमारे बारे में — मुफ़्त ऑनलाइन टूल कैसे बनते हैं",
   description:
     "हमारे बारे में — Tool Kart कौन चलाता है, टूल कैसे बनते और जाँचे जाते हैं, तथ्य कहाँ से आते हैं और गलती कैसे सुधरती है।",
   path: "/hi/about",

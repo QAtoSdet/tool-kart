@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 // Hindi copy drafted by Muse (21 Dec 2026), mirroring the English Terms of
 // Use; not native-reviewed. Formal register, as on the Hindi guides.
 export const metadata: Metadata = buildMetadata({
-  title: "उपयोग की शर्तें",
+  title: "उपयोग की शर्तें — मुफ़्त टूल के नियम",
   description:
     "Tool Kart के मुफ़्त ऑनलाइन टूल इस्तेमाल करने की शर्तें: मुफ़्त उपयोग, परिणामों की कोई गारंटी नहीं और दायित्व की सीमाएँ।",
   path: "/hi/terms",
