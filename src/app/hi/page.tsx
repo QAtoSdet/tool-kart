@@ -5,6 +5,7 @@ import { INTENT_ICONS } from "@/lib/tool-icons";
 import { Container } from "@/components/ui/Container";
 import { ScrollToButton } from "@/components/ScrollToButton";
 import { ItemListJsonLd } from "@/components/seo/ItemListJsonLd";
+import { FaqSection } from "@/components/seo/FaqSection";
 import { getAvailableTools, type Tool, type ToolCategory } from "@/lib/tools";
 import { getAvailableHubs, getHubByCategory } from "@/lib/categories";
 import { HINDI_PAGES, hindiPath } from "@/lib/hindi";
@@ -105,8 +106,8 @@ const POPULAR: { enPath: string; blurb: string }[] = [
   { enPath: "/tools/compress-image-to-kb", blurb: "फ़ोटो 20, 50 या 100 KB के अंदर करें" },
   { enPath: "/tools/signature-cleaner", blurb: "काग़ज़ के हस्ताक्षर साफ़ करके ठीक KB तक" },
   { enPath: "/tools/pdf-tools", blurb: "PDF जोड़ें, अलग करें, छोटा करें, Image से PDF" },
-  { enPath: "/tools/merge-pdf", blurb: "PDF फ़ाइलें बिना अपलोड किए जोड़ें" },
-  { enPath: "/tools/document-scanner", blurb: "काग़ज़ को साफ़ PDF में स्कैन करें, बिना अपलोड" },
+  { enPath: "/tools/percentage-calculator", blurb: "अंकों का प्रतिशत, डिस्काउंट और बदलाव मुफ़्त निकालें" },
+  { enPath: "/tools/epf-calculator", blurb: "8.25% दर पर PF बैलेंस, EPS हिस्सा और VPF" },
   { enPath: "/tools/salary-calculator", blurb: "CTC से मासिक इन-हैंड सैलरी, दोनों टैक्स रिजीम" },
   { enPath: "/tools/rent-receipt-generator", blurb: "PAN और स्टाम्प की जानकारी के साथ HRA किराया रसीद" },
   { enPath: "/tools/sip-calculator", blurb: "नियमित, स्टेप-अप, एकमुश्त और लक्ष्य रकम" },
@@ -410,6 +411,32 @@ export default function HindiHome() {
           </p>
         </Container>
       </section>
+
+      <FaqSection
+        heading="अक्सर पूछे जाने वाले सवाल"
+        faqs={[
+          {
+            question: "क्या Tool Kart के टूल सच में मुफ़्त हैं, बिना साइन-अप?",
+            answer:
+              "हाँ। हर कैलकुलेटर और टूल मुफ़्त है, कोई अकाउंट या साइन-अप नहीं चाहिए। टूल खोलें, संख्या या फ़ाइल डालें, और नतीजा डाउनलोड या कॉपी कर लें।",
+          },
+          {
+            question: "क्या मेरी फ़ोटो, PDF और सैलरी की जानकारी अपलोड होती है?",
+            answer:
+              "नहीं। सभी टूल आपके ब्राउज़र में चलते हैं, इसलिए फ़ोटो, PDF, सैलरी और टैक्स की जानकारी आपके डिवाइस से बाहर नहीं जाती।",
+          },
+          {
+            question: "सबसे ज़्यादा कौन-से कैलकुलेटर इस्तेमाल होते हैं?",
+            answer:
+              "प्रतिशत कैलकुलेटर, उम्र कैलकुलेटर और EPF कैलकुलेटर सबसे ज़्यादा खोजे जाते हैं। इसके बाद EMI, सैलरी, आयकर और CGPA से प्रतिशत आते हैं — सब भारतीय नियमों के हिसाब से बने हैं।",
+          },
+          {
+            question: "परीक्षा फ़ॉर्म के लिए फ़ोटो का साइज़ कैसे ठीक करूँ?",
+            answer:
+              "अपनी परीक्षा का साइज़ पेज खोलें — SSC, UPSC, RRB, JEE, NEET समेत — वहाँ आधिकारिक KB और पिक्सल सीमा लिखी है, और मुफ़्त रीसाइज़र उसी सीमा पर फ़ोटो छोटी कर देता है, बिना अपलोड।",
+          },
+        ]}
+      />
 
       <section className="border-t border-slate-200 py-10 dark:border-slate-800">
         <Container>

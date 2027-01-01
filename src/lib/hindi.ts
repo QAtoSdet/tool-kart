@@ -19,7 +19,7 @@ export interface HindiPage {
 export const HINDI_PAGES: HindiPage[] = [
   // Hindi homepage (Overnight Batch 1, 23 Dec 2026): drafted Hindi, not
   // native-reviewed. enPath "/" maps to "/hi" (see hindiPath below).
-  { enPath: "/", name: "हिंदी होमपेज — सभी टूल हिंदी में", lastModified: "2026-12-23" },
+  { enPath: "/", name: "हिंदी होमपेज — सभी टूल हिंदी में", lastModified: "2027-01-01" },
   { enPath: "/tools/percentage-calculator", name: "प्रतिशत कैलकुलेटर", lastModified: "2026-12-31" },
   { enPath: "/tools/age-calculator", name: "उम्र कैलकुलेटर", lastModified: "2026-12-31" },
   { enPath: "/tools/compress-image-to-kb", name: "फ़ोटो का साइज़ KB में कम करें", lastModified: "2026-12-23" },

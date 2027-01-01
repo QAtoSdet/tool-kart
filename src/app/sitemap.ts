@@ -28,7 +28,7 @@ const STATIC_LASTMOD = "2026-12-20";
  */
 const STATIC_ROUTE_LASTMOD: Record<string, string> = {
   "/": "2027-01-01",
-  "/guides": "2026-12-31",
+  "/guides": "2027-01-01",
   "/exams": "2026-12-31",
   "/about": "2027-01-01",
   "/contact": "2026-12-31",

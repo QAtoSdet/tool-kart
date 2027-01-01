@@ -164,7 +164,7 @@ export const TOOLS: Tool[] = [
       "reduce pdf file size",
     ],
     available: true,
-    lastModified: "2026-12-23",
+    lastModified: "2027-01-01",
   },
   {
     slug: "merge-pdf",

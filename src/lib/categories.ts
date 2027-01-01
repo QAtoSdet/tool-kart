@@ -253,12 +253,12 @@ export const CATEGORY_HUBS: CategoryHub[] = [
   {
     category: "Documents",
     slug: "document-tools",
-    title: "Free PDF & Document Tools: Scan, Merge, Split",
+    title: "Document Scanner & Form Tools: Scan to PDF",
     shortTitle: "Document Tools",
     description:
-      "Free PDF tools in your browser: scan, merge, split, compress, rotate, crop, password-protect, watermark, images to PDF, PDF to JPG. Never uploaded.",
+      "Free document scanner and form-document tools: scan paper to PDF, photos to one PDF, shrink scans under form KB limits. Never uploaded.",
     intro:
-      "Work with PDFs privately. Bank statements, ID scans and forms stay on your device, because everything happens in your browser.",
+      "Start from paper or photos and end with a form-ready file: scan documents, turn photos into one PDF, and shrink scans under upload limits — privately, in your browser. Already have PDF files to merge, split or rotate? The PDF Tools page is built for that.",
     whoFor:
       "Applicants assembling documents for online forms — merging certificates into one PDF, extracting a single page, or shrinking a scan under an upload limit — who do not want to upload ID documents to a stranger's server.",
     choosing: [
@@ -288,7 +288,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "No — it straightens, cleans and builds a PDF or JPGs, but it does not extract text. That limit is stated on the tool page; if you need searchable text, use a dedicated OCR tool and check its privacy terms before uploading ID documents.",
       },
     ],
-    lastModified: "2026-12-31",
+    lastModified: "2027-01-01",
   },
   {
     category: "Developer",

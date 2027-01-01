@@ -88,6 +88,17 @@ export default function PdfToolsPage() {
               </Link>
               , usually works better.
             </p>
+            <p>
+              Starting from paper instead of a PDF file? Scan it first with the{" "}
+              <Link href="/tools/document-scanner" className="text-blue-600 underline dark:text-blue-400">
+                document scanner
+              </Link>
+              , or browse the{" "}
+              <Link href="/document-tools" className="text-blue-600 underline dark:text-blue-400">
+                document and form tools
+              </Link>
+              .
+            </p>
             <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
               Which PDF tool do you need?
             </h2>
