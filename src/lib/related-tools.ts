@@ -41,9 +41,9 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "password-generator": ["qr-code-generator", "word-counter", "base64-encode-decode", "json-formatter", "url-encode-decode", "percentage-calculator"],
   "word-counter": ["json-formatter", "url-encode-decode", "password-generator", "qr-code-generator", "cgpa-to-percentage", "unit-converter"],
   // Calculators / students
-  "age-calculator": ["bmi-calculator", "bmr-calculator", "percentage-calculator", "cgpa-to-percentage", "compress-image-to-kb", "unit-converter"],
-  "percentage-calculator": ["bmi-calculator", "cgpa-to-percentage", "age-calculator", "gst-calculator", "unit-converter", "emi-calculator"],
-  "cgpa-to-percentage": ["bmr-calculator", "percentage-calculator", "age-calculator", "unit-converter", "word-counter", "compress-image-to-kb"],
+  "age-calculator": ["bmi-calculator", "bmr-calculator", "percentage-calculator", "cgpa-to-percentage", "attendance-calculator", "unit-converter"],
+  "percentage-calculator": ["bmi-calculator", "cgpa-to-percentage", "age-calculator", "gst-calculator", "unit-converter", "attendance-calculator"],
+  "cgpa-to-percentage": ["bmr-calculator", "percentage-calculator", "age-calculator", "unit-converter", "word-counter", "attendance-calculator"],
   "unit-converter": ["bmi-calculator", "percentage-calculator", "age-calculator", "cgpa-to-percentage", "gst-calculator", "bmr-calculator"],
   // Finance cluster
   "emi-calculator": ["loan-eligibility-calculator", "interest-calculator", "sip-calculator", "salary-calculator", "income-tax-calculator", "number-to-words"],
@@ -72,6 +72,7 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   // Health tools (21 Dec 2026)
   "bmi-calculator": ["bmr-calculator", "age-calculator", "unit-converter", "percentage-calculator", "cgpa-to-percentage", "word-counter"],
   "bmr-calculator": ["bmi-calculator", "age-calculator", "unit-converter", "percentage-calculator", "cgpa-to-percentage", "emi-calculator"],
+  "attendance-calculator": ["percentage-calculator", "cgpa-to-percentage", "age-calculator", "word-counter", "unit-converter", "compress-image-to-kb"],
   // Number to words (25 Dec 2026): cheque/invoice cluster.
   "number-to-words": ["gst-invoice-generator", "rent-receipt-generator", "emi-calculator", "gst-calculator", "percentage-calculator", "unit-converter"],
 };
@@ -128,6 +129,7 @@ export const HINDI_TOOL_DESCRIPTIONS: Record<string, string> = {
   "bmi-calculator": "BMI WHO और भारतीय (23/25) कट-ऑफ़ दोनों में देखें — बिना upload।",
   "bmr-calculator": "BMR, TDEE और रोज़ की calorie ज़रूरत जानें — बिना upload।",
   "number-to-words": "संख्या और रकम शब्दों में बदलें — लाख, करोड़, चेक वाली लिखावट।",
+  "attendance-calculator": "75% के लिए कितनी क्लास और कितनी छोड़ सकते हैं, जानें।",
 };
 
 export interface RelatedToolLink {

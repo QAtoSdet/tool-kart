@@ -652,6 +652,23 @@ export const TOOLS: Tool[] = [
     lastModified: "2026-12-31",
   },
   {
+    slug: "attendance-calculator",
+    name: "Attendance Calculator",
+    description:
+      "Attendance % with classes needed for a 75% target, classes you can miss, and an exact plan for remaining classes.",
+    category: "Calculators",
+    keywords: [
+      "attendance calculator",
+      "75 percent attendance calculator",
+      "how many classes for 75 percent attendance",
+      "attendance percentage calculator",
+      "classes needed for 75 attendance",
+      "how many classes can i miss",
+    ],
+    available: true,
+    lastModified: "2027-01-01",
+  },
+  {
     slug: "word-counter",
     name: "Word & Character Counter",
     description:

@@ -63,10 +63,10 @@ describe("JEE Main 2027 dates (27 Dec 2026 bulletin re-check)", () => {
     expect(hiText).toContain("Public Notice");
   });
 
-  it("both JEE pages present once (sitemap 174 after CUET PG page, 29 Dec 2026)", () => {
+  it("both JEE pages present once (sitemap 176 after CUET PG page, 29 Dec 2026)", () => {
     const routes = getAllRoutes();
-    expect(routes).toHaveLength(174);
-    expect(new Set(routes).size).toBe(174);
+    expect(routes).toHaveLength(176);
+    expect(new Set(routes).size).toBe(176);
     expect(routes).toContain("/exams/jee-main-photo-signature-size");
     expect(routes).toContain("/hi/exams/jee-main-photo-signature-size");
   });

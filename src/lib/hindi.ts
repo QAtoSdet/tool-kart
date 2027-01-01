@@ -114,6 +114,7 @@ export const HINDI_PAGES: HindiPage[] = [
   // Rent receipt generator (22 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/tools/rent-receipt-generator", name: "किराया रसीद बनाएँ — HRA के लिए", lastModified: "2026-12-31" },
   // Number to words (25 Dec 2026): drafted Hindi, not native-reviewed.
+  { enPath: "/tools/attendance-calculator", name: "Attendance कैलकुलेटर — 75% कितनी क्लास", lastModified: "2027-01-01" },
   { enPath: "/tools/number-to-words", name: "संख्या को शब्दों में बदलें", lastModified: "2026-12-31" },
   // CUET PG exam page (29 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/exams/cuet-pg-photo-signature-size", name: "CUET PG फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-31" },
