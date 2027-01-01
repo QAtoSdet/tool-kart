@@ -42,7 +42,9 @@ describe("AgeCalculator depth (Batch 2)", () => {
     render(<AgeCalculator />);
     fireEvent.change(screen.getByLabelText(/type it/i), { target: { value: "15/08/2001" } });
     fireEvent.change(screen.getByLabelText("Age as of"), { target: { value: "2027-01-01" } });
-    expect(screen.getByText(/25 years, 4 months and 17 days/)).toBeInTheDocument();
+    // getAllByText: on 1 Jan 2027 the default as-of date equals the typed
+    // one, so the worked example on the page shows the same age string.
+    expect(screen.getAllByText(/25 years, 4 months and 17 days/).length).toBeGreaterThan(0);
     expect(screen.getByText("Completed years")).toBeInTheDocument();
     expect(screen.getByText(/15\/8\/2027/)).toBeInTheDocument();
   });

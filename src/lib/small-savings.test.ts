@@ -125,7 +125,7 @@ describe("SSY", () => {
   });
 });
 
-describe("scheme config (notified Oct–Dec 2026)", () => {
+describe("scheme config (notified Jan–Mar 2027)", () => {
   it("pins rates and limits", () => {
     expect(SCHEMES.ppf).toMatchObject({ notifiedRatePercent: 7.1, minAnnualDeposit: 500, maxAnnualDeposit: 150000, maturityYears: 15 });
     expect(SCHEMES.ssy).toMatchObject({ notifiedRatePercent: 8.2, minAnnualDeposit: 250, maxAnnualDeposit: 150000, depositYears: 15, maturityYears: 21 });

@@ -546,7 +546,7 @@ export const TOOLS: Tool[] = [
     slug: "ppf-calculator",
     name: "PPF Calculator",
     description:
-      "PPF maturity calculator at the notified 7.1% rate (Oct–Dec 2026): monthly or yearly deposits, 5th-of-month interest rule, 15-year term and 5-year extensions.",
+      "PPF maturity calculator at the notified 7.1% rate (Jan–Mar 2027): monthly or yearly deposits, 5th-of-month interest rule, 15-year term and 5-year extensions.",
     category: "Finance",
     keywords: [
       "ppf calculator",
@@ -558,13 +558,13 @@ export const TOOLS: Tool[] = [
       "ppf 1.5 lakh calculator",
     ],
     available: true,
-    lastModified: "2026-12-21",
+    lastModified: "2027-01-01",
   },
   {
     slug: "sukanya-samriddhi-calculator",
     name: "Sukanya Samriddhi (SSY) Calculator",
     description:
-      "Sukanya Samriddhi Yojana maturity calculator at the notified 8.2% rate (Oct–Dec 2026): deposits for 15 years, maturity at 21 years, year-by-year table.",
+      "Sukanya Samriddhi Yojana maturity calculator at the notified 8.2% rate (Jan–Mar 2027): deposits for 15 years, maturity at 21 years, year-by-year table.",
     category: "Finance",
     keywords: [
       "sukanya samriddhi calculator",
@@ -575,7 +575,7 @@ export const TOOLS: Tool[] = [
       "beti bachao calculator",
     ],
     available: true,
-    lastModified: "2026-12-21",
+    lastModified: "2027-01-01",
   },
   {
     slug: "nps-calculator",

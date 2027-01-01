@@ -11,7 +11,7 @@ const path = `/tools/${tool.slug}`;
 export const metadata: Metadata = buildMetadata({
   title: "Sukanya Samriddhi Calculator: Maturity at 8.2%",
   description:
-    "Free Sukanya Samriddhi (SSY) calculator at the 8.2% rate notified for Oct–Dec 2026. Deposits for 15 years, maturity at 21, year table. In your browser.",
+    "Free Sukanya Samriddhi (SSY) calculator at the 8.2% rate notified for Jan–Mar 2027. Deposits for 15 years, maturity at 21, year table. In your browser.",
   path,
   keywords: tool.keywords,
 });
@@ -20,7 +20,7 @@ const faqs: FaqItem[] = [
   {
     question: "What is the current Sukanya Samriddhi interest rate?",
     answer:
-      "8.2% a year, as notified for Oct–Dec 2026 by the Ministry of Finance (Department of Economic Affairs office memorandum dated 30 September 2026; rates unchanged from Jul–Sep 2026). Small-savings rates are reviewed every quarter — the next announcement, for Jan–Mar 2027, is expected around 31 December 2026 — so the rate field above is editable.",
+      "8.2% a year, as notified for Jan–Mar 2027 by the Ministry of Finance (Department of Economic Affairs office memorandum F.No.1/4/2019-NS dated 31 December 2026; rates unchanged from Oct–Dec 2026). Small-savings rates are reviewed every quarter — the next announcement, for Apr–Jun 2027, is expected around 31 March 2027 — so the rate field above is editable.",
   },
   {
     question: "How much will ₹1.5 lakh a year in Sukanya Samriddhi become?",
@@ -70,7 +70,7 @@ const faqs: FaqItem[] = [
 
 const howToSteps: string[] = [
   "Choose monthly, yearly or one-time deposit and enter the amount (₹250–₹1,50,000 a year).",
-  "Check the interest rate — 8.2% as notified for Oct–Dec 2026 — and edit it if a newer rate has been notified. Pick whether you deposit on or before the 5th.",
+  "Check the interest rate — 8.2% as notified for Jan–Mar 2027 — and edit it if a newer rate has been notified. Pick whether you deposit on or before the 5th.",
   "See the maturity value at 21 years, total invested, interest earned, chart and year-by-year table (deposits for 15 years, then interest only). Copy the result or a shareable link.",
 ];
 
@@ -85,7 +85,7 @@ export default function SukanyaSamriddhiCalculatorPage() {
       <ToolPage
         slug={tool.slug}
         title="Sukanya Samriddhi (SSY) Calculator"
-        description="Maturity at 21 years at the 8.2% rate notified for Oct–Dec 2026 — deposits for 15 years, then six more years of interest."
+        description="Maturity at 21 years at the 8.2% rate notified for Jan–Mar 2027 — deposits for 15 years, then six more years of interest."
         howToSteps={howToSteps}
         explainer={
           <>
@@ -96,9 +96,10 @@ export default function SukanyaSamriddhiCalculatorPage() {
               authorised bank, and deposits between ₹250 and ₹1,50,000 in a financial year for
               15 years from opening. The account matures 21 years from opening, earning interest
               for the six years after deposits stop. The rate is notified by the Ministry of
-              Finance every quarter: <strong>8.2% a year for Oct–Dec 2026</strong> (Department of
-              Economic Affairs memorandum dated 30 September 2026); rate re-checked 21 December 2026. Rates for Jan–Mar 2027 are
-              announced around 31 December 2026, which is why the rate above is an editable,
+              Finance every quarter: <strong>8.2% a year for Jan–Mar 2027</strong> (Department of
+              Economic Affairs memorandum F.No.1/4/2019-NS dated 31 December 2026, rates
+              unchanged from Oct–Dec 2026); rate re-checked 1 January 2027. Rates for Apr–Jun
+              2027 are announced around 31 March 2027, which is why the rate above is an editable,
               date-stamped field.
             </p>
             <h3 className={h3}>Worked examples at 8.2%</h3>
@@ -119,7 +120,7 @@ export default function SukanyaSamriddhiCalculatorPage() {
               <a href="/tools/income-tax-calculator" className={link}>income tax calculator</a>.
               For your own long-term savings compare the{" "}
               <a href="/tools/ppf-calculator" className={link}>PPF calculator</a> (7.1% notified
-              for Oct–Dec 2026, extendable beyond 15 years), market-linked growth in the{" "}
+              for Jan–Mar 2027, extendable beyond 15 years), market-linked growth in the{" "}
               <a href="/tools/sip-calculator" className={link}>SIP calculator</a>, and deposit
               growth in the{" "}
               <a href="/tools/interest-calculator" className={link}>FD/RD interest calculator</a>.

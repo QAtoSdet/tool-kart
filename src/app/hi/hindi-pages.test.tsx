@@ -95,7 +95,9 @@ describe("Hindi age calculator", () => {
     fireEvent.change(screen.getByLabelText("जन्म तिथि"), { target: { value: "2001-08-15" } });
     fireEvent.change(screen.getByLabelText("इस तारीख़ को उम्र"), { target: { value: "2027-01-01" } });
     const panel = screen.getByRole("region", { name: "उम्र कैलकुलेटर" });
-    expect(within(panel).getByText("25 साल, 4 महीने और 17 दिन")).toBeInTheDocument();
+    // getAllByText: on 1 Jan 2027 the default as-of date equals the typed
+    // one, so the worked example shows the same age string twice.
+    expect(within(panel).getAllByText("25 साल, 4 महीने और 17 दिन").length).toBeGreaterThan(0);
     // Weekday is shown in Hindi, not English.
     const weekday = screen.getByText("जन्म का दिन").previousElementSibling!;
     expect(weekday.textContent).toMatch(/^[\u0900-\u097F]+वार$/);

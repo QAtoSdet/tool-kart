@@ -423,7 +423,7 @@ export function ppfHinglish(): HinglishItem[] {
   return [
     {
       question: "PPF mein 150000 har saal daalein to 15 saal mein kitna milega?",
-      answer: `Oct–Dec 2026 ke notified rate 7.1% par, har saal 5 April tak 150000 daalne se 15 saal mein kul jama ₹${num(yearly.totalInvested)} aur maturity lagbhag ₹${num(Math.round(yearly.maturityValue))} hogi, yaani byaaj lagbhag ₹${num(Math.round(yearly.interestEarned))}. Rate har quarter badal sakta hai, isliye ye anumaan hai.`,
+      answer: `Jan–Mar 2027 ke notified rate 7.1% par, har saal 5 April tak 150000 daalne se 15 saal mein kul jama ₹${num(yearly.totalInvested)} aur maturity lagbhag ₹${num(Math.round(yearly.maturityValue))} hogi, yaani byaaj lagbhag ₹${num(Math.round(yearly.interestEarned))}. Rate har quarter badal sakta hai, isliye ye anumaan hai.`,
     },
     {
       question: "PPF mein 12500 mahina daalein to kitna hoga?",
@@ -448,7 +448,7 @@ export function ssyHinglish(): HinglishItem[] {
   return [
     {
       question: "Sukanya Samriddhi mein 150000 har saal daalein to kitna milega?",
-      answer: `Oct–Dec 2026 ke notified rate 8.2% par, 15 saal tak har saal 150000 daalne se kul jama ₹${num(yearly.totalInvested)} aur 21 saal par maturity lagbhag ₹${num(Math.round(yearly.maturityValue))} hogi. Rate har quarter review hota hai, isliye ye anumaan hai.`,
+      answer: `Jan–Mar 2027 ke notified rate 8.2% par, 15 saal tak har saal 150000 daalne se kul jama ₹${num(yearly.totalInvested)} aur 21 saal par maturity lagbhag ₹${num(Math.round(yearly.maturityValue))} hogi. Rate har quarter review hota hai, isliye ye anumaan hai.`,
     },
     {
       question: "Sukanya Samriddhi mein 1000 mahina daalein to kitna hoga?",

@@ -236,7 +236,7 @@ export const GUIDES: Guide[] = [
     title: "PPF vs Sukanya Samriddhi (SSY): Which 80C Account Fits Your Family?",
     metaTitle: "PPF vs Sukanya Samriddhi: Which to Choose?",
     description:
-      "PPF at 7.1% vs Sukanya Samriddhi at 8.2% (Oct–Dec 2026): who can open each, lock-ins, the 5th-of-month rule, 80C limits and when holding both makes sense.",
+      "PPF at 7.1% vs Sukanya Samriddhi at 8.2% (Jan–Mar 2027): who can open each, lock-ins, the 5th-of-month rule, 80C limits and when holding both makes sense.",
     category: "Finance",
     relatedToolSlug: "ppf-calculator",
     keywords: [
@@ -246,7 +246,7 @@ export const GUIDES: Guide[] = [
       "80c ppf ssy january investment",
     ],
     datePublished: "2026-12-21",
-    lastModified: "2026-12-21",
+    lastModified: "2027-01-01",
   },
   {
     slug: "hra-exemption-and-rent-declaration",

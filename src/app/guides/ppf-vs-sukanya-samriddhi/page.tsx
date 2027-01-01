@@ -7,11 +7,11 @@ import type { FaqItem } from "@/components/tools/ToolPage";
 import { getGuideBySlug } from "@/lib/guides";
 
 /**
- * PPF vs SSY guide. Rates verified 21 Dec 2026 against the DEA office
- * memorandum F.No.1/4/2019-NS dated 30 Sep 2026 (Oct–Dec 2026: PPF 7.1%,
- * SSY 8.2%, unchanged). Scheme rules match the PPF/SSY calculator pages
- * (PPF Scheme 2019 / SSY Scheme 2019 via India Post). Next rate announcement
- * expected around 31 Dec 2026 — update this guide when it lands.
+ * PPF vs SSY guide. Rates verified 1 Jan 2027 against the DEA office
+ * memorandum F.No.1/4/2019-NS dated 31 Dec 2026 (Jan–Mar 2027: PPF 7.1%,
+ * SSY 8.2%, unchanged from Oct–Dec 2026). Scheme rules match the PPF/SSY
+ * calculator pages (PPF Scheme 2019 / SSY Scheme 2019 via India Post).
+ * Next rate announcement expected around 31 Mar 2027 — update then.
  */
 
 const guide = getGuideBySlug("ppf-vs-sukanya-samriddhi")!;
@@ -37,7 +37,7 @@ const faqs: FaqItem[] = [
   {
     question: "PPF or Sukanya Samriddhi — which gives higher returns?",
     answer:
-      "Sukanya Samriddhi, on the notified rate: 8.2% a year for Oct–Dec 2026 against PPF's 7.1% (Ministry of Finance, Department of Economic Affairs memorandum dated 30 September 2026). Both rates are reviewed every quarter and can change; the SSY premium over PPF has held for years but is not guaranteed forever.",
+      "Sukanya Samriddhi, on the notified rate: 8.2% a year for Jan–Mar 2027 against PPF's 7.1% (Ministry of Finance, Department of Economic Affairs memorandum F.No.1/4/2019-NS dated 31 December 2026, rates unchanged from Oct–Dec 2026). Both rates are reviewed every quarter and can change; the SSY premium over PPF has held for years but is not guaranteed forever.",
   },
   {
     question: "Can I open both PPF and Sukanya Samriddhi?",
@@ -84,7 +84,7 @@ export default function PpfVsSsyGuidePage() {
         <p>
           If you have a daughter below 10 and the money is genuinely for her long term,{" "}
           <strong>Sukanya Samriddhi (SSY) pays more</strong> — 8.2% a year against PPF&apos;s
-          7.1% for Oct–Dec 2026 — with the same tax-free (EEE) treatment.{" "}
+          7.1% for Jan–Mar 2027 — with the same tax-free (EEE) treatment.{" "}
           <strong>PPF is the flexible one</strong>: anyone can open it, it matures in 15 years
           and can be extended in 5-year blocks, and partial withdrawals start earlier. The
           choice is usually decided by eligibility and lock-in, not by the 1.1 percentage point
@@ -102,7 +102,7 @@ export default function PpfVsSsyGuidePage() {
             (twins/triplets excepted).
           </li>
           <li>
-            <strong>Rate (Oct–Dec 2026):</strong> PPF 7.1%, SSY 8.2%, both notified quarterly by
+            <strong>Rate (Jan–Mar 2027):</strong> PPF 7.1%, SSY 8.2%, both notified quarterly by
             the Ministry of Finance and applied to the whole balance — a rate change touches
             money already deposited.
           </li>
@@ -174,11 +174,11 @@ export default function PpfVsSsyGuidePage() {
         <h2 id="sources">Sources and checking</h2>
         <p>
           Rates: Ministry of Finance, Department of Economic Affairs office memorandum
-          F.No.1/4/2019-NS dated 30 September 2026 (Oct–Dec 2026 quarter, rates unchanged),
-          checked 21 December 2026. Scheme rules: Public Provident Fund Scheme 2019 and Sukanya
-          Samriddhi Account Scheme 2019, as published by India Post. Rates are reviewed every
-          quarter — the Jan–Mar 2027 announcement is expected around 31 December 2026, and this
-          guide will be updated when it lands. This guide is educational, not financial advice.
+          F.No.1/4/2019-NS dated 31 December 2026 (Jan–Mar 2027 quarter, rates unchanged
+          from Oct–Dec 2026), checked 1 January 2027. Scheme rules: Public Provident Fund
+          Scheme 2019 and Sukanya Samriddhi Account Scheme 2019, as published by India Post.
+          Rates are reviewed every quarter — the Apr–Jun 2027 announcement is expected around
+          31 March 2027, and this guide will be updated when it lands. This guide is educational, not financial advice.
         </p>
         <p lang="hi">
           यह गाइड{" "}

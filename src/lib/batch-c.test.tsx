@@ -29,7 +29,7 @@ describe("Batch C guides", () => {
     expect(GUIDES).toHaveLength(17);
     for (const g of GUIDES) {
       expect(g.datePublished <= g.lastModified, g.slug).toBe(true);
-      expect(g.lastModified <= "2026-12-31", g.slug).toBe(true); // CTR title batch 31 Dec
+      expect(g.lastModified <= "2027-01-01", g.slug).toBe(true); // PPF/SSY guide rate stamp 1 Jan 2027
     }
   });
 
@@ -38,9 +38,14 @@ describe("Batch C guides", () => {
       const g = getGuideBySlug(slug)!;
       expect(g, slug).toBeDefined();
       expect(g.datePublished).toBe("2026-12-21");
-      // HRA guide deepened 26 Dec 2026 (January investment-proof checklist).
+      // HRA guide deepened 26 Dec 2026; PPF/SSY guide rate stamp updated
+      // 1 Jan 2027 (DEA memo 31 Dec 2026, rates unchanged).
       expect(g.lastModified).toBe(
-        slug === "hra-exemption-and-rent-declaration" ? "2026-12-26" : "2026-12-21",
+        slug === "hra-exemption-and-rent-declaration"
+          ? "2026-12-26"
+          : slug === "ppf-vs-sukanya-samriddhi"
+            ? "2027-01-01"
+            : "2026-12-21",
       );
     }
   });
@@ -120,7 +125,7 @@ describe("Batch C hubs", () => {
         expect(f.answer.length, hub.slug).toBeGreaterThan(60);
       }
       // Converters hub deepened in Overnight Batch 3 (2026-12-23).
-      expect(["2026-12-21", "2026-12-23", "2026-12-25", "2026-12-31"], hub.slug).toContain(hub.lastModified); // 31 Dec CTR titles
+      expect(["2026-12-21", "2026-12-23", "2026-12-25", "2026-12-31", "2027-01-01"], hub.slug).toContain(hub.lastModified); // finance hub PPF/SSY stamp 1 Jan 2027
     }
   });
 

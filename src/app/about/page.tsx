@@ -107,7 +107,7 @@ export default function AboutPage() {
         </li>
         <li>
           <strong>Date-stamped.</strong> Every rate or rule that can change carries the period it
-          applies to (for example, &quot;PPF 7.1% notified for Oct–Dec 2026&quot;) and the date
+          applies to (for example, &quot;PPF 7.1% notified for Jan–Mar 2027&quot;) and the date
           we last checked it. A page&apos;s &quot;last updated&quot; date only moves when the
           content actually changes — we do not refresh dates to look fresh.
         </li>
@@ -126,8 +126,8 @@ export default function AboutPage() {
       <ul>
         <li>
           <strong>Small-savings rates (PPF, Sukanya Samriddhi):</strong> every quarter, when the
-          Ministry of Finance notifies the next quarter&apos;s rates (the Jan–Mar 2027 rates are
-          expected around 31 December 2026).
+          Ministry of Finance notifies the next quarter&apos;s rates (the Apr–Jun 2027 rates are
+          expected around 31 March 2027).
         </li>
         <li>
           <strong>Exam pages:</strong> against each new cycle&apos;s official notice, and the

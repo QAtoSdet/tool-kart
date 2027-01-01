@@ -66,7 +66,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       {
         question: "Where do the PPF, Sukanya Samriddhi and NPS figures come from?",
         answer:
-          "From the issuing authorities, date-stamped on each page: PPF 7.1% and Sukanya Samriddhi 8.2% are the rates notified by the Ministry of Finance for Oct–Dec 2026 (reviewed quarterly), and the NPS calculator uses PFRDA's December 2025 exit rules (up to 80% lump sum, at least 20% annuity for non-government subscribers).",
+          "From the issuing authorities, date-stamped on each page: PPF 7.1% and Sukanya Samriddhi 8.2% are the rates notified by the Ministry of Finance for Jan–Mar 2027 (reviewed quarterly; unchanged from Oct–Dec 2026), and the NPS calculator uses PFRDA's December 2025 exit rules (up to 80% lump sum, at least 20% annuity for non-government subscribers).",
       },
       {
         question: "Can I rely on these results for filing or investing?",
@@ -74,7 +74,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "Use them to plan and to check figures, not as financial or tax advice. Rules change and personal situations differ — verify against your bank, employer, the official portal, or a CA before filing, borrowing or investing.",
       },
     ],
-    lastModified: "2026-12-21",
+    lastModified: "2027-01-01",
   },
   {
     category: "Image",

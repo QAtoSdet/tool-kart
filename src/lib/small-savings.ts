@@ -14,8 +14,8 @@
  * - SSY: girl child (opened before age 10), ₹250–₹1,50,000 per financial
  *   year, deposits for 15 years from opening, maturity at 21 years.
  * - Rates are reviewed every quarter; the defaults below are the rates
- *   notified for Oct–Dec 2026 (DEA office memorandum F.No.1/4/2019-NS
- *   dated 30 Sep 2026, rates unchanged from Jul–Sep 2026). The calculator
+ *   notified for Jan–Mar 2027 (DEA office memorandum F.No.1/4/2019-NS
+ *   dated 31 Dec 2026, rates unchanged from Oct–Dec 2026). The calculator
  *   assumes the chosen rate stays constant — an estimate, not a promise.
  */
 
@@ -26,7 +26,7 @@ export type DepositTiming = "by-5th" | "after-5th";
 
 export interface SchemeConfig {
   scheme: SmallSavingsScheme;
-  /** Rate notified for Oct–Dec 2026 (% p.a.), DEA memo 30 Sep 2026. */
+  /** Rate notified for Jan–Mar 2027 (% p.a.), DEA memo 31 Dec 2026. */
   notifiedRatePercent: number;
   minAnnualDeposit: number;
   maxAnnualDeposit: number;
@@ -56,7 +56,7 @@ export const SCHEMES: Record<SmallSavingsScheme, SchemeConfig> = {
 };
 
 /** Quarter the default rates were notified for — shown on-page, date-stamped. */
-export const RATE_QUARTER = "Oct–Dec 2026";
+export const RATE_QUARTER = "Jan–Mar 2027";
 
 export interface SmallSavingsInput {
   scheme: SmallSavingsScheme;
