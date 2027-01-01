@@ -50,14 +50,14 @@ export const GUIDES: Guide[] = [
       "loan emi calculator india",
     ],
     datePublished: "2026-11-09",
-    lastModified: "2026-12-31",
+    lastModified: "2027-01-01",
   },
   {
     slug: "gst-rates-in-india-explained",
     title: "GST Rates in India Explained (New 5%, 18% and 40% Slabs)",
     metaTitle: "GST Rates in India Explained: 5%, 18%, 40%",
     description:
-      "India's GST slabs since 22 September 2025, what replaced the old 12% and 28% rates, what CGST and SGST mean, and how to add or remove GST from any amount.",
+      "India's GST slabs since 22 Sep 2025, old 12%/28% replaced, CGST/SGST meaning, add/remove GST — free calculator linked.",
     category: "Finance",
     relatedToolSlug: "gst-calculator",
     keywords: [
@@ -68,14 +68,14 @@ export const GUIDES: Guide[] = [
       "new gst slabs 2025",
     ],
     datePublished: "2026-11-09",
-    lastModified: "2026-12-23",
+    lastModified: "2027-01-01",
   },
   {
     slug: "gst-rates-list-by-item",
     title: "GST Rates List by Item: 0%, 5%, 18% and 40% (After 22 Sep 2025)",
     metaTitle: "GST Rates List by Item: 0%, 5%, 18%, 40%",
     description:
-      "Search GST rates by item and HSN/SAC code: nil, 5%, 18%, 40% and 3% gold, with earlier rates and official sources. Checked 20 December 2026.",
+      "Search GST rates by item and HSN/SAC code: nil, 5%, 18%, 40% and 3% gold, earlier rates, official sources, free GST calculator.",
     category: "Finance",
     relatedToolSlug: "gst-calculator",
     keywords: [
@@ -92,13 +92,13 @@ export const GUIDES: Guide[] = [
       "nil gst items",
     ],
     datePublished: "2026-12-13",
-    lastModified: "2026-12-20",
+    lastModified: "2027-01-01",
   },
   {
     slug: "sip-vs-lump-sum",
     title: "SIP vs Lump Sum: Which Is Better for You?",
     description:
-      "An honest comparison of investing a fixed amount every month (SIP) versus all at once (lump sum), with a worked example showing how returns differ.",
+      "An honest comparison of investing a fixed amount every month (SIP) versus all at once (lump sum), worked example + free SIP calculator to try your numbers.",
     category: "Finance",
     relatedToolSlug: "sip-calculator",
     keywords: [
@@ -108,7 +108,7 @@ export const GUIDES: Guide[] = [
       "lump sum investment india",
     ],
     datePublished: "2026-11-09",
-    lastModified: "2026-12-31",
+    lastModified: "2027-01-01",
   },
   {
     slug: "old-vs-new-tax-regime",
@@ -125,14 +125,14 @@ export const GUIDES: Guide[] = [
       "income tax slabs 2026-27",
     ],
     datePublished: "2026-11-09",
-    lastModified: "2026-12-31",
+    lastModified: "2027-01-01",
   },
   {
     slug: "how-to-convert-cgpa-to-percentage",
     title: "CGPA to Percentage Formula Explained: Why Every Board Differs",
     metaTitle: "CGPA to Percentage Formula, Explained",
     description:
-      "Why CGPA conversion has no single formula, how CBSE's × 9.5 and university rules work, worked examples, and what to write on job and admission forms.",
+      "Why CGPA conversion has no single formula, how CBSE's × 9.5 and university rules work, worked examples, what to write on forms + free CGPA calculator.",
     category: "Calculators",
     relatedToolSlug: "cgpa-to-percentage",
     keywords: [
@@ -142,14 +142,14 @@ export const GUIDES: Guide[] = [
       "cgpa to percentage for job application",
     ],
     datePublished: "2026-11-10",
-    lastModified: "2026-12-20",
+    lastModified: "2027-01-01",
   },
   {
     slug: "simple-vs-compound-interest",
     title: "Simple vs Compound Interest: The Difference, With FD Examples",
     metaTitle: "Simple vs Compound Interest, With FD Examples",
     description:
-      "How simple and compound interest are calculated, why compounding frequency matters for fixed deposits, and how the gap grows over 5 and 20 years.",
+      "How simple and compound interest are calculated, why compounding frequency matters for fixed deposits, gap over 5/20 years + free interest calculator.",
     category: "Finance",
     relatedToolSlug: "interest-calculator",
     keywords: [
@@ -159,14 +159,14 @@ export const GUIDES: Guide[] = [
       "fd interest compounded quarterly",
     ],
     datePublished: "2026-11-10",
-    lastModified: "2026-12-20",
+    lastModified: "2027-01-01",
   },
   {
     slug: "jpg-vs-png-vs-webp",
     title: "JPG vs PNG vs WebP: Which Image Format Should You Use?",
     metaTitle: "JPG vs PNG vs WebP: Which Format to Use?",
     description:
-      "What each format is good at, when converting makes a file bigger instead of smaller, and which format to pick for forms, websites and WhatsApp.",
+      "What each format is good at, when converting makes a file bigger instead of smaller, which to pick for forms/WhatsApp + free converter.",
     category: "Image",
     relatedToolSlug: "image-format-converter",
     keywords: [
@@ -176,14 +176,14 @@ export const GUIDES: Guide[] = [
       "should i convert png to jpg",
     ],
     datePublished: "2026-11-14",
-    lastModified: "2026-12-23",
+    lastModified: "2027-01-01",
   },
   {
     slug: "merge-and-split-pdf-for-online-forms",
     title: "How to Merge PDFs and Extract Pages for Online Forms (Without Uploading)",
     metaTitle: "How to Merge PDFs and Extract Pages for Forms",
     description:
-      "Combine documents into one PDF, extract the single page a form asks for, and avoid common problems like large scans, locked files and lost form fields.",
+      "Combine documents into one PDF, extract the page a form asks for, avoid large scans/locked files — free PDF tools, no upload.",
     category: "Documents",
     relatedToolSlug: "merge-pdf",
     keywords: [
@@ -193,7 +193,7 @@ export const GUIDES: Guide[] = [
       "merge pdf without uploading",
     ],
     datePublished: "2026-12-13",
-    lastModified: "2026-12-20",
+    lastModified: "2027-01-01",
   },
   {
     slug: "compress-image-to-50kb-100kb",
@@ -211,14 +211,14 @@ export const GUIDES: Guide[] = [
       "photo resize in kb",
     ],
     datePublished: "2026-11-09",
-    lastModified: "2026-12-31",
+    lastModified: "2027-01-01",
   },
   {
     slug: "aadhaar-photo-update",
     title: "Aadhaar Card Photo Update: Why There Is No Online Upload",
     metaTitle: "Aadhaar Photo Update: No Online Upload",
     description:
-      "No online Aadhaar photo upload exists — UIDAI captures it live at a centre. Official process, ₹125 fee, what can update online. Checked 20 Dec 2026.",
+      "No online Aadhaar photo upload exists — UIDAI captures it live at a centre. official process, ₹125 fee, what updates online.",
     category: "Documents",
     relatedToolSlug: "compress-image-to-kb",
     keywords: [
@@ -229,14 +229,14 @@ export const GUIDES: Guide[] = [
       "update photo in aadhaar",
     ],
     datePublished: "2026-12-20",
-    lastModified: "2026-12-20",
+    lastModified: "2027-01-01",
   },
   {
     slug: "ppf-vs-sukanya-samriddhi",
     title: "PPF vs Sukanya Samriddhi (SSY): Which 80C Account Fits Your Family?",
     metaTitle: "PPF vs Sukanya Samriddhi: Which to Choose?",
     description:
-      "PPF at 7.1% vs Sukanya Samriddhi at 8.2% (Jan–Mar 2027): who can open each, lock-ins, the 5th-of-month rule, 80C limits and when holding both makes sense.",
+      "PPF at 7.1% vs Sukanya Samriddhi at 8.2% (Jan–Mar 2027): who can open each, lock-ins, the 5th-of-month rule, 80C limits + free PPF/SSY calculators.",
     category: "Finance",
     relatedToolSlug: "ppf-calculator",
     keywords: [
@@ -253,7 +253,7 @@ export const GUIDES: Guide[] = [
     title: "HRA Exemption and Rent Declaration: What to Submit, and When",
     metaTitle: "HRA Exemption & Rent Declaration Guide",
     description:
-      "HRA in declaration season: least-of-three rule, eight 50% cities from April 2026, rent receipts, landlord PAN over ₹1 lakh, January proof checklist.",
+      "HRA in declaration season: least-of-three rule, eight 50% cities from April 2026, rent receipts, PAN rule + free HRA calculator.",
     category: "Finance",
     relatedToolSlug: "hra-calculator",
     keywords: [
@@ -265,14 +265,14 @@ export const GUIDES: Guide[] = [
       "form 124 replaces 12bb",
     ],
     datePublished: "2026-12-21",
-    lastModified: "2026-12-26",
+    lastModified: "2027-01-01",
   },
   {
     slug: "nps-new-exit-rules-80-20",
     title: "NPS New Exit Rules: 80% Lump Sum, 20% Annuity — and the Tax Gap",
     metaTitle: "NPS New Exit Rules: 80:20 Explained",
     description:
-      "PFRDA Dec 2025 NPS exit rules: non-government 80% lump sum, 20% annuity (government 60/40), ₹8/₹12 lakh bands, All Citizen 15-year vesting; only 60% tax-free.",
+      "PFRDA Dec 2025 NPS exit rules: non-government 80% lump sum, 20% annuity (government 60/40), ₹8/₹12 lakh bands, 15-year vesting + free NPS calculator.",
     category: "Finance",
     relatedToolSlug: "nps-calculator",
     keywords: [
@@ -282,14 +282,14 @@ export const GUIDES: Guide[] = [
       "nps annuity 20 percent",
     ],
     datePublished: "2026-12-21",
-    lastModified: "2026-12-21",
+    lastModified: "2027-01-01",
   },
   {
     slug: "passport-size-photo-printing-guide",
     title: "Passport-Size Photo Printing: Sizes, DPI and Print Sheets Explained",
     metaTitle: "Passport-Size Photo Printing Guide",
     description:
-      "35 × 45 mm vs 2 × 2 inch, why 300 DPI matters, how many copies fit on 4 × 6 and A4, printing at 100% scale, and when a form wants an upload instead of a print.",
+      "35 × 45 mm vs 2 × 2 inch, why 300 DPI matters, how many copies fit on 4 × 6 and A4, printing at 100% scale, upload vs print + free passport photo maker.",
     category: "Image",
     relatedToolSlug: "passport-size-photo",
     keywords: [
@@ -299,14 +299,14 @@ export const GUIDES: Guide[] = [
       "passport size photo dpi",
     ],
     datePublished: "2026-12-21",
-    lastModified: "2026-12-21",
+    lastModified: "2027-01-01",
   },
   {
     slug: "voter-id-photo-size",
     title: "Voter ID Photo Size for Form 6: 4.5 × 3.5 cm, White Background",
     metaTitle: "Voter ID Photo Size (Form 6): 4.5 × 3.5 cm",
     description:
-      "ECI Form 6 photo rules checked 21 Dec 2026: unsigned colour photo 4.5 × 3.5 cm on white. No official KB/pixel upload limit is published.",
+      "ECI Form 6 photo rules checked 21 Dec 2026: unsigned colour photo 4.5 × 3.5 cm on white. no official KB limit published; free resizer linked.",
     category: "Image",
     relatedToolSlug: "passport-size-photo",
     keywords: [
@@ -317,14 +317,14 @@ export const GUIDES: Guide[] = [
       "voter registration photo size",
     ],
     datePublished: "2026-12-21",
-    lastModified: "2026-12-21",
+    lastModified: "2027-01-01",
   },
   {
     slug: "driving-licence-photo-size",
     title: "Driving Licence Photo Size (Sarathi): 420 × 525 px, 10–20 KB",
     metaTitle: "Driving Licence Photo Size: 420 × 525, 10–20 KB",
     description:
-      "Sarathi's official upload spec checked 21 Dec 2026: photo 420 × 525 px, signature 256 × 64 px, each JPG 10–20 KB. State variations and RTO capture explained.",
+      "Sarathi spec checked 21 Dec 2026: photo 420 × 525 px, signature 256 × 64 px, JPG 10–20 KB. Free photo/signature resizer.",
     category: "Image",
     relatedToolSlug: "compress-image-to-kb",
     keywords: [
@@ -335,7 +335,7 @@ export const GUIDES: Guide[] = [
       "parivahan photo upload size",
     ],
     datePublished: "2026-12-21",
-    lastModified: "2026-12-21",
+    lastModified: "2027-01-01",
   },
 ];
 

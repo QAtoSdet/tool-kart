@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 // Hindi copy drafted by Muse (21 Dec 2026), mirroring the English Privacy
 // Policy; not native-reviewed. Formal register, as on the Hindi guides.
 export const metadata: Metadata = buildMetadata({
-  title: "गोपनीयता नीति",
+  title: "गोपनीयता नीति — फ़ाइलें अपलोड नहीं होतीं",
   description:
     "Tool Kart आपके डेटा के साथ क्या करता है: टूल आपके ब्राउज़र में चलते हैं और फ़ाइलें कभी अपलोड नहीं होतीं। कुकी और विज्ञापन की जानकारी।",
   path: "/hi/privacy",

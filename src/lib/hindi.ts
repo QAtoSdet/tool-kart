@@ -33,7 +33,7 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/gst-calculator", name: "GST कैलकुलेटर", lastModified: "2026-12-23" },
   // 21 Dec 2026: drafted Hindi, not native-reviewed.
   { enPath: "/tools/gst-invoice-generator", name: "GST इनवॉइस जनरेटर", lastModified: "2026-12-23" },
-  { enPath: "/guides/gst-rates-list-by-item", name: "GST दर सूची हिंदी में", lastModified: "2026-12-31" },
+  { enPath: "/guides/gst-rates-list-by-item", name: "GST दर सूची हिंदी में", lastModified: "2027-01-01" },
   { enPath: "/exams/ssc-chsl-photo-signature-size", name: "SSC हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-31" },
   { enPath: "/tools/merge-pdf", name: "PDF जोड़ें (Merge PDF)", lastModified: "2026-12-31" },
   { enPath: "/tools/split-pdf", name: "PDF अलग करें (Split PDF)", lastModified: "2026-12-31" },
@@ -49,7 +49,7 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/tools/add-page-numbers", name: "PDF में पेज नंबर लगाएँ", lastModified: "2026-12-23" },
   { enPath: "/tools/watermark-pdf", name: "PDF पर वॉटरमार्क लगाएँ", lastModified: "2026-12-23" },
   { enPath: "/tools/compress-pdf", name: "PDF को KB तक छोटा करें", lastModified: "2026-12-31" },
-  { enPath: "/guides/aadhaar-photo-update", name: "आधार फ़ोटो अपडेट: ऑनलाइन अपलोड क्यों नहीं होता", lastModified: "2026-12-23" },
+  { enPath: "/guides/aadhaar-photo-update", name: "आधार फ़ोटो अपडेट: ऑनलाइन अपलोड क्यों नहीं होता", lastModified: "2027-01-01" },
   { enPath: "/tools/sip-calculator", name: "SIP कैलकुलेटर", lastModified: "2026-12-23" },
   { enPath: "/tools/income-tax-calculator", name: "आयकर कैलकुलेटर", lastModified: "2026-12-31" },
   // Overnight Batch 4 (21 Dec 2026): drafted Hindi, not native-reviewed.
@@ -82,28 +82,28 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/exams/keam-photo-signature-size", name: "KEAM फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-31" },
   { enPath: "/exams/nicl-ao-photo-signature-size", name: "NICL AO फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-31" },
   { enPath: "/exams/tnpsc-group-4-photo-signature-size", name: "TNPSC Group 4 फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-31" },
-  { enPath: "/guides/gst-rates-in-india-explained", name: "भारत में GST दरें हिंदी में", lastModified: "2026-12-23" },
-  { enPath: "/guides/how-to-calculate-emi", name: "EMI कैसे निकालें हिंदी में", lastModified: "2026-12-23" },
-  { enPath: "/guides/old-vs-new-tax-regime", name: "पुरानी बनाम नई कर व्यवस्था हिंदी में", lastModified: "2026-12-31" },
-  { enPath: "/guides/how-to-convert-cgpa-to-percentage", name: "CGPA से प्रतिशत फ़ॉर्मूला हिंदी में", lastModified: "2026-12-23" },
-  { enPath: "/guides/sip-vs-lump-sum", name: "SIP बनाम एकमुश्त निवेश हिंदी में", lastModified: "2026-12-31" },
-  { enPath: "/guides/simple-vs-compound-interest", name: "साधारण बनाम चक्रवृद्धि ब्याज हिंदी में", lastModified: "2026-12-23" },
-  { enPath: "/guides/merge-and-split-pdf-for-online-forms", name: "PDF जोड़ें और अलग करें हिंदी में", lastModified: "2026-12-31" },
-  { enPath: "/guides/compress-image-to-50kb-100kb", name: "फ़ोटो 50 KB / 100 KB कैसे करें हिंदी में", lastModified: "2026-12-23" },
-  { enPath: "/guides/jpg-vs-png-vs-webp", name: "JPG बनाम PNG बनाम WebP हिंदी में", lastModified: "2026-12-23" },
+  { enPath: "/guides/gst-rates-in-india-explained", name: "भारत में GST दरें हिंदी में", lastModified: "2027-01-01" },
+  { enPath: "/guides/how-to-calculate-emi", name: "EMI कैसे निकालें हिंदी में", lastModified: "2027-01-01" },
+  { enPath: "/guides/old-vs-new-tax-regime", name: "पुरानी बनाम नई कर व्यवस्था हिंदी में", lastModified: "2027-01-01" },
+  { enPath: "/guides/how-to-convert-cgpa-to-percentage", name: "CGPA से प्रतिशत फ़ॉर्मूला हिंदी में", lastModified: "2027-01-01" },
+  { enPath: "/guides/sip-vs-lump-sum", name: "SIP बनाम एकमुश्त निवेश हिंदी में", lastModified: "2027-01-01" },
+  { enPath: "/guides/simple-vs-compound-interest", name: "साधारण बनाम चक्रवृद्धि ब्याज हिंदी में", lastModified: "2027-01-01" },
+  { enPath: "/guides/merge-and-split-pdf-for-online-forms", name: "PDF जोड़ें और अलग करें हिंदी में", lastModified: "2027-01-01" },
+  { enPath: "/guides/compress-image-to-50kb-100kb", name: "फ़ोटो 50 KB / 100 KB कैसे करें हिंदी में", lastModified: "2027-01-01" },
+  { enPath: "/guides/jpg-vs-png-vs-webp", name: "JPG बनाम PNG बनाम WebP हिंदी में", lastModified: "2027-01-01" },
   // Batch C guides (21 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/guides/ppf-vs-sukanya-samriddhi", name: "PPF बनाम सुकन्या समृद्धि गाइड", lastModified: "2027-01-01" },
-  { enPath: "/guides/hra-exemption-and-rent-declaration", name: "HRA छूट और किराया घोषणा गाइड", lastModified: "2026-12-26" },
-  { enPath: "/guides/nps-new-exit-rules-80-20", name: "NPS नए निकासी नियम (80:20) गाइड", lastModified: "2026-12-23" },
-  { enPath: "/guides/passport-size-photo-printing-guide", name: "पासपोर्ट साइज़ फ़ोटो प्रिंट गाइड", lastModified: "2026-12-23" },
+  { enPath: "/guides/hra-exemption-and-rent-declaration", name: "HRA छूट और किराया घोषणा गाइड", lastModified: "2027-01-01" },
+  { enPath: "/guides/nps-new-exit-rules-80-20", name: "NPS नए निकासी नियम (80:20) गाइड", lastModified: "2027-01-01" },
+  { enPath: "/guides/passport-size-photo-printing-guide", name: "पासपोर्ट साइज़ फ़ोटो प्रिंट गाइड", lastModified: "2027-01-01" },
   // Batch E (21 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/tools/epf-calculator", name: "EPF कैलकुलेटर — PF बैलेंस कितना होगा", lastModified: "2026-12-31" },
   { enPath: "/tools/crop-pdf", name: "PDF क्रॉप करें (Crop PDF)", lastModified: "2026-12-31" },
   { enPath: "/tools/protect-pdf", name: "PDF पर पासवर्ड लगाएँ (Protect PDF)", lastModified: "2026-12-23" },
   // Loan eligibility + voter/DL photo guides (21 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/tools/loan-eligibility-calculator", name: "लोन पात्रता कैलकुलेटर — सैलरी पर कितना लोन", lastModified: "2026-12-23" },
-  { enPath: "/guides/voter-id-photo-size", name: "मतदाता पहचान पत्र फ़ोटो साइज़ (Form 6) गाइड", lastModified: "2026-12-23" },
-  { enPath: "/guides/driving-licence-photo-size", name: "ड्राइविंग लाइसेंस फ़ोटो साइज़ (Sarathi) गाइड", lastModified: "2026-12-23" },
+  { enPath: "/guides/voter-id-photo-size", name: "मतदाता पहचान पत्र फ़ोटो साइज़ (Form 6) गाइड", lastModified: "2027-01-01" },
+  { enPath: "/guides/driving-licence-photo-size", name: "ड्राइविंग लाइसेंस फ़ोटो साइज़ (Sarathi) गाइड", lastModified: "2027-01-01" },
   // Developer tools (21 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/tools/json-formatter", name: "JSON Formatter — JSON सही करें और जाँचें", lastModified: "2026-12-23" },
   { enPath: "/tools/base64-encode-decode", name: "Base64 Encode / Decode हिंदी में", lastModified: "2026-12-23" },
@@ -119,8 +119,8 @@ export const HINDI_PAGES: HindiPage[] = [
   { enPath: "/exams/cuet-pg-photo-signature-size", name: "CUET PG फ़ोटो-हस्ताक्षर साइज़ हिंदी में", lastModified: "2026-12-31" },
   // Hindi legal/info pages (21 Dec 2026): drafted Hindi, not native-reviewed.
   { enPath: "/about", name: "हमारे बारे में", lastModified: "2027-01-01" },
-  { enPath: "/privacy", name: "गोपनीयता नीति", lastModified: "2026-12-23" },
-  { enPath: "/terms", name: "उपयोग की शर्तें", lastModified: "2026-12-23" },
+  { enPath: "/privacy", name: "गोपनीयता नीति", lastModified: "2027-01-01" },
+  { enPath: "/terms", name: "उपयोग की शर्तें", lastModified: "2027-01-01" },
 ];
 
 /** Hindi path for an English path; the homepage "/" maps to "/hi", not "/hi/". */
