@@ -20,9 +20,9 @@ describe("overnight batch 3 freshness", () => {
     expect(src("src/app/about/page.tsx")).toContain("continuous integration");
   });
 
-  it("refreshed 14-Nov guides are dated 23 Dec 2026", () => {
+  it("refreshed 14-Nov guides are dated 1 Jan 2027 (CTR audit)", () => {
     for (const slug of ["jpg-vs-png-vs-webp", "gst-rates-in-india-explained"]) {
-      expect(GUIDES.find((g) => g.slug === slug)?.lastModified).toBe("2026-12-23");
+      expect(GUIDES.find((g) => g.slug === slug)?.lastModified).toBe("2027-01-01");
     }
     expect(src("src/app/guides/gst-rates-in-india-explained/page.tsx")).toContain(
       "Notification No. 9/2025-Central Tax (Rate)",
