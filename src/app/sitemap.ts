@@ -27,7 +27,7 @@ const STATIC_LASTMOD = "2026-12-20";
  * changes, which teaches Google to discount lastmod sitewide).
  */
 const STATIC_ROUTE_LASTMOD: Record<string, string> = {
-  "/": "2027-01-01",
+  "/": "2027-01-02",
   "/guides": "2027-01-01",
   "/exams": "2026-12-31",
   "/about": "2027-01-01",

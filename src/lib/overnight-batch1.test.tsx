@@ -147,7 +147,7 @@ describe("Hindi homepage", () => {
     expect(entries).toHaveLength(178);
     const hi = entries.find((e) => e.url.endsWith("/hi"))!;
     expect(hi.priority).toBe(0.9);
-    expect(hi.lastModified).toBe("2027-01-01");
+    expect(hi.lastModified).toBe("2027-01-02"); // Popular reorder 2 Jan 2027
     expect(hi.alternates?.languages?.hi).toMatch(/\/hi$/);
     const en = entries.find((e) => /^https?:\/\/[^/]+\/?$/.test(e.url))!;
     expect(en.alternates?.languages).toEqual(hi.alternates?.languages);

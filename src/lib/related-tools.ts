@@ -39,12 +39,12 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   // Generators / text
   "qr-code-generator": ["gst-invoice-generator", "password-generator", "word-counter", "url-encode-decode", "base64-encode-decode", "json-formatter"],
   "password-generator": ["qr-code-generator", "word-counter", "base64-encode-decode", "json-formatter", "url-encode-decode", "percentage-calculator"],
-  "word-counter": ["json-formatter", "url-encode-decode", "password-generator", "qr-code-generator", "cgpa-to-percentage", "unit-converter"],
+  "word-counter": ["json-formatter", "url-encode-decode", "password-generator", "attendance-calculator", "cgpa-to-percentage", "unit-converter"],
   // Calculators / students
   "age-calculator": ["bmi-calculator", "bmr-calculator", "percentage-calculator", "cgpa-to-percentage", "attendance-calculator", "unit-converter"],
   "percentage-calculator": ["bmi-calculator", "cgpa-to-percentage", "age-calculator", "gst-calculator", "unit-converter", "attendance-calculator"],
   "cgpa-to-percentage": ["bmr-calculator", "percentage-calculator", "age-calculator", "unit-converter", "word-counter", "attendance-calculator"],
-  "unit-converter": ["bmi-calculator", "percentage-calculator", "age-calculator", "cgpa-to-percentage", "gst-calculator", "bmr-calculator"],
+  "unit-converter": ["percentage-calculator", "age-calculator", "attendance-calculator", "cgpa-to-percentage", "bmi-calculator", "gst-calculator"],
   // Finance cluster
   "emi-calculator": ["loan-eligibility-calculator", "interest-calculator", "sip-calculator", "salary-calculator", "income-tax-calculator", "number-to-words"],
   "gst-calculator": ["gst-invoice-generator", "percentage-calculator", "income-tax-calculator", "emi-calculator", "unit-converter", "sip-calculator"],
@@ -52,13 +52,13 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "sip-calculator": ["ppf-calculator", "nps-calculator", "income-tax-calculator", "salary-calculator", "emi-calculator", "percentage-calculator"],
   "income-tax-calculator": ["salary-calculator", "gst-invoice-generator", "hra-calculator", "rent-receipt-generator", "sukanya-samriddhi-calculator", "sip-calculator"],
   "salary-calculator": ["epf-calculator", "hra-calculator", "rent-receipt-generator", "gratuity-calculator", "income-tax-calculator", "loan-eligibility-calculator"],
-  "hra-calculator": ["rent-receipt-generator", "salary-calculator", "gratuity-calculator", "income-tax-calculator", "sip-calculator", "emi-calculator"],
+  "hra-calculator": ["rent-receipt-generator", "salary-calculator", "epf-calculator", "gratuity-calculator", "income-tax-calculator", "sip-calculator"],
   "rent-receipt-generator": ["hra-calculator", "salary-calculator", "income-tax-calculator", "gst-invoice-generator", "epf-calculator", "number-to-words"],
   "interest-calculator": ["ppf-calculator", "sukanya-samriddhi-calculator", "sip-calculator", "salary-calculator", "loan-eligibility-calculator", "emi-calculator"],
   "ppf-calculator": ["epf-calculator", "sukanya-samriddhi-calculator", "nps-calculator", "sip-calculator", "income-tax-calculator", "interest-calculator"],
   "sukanya-samriddhi-calculator": ["ppf-calculator", "nps-calculator", "income-tax-calculator", "interest-calculator", "percentage-calculator", "age-calculator"],
   "nps-calculator": ["epf-calculator", "ppf-calculator", "sip-calculator", "income-tax-calculator", "salary-calculator", "gratuity-calculator"],
-  "gratuity-calculator": ["salary-calculator", "income-tax-calculator", "nps-calculator", "hra-calculator", "ppf-calculator", "emi-calculator"],
+  "gratuity-calculator": ["salary-calculator", "epf-calculator", "income-tax-calculator", "nps-calculator", "hra-calculator", "ppf-calculator"],
   // Batch E
   "epf-calculator": ["salary-calculator", "ppf-calculator", "nps-calculator", "gratuity-calculator", "income-tax-calculator", "sip-calculator"],
   "crop-pdf": ["rotate-pdf", "split-pdf", "compress-pdf", "pdf-tools", "protect-pdf", "add-page-numbers"],
