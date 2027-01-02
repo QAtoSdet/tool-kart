@@ -100,18 +100,20 @@ const INTENT_PATHS = [
 
 /** Same 12 as the English homepage Popular block, Hindi versions. */
 const POPULAR: { enPath: string; blurb: string }[] = [
+  // 2 Jan 2027: sabse zyada impressions wale teen Hindi pages sabse pehle
+  // (percentage 1,696 pos 8.7, age 1,403 pos 10.8, EPF 1,110 pos 7.7).
+  { enPath: "/tools/percentage-calculator", blurb: "अंकों का प्रतिशत, डिस्काउंट और बदलाव मुफ़्त निकालें" },
+  { enPath: "/tools/age-calculator", blurb: "जन्मतिथि से ठीक उम्र — साल, महीने, दिन" },
+  { enPath: "/tools/epf-calculator", blurb: "8.25% दर पर PF बैलेंस, EPS हिस्सा और VPF" },
   { enPath: "/tools/cgpa-to-percentage", blurb: "CBSE, VTU, GTU और Anna University के फ़ॉर्मूले" },
-  { enPath: "/tools/emi-calculator", blurb: "घर, कार और पर्सनल लोन की EMI" },
-  { enPath: "/tools/gst-calculator", blurb: "मौजूदा दरों पर GST जोड़ें या हटाएँ" },
   { enPath: "/tools/compress-image-to-kb", blurb: "फ़ोटो 20, 50 या 100 KB के अंदर करें" },
   { enPath: "/tools/signature-cleaner", blurb: "काग़ज़ के हस्ताक्षर साफ़ करके ठीक KB तक" },
-  { enPath: "/tools/pdf-tools", blurb: "PDF जोड़ें, अलग करें, छोटा करें, Image से PDF" },
-  { enPath: "/tools/percentage-calculator", blurb: "अंकों का प्रतिशत, डिस्काउंट और बदलाव मुफ़्त निकालें" },
-  { enPath: "/tools/epf-calculator", blurb: "8.25% दर पर PF बैलेंस, EPS हिस्सा और VPF" },
   { enPath: "/tools/salary-calculator", blurb: "CTC से मासिक इन-हैंड सैलरी, दोनों टैक्स रिजीम" },
   { enPath: "/tools/rent-receipt-generator", blurb: "PAN और स्टाम्प की जानकारी के साथ HRA किराया रसीद" },
+  { enPath: "/tools/emi-calculator", blurb: "घर, कार और पर्सनल लोन की EMI" },
+  { enPath: "/tools/gst-calculator", blurb: "मौजूदा दरों पर GST जोड़ें या हटाएँ" },
+  { enPath: "/tools/pdf-tools", blurb: "PDF जोड़ें, अलग करें, छोटा करें, Image से PDF" },
   { enPath: "/tools/sip-calculator", blurb: "नियमित, स्टेप-अप, एकमुश्त और लक्ष्य रकम" },
-  { enPath: "/tools/age-calculator", blurb: "जन्मतिथि से ठीक उम्र — साल, महीने, दिन" },
 ];
 
 const CATEGORY_ORDER: ToolCategory[] = [

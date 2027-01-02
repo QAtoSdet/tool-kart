@@ -110,18 +110,21 @@ const INTENT_PATHS = [
  * all-tools list, so internal-link coverage is unchanged.
  */
 const POPULAR_LINKS = [
-  { href: "/tools/cgpa-to-percentage", label: "CGPA to Percentage", blurb: "CBSE, VTU, GTU and Anna University formulas" },
-  { href: "/tools/emi-calculator", label: "EMI Calculator", blurb: "Home, car and personal loan EMI" },
-  { href: "/tools/gst-calculator", label: "GST Calculator", blurb: "Add or remove GST at the current rates" },
-  { href: "/exams", label: "Exam Photo & Signature Sizes", blurb: "Official limits for SSC, RRB, UPSC, IBPS, JEE, NEET and CTET" },
-  { href: "/tools/compress-image-to-kb", label: "Compress Image to KB", blurb: "Get a photo under 20, 50 or 100 KB" },
-  { href: "/tools/signature-cleaner", label: "Signature Cleaner & Resizer", blurb: "Clean a paper signature to your exam's exact KB" },
-  { href: "/tools/pdf-tools", label: "PDF Tools", blurb: "Merge, split, compress to KB and image to PDF" },
+  // 2 Jan 2027: the three highest-impression pages lead Popular (Hindi
+  // percentage 1,696 imp pos 8.7, age 1,403 pos 10.8, EPF 1,110 pos 7.7,
+  // 28d to 31 Dec) — internal-link push toward page 1, same 12 links.
   { href: "/tools/percentage-calculator", label: "Percentage Calculator", blurb: "Marks, discount and percentage change, free" },
   { href: "/tools/age-calculator", label: "Age Calculator", blurb: "Exact age from date of birth for form cut-offs" },
   { href: "/tools/epf-calculator", label: "EPF Calculator", blurb: "PF balance at 8.25% with EPS split and VPF" },
+  { href: "/tools/cgpa-to-percentage", label: "CGPA to Percentage", blurb: "CBSE, VTU, GTU and Anna University formulas" },
+  { href: "/exams", label: "Exam Photo & Signature Sizes", blurb: "Official limits for SSC, RRB, UPSC, IBPS, JEE, NEET and CTET" },
+  { href: "/tools/compress-image-to-kb", label: "Compress Image to KB", blurb: "Get a photo under 20, 50 or 100 KB" },
+  { href: "/tools/signature-cleaner", label: "Signature Cleaner & Resizer", blurb: "Clean a paper signature to your exam's exact KB" },
   { href: "/tools/salary-calculator", label: "Salary Calculator", blurb: "CTC to monthly in-hand pay, both tax regimes" },
   { href: "/tools/rent-receipt-generator", label: "Rent Receipt Generator", blurb: "HRA rent receipts with PAN and stamp guidance" },
+  { href: "/tools/emi-calculator", label: "EMI Calculator", blurb: "Home, car and personal loan EMI" },
+  { href: "/tools/gst-calculator", label: "GST Calculator", blurb: "Add or remove GST at the current rates" },
+  { href: "/tools/pdf-tools", label: "PDF Tools", blurb: "Merge, split, compress to KB and image to PDF" },
 ] as const;
 
 /** Display order for the grouped all-tools list. */
